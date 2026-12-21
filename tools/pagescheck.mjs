@@ -44,7 +44,13 @@ try{
   assert.equal(await p.locator('main h1').count(),1)
   assert.equal(await p.locator('a[href="https://www.playdrop.ai/@swchen/n-gauge-simulator"]').count(),1)
   assert.equal(await p.locator('a[href$="/blob/main/CONTRIBUTING.md"]').count(),1)
-  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+  assert.equal(await p.locator('.plan-links a').count(),4)
+  for(const width of [320,375,390]){
+    await p.setViewportSize({width,height:844})
+    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1&&
+      [...document.querySelectorAll('.plan-links a,main h1 span,main h2 span')].every(el=>
+        el.scrollWidth<=el.clientWidth+1&&el.getBoundingClientRect().right<=innerWidth)), 'Plan layout at '+width)
+  }
   await shot('plan')
   result.steps.push('Phone roadmap')
   await p.goto(new URL('journey.html?lang=fr',root).href)

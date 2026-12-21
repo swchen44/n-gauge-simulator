@@ -26,6 +26,8 @@ The simulator includes a multilingual train album, a 2D fallback, 3D cab and car
 3. **Part availability.** Attach dated manufacturer and retailer links. Reconcile one SKU across the map, inventory and CSV.
 4. **Language review.** Validate search, labels, plurals and one story with a fluent reader. Keep the selected train and seat during a live language switch.
 
-## 交付方式 · Release checks
+## 參與開發 · Development
 
-Run the [verification checklist](https://github.com/swchen44/n-gauge-simulator/blob/main/docs/TESTING.md) from a clean checkout. Compare the game served by Pages with the built HTML. Check both a seat link and the 2D guide on the target device. PlayDrop uses its own published version, so check that listing separately.
+從 [開發指南](https://github.com/swchen44/n-gauge-simulator/blob/main/docs/DEVELOPMENT.md) 找到對應模組和建置指令。修改零件或車輛時，在 PR 註明品號、數量、來源及實測條件。畫面變更請附同一鏡位和時刻的前後截圖。
+
+Start with the [developer guide](https://github.com/swchen44/n-gauge-simulator/blob/main/docs/DEVELOPMENT.md) and run the [verification checklist](https://github.com/swchen44/n-gauge-simulator/blob/main/docs/TESTING.md) from a clean checkout. Compare the game served by Pages with the built HTML. Check both a seat link and the 2D guide on the target device. PlayDrop uses its own published version, so check that listing separately.

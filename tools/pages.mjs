@@ -18,7 +18,8 @@ await mkdir(output,{recursive:true})
 assert.equal((await readdir(output)).length,0,'Choose an empty staging folder')
 const read=key=>readFile('docs/'+key,'utf8')
 async function published(key){
-  const response=await fetch(new URL(key,site),{redirect:'error',signal:AbortSignal.timeout(180000)})
+  console.log('Downloading',key,'from GitHub Pages')
+  const response=await fetch(new URL(key,site),{redirect:'error',signal:AbortSignal.timeout(600000)})
   if(!response.ok)throw Error('Cannot retrieve public '+key+' ('+response.status+')')
   return Buffer.from(await response.arrayBuffer())
 }
@@ -78,7 +79,12 @@ const programme=(await read('journey.html')).replace('<body>','<body data-travel
   .replace('</footer>',docLinks+'</footer>')
 publicFiles.set('journey.html',programme)
 const md=await read('ROADMAP.md')
+// Keep the two halves of each bilingual heading and link together on phones.
 const plan=marked.parse(md)
+  .replace(/<(h[12])>([^<]+?) · ([^<]+)<\/\1>/g,
+    '<$1><span>$2</span> <span lang="en">$3</span></$1>')
+  .replace(/^(<h1>.*<\/h1>)\s*<p>(.*?)<\/p>/,(_,title,links)=>
+    title+'<nav class="plan-links" aria-label="遊玩與協作">'+links.replaceAll('　·　','')+'</nav>')
   .replace('<table>','<div class="scroll"><table>').replace('</table>','</table></div>')
   .replaceAll(site,'../')
 publicFiles.set('plan/index.html',`<!doctype html>
@@ -88,10 +94,31 @@ publicFiles.set('plan/index.html',`<!doctype html>
 <title>水瀨川開發計畫 · n-gauge-simulator</title>
 <link rel="stylesheet" href="../book.css">
 <style>
-header .wrap{gap:15px;flex-wrap:wrap;justify-content:space-between}
-.rail{height:clamp(145px,24vw,305px);object-fit:cover;object-position:50% 53%;border-radius:3px}
-.paper h1{font-size:clamp(26px,5vw,46px);line-height:1.32}.paper .scroll{overflow-x:auto}
-.paper td:first-child{min-width:125px}.paper th{white-space:nowrap}.paper footer{flex-wrap:wrap}
+header .wrap{gap:12px;flex-wrap:wrap;justify-content:space-between;padding-block:12px}
+.paper{margin-block:clamp(18px,3vw,42px)}
+.paper .rail{display:block;margin:0 0 26px;height:clamp(146px,26vw,315px);object-fit:cover;object-position:50% 53%;border-radius:4px}
+.paper h1,.paper h2{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;line-height:1.26}
+.paper h1{font-size:clamp(26px,6.7vw,44px);margin:0 0 20px}
+.paper h2{margin-top:30px}
+.paper h1 span,.paper h2 span{white-space:nowrap}
+.paper [lang=en]{color:var(--muted);font:600 .65em/1.4 var(--ui);letter-spacing:.025em}
+.plan-links{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-start}
+.plan-links a{font-size:14px;line-height:1.4;display:flex;align-items:center;justify-content:center;
+  padding:9px 14px;min-height:44px;white-space:nowrap;color:var(--dark);background:#e4ebe1;border:1px solid #cfdbd0;
+  text-decoration:none;letter-spacing:normal;border-radius:4px}
+.plan-links a:hover,.plan-links a:focus-visible{background:var(--dark);color:white}
+.paper td:first-child{min-width:125px}.paper th{white-space:nowrap}
+@media(max-width:620px){
+  .plan-links{display:grid;grid-template-columns:1fr 1fr}
+  .plan-links a{font-size:clamp(12px,3.6vw,14px);padding:8px 3px}
+  .paper td:first-child{min-width:0;width:32%;vertical-align:top;font-weight:600}
+  .paper td{padding:10px 6px}
+  .paper h2{font-size:22px}
+}
+@media(max-width:370px){
+  .paper h1,.paper h2{align-items:flex-start;flex-direction:column}
+  header .cta{padding:9px 12px}
+}
 </style>
 </head>
 <body><header><div class="wrap"><a class="brand" href="../Album.html">水瀨川 <span>MINASEGAWA / 01</span></a>
