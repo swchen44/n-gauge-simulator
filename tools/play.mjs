@@ -1,0 +1,228 @@
+import assert from 'node:assert/strict'
+import {readFile,mkdir} from 'node:fs/promises'
+import {join} from 'node:path'
+import {openBrowser,frames,save} from './browser.mjs'
+import {parseQuoted} from './read-csv.mjs'
+const output=process.argv[2]||'.work/play'
+await mkdir(output,{recursive:true})
+const run=await openBrowser()
+const p=run.page
+p.setDefaultTimeout(9000)
+p.setDefaultNavigationTimeout(45000)
+const click=q=>p.locator(q).first().click()
+const button=a=>click('[data-do="'+a+'"]')
+const press=code=>p.keyboard.press(code)
+const wait=fn=>p.waitForFunction(fn)
+const picture=name=>p.screenshot({path:join(output,name+'.png')})
+const report={passes:[],steps:[]}
+const note=(name,data=true)=>{console.log(name,JSON.stringify(data));report.steps.push({name,data})}
+async function shot(id){
+  await button('camera')
+  await click('[data-view="'+id+'"]'+'[aria-pressed]')
+  await wait(()=>!game.camera.transition)
+  await frames(p,3)
+}
+async function position(id,s,offset=0,y=0){
+  return p.evaluate(([id,at,d,y])=>{
+    const {stage,rail}=game,a=rail.route(id).path
+    const q=a.at(typeof at==='string'?a.named(at).s+d:at+d)
+    const v=stage.aim.clone().set(q.x,q.y+y,q.z).project(stage.camera)
+    return [Math.round((v.x+1)*innerWidth/2),Math.round((1-v.y)*innerHeight/2)]
+  },[id,s,offset,y])
+}
+async function drag(stock,[x,y]){
+  const card=await p.locator('[data-stock="'+stock+'"]').boundingBox()
+  await p.mouse.move(card.x+card.width/2,card.y+card.height/2)
+  await p.mouse.down()
+  await p.mouse.move(x,y,{steps:10})
+  const preview=await p.evaluate(()=>document.querySelector('#dropNote').innerText)
+  await p.mouse.up();await frames(p)
+  return preview
+}
+async function verifyDownload(lang){
+  const pending=p.waitForEvent('download')
+  await button('download')
+  const file=await pending
+  const bytes=await readFile(await file.path())
+  assert.equal(bytes[0],239)
+  const [header,...data]=parseQuoted(bytes.toString('utf8'))
+  assert.equal(header.length,22)
+  assert.equal(header[0],lang?'Scope':'範圍')
+  const bill=await p.evaluate(()=>game.bill.total.map(r=>({
+    id:r.product.number??r.product.sku,used:r.used,packs:r.packs,spare:r.spare,count:r.locations.length
+  })))
+  assert.equal(data.length,bill.length)
+  for(const [i,row] of data.entries()){
+    const ref=bill[i]
+    assert.equal(row.length,22)
+    assert.equal(row[3],ref.id)
+    assert.ok(Math.abs(Number(row[7])-ref.used)<.000006)
+    assert.equal(Number(row[11]),ref.packs)
+    assert.ok(Math.abs(Number(row[12])-ref.spare)<.000006)
+    assert.equal(Number(row[21]),ref.count)
+  }
+  const row=data.find(c=>c[3]==='20-000')
+  assert.equal(Number(row[11]),Math.ceil(Number(row[7])/4))
+  assert.equal(Number(row[12]),4*Number(row[11])-Number(row[7]))
+  note('CSV',{name:file.suggestedFilename(),rows:data.length,columns:header.length,S248:[row[7],row[11],row[12]],trains:data.slice(-2).map(r=>[r[3],r[11]])})
+}
+async function play(l){
+  const language=l?'en':'zh-TW'
+  note('startup ms',await run.go('freeze'))
+  await click('[data-lang="'+l+'"]')
+  await p.reload()
+  await wait(()=>window.game?.ready)
+  assert.equal(await p.evaluate(()=>document.documentElement.lang),language)
+  note('reload',language)
+  const start=await p.evaluate(()=>({stock:game.rail.active.stock.id,count:game.rail.trains.size,autopilot:game.rail.active.auto,free:!game.rail.trains.has('C')}))
+  assert.deepEqual(start,{stock:'383',count:2,autopilot:true,free:true})
+  // Centre on the visible side panel. The mast at 1676 occludes the
+  // original probe after refitting the double-wire station masts.
+  const xy=await position('A',1642,0,15)
+  await p.mouse.click(...xy)
+  await wait(()=>game.ui.parts.sku==='10-1781')
+  const before=await p.evaluate(()=>[game.rail.active.s,game.stage.camera.position.toArray(),game.ui.parts.sku,game.rail.selected])
+  await button('pause')
+  await button('mute')
+  await wait(()=>game.sound.enabled)
+  await click('[data-lang="'+(1-l)+'"]')
+  await frames(p,14)
+  const after=await p.evaluate(()=>[game.rail.active.s,game.stage.camera.position.toArray(),game.ui.parts.sku,game.rail.selected])
+  assert.ok(after[0]<before[0])
+  assert.deepEqual(after.slice(1),before.slice(1))
+  assert.equal(await p.evaluate(()=>game.rail.active.auto),true)
+  await click('[data-lang="'+l+'"]')
+  note('moving language switch',{before,after})
+  await button('reverse')
+  assert.equal(await p.evaluate(()=>game.rail.active.dir),-1)
+  await button('brake')
+  await wait(()=>game.rail.active.v===0)
+  const here=await p.evaluate(()=>game.rail.active.s)
+  await button('reverse')
+  assert.equal(await p.evaluate(()=>game.rail.active.dir),1)
+  await button('collection')
+  await click('[data-stock="313"]')
+  await click('[data-place="A"]')
+  const swapped=await p.evaluate(()=>({s:game.rail.active.s,dir:game.rail.active.dir,stock:game.rail.active.stock.id,boxes:game.bill.rolling.map(r=>r.packs)}))
+  assert.deepEqual(swapped,{s:here,dir:1,stock:'313',boxes:[2,4]})
+  note('stop, reverse, in-place swap',swapped)
+  const dial=await p.locator('#dial').boundingBox()
+  await p.mouse.move(dial.x+dial.width/2,dial.y+dial.height/2)
+  await p.mouse.down()
+  await p.mouse.move(dial.x+dial.width/2,dial.y-21,{steps:7})
+  await p.mouse.up()
+  await wait(()=>game.rail.active.v>4)
+  const target=await p.evaluate(()=>game.rail.active.requested)
+  assert.ok(target>=44&&target<=61)
+  await button('brake')
+  await wait(()=>game.rail.active.v===0)
+  await button('collection')
+  await click('[data-stock="383"]')
+  await click('[data-dir="-1"]')
+  await click('[data-place="A"]')
+  await button('auto')
+  await wait(()=>game.rail.active.auto&&game.rail.active.v>2)
+  note('rotary throttle, brake, re-fit 383, depart',target)
+  await button('collection')
+  const occ=await drag('313',await position('A',1610))
+  assert.equal(await p.evaluate(()=>game.rail.trains.size),2)
+  assert.match(occ,l?/occupied/:/已有列車/)
+  note('occupied drop rejected',occ)
+  await shot('valley')
+  await button('collection')
+  const onBridge=await position('C','truss',124)
+  const preview=await drag('313',onBridge)
+  await wait(()=>game.rail.active.route.id==='C')
+  const center=await p.evaluate(()=>game.rail.active.s-game.rail.active.route.path.named('truss').s)
+  assert.ok(Math.abs(center-124)<6)
+  note('drag complete 313 to empty bridge',{preview,center})
+  await button('auto')
+  await wait(()=>game.rail.active.v>10)
+  await button('map')
+  await click('[data-point=A]')
+  const switchA=await p.evaluate(()=>game.rail.points.get('A'))
+  assert.ok(switchA)
+  await click('[data-point=A]')
+  assert.equal(await p.evaluate(()=>game.rail.points.get('A')),false)
+  await button('close')
+  await button('brake')
+  await wait(()=>game.rail.active.v===0)
+  await button('collection')
+  await click('[data-store=C]')
+  await click('[data-stock="383"]')
+  assert.match(await p.locator('[data-place=C]').innerText(),l?/Pass only/:/僅通過/)
+  await click('[data-place=C]')
+  assert.equal(await p.evaluate(()=>game.rail.active.stock.id),'383')
+  await button('auto')
+  await wait(()=>game.rail.active.v>4)
+  assert.equal(await p.evaluate(()=>game.rail.active.route.stop.length),372)
+  note('points, store, pass short station',true)
+  for(const mode of ['follow','cab','window']){
+    await button('camera')
+    await click('[data-ride="'+mode+'"]')
+    await wait(()=>!game.camera.transition)
+    await frames(p,9)
+    assert.equal(await p.evaluate(()=>game.camera.mode),mode)
+    if(!l)await picture(mode)
+  }
+  const side=await p.evaluate(()=>game.camera.side)
+  await press('v')
+  assert.equal(await p.evaluate(()=>game.camera.side),-side)
+  await shot('valley')
+  const sound=await p.evaluate(()=>{
+    const a=game.sound.analyser,b=new Float32Array(a.fftSize)
+    a.getFloatTimeDomainData(b)
+    return {state:game.sound.ctx.state,peak:Math.max(...b.map(Math.abs)),...game.sound.events}
+  })
+  assert.ok(sound.peak>0&&sound.joints>0&&sound.bridgeFrames>0)
+  note('three moving views and audio',sound)
+  await button('audio')
+  await wait(()=>!game.sound.enabled)
+  await button('pause')
+  // Hit the physical beam in the camera view. The pick pass uses object IDs.
+  const beam=await position('C','truss',129,-6)
+  await p.mouse.click(...beam)
+  if(await p.evaluate(()=>game.ui.parts.sku)!=='20-430'){
+    const point=await position('C','truss',87,0)
+    await p.mouse.click(...point)
+  }
+  assert.equal(await p.evaluate(()=>game.ui.parts.sku),'20-430')
+  await wait(()=>game.stage.selected===1)
+  await verifyDownload(l)
+  await p.locator('#find').fill('23-476')
+  await click('[data-sku="23-476"]')
+  await button('inspect')
+  await wait(()=>!game.camera.transition)
+  assert.equal(await p.evaluate(()=>game.ui.parts.item.sku),'23-476')
+  await p.locator('#find').fill('20-000')
+  await click('[data-sku="20-000"]')
+  await button('next')
+  await wait(()=>!game.camera.transition)
+  assert.equal(await p.evaluate(()=>game.ui.parts.index),1)
+  await button('close')
+  assert.equal(await p.evaluate(()=>game.stage.selected),0)
+  await button('help');await button('close')
+  await button('fold')
+  await button('fold')
+  await button('moon');await wait(()=>game.stage.night===1)
+  await button('sun');await wait(()=>game.stage.night===0)
+  await button('hide')
+  assert.ok(await p.locator('#ui').isHidden())
+  await p.mouse.click(573,427)
+  assert.ok(await p.locator('#ui').isVisible())
+  assert.equal(await p.evaluate(()=>game.stage.renderer.getContext().getError()),0)
+  note('bridge → catalogue → sweets shop → second straight, lighting and HUD')
+  report.passes.push(language)
+}
+try{
+  for(const l of [0,1])await play(l)
+  assert.deepEqual(run.errors,[])
+} catch(e){
+  await picture('failure')
+  report.failure=String(e)
+  throw e
+} finally{
+  Object.assign(report,{environment:await run.info(),errors:run.errors,warnings:run.warnings})
+  await save(join(output,'play.json'),report)
+  await run.browser.close()
+}

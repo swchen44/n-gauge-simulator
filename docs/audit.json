@@ -1,0 +1,152 @@
+{
+  "version": "01",
+  "table": [
+    5000,
+    1000,
+    2500
+  ],
+  "room": [
+    6100,
+    2820,
+    3600
+  ],
+  "door": {
+    "x": -2020,
+    "width": 850
+  },
+  "tracks": [
+    {
+      "route": "A",
+      "length": 12313.893602,
+      "minR": 381,
+      "segments": 60,
+      "physical": 60,
+      "hidden": 554,
+      "railY": 0,
+      "gap": 1.6553053431563328e-12,
+      "angleError": 8.881784197001252e-16,
+      "platform": 992
+    },
+    {
+      "route": "As",
+      "length": 1925.943921,
+      "minR": 718,
+      "segments": 9,
+      "physical": 8,
+      "hidden": 0,
+      "railY": 0,
+      "end": {
+        "x": -681.66414876722,
+        "y": 0,
+        "z": 1056.0112385528037,
+        "a": 3.141592653589793
+      },
+      "divergence": 48.930513
+    },
+    {
+      "route": "B",
+      "length": 11899.203372,
+      "minR": 315,
+      "segments": 72,
+      "physical": 72,
+      "hidden": 554,
+      "railY": 0,
+      "gap": 2.1719839849700746e-12,
+      "angleError": 1.7763568394002505e-15,
+      "platform": 992
+    },
+    {
+      "route": "Bs",
+      "length": 1429.943921,
+      "minR": 718,
+      "segments": 7,
+      "physical": 6,
+      "hidden": 0,
+      "railY": 0,
+      "end": {
+        "x": -185.66414876722,
+        "y": 0,
+        "z": -892.1502116550068,
+        "a": -3.1415926535897936
+      },
+      "divergence": 48.930513
+    },
+    {
+      "route": "C",
+      "length": 9915.203372,
+      "minR": 315,
+      "segments": 43,
+      "physical": 43,
+      "hidden": 375,
+      "railY": 76,
+      "gap": 2.5421149729252077e-13,
+      "angleError": 0,
+      "platform": 372
+    }
+  ],
+  "stock": 31,
+  "seats": 135,
+  "pages": 53,
+  "products": 109,
+  "locations": 7584,
+  "billRows": 81,
+  "allocations": 8004,
+  "physicalSections": 189,
+  "counts": {
+    "20-000": 94,
+    "20-020": 4,
+    "20-026": 2,
+    "20-040": 10,
+    "20-202": 2,
+    "20-010": 24,
+    "20-140": 12,
+    "20-461": 4,
+    "20-150": 2,
+    "20-046": 2,
+    "20-121": 24,
+    "20-120": 8,
+    "20-430": 1
+  },
+  "tractionExt": 17,
+  "turnoutExt": 6,
+  "totalPacks": {
+    "fixed": 550,
+    "stock": 12
+  },
+  "trainRows": [
+    {
+      "code": "10-1781",
+      "used": 6,
+      "packs": 1,
+      "spare": 0
+    },
+    {
+      "code": "10-1928",
+      "used": 2,
+      "packs": 1,
+      "spare": 0
+    },
+    {
+      "code": "11-212",
+      "used": 6,
+      "packs": 1,
+      "spare": 0
+    },
+    {
+      "code": "11-211",
+      "used": 2,
+      "packs": 2,
+      "spare": 0
+    }
+  ],
+  "supply": {
+    "listed": 16,
+    "order": 85,
+    "absent": 6,
+    "reserve": 0,
+    "custom": 1,
+    "unknown": 0,
+    "existing": 1
+  },
+  "errors": []
+}

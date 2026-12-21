@@ -1,0 +1,34 @@
+import { cableSegments } from '../rooms/01/wiring.ts'
+import type { Installation,Layout } from '../core/types.ts'
+import type { V3 } from '../core/geometry.ts'
+
+type Project=(p:V3)=>[number,number]|null
+
+// Keep the geometry in millimetres. Only stroke widths on the map are
+// enlarged, so a wire stays legible even in the whole-table view.
+export function cableLines(g:CanvasRenderingContext2D,layout:Layout,parts:Installation[],
+    active:Installation,project:Project,width=1){
+  const cables=cableSegments(layout)
+  if(!cables.has(active.key))return
+  g.save()
+  g.lineJoin=g.lineCap='round'
+  const line=(part:Installation,selected:boolean)=>{
+    const section=cables.get(part.key)
+    if(!section)return
+    g.beginPath()
+    for(const pt of section.route){
+      const at=project(pt)
+      if(!at)return
+      g.lineTo(...at)
+    }
+    g.lineWidth=width*(selected?5.6:3.5)
+    g.strokeStyle=selected?'#16392e':'#fffbdfd8'
+    g.stroke()
+    g.lineWidth=width*(selected?2.8:1.7)
+    g.strokeStyle=selected?'#ffd169':section.turnout?'#bc3927':'#1e658a'
+    g.stroke()
+  }
+  for(const p of parts)if(p!==active)line(p,false)
+  line(active,true)
+  g.restore()
+}

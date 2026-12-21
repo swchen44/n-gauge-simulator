@@ -1,0 +1,39 @@
+{
+  "name": "n-gauge-simulator",
+  "description": "A three-dimensional N-scale model railway, train album and parts planner",
+  "homepage": "https://swchen44.github.io/n-gauge-simulator/",
+  "repository": "github:swchen44/n-gauge-simulator",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node tools/dev.mjs",
+    "build": "node tools/build.mjs",
+    "check": "tsc --noEmit",
+    "test": "node --test test/*.test.mjs",
+    "capture": "node tools/capture.mjs",
+    "tabletop": "node tools/tabletop.mjs",
+    "report": "node tools/report.mjs && node tools/margins.mjs",
+    "verify": "node tools/verify.mjs",
+    "book": "node tools/book.mjs",
+    "album": "node tools/album-print.mjs",
+    "parts-book": "node tools/parts-print.mjs",
+    "pack": "node tools/pack.mjs",
+    "bookcheck": "node tools/bookcheck.mjs",
+    "phone": "node tools/phone.mjs",
+    "mobile": "node tools/mobile.mjs",
+    "preview": "node tools/preview.mjs",
+    "pages": "node tools/pages.mjs"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.187.0",
+    "esbuild": "0.28.2",
+    "marked": "18.4.2",
+    "playwright-core": "1.66.1",
+    "qrcode-generator": "2.0.4",
+    "typescript": "7.1.2"
+  }
+}

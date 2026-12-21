@@ -1,0 +1,276 @@
+import { clamp,mod,rng,type Path } from './geometry.ts'
+import { isInside,type Car,type Railway,type Train } from './operation.ts'
+import type { Stock } from './types.ts'
+import { soundHorn,type Whistle } from './whistles.ts'
+import type { CameraRig } from '../render/camera.ts'
+
+const ramp=(p:AudioParam,v:number,now:number,t=.037)=>p.setTargetAtTime(v,now,t)
+const attenuate=(d:number)=>1/(1+(d/476)**1.83)
+function section(path:Path,s:number) {
+  if(path.loop)s=mod(s,path.length)
+  const list=path.pieces
+  let l=0,r=list.length
+  while(l+1<r){
+    const i=(l+r)>>1
+    if(list[i].s>s)r=i
+    else l=i
+  }
+  return list[l]
+}
+function piece(t:Train,s:number){
+  const j=t.route.siding
+  if(t.onSpur && j && (s-j.joint)*j.sign>=0)return section(j.path,(s-j.joint)*j.sign)
+  return section(t.route.path,s)
+}
+function tone(ctx:AudioContext,dest:AudioNode,hz:number,v:number,span:number,delay=0){
+  const n=ctx.currentTime+delay
+  const osc=ctx.createOscillator(),env=ctx.createGain()
+  osc.frequency.value=hz
+  env.gain.setValueAtTime(.00001,n)
+  env.gain.exponentialRampToValueAtTime(Math.max(.00002,v),n+.0035)
+  env.gain.exponentialRampToValueAtTime(.00001,n+span)
+  osc.connect(env).connect(dest)
+  osc.start(n);osc.stop(n+span+.015)
+}
+function randomBuffer(ctx:AudioContext,duration:number,decay=0) {
+  const r=rng(839022)
+  const b=ctx.createBuffer(1,Math.floor(duration*ctx.sampleRate),ctx.sampleRate)
+  const data=b.getChannelData(0)
+  for(let j=0;j<data.length;j++)data[j]=r(-1,1)*Math.exp(-j/data.length*decay)
+  return b
+}
+type TrackEffect={bridge:boolean,tunnel:boolean}
+type SoundBank={noise:AudioBuffer,clack:AudioBuffer,air:AudioBuffer}
+class Voice {
+  ctx:AudioContext
+  output:StereoPannerNode
+  main:GainNode
+  source:GainNode
+  resonator:BiquadFilterNode
+  motor:OscillatorNode
+  motorGain:GainNode
+  traction:OscillatorNode
+  tractionGain:GainNode
+  noise:AudioBufferSourceNode
+  band:BiquadFilterNode
+  hiss:GainNode
+  delay:DelayNode
+  feedback:GainNode
+  echo:GainNode
+  bar:GainNode
+  buffer:SoundBank
+  train:Train
+  joints:string[]=[]
+  door=0
+  beat=0
+  constructor(ctx:AudioContext,dest:AudioNode,t:Train,bank:SoundBank){
+    this.ctx=ctx;this.train=t;this.buffer=bank
+    const gain=(v=0)=>{const g=ctx.createGain();g.gain.value=v;return g}
+    this.main=gain();this.output=ctx.createStereoPanner()
+    this.source=gain(1);this.source.connect(this.main)
+    this.main.connect(this.output).connect(dest)
+    this.motor=ctx.createOscillator();this.motor.type='triangle'
+    this.motorGain=gain();this.motor.connect(this.motorGain).connect(this.source);this.motor.start()
+    this.traction=ctx.createOscillator();this.traction.type='sine'
+    this.tractionGain=gain();this.traction.connect(this.tractionGain).connect(this.source);this.traction.start()
+    this.noise=ctx.createBufferSource()
+    this.noise.buffer=bank.noise;this.noise.loop=true
+    this.hiss=gain()
+    this.band=ctx.createBiquadFilter();this.band.type='bandpass';this.band.Q.value=.82
+    this.noise.connect(this.band).connect(this.hiss).connect(this.source);this.noise.start()
+    this.resonator=ctx.createBiquadFilter()
+    this.resonator.type='bandpass';this.resonator.frequency.value=148;this.resonator.Q.value=6.6
+    this.bar=gain()
+    this.noise.connect(this.resonator).connect(this.bar).connect(this.source)
+    this.delay=ctx.createDelay(.3)
+    this.delay.delayTime.value=.089
+    this.feedback=gain(.41);this.echo=gain()
+    const damper=ctx.createBiquadFilter();damper.frequency.value=1650
+    this.source.connect(this.delay).connect(damper).connect(this.feedback).connect(this.delay)
+    damper.connect(this.echo).connect(this.main)
+    this.door=t.door
+  }
+  transient(air:boolean,gain:number,rate:number,when=0){
+    const ctx=this.ctx,node=ctx.createBufferSource(),env=ctx.createGain()
+    node.buffer=air?this.buffer.air:this.buffer.clack;node.playbackRate.value=rate
+    env.gain.value=gain
+    node.connect(env).connect(this.source)
+    node.start(ctx.currentTime+when)
+  }
+  update(t:Train,state:Car[],cam:CameraRig,stats:RoomSound['events']){
+    const ctx=this.ctx,now=ctx.currentTime,eye=cam.stage.camera.position
+    const selected=cam.rail.active===t
+    const close=selected&&(cam.mode==='window'||cam.mode==='cab')
+    let closest=1e8,pan=0,count=0
+    let bridge=0,tunnel=0
+    if(this.train!==t){
+      this.joints=[];this.door=t.door;this.train=t
+    }
+    for(const [index,body] of state.entries()){
+      const car=t.stock.vehicles?.[index]
+      const {x,y,z}=body.pose
+      const d=Math.hypot(x-eye.x,z-eye.z,y+11-eye.y)
+      if(d<closest){
+        closest=d
+        const e=cam.stage.camera.matrixWorld.elements
+        pan=((x-eye.x)*e[0]+(z-eye.z)*e[2])/Math.max(170,d)
+      }
+      if(isInside(t,body.s))tunnel++
+      for(const bogie of [-1,1]){
+        const center=body.s+bogie*body.pitch
+        const track=piece(t,center)
+        const steel=!!(track.name==='truss'||track.name?.startsWith('girder'))
+        if(steel)bridge+=.5
+        const axles=car?.axles??2
+        for(let axle=0;axle<axles;axle++){
+          const wheel=axles===1?0:axle*2/(axles-1)-1
+          const seg=piece(t,center+wheel*(car?.wheelbase??t.stock.wheelbase)/2)
+          const prev=this.joints[count]
+          this.joints[count++]=seg.id
+          if(prev && prev!==seg.id && t.v>1 && d<2310){
+            const g=(.024+.062*clamp(t.v/74))*attenuate(Math.max(0,d-closest))
+            const rate=1+.073*wheel+.038*bogie
+            this.transient(false,g,rate)
+            tone(ctx,this.source,(steel?143:267)*rate,g*(steel?1.14:.61),steel?.36:.099)
+            stats.joints++
+          }
+        }
+      }
+    }
+    const speed=t.v/110,rolling=Math.sqrt(speed)
+    const family=t.stock.voice,tuning=t.stock.pitch??1
+    const steam=family==='steam'||family==='steamlet'
+    const diesel=family==='diesel'||family==='shunter'||t.stock.vehicles?.[0].shell==='stadler'
+    const pitch=(diesel?55+1.08*t.v+38*clamp((t.requested-t.v)/17):70+2.13*t.v)*tuning
+    const body=cam.mode==='window'&&selected
+    const drive=clamp((t.requested-t.v)/17)
+    const harmonic=t.stock.lengths.length>2?1.57:2.09
+    const wet=clamp(1.74*tunnel/state.length)
+    const metal=clamp(.71*bridge)
+    if(metal>0)stats.bridgeFrames++
+    if(tunnel>0)stats.tunnelFrames++
+    ramp(this.output.pan,close?0:clamp(pan,-.9,.9),now,.074)
+    ramp(this.main.gain,(close?1.02:.74)*attenuate(closest)*(1-(close?.025:.63)*wet),now)
+    ramp(this.motor.frequency,pitch*(body?.68:1),now)
+    ramp(this.motorGain.gain,steam?.014*rolling:diesel?.019+(.042+.035*drive)*rolling:(.042+.021*drive)*rolling,now)
+    ramp(this.traction.frequency,diesel?pitch*2.01:(284+t.v*5.26)*harmonic*tuning,now)
+    ramp(this.tractionGain.gain,steam?0:diesel?.008+.021*rolling:rolling*(.003+.012*drive)*(body?1.37:1),now)
+    if(steam){
+      // Four exhaust strokes per wheel revolution. The wheel itself is
+      // driven by the same signed distance as the rods and crank pins.
+      const r=family==='steam'?5.83:3.49
+      const beat=Math.floor(2*t.travelled/(Math.PI*r))
+      if(t.v>1&&beat!==this.beat){
+        const power=rolling*(.11+.14*drive)
+        this.transient(true,power,1.63+.12*(beat&1)+.63*rolling)
+        tone(ctx,this.source,84+17*rolling,power*.39,.172)
+        stats.exhaust++
+      }
+      this.beat=beat
+    }
+    ramp(this.band.frequency,(body?330:685)+570*speed,now)
+    ramp(this.hiss.gain,(.117+drive*.032+speed*.057)*rolling,now)
+    ramp(this.noise.playbackRate,.73+speed*.49,now)
+    ramp(this.echo.gain,wet*(close?.97:.46),now)
+    ramp(this.bar.gain,.97*metal*rolling,now,.059)
+    if(this.door>.88&&t.door<=.88){
+      this.transient(true,.063,1)
+      this.transient(false,.159,.65,.43)
+      tone(ctx,this.source,164,.061,.164,.44)
+      stats.doorClose++
+    }
+    if(this.door===0&&t.door>.85){
+      this.transient(true,.044,.82)
+      stats.doorOpen++
+    }
+    this.door=t.door
+  }
+  release(){
+    const now=this.ctx.currentTime
+    ramp(this.main.gain,0,now)
+    this.motor.stop(now+.13);this.noise.stop(now+.13);this.traction.stop(now+.13)
+    this.motor.onended=()=>{this.feedback.disconnect();this.output.disconnect()}
+  }
+}
+export class RoomSound {
+  ctx?:AudioContext
+  master?:GainNode
+  buffers?:SoundBank
+  voices=new Map<string,Voice>()
+  analyser?:AnalyserNode
+  trumpet?:GainNode
+  whistle?:Whistle
+  private hold=false
+  private sequence=0
+  enabled=false
+  volume=1
+  blocked=false
+  bell=0
+  events={joints:0,bridgeFrames:0,tunnelFrames:0,doorClose:0,doorOpen:0,bells:0,horns:0,exhaust:0}
+  async set(on:boolean){
+    if(on && !this.ctx){
+      const ctx=this.ctx=new AudioContext()
+      this.buffers={noise:randomBuffer(ctx,2.67),clack:randomBuffer(ctx,.056,6.2),air:randomBuffer(ctx,.53,3)}
+      const master=this.master=ctx.createGain()
+      master.gain.value=0
+      const compressor=ctx.createDynamicsCompressor()
+      compressor.threshold.value=-16;compressor.ratio.value=4
+      this.analyser=ctx.createAnalyser()
+      this.trumpet=ctx.createGain()
+      this.trumpet.connect(compressor)
+      master.connect(compressor).connect(this.analyser).connect(ctx.destination)
+    }
+    if(!this.ctx)return
+    if(on)await this.ctx.resume()
+    this.enabled=on
+    if(this.trumpet)this.trumpet.gain.value=on?this.volume:0
+    if(!on){
+      this.sequence++
+      this.whistle?.release(true)
+      this.master!.gain.value=0
+      await this.ctx.suspend()
+    }
+  }
+  async horn(stock:Stock,held=false,train?:Train){
+    const epoch=++this.sequence
+    this.hold=held
+    if(!this.enabled||this.ctx?.state!=='running')await this.set(true)
+    if(epoch!==this.sequence||!this.enabled)return
+    const voice=train&&this.voices.get(train.route.id)
+    const pan=voice?.output.pan.value??0,level=voice?.main.gain.value
+    this.whistle?.release()
+    this.whistle=soundHorn(this.ctx!,this.trumpet!,this.buffers!.noise,stock,this.hold,
+      pan,level===undefined?1:.51+.49*clamp(level))
+    this.events.horns++
+  }
+  release(){
+    if(this.hold)this.whistle?.release()
+    this.hold=false
+  }
+  update(rail:Railway,camera:CameraRig){
+    if(!this.enabled||!this.ctx||!this.master)return
+    const now=this.ctx.currentTime
+    const muted=rail.paused||document.hidden||this.blocked
+    ramp(this.master.gain,muted?0:.71*this.volume,now,.023)
+    ramp(this.trumpet!.gain,document.hidden||this.blocked?0:this.volume,now)
+    if(muted)return
+    for(const [id,voice] of this.voices)if(!rail.trains.has(id)){
+      voice.release();this.voices.delete(id)
+    }
+    for(const [id,t] of rail.trains){
+      const state=camera.pose(id)
+      if(!state)continue
+      if(!this.voices.has(id))this.voices.set(id,new Voice(this.ctx,this.master,t,this.buffers!))
+      this.voices.get(id)!.update(t,state,camera,this.events)
+    }
+    const alarm=rail.crossings.find(f=>f.alarm)
+    if(alarm && now>=this.bell){
+      const eye=camera.stage.camera.position
+      const a=attenuate(Math.hypot(eye.x-alarm.x,eye.y,eye.z-alarm.z))
+      tone(this.ctx,this.master,769,.061*a,.44)
+      tone(this.ctx,this.master,1521,.026*a,.36)
+      tone(this.ctx,this.master,1972,.015*a,.31,.009)
+      this.bell=now+.316;this.events.bells++
+    }
+  }
+}

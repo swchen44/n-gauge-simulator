@@ -1,0 +1,124 @@
+import type { Bilingual } from '../core/geometry.ts'
+import type { Failure } from '../core/operation.ts'
+import type { Lang } from '../core/bill.ts'
+import { codeOf,counted,languageOf } from '../i18n/index.ts'
+import {atlasText} from './atlas-text.ts'
+import {studioText} from './studio-text.ts'
+
+export const messages={
+  ...atlasText,
+  ...studioText,
+  camera:['鏡位','Views'],map:['路線圖','Routes'],collection:['列車圖鑑','Trains'],
+  sun:['切換日景','Daylight'],moon:['切換夜景','Nightfall'],mute:['開啟音效','Turn sound on'],
+  audio:['關閉音效','Mute sound'],audioError:['無法啟用音效，請確認瀏覽器的音訊權限。','Audio unavailable. Check the sound permission in your browser.'],
+  help:['操作指南','Guide'],hide:['隱藏介面','Hide controls'],show:['顯示介面','Show controls'],close:['關閉','Close'],
+  fold:['收起控制器','Fold controller'],controller:['行車控制器','Controller'],paused:['已暫停','Paused'],pause:['暫停運轉','Pause railway'],run:['恢復運轉','Resume railway'],
+  keepsake:['拍張紀念照','Take a photo'],postcard:['紀念明信片','Postcard'],print:['無框原圖','Photo'],
+  lineOfText:['寫一句話','Write a caption'],savePNG:['下載 PNG','Save PNG'],photoError:['儲存失敗，請再試一次。','Could not save the image. Please try again.'],
+  postGuide:['按 K 或在「鏡位」裡拍照。可以寫一句話，下載蓋有當日站戳的明信片，或保存無介面的照片。影像只留在這台裝置。','Press K or use the camera panel to take a photo. Add a caption and save a dated station postcard, or download the clean photo. Images stay on this device.'],
+  viewLabel:['桌邊鏡位','Around the table'],follow:['跟車','Follow'],cab:['車頭','Cab'],window:['窗邊','Window'],
+  orbit:['自由環繞','Free orbit'],flip:['換側','Other side'],night:['夜間','Night'],day:['日間','Day'],
+  auto:['巡航','Auto'],reverse:['換向','Reverse'],brake:['煞停','Brake'],target:['設定','Set'],
+  throttle:['調速旋鈕，上下拖曳或使用滾輪','Throttle. Drag vertically or scroll'],direction:['方向','Direction'],
+  forwards:['逆時針','Anticlockwise'],backwards:['順時針','Clockwise'],
+  waiting:['停站','At station'],stopped:['停車','Stopped'],slowing:['減速中','Braking'],driving:['手動','Manual'],turnback:['折返','Turnback'],
+  pointSetting:['道岔','Points'],main:['直行','Main'],siding:['側線','Siding'],lockedShort:['鎖定','Locked'],
+  pointsTo:['進側線方向','Approach from'],relay:['平交道','Crossing'],gatesDown:['警報中','Active'],gatesUp:['通行','Clear'],
+  clear:['空軌','Vacant'],stationLength:['月台','Platform'],route:['線路','Line'],radiusLabel:['最小半徑','Min. radius'],
+  swap:['原地換車','Swap here'],store:['收車','Put away'],place:['放上軌道','Place'],carCount:['輛','cars'],through:['僅通過','Pass only'],
+  drag:['拖曳列車至畫面中的空軌，或點選下方線路放車。','Drag a train onto an empty track in the scene or choose a line below.'],
+  swapNote:['煞停後可原地換車。每條獨立供電線路僅限一列。','Brake to a stop to swap in place. Each DC circuit holds one train.'],
+  drop:['放開即可放車','Release to place'],dragTo:['請拖到主線','Move over a running line'],
+  throughNote:['編組超過月台長度，將不停站通過。','Longer than the platform. This train runs through without stopping.'],
+  choose:['可用線路','Available'],none:['請先煞停並收車或換車。','Stop a train to swap it or put it away.'],
+  added:['已放車，選擇巡航或轉動旋鈕即可出發。','Train placed. Select Auto or turn the dial to depart.'],
+  swapped:['已原地換車。','Train replaced in place.'],stored:['列車已收回。','Train returned to the collection.'],
+  same:['使用中','On track'],select:['選車','Select'],search:['名稱、品號或位置','Name, code or ID'],
+  jumpMap:['點選最近的位置','Inspect the nearest location'],
+  all:['全部分類','All categories'],export:['匯出 CSV','Export CSV'],fixed:['固定場景','Layout'],stock:['選用列車','Trains'],
+  packages:['包','packs'],used:['用量','Used'],purchase:['應購包數','Buy'],spare:['餘料','Spare'],per:['每包','Per pack'],
+  fitted:['套裝內含','Included'],details:['規格','Specification'],retail:['查詢通路','Retailer'],source:['規格來源','Source'],
+  supply:['供貨查核','Supply check'],estimated:['估算／待試裝','Estimate / test fit'],location:['位置','Location'],
+  locate:['拉近查看','Inspect'],prev:['上一處','Previous location'],next:['下一處','Next location'],
+  material:['相關材料','Also uses'],covered:['用量已併入套裝。','Counted in the parent kit.'],noneFound:['找不到符合的品項。','No matching parts.'],
+  materials:['加工與備註','Build notes'],unselected:['點模型查品號，或點清單標出所有位置。','Pick an object to identify it, or select a row to highlight all locations.'],
+  positions:['處','locations'],empty:['尚未上軌','Not on the layout'],packDetails:['使用／剩餘','Used / spare'],
+  index:['車輛索引','Rolling stock'],album:['水瀨川鐵道圖鑑','Minasegawa rail archive'],
+  lineShortcut:['放車','Place'],storyShortcut:['車史','Story'],shortFind:['車名或品號','Train or code'],
+  findTrain:['車名、年份或品號','Train, year or code'],noTrains:['找不到相符的車輛。','No matching vehicles.'],
+  resetFilters:['顯示全部車輛','Show all vehicles'],allRegions:['全部','All'],JP:['日本','Japan'],TW:['臺灣','Taiwan'],DE:['德國','Germany'],workshop:['本室創作','Workshop'],
+  allStock:['全部車種','All types'],engineShort:['機車','Engines'],coachShort:['客車','Coaches'],
+  engine:['機車','Locomotives'],set:['列車組','Trainsets'],coach:['客車與中間車','Coaches & trailers'],freight:['貨車','Freight'],service:['工程車','Work cars'],
+  favourites:['珍藏','Favourites'],addFavourite:['加入珍藏','Save as favourite'],removeFavourite:['移出珍藏','Remove favourite'],
+  noStars:['點選照片旁的星號，把喜歡的車收藏在這裡。','Use the star beside the photo to save a favourite here.'],
+  byYear:['依年代','By year'],byType:['按車種','By type'],localFirst:['本線優先','Home first'],
+  archiveNumber:['圖鑑編號','Archive number'],chronicle:['車輛故事','Railway stories'],article:['延伸閱讀','Further reading'],feature:['放大照片','View photo'],
+  period:['年代','Period'],custom:['自製與改裝','Workshop build'],formation:['本室編組','Layout formation'],
+  trainTotal:['全列長度','Train length'],atScale:['模型比例','Scale'],car:['車','Car'],singleCar:['輛','car'],
+  seating:['乘車位置','Seat'],crew:['駕駛室側窗','Crew window'],reserved:['隨整列放車','Place with train'],
+  leftWindow:['左窗','Left'],rightWindow:['右窗','Right'],changeSeat:['選擇車廂','Change car'],board:['上車','Board'],
+  boardNote:['拖曳可連續環視，按 360° 可在車內走動。','Drag to look all around. Choose 360° to walk inside.'],
+  walkMode:['車內漫遊','Explore'],aisle:['到走道','Aisle'],cabCentre:['到中央','Centre'],returnSeat:['回座位','To seat'],
+  walkAhead:['向前走','Step forward'],walkBack:['往後退','Step back'],walkLeft:['向左移','Step left'],walkRight:['向右移','Step right'],
+  zoomIn:['拉近','Zoom in'],zoomOut:['拉遠','Zoom out'],
+  walkGuide:['在窗邊拖曳可連續轉頭多圈，上看車頂、下看腳邊。按 G 或 360° 叫出方向鍵，按「到走道」面向前方。W A S D 相對視線移動，右鍵或 Shift 拖曳平移，Page Up、Page Down 升降。滾輪或 + − 縮放。觸控可兩指移動或捏合縮放。按 0 回座位。','At a window, drag to turn as many times as you like or look up and down. Press G or 360° for the movement pad. Choose Aisle to face forward. W A S D move relative to your gaze. Right-drag or Shift-drag to pan. Page Up and Page Down change eye height. Scroll or use + and − to zoom. On touchscreens, pan or pinch with two fingers. Press 0 to return to your seat.'],
+  deskView:['下車','Exit'],toward:['行進方向','Facing forward'],toStation:['回到車站','Back to station'],
+  headlights:['車頭燈','Headlights'],interior:['車廂燈','Cabin'],lightsNote:['頭尾燈隨行進方向切換','Head and tail lamps follow the direction of travel'],
+  horn:['鳴笛','Horn'],listen:['試聽鳴笛','Play horn'],holdHorn:['按住鳴笛','Hold to sound the horn'],
+  steam:['五音汽笛','Five-note steam whistle'],steamlet:['小型汽笛','Small steam whistle'],
+  chime:['三音風笛','Three-note air horn'],air:['雙音風笛','Twin air horn'],reed:['雙簧電笛','Twin reeds'],
+  electric:['和聲電笛','Electric horn'],bullet:['高速列車笛','High-speed horn'],
+  diesel:['四音風笛','Four-note air horn'],bell:['雙音電鈴','Two-note chime'],shunter:['調車短笛','Yard whistle'],
+  synthesized:['合成音效','Synthesised'],passOnly:['通過','Through'],onLine:['使用中','In service'],
+  available:['選擇線路','Choose a line'],quickRide:['從這裡上車','Board here'],bringToView:['查看列車','See train'],
+  photoDrag:['拖曳照片到空軌，也可點選線路放車。','Drag the photo to a free track or choose a line.'],
+  routeNote:['各線限一列，停穩後才能換車。','One train per circuit. Stop before swapping.'],
+  noStop:['超出月台，僅通過','Too long to stop'],resumeToStop:['列車已暫停，請先恢復運轉才能煞停。','The railway is paused. Resume to let the train brake.'],
+  brakeForSwap:['減速中，停妥後可原地換車。','Braking. You can swap trains at rest.'],
+  placeShort:['放車','Place'],swapShort:['換車','Swap'],saved:['已加入珍藏。','Saved to favourites.'],
+  guideCamera:['賞車與拍照','Looking around'],guideControls:['發車與停車','Driving'],guideMap:['進入側線','Taking a siding'],
+  guideStock:['收藏與換車','Changing trains'],guideTable:['從模型查零件','Finding parts'],guideSigns:['日文招牌對照','Reading the signs'],
+  guideCameraText:['拖曳環繞，右鍵或 Shift 拖曳平移，滾輪縮放。觸控可用兩指縮放和平移。W A S D 平移，1 回到車站，2 看月台，3 看溪谷，4 看全桌。選「掀開山蓋」可巡查隧道，切到其他鏡位會蓋回。H 隱藏介面，點一下或按 H 即可回復。','Drag to orbit, right-drag or Shift-drag to pan, scroll to zoom. Pinch or drag with two fingers on touchscreens. W A S D pan. Keys 1–4 open the station, platform, valley and table views. Tunnel cutaway lifts the mountain tops until you switch views. Press H to hide the controls. Click or press H to return.'],
+  guideRideText:['選車後按 F 跟車、C 看車頭、V 看窗外。再次按 F 或 V 會換邊。拖曳可轉頭看風景。按 M 開關聲音，聽聽橋上和隧道裡的變化。','Select a train, then use F to follow, C for the cab or V for a window seat. Repeat F or V to switch sides. Drag to look around. Press M to hear how the sound changes on bridges and in tunnels.'],
+  guideWhistleText:['按住 J 鳴笛，L 切換頭尾燈，I 切換車內燈。試聽或鳴笛會開啟聲音。笛聲由瀏覽器合成。乘車時用 Q、E 看行進方向左、右窗，以 [ 和 ] 前後換車廂。貨列、單機使用駕駛室側窗。','Hold J for the horn. L switches head and tail lamps. I switches interior lights. Horns are synthesised in the browser. Sounding or previewing one enables audio. Q and E look out the left and right windows in the direction of travel. [ and ] change cars. Freight and light engines use the crew window.'],
+  guideControlsText:['點列車或控制器上的線路代號選車。上下拖曳調速旋鈕、捲動滑鼠滾輪或按 ↑ ↓ 調整目標時速。空白鍵煞停，停穩後按 R 換向。按 T 巡航並自動停站。速度以原型車換算。P 暫停全桌。','Select a train in the scene or on the controller. Drag the dial up or down, scroll over it or press ↑ ↓ to set scale speed. Space brakes. R reverses at rest. T enables automatic driving and station calls. P pauses the whole layout.'],
+  guideMapText:['路線圖中的箭頭代表車頭，短線代表側線。依標示方向靠近道岔，列車到達前切到側線。通過時道岔鎖定，巡航會在車擋前折返。手動操作時請先換向再加速。','Arrows mark the leading ends. Short branches are sidings. Approach in the direction shown and set the points before arrival. They lock under a train. Auto reverses at the buffer stop. In manual mode, reverse before applying power again.'],
+  guideStockText:['用列車圖鑑搜尋車名、年份與品號。在車票點選車廂或從座位選單挑選，拖曳照片到空軌或點「放車」，整列會一起上軌。從控制器點「窗邊」或在圖鑑按「上車」入座。每線限一列，停妥後可原地換車。長編組通過短月台時不停站。','Search the archive by vehicle, year or product code. Pick a coach on the ticket or in its seat menu. Drag the photo to an empty track or use Place for the whole train. Choose Window on the desk or Board in the archive. Each circuit has one independent controller. Stop to swap trains. Longer trains can run through a short platform.'],
+  guidePartsText:['點選物件即可查看包裝、餘料、來源與供貨。清單會標示所有位置。點小地圖，或輸入位置編號（例如 A-024）後按 Enter 可直接拉近。固定場景與上軌列車分開統計。用量含估算，採購前請確認庫存、試裝與電源規格。','Select an object for its packing, leftovers, sources and availability. Each row maps all uses. Click the small map or enter a location ID such as A-024 and press Enter to inspect it. Totals separate the fixed layout from trains in use. Some quantities are estimates. Verify stock, fit and power requirements before purchase.'],
+  webgl:['無法啟動 3D 場景。請啟用 WebGL 2 與硬體加速，再更新或重新啟動瀏覽器。','Cannot start the scene. Enable WebGL 2 and hardware acceleration, then update or restart your browser.'],
+  lost:['顯示卡連線中斷，正在等待瀏覽器復原。','Graphics context lost. Waiting for the browser to restore it.'],
+  ecoRetry:['省電重試','Retry in Eco'],retry:['重新載入','Reload']
+} satisfies Record<string,Bilingual>
+
+export const failures:Record<Failure,Bilingual>={
+  occupied:['這條線路已有列車。','This circuit is occupied.'],
+  radius:['彎道半徑小於此編組的設定下限。','Curves are too tight for this train.'],
+  tooShort:['月台長度不足，請選「僅通過」。','Platform too short. Choose Pass only.'],
+  moving:['請先煞車，停穩後再操作。','Brake and wait for a full stop.'],
+  locked:['道岔範圍內有車，請等整列通過。','Points locked. Wait for the entire train to clear.'],
+  buffer:['車擋前方空間不足，請先駛離側線。','Not enough room before the buffer. Leave the siding first.'],
+  noTrain:['請先從列車圖鑑放車。','Place a train from the collection first.'],
+  points:['這條線路沒有道岔。','No points on this circuit.'],
+  wrongSide:['列車正從背向駛來，請先停妥換向。','The train is approaching from the trailing side. Stop and reverse first.']
+}
+export type Key=keyof typeof messages
+export function counter(lang:Lang,key:'packages'|'positions'|'cartUnits',count:number){
+  return counted(messages[key],lang,count)
+}
+export function preference():Lang {
+  // File URLs need not share storage between the field book and the game.
+  const requested=languageOf(new URLSearchParams(location.search).get('lang'))
+  if(requested!==undefined)return requested
+  try{return languageOf(localStorage.getItem('layout.language'))??0}catch{return 0}
+}
+export function setPreference(l:Lang){
+  const lang=codeOf(l)
+  document.documentElement.lang=lang
+  try{localStorage.setItem('layout.language',lang)}catch{/* Private storage may be unavailable. */}
+  const url=new URL(location.href)
+  if(url.searchParams.has('lang')&&url.searchParams.get('lang')!==lang){
+    url.searchParams.set('lang',lang)
+    try{history.replaceState(history.state,'',url)}catch{/* Some file viewers prohibit URL edits. */}
+  }
+}
+export const esc=(value:string)=>value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>水瀨川的初夏　|　Minasegawa · Room 01</title>
+  <link rel="stylesheet" href="book.css">
+  <script defer src="data.js"></script>
+  <script defer src="audio.js"></script>
+  <script defer src="locale.js"></script>
+  <script defer src="gallery.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#gallery">水瀨川 <span>MINASEGAWA / 01</span></a>
+    <nav aria-label="寫真集 / Field book">
+      <a href="#gallery"><span class="tw">寫真集</span><span class="en">Photographs</span></a>
+      <a href="#trains"><span class="tw">車輛圖鑑</span><span class="en">Trains</span></a>
+      <a href="#study"><span class="tw">實拍對照</span><span class="en">Studies</span></a>
+      <a href="#plans"><span class="tw">圖面與用料</span><span class="en">Plans & parts</span></a>
+    </nav>
+    <select id="language" aria-label="語言 / Language"></select>
+    <a class="cta" href="../dist/index.html"><span class="tw">開始運轉 ↗</span><span class="en">Play ↗</span></a>
+  </div>
+</header>
+<main class="wrap" id="book">
+  <section id="gallery" aria-label="照片 / Photographs">
+    <div class="show">
+      <figure class="photo">
+        <a id="openImage" href="photos/station.png" target="_blank" rel="noopener"><img id="hero" src="photos/station.png" width="1920" height="1200" alt="水瀨川"></a>
+        <figcaption><span id="code"></span><a id="raw" href="photos/station.png" target="_blank" rel="noopener">1,920 × 1,200 PNG ↗</a></figcaption>
+      </figure>
+      <article class="letter">
+        <span class="kicker"><span class="tw">小寫真集</span><span class="en">ROOM 01</span>　/　N · 1∶150</span>
+        <h1 id="pictureTitle"></h1>
+        <p id="caption"></p>
+        <a class="playlink" id="go" href="../dist/index.html"></a>
+        <div class="move"><button id="prev" aria-label="上一張 / Previous">←</button>
+          <span id="position" aria-live="polite"></span>
+          <button id="next" aria-label="下一張 / Next">→</button></div>
+      </article>
+    </div>
+    <div class="film" id="film"></div>
+  </section>
+  <section id="trains" hidden aria-label="車輛 / Trains">
+    <div class="trainsTop">
+      <div>
+        <div class="kicker"><span class="tw">車輛</span><span class="en">ROLLING STOCK</span>　/　53</div>
+        <h1 class="tw">選一扇車窗</h1><h1 class="en">A seat by the window</h1>
+        <a class="albumFile" href="minasegawa-album.pdf"><span class="tw">下載雙語圖鑑</span><span class="en">Bilingual album</span> · PDF / A5 ↗</a>
+      </div>
+      <label class="search"><span class="tw">搜尋車名或年代</span><span class="en">Find a train or year</span>
+        <input type="search" id="query" placeholder="CT273 · 383 · 1994">
+      </label>
+    </div>
+    <div class="show train">
+      <figure class="photo" id="vehicle"></figure>
+      <article id="story"></article>
+    </div>
+    <div id="rostercount"></div>
+    <div id="roster"></div>
+  </section>
+  <section id="study" hidden aria-label="實拍與場景 / Comparison">
+    <div class="kicker"><span class="tw">對照照片</span><span class="en">CONTACT SHEET</span>　/　1,600 × 1,000</div>
+    <div id="views" class="buttons"></div>
+    <div class="pairs">
+      <figure>
+        <a id="ref" target="_blank" rel="noopener"><img id="reference" alt="參考實拍 / Reference"></a>
+        <figcaption id="refname"></figcaption>
+      </figure>
+      <figure>
+        <div class="compare">
+          <img id="after" alt="改動後 / Later">
+          <img id="before" alt="改動前 / Earlier">
+          <div id="bar"></div>
+          <input type="range" min="0" max="100" value="50" id="cut" aria-label="拖曳比對前後 / Compare versions">
+        </div>
+        <figcaption><a id="a" target="_blank" rel="noopener"></a><a id="b" target="_blank" rel="noopener"></a></figcaption>
+      </figure>
+    </div>
+    <div id="steps" class="buttons"></div>
+    <div class="studyText">
+      <div><h2 id="studyTitle"></h2><p id="finding"></p></div>
+      <div>
+        <p class="tw">左右拖曳白線比較兩次拍攝。數字鍵 0、1、2 可切換版本。點圖下方的編號看原圖。</p>
+        <p class="en">Drag the white line to compare two captures. Keys 0, 1 and 2 show individual passes. Use the links below the pictures for the originals.</p>
+        <a class="playlink" href="comparison.html"><span class="tw">打光實驗與觀察紀錄 ↗</span><span class="en">Lighting trials and notes ↗</span></a>
+      </div>
+    </div>
+  </section>
+  <section id="plans" hidden aria-label="文件 / Documents">
+    <div class="kicker"><span class="tw">模型工房</span><span class="en">WORKSHOP</span>　/　5,000 × 2,500 mm</div>
+    <h1 class="tw">桌下與桌上</h1><h1 class="en">Under the scenery</h1>
+    <div class="plans">
+      <div class="sheets">
+        <a href="layout-A3.pdf"><img src="track-plan.svg" loading="lazy" alt="軌道 / Track plan"></a>
+        <a href="layout-A3.pdf#page=2"><img src="access.svg" loading="lazy" alt="檢修 / Access"></a>
+      </div>
+      <div id="papers"></div>
+    </div>
+  </section>
+  <footer>
+    <span class="tw">第 01 間　日本山城・溪谷驛前</span><span class="en">Room 01 · Minasegawa Valley</span>
+    <a href="journey.html"><span class="tw">有聲行車實錄</span><span class="en">Watch the run</span></a>
+    <a href="guide.html"><span class="tw">操作指南</span><span class="en">Player guide</span></a>
+    <a href="research.html"><span class="tw">研究來源</span><span class="en">References</span></a>
+    <a href="validation.html"><span class="tw">實機紀錄</span><span class="en">Test results</span></a>
+  </footer>
+</main>
+</body>
+</html>

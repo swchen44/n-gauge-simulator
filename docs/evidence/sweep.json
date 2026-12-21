@@ -1,0 +1,6865 @@
+{
+  "limits": {
+    "spacing": 4,
+    "poseIncrement": 1,
+    "bands": [
+      "running gear",
+      "body",
+      "roof",
+      "collector"
+    ]
+  },
+  "routes": {
+    "A": {
+      "length": 12313.8936,
+      "lowestMargin": {
+        "roof": {
+          "gap": 3.47402,
+          "name": "23-058-1@285",
+          "s": 4245.27381
+        },
+        "collector": {
+          "gap": 7.85702,
+          "name": "23-171@757",
+          "s": 1985.66034
+        },
+        "running gear": {
+          "gap": 1.22698,
+          "name": "23-173@751",
+          "s": 1489.74517
+        },
+        "body": {
+          "gap": 0.87698,
+          "name": "23-173@751",
+          "s": 1489.74517
+        }
+      },
+      "stock": {
+        "101": {
+          "centerThrow": 1.38869,
+          "endThrow": 2.82241,
+          "greatestBodyRadius": 12.86615,
+          "profiles": [
+            3
+          ]
+        },
+        "313": {
+          "centerThrow": 2.7871,
+          "endThrow": 2.70704,
+          "greatestBodyRadius": 13.29898,
+          "profiles": [
+            2
+          ]
+        },
+        "383": {
+          "centerThrow": 3.00405,
+          "endThrow": 3.64318,
+          "greatestBodyRadius": 14.66857,
+          "profiles": [
+            0,
+            1
+          ]
+        },
+        "583": {
+          "centerThrow": 2.91006,
+          "endThrow": 3.19167,
+          "greatestBodyRadius": 13.64288,
+          "profiles": [
+            29
+          ]
+        },
+        "923": {
+          "centerThrow": 3.94417,
+          "endThrow": 5.04543,
+          "greatestBodyRadius": 16.34861,
+          "profiles": [
+            20,
+            21
+          ]
+        },
+        "E238": {
+          "centerThrow": 2.7871,
+          "endThrow": 2.79166,
+          "greatestBodyRadius": 13.23647,
+          "profiles": [
+            4,
+            5
+          ]
+        },
+        "E201": {
+          "centerThrow": 2.7871,
+          "endThrow": 2.79166,
+          "greatestBodyRadius": 13.23647,
+          "profiles": [
+            4,
+            5
+          ]
+        },
+        "R100": {
+          "centerThrow": 2.7871,
+          "endThrow": 2.79166,
+          "greatestBodyRadius": 13.23647,
+          "profiles": [
+            5,
+            8
+          ]
+        },
+        "E500": {
+          "centerThrow": 2.7871,
+          "endThrow": 3.21178,
+          "greatestBodyRadius": 13.3394,
+          "profiles": [
+            5,
+            13
+          ]
+        },
+        "E1000": {
+          "centerThrow": 2.7871,
+          "endThrow": 2.79166,
+          "greatestBodyRadius": 13.23647,
+          "profiles": [
+            5,
+            15
+          ]
+        },
+        "R40": {
+          "centerThrow": 2.72662,
+          "endThrow": 2.76665,
+          "greatestBodyRadius": 13.21181,
+          "profiles": [
+            6,
+            7
+          ]
+        },
+        "R123": {
+          "centerThrow": 2.72662,
+          "endThrow": 2.76665,
+          "greatestBodyRadius": 13.21181,
+          "profiles": [
+            7,
+            8
+          ]
+        },
+        "CT273": {
+          "centerThrow": 2.72662,
+          "endThrow": 2.76665,
+          "greatestBodyRadius": 13.21181,
+          "profiles": [
+            7,
+            9,
+            10
+          ]
+        },
+        "R200": {
+          "centerThrow": 2.21246,
+          "endThrow": 3.18959,
+          "greatestBodyRadius": 13.31604,
+          "profiles": [
+            11,
+            12
+          ]
+        },
+        "10T": {
+          "centerThrow": 0.2573,
+          "endThrow": 0.511,
+          "greatestBodyRadius": 9.65937,
+          "profiles": [
+            14
+          ]
+        },
+        "KISO": {
+          "centerThrow": 0.31542,
+          "endThrow": 0.44415,
+          "greatestBodyRadius": 9.19227,
+          "profiles": [
+            16,
+            17
+          ]
+        },
+        "E233": {
+          "centerThrow": 2.7871,
+          "endThrow": 2.70704,
+          "greatestBodyRadius": 13.15224,
+          "profiles": [
+            18
+          ]
+        },
+        "E231": {
+          "centerThrow": 2.7871,
+          "endThrow": 2.70704,
+          "greatestBodyRadius": 13.15224,
+          "profiles": [
+            18
+          ]
+        },
+        "EMU100": {
+          "centerThrow": 2.7871,
+          "endThrow": 2.70704,
+          "greatestBodyRadius": 13.15224,
+          "profiles": [
+            18
+          ]
+        },
+        "M2000": {
+          "centerThrow": 2.02195,
+          "endThrow": 2.57012,
+          "greatestBodyRadius": 12.62063,
+          "profiles": [
+            19
+          ]
+        },
+        "KiHa143": {
+          "centerThrow": 2.97255,
+          "endThrow": 2.6089,
+          "greatestBodyRadius": 13.13255,
+          "profiles": [
+            22
+          ]
+        },
+        "KiHa40": {
+          "centerThrow": 3.03572,
+          "endThrow": 3.06801,
+          "greatestBodyRadius": 13.66685,
+          "profiles": [
+            23
+          ]
+        },
+        "EMU700": {
+          "centerThrow": 2.7871,
+          "endThrow": 3.02764,
+          "greatestBodyRadius": 13.32114,
+          "profiles": [
+            24
+          ]
+        },
+        "SHAN": {
+          "centerThrow": 2.75073,
+          "endThrow": 2.90847,
+          "greatestBodyRadius": 13.25688,
+          "profiles": [
+            25
+          ]
+        },
+        "EMU500": {
+          "centerThrow": 2.75073,
+          "endThrow": 2.90847,
+          "greatestBodyRadius": 13.25688,
+          "profiles": [
+            25
+          ]
+        },
+        "HAI": {
+          "centerThrow": 2.75073,
+          "endThrow": 2.90847,
+          "greatestBodyRadius": 13.25688,
+          "profiles": [
+            25
+          ]
+        },
+        "DR2700": {
+          "centerThrow": 2.75073,
+          "endThrow": 2.90847,
+          "greatestBodyRadius": 13.35546,
+          "profiles": [
+            26
+          ]
+        },
+        "EMU900": {
+          "centerThrow": 2.75073,
+          "endThrow": 2.90847,
+          "greatestBodyRadius": 13.35546,
+          "profiles": [
+            26
+          ]
+        },
+        "EMU3000": {
+          "centerThrow": 2.91006,
+          "endThrow": 3.46078,
+          "greatestBodyRadius": 13.91402,
+          "profiles": [
+            27,
+            28
+          ]
+        },
+        "E5": {
+          "centerThrow": 3.94562,
+          "endThrow": 4.71233,
+          "greatestBodyRadius": 15.97967,
+          "profiles": [
+            30,
+            31
+          ]
+        },
+        "MO": {
+          "centerThrow": 0.2573,
+          "endThrow": 0.82285,
+          "greatestBodyRadius": 10.58339,
+          "profiles": [
+            32
+          ]
+        }
+      },
+      "slices": 3079,
+      "features": {
+        "approach": {
+          "lo": 10723.4202,
+          "hi": 10847.4202,
+          "margin": {
+            "running gear": {
+              "gap": 3.13304,
+              "name": "A-053",
+              "s": 10848.14433
+            },
+            "body": {
+              "gap": 4.54688,
+              "name": "23-058-1@371",
+              "s": 10848.14433
+            },
+            "roof": {
+              "gap": 5.79811,
+              "name": "23-058-1@371",
+              "s": 10848.14433
+            },
+            "collector": {
+              "gap": 9.90188,
+              "name": "23-058-1@371",
+              "s": 10848.14433
+            }
+          }
+        },
+        "firstHalf": {
+          "lo": 10847.4202,
+          "hi": 10971.4202,
+          "margin": {
+            "running gear": {
+              "gap": 3.13304,
+              "name": "A-054",
+              "s": 10972.12312
+            },
+            "body": {
+              "gap": 4.54688,
+              "name": "23-058-1@373",
+              "s": 10972.12312
+            },
+            "roof": {
+              "gap": 5.79811,
+              "name": "23-058-1@373",
+              "s": 10972.12312
+            },
+            "collector": {
+              "gap": 9.90188,
+              "name": "23-058-1@373",
+              "s": 10972.12312
+            }
+          }
+        },
+        "secondHalf": {
+          "lo": 10971.4202,
+          "hi": 11095.4202,
+          "margin": {
+            "running gear": {
+              "gap": 3.13304,
+              "name": "A-054",
+              "s": 10972.12312
+            },
+            "body": {
+              "gap": 4.54688,
+              "name": "23-058-1@373",
+              "s": 10972.12312
+            },
+            "roof": {
+              "gap": 5.79811,
+              "name": "23-058-1@373",
+              "s": 10972.12312
+            },
+            "collector": {
+              "gap": 9.90188,
+              "name": "23-058-1@373",
+              "s": 10972.12312
+            }
+          }
+        },
+        "departure": {
+          "lo": 11095.4202,
+          "hi": 11219.4202,
+          "margin": {
+            "running gear": {
+              "gap": 3.13304,
+              "name": "A-054",
+              "s": 11096.10192
+            },
+            "body": {
+              "gap": 4.54688,
+              "name": "23-058-1@375",
+              "s": 11096.10192
+            },
+            "roof": {
+              "gap": 5.79811,
+              "name": "23-058-1@375",
+              "s": 11096.10192
+            },
+            "collector": {
+              "gap": 9.90188,
+              "name": "23-058-1@375",
+              "s": 11096.10192
+            }
+          }
+        },
+        "portalA": {
+          "lo": 4474.4734,
+          "hi": 4570.4734,
+          "margin": {
+            "roof": {
+              "gap": 6.59941,
+              "name": "2116@2999",
+              "s": 4533.22455
+            },
+            "collector": {
+              "gap": 9.25463,
+              "name": "masonry@3005",
+              "s": 4533.22455
+            },
+            "running gear": {
+              "gap": 6.1393,
+              "name": "2116@2999",
+              "s": 4533.22455
+            },
+            "body": {
+              "gap": 4.65899,
+              "name": "masonry@3005",
+              "s": 4533.22455
+            }
+          }
+        },
+        "bore": {
+          "lo": 4570.4734,
+          "hi": 5052.4734,
+          "margin": {
+            "roof": {
+              "gap": 7.50743,
+              "name": "masonry@3005",
+              "s": 4569.2184
+            },
+            "collector": {
+              "gap": 9.46012,
+              "name": "masonry@3005",
+              "s": 5017.14177
+            },
+            "body": {
+              "gap": 5.47424,
+              "name": "masonry@3005",
+              "s": 4569.2184
+            },
+            "running gear": {
+              "gap": 6.35202,
+              "name": "masonry@3005",
+              "s": 4813.17666
+            }
+          }
+        },
+        "portalB": {
+          "lo": 5052.4734,
+          "hi": 5148.4734,
+          "margin": {
+            "roof": {
+              "gap": 6.79064,
+              "name": "2116@3002",
+              "s": 5089.12946
+            },
+            "collector": {
+              "gap": 9.35238,
+              "name": "masonry@3005",
+              "s": 5089.12946
+            },
+            "running gear": {
+              "gap": 6.2237,
+              "name": "masonry@3005",
+              "s": 5065.13357
+            },
+            "body": {
+              "gap": 4.85041,
+              "name": "masonry@3005",
+              "s": 5089.12946
+            }
+          }
+        }
+      },
+      "profiles": [
+        {
+          "halfWidth": 9.7,
+          "car": 148,
+          "pivot": 95.5,
+          "centerThrow": 3.00405,
+          "endThrow": 3.64318,
+          "greatestBodyRadius": 14.66857,
+          "maxTilt": 1.74233,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "383",
+              1
+            ],
+            [
+              "383",
+              6
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.7,
+          "car": 142,
+          "pivot": 95.5,
+          "centerThrow": 3.00405,
+          "endThrow": 3.09918,
+          "greatestBodyRadius": 14.10428,
+          "maxTilt": 1.74233,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "383",
+              2
+            ],
+            [
+              "383",
+              3
+            ],
+            [
+              "383",
+              4
+            ],
+            [
+              "383",
+              5
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.8,
+          "car": 135,
+          "pivot": 92,
+          "centerThrow": 2.7871,
+          "endThrow": 2.70704,
+          "greatestBodyRadius": 13.29898,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "313",
+              1
+            ],
+            [
+              "313",
+              2
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.275,
+          "car": 119,
+          "pivot": 65,
+          "centerThrow": 1.38869,
+          "endThrow": 2.82241,
+          "greatestBodyRadius": 12.86615,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "101",
+              1
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.33,
+          "car": 114,
+          "pivot": 68,
+          "centerThrow": 1.52009,
+          "endThrow": 2.33098,
+          "greatestBodyRadius": 12.42656,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "E238",
+              1
+            ],
+            [
+              "E201",
+              1
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.65,
+          "car": 136,
+          "pivot": 92,
+          "centerThrow": 2.7871,
+          "endThrow": 2.79166,
+          "greatestBodyRadius": 13.23647,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "E238",
+              2
+            ],
+            [
+              "E238",
+              3
+            ],
+            [
+              "E238",
+              4
+            ],
+            [
+              "R100",
+              2
+            ],
+            [
+              "R100",
+              3
+            ],
+            [
+              "R100",
+              4
+            ],
+            [
+              "E500",
+              2
+            ],
+            [
+              "E500",
+              3
+            ],
+            [
+              "E500",
+              4
+            ],
+            [
+              "E500",
+              5
+            ],
+            [
+              "E500",
+              6
+            ],
+            [
+              "E500",
+              7
+            ],
+            [
+              "E201",
+              2
+            ],
+            [
+              "E201",
+              3
+            ],
+            [
+              "E201",
+              4
+            ],
+            [
+              "E201",
+              5
+            ],
+            [
+              "E1000",
+              2
+            ],
+            [
+              "E1000",
+              3
+            ],
+            [
+              "E1000",
+              4
+            ],
+            [
+              "E1000",
+              5
+            ],
+            [
+              "E1000",
+              6
+            ],
+            [
+              "E1000",
+              7
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.33,
+          "car": 101,
+          "pivot": 65,
+          "centerThrow": 1.38869,
+          "endThrow": 1.59644,
+          "greatestBodyRadius": 11.68135,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "R40",
+              1
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.65,
+          "car": 135,
+          "pivot": 91,
+          "centerThrow": 2.72662,
+          "endThrow": 2.76665,
+          "greatestBodyRadius": 13.21181,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "R40",
+              2
+            ],
+            [
+              "R40",
+              3
+            ],
+            [
+              "R123",
+              2
+            ],
+            [
+              "R123",
+              3
+            ],
+            [
+              "R123",
+              4
+            ],
+            [
+              "CT273",
+              3
+            ],
+            [
+              "CT273",
+              4
+            ],
+            [
+              "CT273",
+              5
+            ],
+            [
+              "CT273",
+              6
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.33,
+          "car": 111,
+          "pivot": 70,
+          "centerThrow": 1.61102,
+          "endThrow": 2.03171,
+          "greatestBodyRadius": 12.13201,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "R123",
+              1
+            ],
+            [
+              "R100",
+              1
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.275,
+          "car": 94,
+          "pivot": 54,
+          "centerThrow": 0.9579,
+          "endThrow": 1.60376,
+          "greatestBodyRadius": 11.61038,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "CT273",
+              1
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.65,
+          "car": 51,
+          "pivot": 30,
+          "centerThrow": 0.29539,
+          "endThrow": 0.38077,
+          "greatestBodyRadius": 10.68097,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "CT273",
+              2
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.33,
+          "car": 134,
+          "pivot": 82,
+          "centerThrow": 2.21246,
+          "endThrow": 3.18959,
+          "greatestBodyRadius": 13.31604,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "R200",
+              1
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.455,
+          "car": 81,
+          "pivot": 53,
+          "centerThrow": 0.92271,
+          "endThrow": 0.94246,
+          "greatestBodyRadius": 11.1155,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "R200",
+              2
+            ],
+            [
+              "R200",
+              3
+            ],
+            [
+              "R200",
+              4
+            ],
+            [
+              "R200",
+              5
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.33,
+          "car": 133,
+          "pivot": 80,
+          "centerThrow": 2.10556,
+          "endThrow": 3.21178,
+          "greatestBodyRadius": 13.3394,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "E500",
+              1
+            ],
+            [
+              "E500",
+              8
+            ]
+          ]
+        },
+        {
+          "halfWidth": 8.49,
+          "car": 54,
+          "pivot": 28,
+          "centerThrow": 0.2573,
+          "endThrow": 0.511,
+          "greatestBodyRadius": 9.65937,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "10T",
+              1
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.65,
+          "car": 115,
+          "pivot": 69,
+          "centerThrow": 1.56522,
+          "endThrow": 2.35733,
+          "greatestBodyRadius": 12.77975,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "E1000",
+              1
+            ],
+            [
+              "E1000",
+              8
+            ]
+          ]
+        },
+        {
+          "halfWidth": 8.1,
+          "car": 49,
+          "pivot": 23,
+          "centerThrow": 0.1736,
+          "endThrow": 0.44415,
+          "greatestBodyRadius": 9.19227,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "KISO",
+              1
+            ]
+          ]
+        },
+        {
+          "halfWidth": 8.085,
+          "car": 52,
+          "pivot": 31,
+          "centerThrow": 0.31542,
+          "endThrow": 0.39086,
+          "greatestBodyRadius": 9.13197,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "KISO",
+              2
+            ],
+            [
+              "KISO",
+              3
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.65,
+          "car": 135,
+          "pivot": 92,
+          "centerThrow": 2.7871,
+          "endThrow": 2.70704,
+          "greatestBodyRadius": 13.15224,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "E233",
+              1
+            ],
+            [
+              "E233",
+              2
+            ],
+            [
+              "E233",
+              3
+            ],
+            [
+              "E231",
+              1
+            ],
+            [
+              "E231",
+              2
+            ],
+            [
+              "E231",
+              3
+            ],
+            [
+              "E231",
+              4
+            ],
+            [
+              "E231",
+              5
+            ],
+            [
+              "E231",
+              6
+            ],
+            [
+              "EMU100",
+              1
+            ],
+            [
+              "EMU100",
+              2
+            ],
+            [
+              "EMU100",
+              3
+            ],
+            [
+              "EMU100",
+              4
+            ],
+            [
+              "EMU100",
+              5
+            ],
+            [
+              "EMU100",
+              6
+            ],
+            [
+              "EMU100",
+              7
+            ],
+            [
+              "EMU100",
+              8
+            ],
+            [
+              "EMU100",
+              9
+            ],
+            [
+              "EMU100",
+              10
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.265,
+          "car": 123.95,
+          "pivot": 78.4,
+          "centerThrow": 2.02195,
+          "endThrow": 2.57012,
+          "greatestBodyRadius": 12.62063,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "M2000",
+              1
+            ],
+            [
+              "M2000",
+              2
+            ],
+            [
+              "M2000",
+              3
+            ],
+            [
+              "M2000",
+              4
+            ],
+            [
+              "M2000",
+              5
+            ],
+            [
+              "M2000",
+              6
+            ]
+          ]
+        },
+        {
+          "halfWidth": 10.515,
+          "car": 171.25,
+          "pivot": 109.36,
+          "centerThrow": 3.94417,
+          "endThrow": 5.04543,
+          "greatestBodyRadius": 16.34861,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "923",
+              1
+            ],
+            [
+              "923",
+              7
+            ]
+          ]
+        },
+        {
+          "halfWidth": 10.515,
+          "car": 156.25,
+          "pivot": 109.36,
+          "centerThrow": 3.94417,
+          "endThrow": 3.50611,
+          "greatestBodyRadius": 14.96917,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "923",
+              2
+            ],
+            [
+              "923",
+              3
+            ],
+            [
+              "923",
+              4
+            ],
+            [
+              "923",
+              5
+            ],
+            [
+              "923",
+              6
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.65,
+          "car": 136,
+          "pivot": 95,
+          "centerThrow": 2.97255,
+          "endThrow": 2.6089,
+          "greatestBodyRadius": 13.13255,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "KiHa143",
+              1
+            ],
+            [
+              "KiHa143",
+              2
+            ],
+            [
+              "KiHa143",
+              3
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.8,
+          "car": 142,
+          "pivot": 96,
+          "centerThrow": 3.03572,
+          "endThrow": 3.06801,
+          "greatestBodyRadius": 13.66685,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "KiHa40",
+              1
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.5,
+          "car": 138.75,
+          "pivot": 92,
+          "centerThrow": 2.7871,
+          "endThrow": 3.02764,
+          "greatestBodyRadius": 13.32114,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "EMU700",
+              1
+            ],
+            [
+              "EMU700",
+              2
+            ],
+            [
+              "EMU700",
+              3
+            ],
+            [
+              "EMU700",
+              4
+            ],
+            [
+              "EMU700",
+              5
+            ],
+            [
+              "EMU700",
+              6
+            ],
+            [
+              "EMU700",
+              7
+            ],
+            [
+              "EMU700",
+              8
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.55,
+          "car": 136.95,
+          "pivot": 91.4,
+          "centerThrow": 2.75073,
+          "endThrow": 2.90847,
+          "greatestBodyRadius": 13.25688,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "SHAN",
+              1
+            ],
+            [
+              "SHAN",
+              2
+            ],
+            [
+              "SHAN",
+              3
+            ],
+            [
+              "SHAN",
+              4
+            ],
+            [
+              "EMU500",
+              1
+            ],
+            [
+              "EMU500",
+              2
+            ],
+            [
+              "EMU500",
+              3
+            ],
+            [
+              "EMU500",
+              4
+            ],
+            [
+              "HAI",
+              1
+            ],
+            [
+              "HAI",
+              2
+            ],
+            [
+              "HAI",
+              3
+            ],
+            [
+              "HAI",
+              4
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.65,
+          "car": 136.95,
+          "pivot": 91.4,
+          "centerThrow": 2.75073,
+          "endThrow": 2.90847,
+          "greatestBodyRadius": 13.35546,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "DR2700",
+              1
+            ],
+            [
+              "DR2700",
+              2
+            ],
+            [
+              "DR2700",
+              3
+            ],
+            [
+              "EMU900",
+              1
+            ],
+            [
+              "EMU900",
+              2
+            ],
+            [
+              "EMU900",
+              3
+            ],
+            [
+              "EMU900",
+              4
+            ],
+            [
+              "EMU900",
+              5
+            ],
+            [
+              "EMU900",
+              6
+            ],
+            [
+              "EMU900",
+              7
+            ],
+            [
+              "EMU900",
+              8
+            ],
+            [
+              "EMU900",
+              9
+            ],
+            [
+              "EMU900",
+              10
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.65,
+          "car": 145,
+          "pivot": 94,
+          "centerThrow": 2.91006,
+          "endThrow": 3.46078,
+          "greatestBodyRadius": 13.91402,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "EMU3000",
+              1
+            ],
+            [
+              "EMU3000",
+              12
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.65,
+          "car": 139,
+          "pivot": 94,
+          "centerThrow": 2.91006,
+          "endThrow": 2.92824,
+          "greatestBodyRadius": 13.37699,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "EMU3000",
+              2
+            ],
+            [
+              "EMU3000",
+              3
+            ],
+            [
+              "EMU3000",
+              4
+            ],
+            [
+              "EMU3000",
+              5
+            ],
+            [
+              "EMU3000",
+              6
+            ],
+            [
+              "EMU3000",
+              7
+            ],
+            [
+              "EMU3000",
+              8
+            ],
+            [
+              "EMU3000",
+              9
+            ],
+            [
+              "EMU3000",
+              10
+            ],
+            [
+              "EMU3000",
+              11
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.65,
+          "car": 142,
+          "pivot": 94,
+          "centerThrow": 2.91006,
+          "endThrow": 3.19167,
+          "greatestBodyRadius": 13.64288,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "583",
+              1
+            ],
+            [
+              "583",
+              2
+            ],
+            [
+              "583",
+              3
+            ],
+            [
+              "583",
+              4
+            ],
+            [
+              "583",
+              5
+            ],
+            [
+              "583",
+              6
+            ]
+          ]
+        },
+        {
+          "halfWidth": 10.47,
+          "car": 168.13,
+          "pivot": 109.38,
+          "centerThrow": 3.94562,
+          "endThrow": 4.71233,
+          "greatestBodyRadius": 15.97967,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "E5",
+              1
+            ],
+            [
+              "E5",
+              3
+            ]
+          ]
+        },
+        {
+          "halfWidth": 10.47,
+          "car": 156.25,
+          "pivot": 109.38,
+          "centerThrow": 3.94562,
+          "endThrow": 3.50469,
+          "greatestBodyRadius": 14.92562,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "E5",
+              2
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.085,
+          "car": 63,
+          "pivot": 28,
+          "centerThrow": 0.2573,
+          "endThrow": 0.82285,
+          "greatestBodyRadius": 10.58339,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "MO",
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    "As": {
+      "length": 1925.94392,
+      "lowestMargin": {
+        "running gear": {
+          "gap": 2.38679,
+          "name": "23-058-1@406",
+          "s": 373.9888
+        },
+        "body": {
+          "gap": 1.97265,
+          "name": "23-058-1@406",
+          "s": 377.98868
+        },
+        "roof": {
+          "gap": 3.21747,
+          "name": "23-058-1@406",
+          "s": 373.9888
+        },
+        "collector": {
+          "gap": 8.38314,
+          "name": "23-058-1@400",
+          "s": 93.99718
+        }
+      },
+      "stock": {
+        "101": {
+          "centerThrow": 0.73593,
+          "endThrow": 1.50166,
+          "greatestBodyRadius": 11.42838,
+          "profiles": [
+            3
+          ]
+        },
+        "313": {
+          "centerThrow": 1.47505,
+          "endThrow": 1.44012,
+          "greatestBodyRadius": 11.91728,
+          "profiles": [
+            2
+          ]
+        },
+        "383": {
+          "centerThrow": 1.58955,
+          "endThrow": 1.93984,
+          "greatestBodyRadius": 12.57509,
+          "profiles": [
+            0,
+            1
+          ]
+        },
+        "583": {
+          "centerThrow": 1.53995,
+          "endThrow": 1.69871,
+          "greatestBodyRadius": 11.98903,
+          "profiles": [
+            29
+          ]
+        },
+        "923": {
+          "centerThrow": 2.08513,
+          "endThrow": 2.68999,
+          "greatestBodyRadius": 13.93435,
+          "profiles": [
+            20,
+            21
+          ]
+        },
+        "E238": {
+          "centerThrow": 1.47505,
+          "endThrow": 1.48526,
+          "greatestBodyRadius": 11.76665,
+          "profiles": [
+            4,
+            5
+          ]
+        },
+        "E201": {
+          "centerThrow": 1.47505,
+          "endThrow": 1.48526,
+          "greatestBodyRadius": 11.76665,
+          "profiles": [
+            4,
+            5
+          ]
+        },
+        "R100": {
+          "centerThrow": 1.47505,
+          "endThrow": 1.48526,
+          "greatestBodyRadius": 11.76665,
+          "profiles": [
+            5,
+            8
+          ]
+        },
+        "E500": {
+          "centerThrow": 1.47505,
+          "endThrow": 1.70945,
+          "greatestBodyRadius": 11.76665,
+          "profiles": [
+            5,
+            13
+          ]
+        },
+        "E1000": {
+          "centerThrow": 1.47505,
+          "endThrow": 1.48526,
+          "greatestBodyRadius": 11.76665,
+          "profiles": [
+            5,
+            15
+          ]
+        },
+        "R40": {
+          "centerThrow": 1.44313,
+          "endThrow": 1.47192,
+          "greatestBodyRadius": 11.79871,
+          "profiles": [
+            6,
+            7
+          ]
+        },
+        "R123": {
+          "centerThrow": 1.44313,
+          "endThrow": 1.47192,
+          "greatestBodyRadius": 11.79871,
+          "profiles": [
+            7,
+            8
+          ]
+        },
+        "CT273": {
+          "centerThrow": 1.44313,
+          "endThrow": 1.47192,
+          "greatestBodyRadius": 11.79871,
+          "profiles": [
+            7,
+            9,
+            10
+          ]
+        },
+        "R200": {
+          "centerThrow": 1.17157,
+          "endThrow": 1.6976,
+          "greatestBodyRadius": 11.6571,
+          "profiles": [
+            11,
+            12
+          ]
+        },
+        "10T": {
+          "centerThrow": 0.1365,
+          "endThrow": 0.27129,
+          "greatestBodyRadius": 9.34069,
+          "profiles": [
+            14
+          ]
+        },
+        "KISO": {
+          "centerThrow": 0.16732,
+          "endThrow": 0.23578,
+          "greatestBodyRadius": 8.91985,
+          "profiles": [
+            16,
+            17
+          ]
+        },
+        "E233": {
+          "centerThrow": 1.47505,
+          "endThrow": 1.44012,
+          "greatestBodyRadius": 11.76665,
+          "profiles": [
+            18
+          ]
+        },
+        "E231": {
+          "centerThrow": 1.47505,
+          "endThrow": 1.44012,
+          "greatestBodyRadius": 11.76665,
+          "profiles": [
+            18
+          ]
+        },
+        "EMU100": {
+          "centerThrow": 1.47505,
+          "endThrow": 1.44012,
+          "greatestBodyRadius": 11.76665,
+          "profiles": [
+            18
+          ]
+        },
+        "M2000": {
+          "centerThrow": 1.07088,
+          "endThrow": 1.36711,
+          "greatestBodyRadius": 11.27092,
+          "profiles": [
+            19
+          ]
+        },
+        "KiHa143": {
+          "centerThrow": 1.57293,
+          "endThrow": 1.38779,
+          "greatestBodyRadius": 11.73293,
+          "profiles": [
+            22
+          ]
+        },
+        "KiHa40": {
+          "centerThrow": 1.60625,
+          "endThrow": 1.63271,
+          "greatestBodyRadius": 12.07312,
+          "profiles": [
+            23
+          ]
+        },
+        "EMU700": {
+          "centerThrow": 1.47505,
+          "endThrow": 1.61116,
+          "greatestBodyRadius": 11.80626,
+          "profiles": [
+            24
+          ]
+        },
+        "SHAN": {
+          "centerThrow": 1.45586,
+          "endThrow": 1.54758,
+          "greatestBodyRadius": 11.77991,
+          "profiles": [
+            25
+          ]
+        },
+        "EMU500": {
+          "centerThrow": 1.45586,
+          "endThrow": 1.54758,
+          "greatestBodyRadius": 11.77991,
+          "profiles": [
+            25
+          ]
+        },
+        "HAI": {
+          "centerThrow": 1.45586,
+          "endThrow": 1.54758,
+          "greatestBodyRadius": 11.77991,
+          "profiles": [
+            25
+          ]
+        },
+        "DR2700": {
+          "centerThrow": 1.45586,
+          "endThrow": 1.54758,
+          "greatestBodyRadius": 11.88035,
+          "profiles": [
+            26
+          ]
+        },
+        "EMU900": {
+          "centerThrow": 1.45586,
+          "endThrow": 1.54758,
+          "greatestBodyRadius": 11.88035,
+          "profiles": [
+            26
+          ]
+        },
+        "EMU3000": {
+          "centerThrow": 1.53995,
+          "endThrow": 1.8424,
+          "greatestBodyRadius": 12.18795,
+          "profiles": [
+            27,
+            28
+          ]
+        },
+        "E5": {
+          "centerThrow": 2.0859,
+          "endThrow": 2.51162,
+          "greatestBodyRadius": 13.66129,
+          "profiles": [
+            30,
+            31
+          ]
+        },
+        "MO": {
+          "centerThrow": 0.1365,
+          "endThrow": 0.43698,
+          "greatestBodyRadius": 10.09438,
+          "profiles": [
+            32
+          ]
+        }
+      },
+      "slices": 468,
+      "features": {},
+      "profiles": [
+        {
+          "halfWidth": 9.7,
+          "car": 148,
+          "pivot": 95.5,
+          "centerThrow": 1.58955,
+          "endThrow": 1.93984,
+          "greatestBodyRadius": 12.57509,
+          "maxTilt": 0.9228,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "383",
+              1
+            ],
+            [
+              "383",
+              6
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.7,
+          "car": 142,
+          "pivot": 95.5,
+          "centerThrow": 1.58955,
+          "endThrow": 1.64934,
+          "greatestBodyRadius": 12.27444,
+          "maxTilt": 0.9228,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "383",
+              2
+            ],
+            [
+              "383",
+              3
+            ],
+            [
+              "383",
+              4
+            ],
+            [
+              "383",
+              5
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.8,
+          "car": 135,
+          "pivot": 92,
+          "centerThrow": 1.47505,
+          "endThrow": 1.44012,
+          "greatestBodyRadius": 11.91728,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "313",
+              1
+            ],
+            [
+              "313",
+              2
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.275,
+          "car": 119,
+          "pivot": 65,
+          "centerThrow": 0.73593,
+          "endThrow": 1.50166,
+          "greatestBodyRadius": 11.42838,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "101",
+              1
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.33,
+          "car": 114,
+          "pivot": 68,
+          "centerThrow": 0.80547,
+          "endThrow": 1.23963,
+          "greatestBodyRadius": 11.2418,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "E238",
+              1
+            ],
+            [
+              "E201",
+              1
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.65,
+          "car": 136,
+          "pivot": 92,
+          "centerThrow": 1.47505,
+          "endThrow": 1.48526,
+          "greatestBodyRadius": 11.76665,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "E238",
+              2
+            ],
+            [
+              "E238",
+              3
+            ],
+            [
+              "E238",
+              4
+            ],
+            [
+              "R100",
+              2
+            ],
+            [
+              "R100",
+              3
+            ],
+            [
+              "R100",
+              4
+            ],
+            [
+              "E500",
+              2
+            ],
+            [
+              "E500",
+              3
+            ],
+            [
+              "E500",
+              4
+            ],
+            [
+              "E500",
+              5
+            ],
+            [
+              "E500",
+              6
+            ],
+            [
+              "E500",
+              7
+            ],
+            [
+              "E201",
+              2
+            ],
+            [
+              "E201",
+              3
+            ],
+            [
+              "E201",
+              4
+            ],
+            [
+              "E201",
+              5
+            ],
+            [
+              "E1000",
+              2
+            ],
+            [
+              "E1000",
+              3
+            ],
+            [
+              "E1000",
+              4
+            ],
+            [
+              "E1000",
+              5
+            ],
+            [
+              "E1000",
+              6
+            ],
+            [
+              "E1000",
+              7
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.33,
+          "car": 101,
+          "pivot": 65,
+          "centerThrow": 0.73593,
+          "endThrow": 0.84841,
+          "greatestBodyRadius": 10.80118,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "R40",
+              1
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.65,
+          "car": 135,
+          "pivot": 91,
+          "centerThrow": 1.44313,
+          "endThrow": 1.47192,
+          "greatestBodyRadius": 11.79871,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "R40",
+              2
+            ],
+            [
+              "R40",
+              3
+            ],
+            [
+              "R123",
+              2
+            ],
+            [
+              "R123",
+              3
+            ],
+            [
+              "R123",
+              4
+            ],
+            [
+              "CT273",
+              3
+            ],
+            [
+              "CT273",
+              4
+            ],
+            [
+              "CT273",
+              5
+            ],
+            [
+              "CT273",
+              6
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.33,
+          "car": 111,
+          "pivot": 70,
+          "centerThrow": 0.85357,
+          "endThrow": 1.08017,
+          "greatestBodyRadius": 11.048,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "R123",
+              1
+            ],
+            [
+              "R100",
+              1
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.275,
+          "car": 94,
+          "pivot": 54,
+          "centerThrow": 0.50784,
+          "endThrow": 0.85231,
+          "greatestBodyRadius": 10.77288,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "CT273",
+              1
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.65,
+          "car": 51,
+          "pivot": 30,
+          "centerThrow": 0.1567,
+          "endThrow": 0.20212,
+          "greatestBodyRadius": 10.41628,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "CT273",
+              2
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.33,
+          "car": 134,
+          "pivot": 82,
+          "centerThrow": 1.17157,
+          "endThrow": 1.6976,
+          "greatestBodyRadius": 11.6571,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "R200",
+              1
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.455,
+          "car": 81,
+          "pivot": 53,
+          "centerThrow": 0.4892,
+          "endThrow": 0.50055,
+          "greatestBodyRadius": 10.55081,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "R200",
+              2
+            ],
+            [
+              "R200",
+              3
+            ],
+            [
+              "R200",
+              4
+            ],
+            [
+              "R200",
+              5
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.33,
+          "car": 133,
+          "pivot": 80,
+          "centerThrow": 1.11507,
+          "endThrow": 1.70945,
+          "greatestBodyRadius": 11.71383,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "E500",
+              1
+            ],
+            [
+              "E500",
+              8
+            ]
+          ]
+        },
+        {
+          "halfWidth": 8.49,
+          "car": 54,
+          "pivot": 28,
+          "centerThrow": 0.1365,
+          "endThrow": 0.27129,
+          "greatestBodyRadius": 9.34069,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "10T",
+              1
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.65,
+          "car": 115,
+          "pivot": 69,
+          "centerThrow": 0.82934,
+          "endThrow": 1.25367,
+          "greatestBodyRadius": 11.54917,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "E1000",
+              1
+            ],
+            [
+              "E1000",
+              8
+            ]
+          ]
+        },
+        {
+          "halfWidth": 8.1,
+          "car": 49,
+          "pivot": 23,
+          "centerThrow": 0.0921,
+          "endThrow": 0.23578,
+          "greatestBodyRadius": 8.91985,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "KISO",
+              1
+            ]
+          ]
+        },
+        {
+          "halfWidth": 8.085,
+          "car": 52,
+          "pivot": 31,
+          "centerThrow": 0.16732,
+          "endThrow": 0.20748,
+          "greatestBodyRadius": 8.8686,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "KISO",
+              2
+            ],
+            [
+              "KISO",
+              3
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.65,
+          "car": 135,
+          "pivot": 92,
+          "centerThrow": 1.47505,
+          "endThrow": 1.44012,
+          "greatestBodyRadius": 11.76665,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "E233",
+              1
+            ],
+            [
+              "E233",
+              2
+            ],
+            [
+              "E233",
+              3
+            ],
+            [
+              "E231",
+              1
+            ],
+            [
+              "E231",
+              2
+            ],
+            [
+              "E231",
+              3
+            ],
+            [
+              "E231",
+              4
+            ],
+            [
+              "E231",
+              5
+            ],
+            [
+              "E231",
+              6
+            ],
+            [
+              "EMU100",
+              1
+            ],
+            [
+              "EMU100",
+              2
+            ],
+            [
+              "EMU100",
+              3
+            ],
+            [
+              "EMU100",
+              4
+            ],
+            [
+              "EMU100",
+              5
+            ],
+            [
+              "EMU100",
+              6
+            ],
+            [
+              "EMU100",
+              7
+            ],
+            [
+              "EMU100",
+              8
+            ],
+            [
+              "EMU100",
+              9
+            ],
+            [
+              "EMU100",
+              10
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.265,
+          "car": 123.95,
+          "pivot": 78.4,
+          "centerThrow": 1.07088,
+          "endThrow": 1.36711,
+          "greatestBodyRadius": 11.27092,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "M2000",
+              1
+            ],
+            [
+              "M2000",
+              2
+            ],
+            [
+              "M2000",
+              3
+            ],
+            [
+              "M2000",
+              4
+            ],
+            [
+              "M2000",
+              5
+            ],
+            [
+              "M2000",
+              6
+            ]
+          ]
+        },
+        {
+          "halfWidth": 10.515,
+          "car": 171.25,
+          "pivot": 109.36,
+          "centerThrow": 2.08513,
+          "endThrow": 2.68999,
+          "greatestBodyRadius": 13.93435,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "923",
+              1
+            ],
+            [
+              "923",
+              7
+            ]
+          ]
+        },
+        {
+          "halfWidth": 10.515,
+          "car": 156.25,
+          "pivot": 109.36,
+          "centerThrow": 2.08513,
+          "endThrow": 1.86662,
+          "greatestBodyRadius": 13.11013,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "923",
+              2
+            ],
+            [
+              "923",
+              3
+            ],
+            [
+              "923",
+              4
+            ],
+            [
+              "923",
+              5
+            ],
+            [
+              "923",
+              6
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.65,
+          "car": 136,
+          "pivot": 95,
+          "centerThrow": 1.57293,
+          "endThrow": 1.38779,
+          "greatestBodyRadius": 11.73293,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "KiHa143",
+              1
+            ],
+            [
+              "KiHa143",
+              2
+            ],
+            [
+              "KiHa143",
+              3
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.8,
+          "car": 142,
+          "pivot": 96,
+          "centerThrow": 1.60625,
+          "endThrow": 1.63271,
+          "greatestBodyRadius": 12.07312,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "KiHa40",
+              1
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.5,
+          "car": 138.75,
+          "pivot": 92,
+          "centerThrow": 1.47505,
+          "endThrow": 1.61116,
+          "greatestBodyRadius": 11.80626,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "EMU700",
+              1
+            ],
+            [
+              "EMU700",
+              2
+            ],
+            [
+              "EMU700",
+              3
+            ],
+            [
+              "EMU700",
+              4
+            ],
+            [
+              "EMU700",
+              5
+            ],
+            [
+              "EMU700",
+              6
+            ],
+            [
+              "EMU700",
+              7
+            ],
+            [
+              "EMU700",
+              8
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.55,
+          "car": 136.95,
+          "pivot": 91.4,
+          "centerThrow": 1.45586,
+          "endThrow": 1.54758,
+          "greatestBodyRadius": 11.77991,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "SHAN",
+              1
+            ],
+            [
+              "SHAN",
+              2
+            ],
+            [
+              "SHAN",
+              3
+            ],
+            [
+              "SHAN",
+              4
+            ],
+            [
+              "EMU500",
+              1
+            ],
+            [
+              "EMU500",
+              2
+            ],
+            [
+              "EMU500",
+              3
+            ],
+            [
+              "EMU500",
+              4
+            ],
+            [
+              "HAI",
+              1
+            ],
+            [
+              "HAI",
+              2
+            ],
+            [
+              "HAI",
+              3
+            ],
+            [
+              "HAI",
+              4
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.65,
+          "car": 136.95,
+          "pivot": 91.4,
+          "centerThrow": 1.45586,
+          "endThrow": 1.54758,
+          "greatestBodyRadius": 11.88035,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "DR2700",
+              1
+            ],
+            [
+              "DR2700",
+              2
+            ],
+            [
+              "DR2700",
+              3
+            ],
+            [
+              "EMU900",
+              1
+            ],
+            [
+              "EMU900",
+              2
+            ],
+            [
+              "EMU900",
+              3
+            ],
+            [
+              "EMU900",
+              4
+            ],
+            [
+              "EMU900",
+              5
+            ],
+            [
+              "EMU900",
+              6
+            ],
+            [
+              "EMU900",
+              7
+            ],
+            [
+              "EMU900",
+              8
+            ],
+            [
+              "EMU900",
+              9
+            ],
+            [
+              "EMU900",
+              10
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.65,
+          "car": 145,
+          "pivot": 94,
+          "centerThrow": 1.53995,
+          "endThrow": 1.8424,
+          "greatestBodyRadius": 12.18795,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "EMU3000",
+              1
+            ],
+            [
+              "EMU3000",
+              12
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.65,
+          "car": 139,
+          "pivot": 94,
+          "centerThrow": 1.53995,
+          "endThrow": 1.55812,
+          "greatestBodyRadius": 11.89173,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "EMU3000",
+              2
+            ],
+            [
+              "EMU3000",
+              3
+            ],
+            [
+              "EMU3000",
+              4
+            ],
+            [
+              "EMU3000",
+              5
+            ],
+            [
+              "EMU3000",
+              6
+            ],
+            [
+              "EMU3000",
+              7
+            ],
+            [
+              "EMU3000",
+              8
+            ],
+            [
+              "EMU3000",
+              9
+            ],
+            [
+              "EMU3000",
+              10
+            ],
+            [
+              "EMU3000",
+              11
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.65,
+          "car": 142,
+          "pivot": 94,
+          "centerThrow": 1.53995,
+          "endThrow": 1.69871,
+          "greatestBodyRadius": 11.98903,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "583",
+              1
+            ],
+            [
+              "583",
+              2
+            ],
+            [
+              "583",
+              3
+            ],
+            [
+              "583",
+              4
+            ],
+            [
+              "583",
+              5
+            ],
+            [
+              "583",
+              6
+            ]
+          ]
+        },
+        {
+          "halfWidth": 10.47,
+          "car": 168.13,
+          "pivot": 109.38,
+          "centerThrow": 2.0859,
+          "endThrow": 2.51162,
+          "greatestBodyRadius": 13.66129,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "E5",
+              1
+            ],
+            [
+              "E5",
+              3
+            ]
+          ]
+        },
+        {
+          "halfWidth": 10.47,
+          "car": 156.25,
+          "pivot": 109.38,
+          "centerThrow": 2.0859,
+          "endThrow": 1.86586,
+          "greatestBodyRadius": 13.0659,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "E5",
+              2
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.085,
+          "car": 63,
+          "pivot": 28,
+          "centerThrow": 0.1365,
+          "endThrow": 0.43698,
+          "greatestBodyRadius": 10.09438,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "MO",
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    "B": {
+      "length": 11899.20337,
+      "lowestMargin": {
+        "roof": {
+          "gap": 3.22997,
+          "name": "23-241@769",
+          "s": 1673.88794
+        },
+        "collector": {
+          "gap": 7.467,
+          "name": "23-134@765",
+          "s": 1549.89624
+        },
+        "running gear": {
+          "gap": 1.22702,
+          "name": "23-173@751",
+          "s": 1489.90025
+        },
+        "body": {
+          "gap": 0.87702,
+          "name": "23-173@751",
+          "s": 1489.90025
+        }
+      },
+      "stock": {
+        "101": {
+          "centerThrow": 1.68107,
+          "endThrow": 3.40798,
+          "greatestBodyRadius": 13.46154,
+          "profiles": [
+            3
+          ]
+        },
+        "313": {
+          "centerThrow": 3.37683,
+          "endThrow": 3.2689,
+          "greatestBodyRadius": 13.86483,
+          "profiles": [
+            2
+          ]
+        },
+        "383": {
+          "centerThrow": 3.64018,
+          "endThrow": 4.3969,
+          "greatestBodyRadius": 15.53375,
+          "profiles": [
+            0,
+            1
+          ]
+        },
+        "583": {
+          "centerThrow": 3.52608,
+          "endThrow": 3.85301,
+          "greatestBodyRadius": 14.31762,
+          "profiles": [
+            29
+          ]
+        },
+        "923": {
+          "centerThrow": 4.78218,
+          "endThrow": 6.08422,
+          "greatestBodyRadius": 17.38372,
+          "profiles": [
+            20,
+            21
+          ]
+        },
+        "E238": {
+          "centerThrow": 3.37683,
+          "endThrow": 3.37091,
+          "greatestBodyRadius": 13.83292,
+          "profiles": [
+            4,
+            5
+          ]
+        },
+        "E201": {
+          "centerThrow": 3.37683,
+          "endThrow": 3.37091,
+          "greatestBodyRadius": 13.83292,
+          "profiles": [
+            4,
+            5
+          ]
+        },
+        "R100": {
+          "centerThrow": 3.37683,
+          "endThrow": 3.37091,
+          "greatestBodyRadius": 13.83292,
+          "profiles": [
+            5,
+            8
+          ]
+        },
+        "E500": {
+          "centerThrow": 3.37683,
+          "endThrow": 3.87723,
+          "greatestBodyRadius": 14.0132,
+          "profiles": [
+            5,
+            13
+          ]
+        },
+        "E1000": {
+          "centerThrow": 3.37683,
+          "endThrow": 3.37091,
+          "greatestBodyRadius": 13.83292,
+          "profiles": [
+            5,
+            15
+          ]
+        },
+        "R40": {
+          "centerThrow": 3.30343,
+          "endThrow": 3.34076,
+          "greatestBodyRadius": 13.78658,
+          "profiles": [
+            6,
+            7
+          ]
+        },
+        "R123": {
+          "centerThrow": 3.30343,
+          "endThrow": 3.34076,
+          "greatestBodyRadius": 13.78658,
+          "profiles": [
+            7,
+            8
+          ]
+        },
+        "CT273": {
+          "centerThrow": 3.30343,
+          "endThrow": 3.34076,
+          "greatestBodyRadius": 13.78658,
+          "profiles": [
+            7,
+            9,
+            10
+          ]
+        },
+        "R200": {
+          "centerThrow": 2.67965,
+          "endThrow": 3.8505,
+          "greatestBodyRadius": 14.0002,
+          "profiles": [
+            11,
+            12
+          ]
+        },
+        "10T": {
+          "centerThrow": 0.31126,
+          "endThrow": 0.61787,
+          "greatestBodyRadius": 9.78318,
+          "profiles": [
+            14
+          ]
+        },
+        "KISO": {
+          "centerThrow": 0.38158,
+          "endThrow": 0.53707,
+          "greatestBodyRadius": 9.30363,
+          "profiles": [
+            16,
+            17
+          ]
+        },
+        "E233": {
+          "centerThrow": 3.37683,
+          "endThrow": 3.2689,
+          "greatestBodyRadius": 13.7116,
+          "profiles": [
+            18
+          ]
+        },
+        "E231": {
+          "centerThrow": 3.37683,
+          "endThrow": 3.2689,
+          "greatestBodyRadius": 13.7116,
+          "profiles": [
+            18
+          ]
+        },
+        "EMU100": {
+          "centerThrow": 3.37683,
+          "endThrow": 3.2689,
+          "greatestBodyRadius": 13.7116,
+          "profiles": [
+            18
+          ]
+        },
+        "M2000": {
+          "centerThrow": 2.44863,
+          "endThrow": 3.10382,
+          "greatestBodyRadius": 13.17445,
+          "profiles": [
+            19
+          ]
+        },
+        "KiHa143": {
+          "centerThrow": 3.60194,
+          "endThrow": 3.15058,
+          "greatestBodyRadius": 13.76188,
+          "profiles": [
+            22
+          ]
+        },
+        "KiHa40": {
+          "centerThrow": 3.67862,
+          "endThrow": 3.704,
+          "greatestBodyRadius": 14.31503,
+          "profiles": [
+            23
+          ]
+        },
+        "EMU700": {
+          "centerThrow": 3.37683,
+          "endThrow": 3.65535,
+          "greatestBodyRadius": 13.97128,
+          "profiles": [
+            24
+          ]
+        },
+        "SHAN": {
+          "centerThrow": 3.33269,
+          "endThrow": 3.51172,
+          "greatestBodyRadius": 13.87401,
+          "profiles": [
+            25
+          ]
+        },
+        "EMU500": {
+          "centerThrow": 3.33269,
+          "endThrow": 3.51172,
+          "greatestBodyRadius": 13.87401,
+          "profiles": [
+            25
+          ]
+        },
+        "HAI": {
+          "centerThrow": 3.33269,
+          "endThrow": 3.51172,
+          "greatestBodyRadius": 13.87401,
+          "profiles": [
+            25
+          ]
+        },
+        "DR2700": {
+          "centerThrow": 3.33269,
+          "endThrow": 3.51172,
+          "greatestBodyRadius": 13.97623,
+          "profiles": [
+            26
+          ]
+        },
+        "EMU900": {
+          "centerThrow": 3.33269,
+          "endThrow": 3.51172,
+          "greatestBodyRadius": 13.97623,
+          "profiles": [
+            26
+          ]
+        },
+        "EMU3000": {
+          "centerThrow": 3.52608,
+          "endThrow": 4.17721,
+          "greatestBodyRadius": 14.63677,
+          "profiles": [
+            27,
+            28
+          ]
+        },
+        "E5": {
+          "centerThrow": 4.78394,
+          "endThrow": 5.68365,
+          "greatestBodyRadius": 16.94074,
+          "profiles": [
+            30,
+            31
+          ]
+        },
+        "MO": {
+          "centerThrow": 0.31126,
+          "endThrow": 0.99476,
+          "greatestBodyRadius": 10.78791,
+          "profiles": [
+            32
+          ]
+        }
+      },
+      "slices": 2975,
+      "features": {
+        "approach": {
+          "lo": 10412.40253,
+          "hi": 10536.40253,
+          "margin": {
+            "running gear": {
+              "gap": 3.13297,
+              "name": "B-062",
+              "s": 10537.29455
+            },
+            "body": {
+              "gap": 4.54695,
+              "name": "23-058-1@571",
+              "s": 10537.29455
+            },
+            "roof": {
+              "gap": 5.79794,
+              "name": "23-058-1@571",
+              "s": 10537.29455
+            },
+            "collector": {
+              "gap": 9.90195,
+              "name": "23-058-1@571",
+              "s": 10537.29455
+            }
+          }
+        },
+        "firstHalf": {
+          "lo": 10536.40253,
+          "hi": 10660.40253,
+          "margin": {
+            "running gear": {
+              "gap": 3.13297,
+              "name": "B-063",
+              "s": 10661.28625
+            },
+            "body": {
+              "gap": 4.54695,
+              "name": "23-058-1@573",
+              "s": 10661.28625
+            },
+            "roof": {
+              "gap": 5.79794,
+              "name": "23-058-1@573",
+              "s": 10661.28625
+            },
+            "collector": {
+              "gap": 9.90195,
+              "name": "23-058-1@573",
+              "s": 10661.28625
+            }
+          }
+        },
+        "secondHalf": {
+          "lo": 10660.40253,
+          "hi": 10784.40253,
+          "margin": {
+            "running gear": {
+              "gap": 3.13297,
+              "name": "B-063",
+              "s": 10661.28625
+            },
+            "body": {
+              "gap": 4.54695,
+              "name": "23-058-1@573",
+              "s": 10661.28625
+            },
+            "roof": {
+              "gap": 5.79794,
+              "name": "23-058-1@573",
+              "s": 10661.28625
+            },
+            "collector": {
+              "gap": 9.90195,
+              "name": "23-058-1@573",
+              "s": 10661.28625
+            }
+          }
+        },
+        "departure": {
+          "lo": 10784.40253,
+          "hi": 10908.40253,
+          "margin": {
+            "running gear": {
+              "gap": 4.97294,
+              "name": "23-058-1@575",
+              "s": 10785.27795
+            },
+            "body": {
+              "gap": 4.54695,
+              "name": "23-058-1@575",
+              "s": 10785.27795
+            },
+            "roof": {
+              "gap": 5.79794,
+              "name": "23-058-1@575",
+              "s": 10785.27795
+            },
+            "collector": {
+              "gap": 9.90195,
+              "name": "23-058-1@575",
+              "s": 10785.27795
+            }
+          }
+        },
+        "portalA": {
+          "lo": 4370.80084,
+          "hi": 4466.80084,
+          "margin": {
+            "roof": {
+              "gap": 6.3828,
+              "name": "2116@3010",
+              "s": 4429.70344
+            },
+            "collector": {
+              "gap": 9.22629,
+              "name": "masonry@3016",
+              "s": 4429.70344
+            },
+            "running gear": {
+              "gap": 5.92252,
+              "name": "2116@3010",
+              "s": 4429.70344
+            },
+            "body": {
+              "gap": 4.44215,
+              "name": "masonry@3016",
+              "s": 4429.70344
+            }
+          }
+        },
+        "bore": {
+          "lo": 4466.80084,
+          "hi": 4948.80084,
+          "margin": {
+            "roof": {
+              "gap": 7.50258,
+              "name": "masonry@3016",
+              "s": 4465.70103
+            },
+            "collector": {
+              "gap": 9.46012,
+              "name": "masonry@3016",
+              "s": 4513.69782
+            },
+            "body": {
+              "gap": 5.46939,
+              "name": "masonry@3016",
+              "s": 4465.70103
+            },
+            "running gear": {
+              "gap": 6.35202,
+              "name": "masonry@3016",
+              "s": 4709.6847
+            }
+          }
+        },
+        "portalB": {
+          "lo": 4948.80084,
+          "hi": 5044.80084,
+          "margin": {
+            "roof": {
+              "gap": 6.67199,
+              "name": "2116@3013",
+              "s": 4985.66622
+            },
+            "collector": {
+              "gap": 9.31856,
+              "name": "masonry@3016",
+              "s": 4985.66622
+            },
+            "running gear": {
+              "gap": 6.18268,
+              "name": "masonry@3016",
+              "s": 4961.66783
+            },
+            "body": {
+              "gap": 4.73164,
+              "name": "masonry@3016",
+              "s": 4985.66622
+            }
+          }
+        }
+      },
+      "profiles": [
+        {
+          "halfWidth": 9.7,
+          "car": 148,
+          "pivot": 95.5,
+          "centerThrow": 3.64018,
+          "endThrow": 4.3969,
+          "greatestBodyRadius": 15.53375,
+          "maxTilt": 2.10998,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "383",
+              1
+            ],
+            [
+              "383",
+              6
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.7,
+          "car": 142,
+          "pivot": 95.5,
+          "centerThrow": 3.64018,
+          "endThrow": 3.74155,
+          "greatestBodyRadius": 14.86443,
+          "maxTilt": 2.10998,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "383",
+              2
+            ],
+            [
+              "383",
+              3
+            ],
+            [
+              "383",
+              4
+            ],
+            [
+              "383",
+              5
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.8,
+          "car": 135,
+          "pivot": 92,
+          "centerThrow": 3.37683,
+          "endThrow": 3.2689,
+          "greatestBodyRadius": 13.86483,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "313",
+              1
+            ],
+            [
+              "313",
+              2
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.275,
+          "car": 119,
+          "pivot": 65,
+          "centerThrow": 1.68107,
+          "endThrow": 3.40798,
+          "greatestBodyRadius": 13.46154,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "101",
+              1
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.33,
+          "car": 114,
+          "pivot": 68,
+          "centerThrow": 1.8403,
+          "endThrow": 2.81542,
+          "greatestBodyRadius": 12.94387,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "E238",
+              1
+            ],
+            [
+              "E201",
+              1
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.65,
+          "car": 136,
+          "pivot": 92,
+          "centerThrow": 3.37683,
+          "endThrow": 3.37091,
+          "greatestBodyRadius": 13.83292,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "E238",
+              2
+            ],
+            [
+              "E238",
+              3
+            ],
+            [
+              "E238",
+              4
+            ],
+            [
+              "R100",
+              2
+            ],
+            [
+              "R100",
+              3
+            ],
+            [
+              "R100",
+              4
+            ],
+            [
+              "E500",
+              2
+            ],
+            [
+              "E500",
+              3
+            ],
+            [
+              "E500",
+              4
+            ],
+            [
+              "E500",
+              5
+            ],
+            [
+              "E500",
+              6
+            ],
+            [
+              "E500",
+              7
+            ],
+            [
+              "E201",
+              2
+            ],
+            [
+              "E201",
+              3
+            ],
+            [
+              "E201",
+              4
+            ],
+            [
+              "E201",
+              5
+            ],
+            [
+              "E1000",
+              2
+            ],
+            [
+              "E1000",
+              3
+            ],
+            [
+              "E1000",
+              4
+            ],
+            [
+              "E1000",
+              5
+            ],
+            [
+              "E1000",
+              6
+            ],
+            [
+              "E1000",
+              7
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.33,
+          "car": 101,
+          "pivot": 65,
+          "centerThrow": 1.68107,
+          "endThrow": 1.92908,
+          "greatestBodyRadius": 12.03642,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "R40",
+              1
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.65,
+          "car": 135,
+          "pivot": 91,
+          "centerThrow": 3.30343,
+          "endThrow": 3.34076,
+          "greatestBodyRadius": 13.78658,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "R40",
+              2
+            ],
+            [
+              "R40",
+              3
+            ],
+            [
+              "R123",
+              2
+            ],
+            [
+              "R123",
+              3
+            ],
+            [
+              "R123",
+              4
+            ],
+            [
+              "CT273",
+              3
+            ],
+            [
+              "CT273",
+              4
+            ],
+            [
+              "CT273",
+              5
+            ],
+            [
+              "CT273",
+              6
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.33,
+          "car": 111,
+          "pivot": 70,
+          "centerThrow": 1.95048,
+          "endThrow": 2.45439,
+          "greatestBodyRadius": 12.57984,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "R123",
+              1
+            ],
+            [
+              "R100",
+              1
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.275,
+          "car": 94,
+          "pivot": 54,
+          "centerThrow": 1.15928,
+          "endThrow": 1.93791,
+          "greatestBodyRadius": 11.98363,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "CT273",
+              1
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.65,
+          "car": 51,
+          "pivot": 30,
+          "centerThrow": 0.35735,
+          "endThrow": 0.46044,
+          "greatestBodyRadius": 10.77917,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "CT273",
+              2
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.33,
+          "car": 134,
+          "pivot": 82,
+          "centerThrow": 2.67965,
+          "endThrow": 3.8505,
+          "greatestBodyRadius": 14.0002,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "R200",
+              1
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.455,
+          "car": 81,
+          "pivot": 53,
+          "centerThrow": 1.11666,
+          "endThrow": 1.13927,
+          "greatestBodyRadius": 11.3313,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "R200",
+              2
+            ],
+            [
+              "R200",
+              3
+            ],
+            [
+              "R200",
+              4
+            ],
+            [
+              "R200",
+              5
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.33,
+          "car": 133,
+          "pivot": 80,
+          "centerThrow": 2.55,
+          "endThrow": 3.87723,
+          "greatestBodyRadius": 14.0132,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "E500",
+              1
+            ],
+            [
+              "E500",
+              8
+            ]
+          ]
+        },
+        {
+          "halfWidth": 8.49,
+          "car": 54,
+          "pivot": 28,
+          "centerThrow": 0.31126,
+          "endThrow": 0.61787,
+          "greatestBodyRadius": 9.78318,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "10T",
+              1
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.65,
+          "car": 115,
+          "pivot": 69,
+          "centerThrow": 1.89499,
+          "endThrow": 2.8472,
+          "greatestBodyRadius": 13.29434,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "E1000",
+              1
+            ],
+            [
+              "E1000",
+              8
+            ]
+          ]
+        },
+        {
+          "halfWidth": 8.1,
+          "car": 49,
+          "pivot": 23,
+          "centerThrow": 0.20999,
+          "endThrow": 0.53707,
+          "greatestBodyRadius": 9.30363,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "KISO",
+              1
+            ]
+          ]
+        },
+        {
+          "halfWidth": 8.085,
+          "car": 52,
+          "pivot": 31,
+          "centerThrow": 0.38158,
+          "endThrow": 0.47265,
+          "greatestBodyRadius": 9.2232,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "KISO",
+              2
+            ],
+            [
+              "KISO",
+              3
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.65,
+          "car": 135,
+          "pivot": 92,
+          "centerThrow": 3.37683,
+          "endThrow": 3.2689,
+          "greatestBodyRadius": 13.7116,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "E233",
+              1
+            ],
+            [
+              "E233",
+              2
+            ],
+            [
+              "E233",
+              3
+            ],
+            [
+              "E231",
+              1
+            ],
+            [
+              "E231",
+              2
+            ],
+            [
+              "E231",
+              3
+            ],
+            [
+              "E231",
+              4
+            ],
+            [
+              "E231",
+              5
+            ],
+            [
+              "E231",
+              6
+            ],
+            [
+              "EMU100",
+              1
+            ],
+            [
+              "EMU100",
+              2
+            ],
+            [
+              "EMU100",
+              3
+            ],
+            [
+              "EMU100",
+              4
+            ],
+            [
+              "EMU100",
+              5
+            ],
+            [
+              "EMU100",
+              6
+            ],
+            [
+              "EMU100",
+              7
+            ],
+            [
+              "EMU100",
+              8
+            ],
+            [
+              "EMU100",
+              9
+            ],
+            [
+              "EMU100",
+              10
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.265,
+          "car": 123.95,
+          "pivot": 78.4,
+          "centerThrow": 2.44863,
+          "endThrow": 3.10382,
+          "greatestBodyRadius": 13.17445,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "M2000",
+              1
+            ],
+            [
+              "M2000",
+              2
+            ],
+            [
+              "M2000",
+              3
+            ],
+            [
+              "M2000",
+              4
+            ],
+            [
+              "M2000",
+              5
+            ],
+            [
+              "M2000",
+              6
+            ]
+          ]
+        },
+        {
+          "halfWidth": 10.515,
+          "car": 171.25,
+          "pivot": 109.36,
+          "centerThrow": 4.78218,
+          "endThrow": 6.08422,
+          "greatestBodyRadius": 17.38372,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "923",
+              1
+            ],
+            [
+              "923",
+              7
+            ]
+          ]
+        },
+        {
+          "halfWidth": 10.515,
+          "car": 156.25,
+          "pivot": 109.36,
+          "centerThrow": 4.78218,
+          "endThrow": 4.23182,
+          "greatestBodyRadius": 15.80711,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "923",
+              2
+            ],
+            [
+              "923",
+              3
+            ],
+            [
+              "923",
+              4
+            ],
+            [
+              "923",
+              5
+            ],
+            [
+              "923",
+              6
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.65,
+          "car": 136,
+          "pivot": 95,
+          "centerThrow": 3.60194,
+          "endThrow": 3.15058,
+          "greatestBodyRadius": 13.76188,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "KiHa143",
+              1
+            ],
+            [
+              "KiHa143",
+              2
+            ],
+            [
+              "KiHa143",
+              3
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.8,
+          "car": 142,
+          "pivot": 96,
+          "centerThrow": 3.67862,
+          "endThrow": 3.704,
+          "greatestBodyRadius": 14.31503,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "KiHa40",
+              1
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.5,
+          "car": 138.75,
+          "pivot": 92,
+          "centerThrow": 3.37683,
+          "endThrow": 3.65535,
+          "greatestBodyRadius": 13.97128,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "EMU700",
+              1
+            ],
+            [
+              "EMU700",
+              2
+            ],
+            [
+              "EMU700",
+              3
+            ],
+            [
+              "EMU700",
+              4
+            ],
+            [
+              "EMU700",
+              5
+            ],
+            [
+              "EMU700",
+              6
+            ],
+            [
+              "EMU700",
+              7
+            ],
+            [
+              "EMU700",
+              8
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.55,
+          "car": 136.95,
+          "pivot": 91.4,
+          "centerThrow": 3.33269,
+          "endThrow": 3.51172,
+          "greatestBodyRadius": 13.87401,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "SHAN",
+              1
+            ],
+            [
+              "SHAN",
+              2
+            ],
+            [
+              "SHAN",
+              3
+            ],
+            [
+              "SHAN",
+              4
+            ],
+            [
+              "EMU500",
+              1
+            ],
+            [
+              "EMU500",
+              2
+            ],
+            [
+              "EMU500",
+              3
+            ],
+            [
+              "EMU500",
+              4
+            ],
+            [
+              "HAI",
+              1
+            ],
+            [
+              "HAI",
+              2
+            ],
+            [
+              "HAI",
+              3
+            ],
+            [
+              "HAI",
+              4
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.65,
+          "car": 136.95,
+          "pivot": 91.4,
+          "centerThrow": 3.33269,
+          "endThrow": 3.51172,
+          "greatestBodyRadius": 13.97623,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "DR2700",
+              1
+            ],
+            [
+              "DR2700",
+              2
+            ],
+            [
+              "DR2700",
+              3
+            ],
+            [
+              "EMU900",
+              1
+            ],
+            [
+              "EMU900",
+              2
+            ],
+            [
+              "EMU900",
+              3
+            ],
+            [
+              "EMU900",
+              4
+            ],
+            [
+              "EMU900",
+              5
+            ],
+            [
+              "EMU900",
+              6
+            ],
+            [
+              "EMU900",
+              7
+            ],
+            [
+              "EMU900",
+              8
+            ],
+            [
+              "EMU900",
+              9
+            ],
+            [
+              "EMU900",
+              10
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.65,
+          "car": 145,
+          "pivot": 94,
+          "centerThrow": 3.52608,
+          "endThrow": 4.17721,
+          "greatestBodyRadius": 14.63677,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "EMU3000",
+              1
+            ],
+            [
+              "EMU3000",
+              12
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.65,
+          "car": 139,
+          "pivot": 94,
+          "centerThrow": 3.52608,
+          "endThrow": 3.53554,
+          "greatestBodyRadius": 14.00109,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "EMU3000",
+              2
+            ],
+            [
+              "EMU3000",
+              3
+            ],
+            [
+              "EMU3000",
+              4
+            ],
+            [
+              "EMU3000",
+              5
+            ],
+            [
+              "EMU3000",
+              6
+            ],
+            [
+              "EMU3000",
+              7
+            ],
+            [
+              "EMU3000",
+              8
+            ],
+            [
+              "EMU3000",
+              9
+            ],
+            [
+              "EMU3000",
+              10
+            ],
+            [
+              "EMU3000",
+              11
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.65,
+          "car": 142,
+          "pivot": 94,
+          "centerThrow": 3.52608,
+          "endThrow": 3.85301,
+          "greatestBodyRadius": 14.31762,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "583",
+              1
+            ],
+            [
+              "583",
+              2
+            ],
+            [
+              "583",
+              3
+            ],
+            [
+              "583",
+              4
+            ],
+            [
+              "583",
+              5
+            ],
+            [
+              "583",
+              6
+            ]
+          ]
+        },
+        {
+          "halfWidth": 10.47,
+          "car": 168.13,
+          "pivot": 109.38,
+          "centerThrow": 4.78394,
+          "endThrow": 5.68365,
+          "greatestBodyRadius": 16.94074,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "E5",
+              1
+            ],
+            [
+              "E5",
+              3
+            ]
+          ]
+        },
+        {
+          "halfWidth": 10.47,
+          "car": 156.25,
+          "pivot": 109.38,
+          "centerThrow": 4.78394,
+          "endThrow": 4.2301,
+          "greatestBodyRadius": 15.76388,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "E5",
+              2
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.085,
+          "car": 63,
+          "pivot": 28,
+          "centerThrow": 0.31126,
+          "endThrow": 0.99476,
+          "greatestBodyRadius": 10.78791,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "MO",
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    "Bs": {
+      "length": 1429.94392,
+      "lowestMargin": {
+        "body": {
+          "gap": 2.41813,
+          "name": "23-059-1@612",
+          "s": 377.98459
+        },
+        "running gear": {
+          "gap": 2.75438,
+          "name": "23-059-1@612",
+          "s": 373.98476
+        },
+        "roof": {
+          "gap": 3.58309,
+          "name": "23-059-1@519",
+          "s": 1.99992
+        },
+        "collector": {
+          "gap": 8.38316,
+          "name": "23-058-1@606",
+          "s": 93.99617
+        }
+      },
+      "stock": {
+        "101": {
+          "centerThrow": 0.73593,
+          "endThrow": 1.50166,
+          "greatestBodyRadius": 11.42863,
+          "profiles": [
+            3
+          ]
+        },
+        "313": {
+          "centerThrow": 1.47505,
+          "endThrow": 1.44012,
+          "greatestBodyRadius": 11.91755,
+          "profiles": [
+            2
+          ]
+        },
+        "383": {
+          "centerThrow": 1.58955,
+          "endThrow": 1.93984,
+          "greatestBodyRadius": 12.57537,
+          "profiles": [
+            0,
+            1
+          ]
+        },
+        "583": {
+          "centerThrow": 1.53995,
+          "endThrow": 1.69871,
+          "greatestBodyRadius": 11.9893,
+          "profiles": [
+            27
+          ]
+        },
+        "923": {
+          "centerThrow": 2.08513,
+          "endThrow": 2.68999,
+          "greatestBodyRadius": 13.93388,
+          "profiles": [
+            20,
+            21
+          ]
+        },
+        "E238": {
+          "centerThrow": 1.47505,
+          "endThrow": 1.48526,
+          "greatestBodyRadius": 11.76691,
+          "profiles": [
+            4,
+            5
+          ]
+        },
+        "E201": {
+          "centerThrow": 1.47505,
+          "endThrow": 1.48526,
+          "greatestBodyRadius": 11.76691,
+          "profiles": [
+            4,
+            5
+          ]
+        },
+        "R100": {
+          "centerThrow": 1.47505,
+          "endThrow": 1.48526,
+          "greatestBodyRadius": 11.76691,
+          "profiles": [
+            5,
+            8
+          ]
+        },
+        "E500": {
+          "centerThrow": 1.47505,
+          "endThrow": 1.70945,
+          "greatestBodyRadius": 11.76691,
+          "profiles": [
+            5,
+            13
+          ]
+        },
+        "E1000": {
+          "centerThrow": 1.47505,
+          "endThrow": 1.48526,
+          "greatestBodyRadius": 11.76691,
+          "profiles": [
+            5,
+            15
+          ]
+        },
+        "R40": {
+          "centerThrow": 1.44313,
+          "endThrow": 1.47192,
+          "greatestBodyRadius": 11.79897,
+          "profiles": [
+            6,
+            7
+          ]
+        },
+        "R123": {
+          "centerThrow": 1.44313,
+          "endThrow": 1.47192,
+          "greatestBodyRadius": 11.79897,
+          "profiles": [
+            7,
+            8
+          ]
+        },
+        "CT273": {
+          "centerThrow": 1.44313,
+          "endThrow": 1.47192,
+          "greatestBodyRadius": 11.79897,
+          "profiles": [
+            7,
+            9,
+            10
+          ]
+        },
+        "R200": {
+          "centerThrow": 1.17157,
+          "endThrow": 1.6976,
+          "greatestBodyRadius": 11.65737,
+          "profiles": [
+            11,
+            12
+          ]
+        },
+        "10T": {
+          "centerThrow": 0.1365,
+          "endThrow": 0.27129,
+          "greatestBodyRadius": 9.34082,
+          "profiles": [
+            14
+          ]
+        },
+        "KISO": {
+          "centerThrow": 0.16732,
+          "endThrow": 0.23578,
+          "greatestBodyRadius": 8.92345,
+          "profiles": [
+            16,
+            17
+          ]
+        },
+        "E233": {
+          "centerThrow": 1.47505,
+          "endThrow": 1.44012,
+          "greatestBodyRadius": 11.76691,
+          "profiles": [
+            18
+          ]
+        },
+        "E231": {
+          "centerThrow": 1.47505,
+          "endThrow": 1.44012,
+          "greatestBodyRadius": 11.76691,
+          "profiles": [
+            18
+          ]
+        },
+        "M2000": {
+          "centerThrow": 1.07088,
+          "endThrow": 1.36711,
+          "greatestBodyRadius": 11.27105,
+          "profiles": [
+            19
+          ]
+        },
+        "KiHa143": {
+          "centerThrow": 1.57293,
+          "endThrow": 1.38779,
+          "greatestBodyRadius": 11.73293,
+          "profiles": [
+            22
+          ]
+        },
+        "KiHa40": {
+          "centerThrow": 1.60625,
+          "endThrow": 1.63271,
+          "greatestBodyRadius": 12.07339,
+          "profiles": [
+            23
+          ]
+        },
+        "EMU700": {
+          "centerThrow": 1.47505,
+          "endThrow": 1.61116,
+          "greatestBodyRadius": 11.80653,
+          "profiles": [
+            24
+          ]
+        },
+        "SHAN": {
+          "centerThrow": 1.45586,
+          "endThrow": 1.54758,
+          "greatestBodyRadius": 11.78018,
+          "profiles": [
+            25
+          ]
+        },
+        "EMU500": {
+          "centerThrow": 1.45586,
+          "endThrow": 1.54758,
+          "greatestBodyRadius": 11.78018,
+          "profiles": [
+            25
+          ]
+        },
+        "HAI": {
+          "centerThrow": 1.45586,
+          "endThrow": 1.54758,
+          "greatestBodyRadius": 11.78018,
+          "profiles": [
+            25
+          ]
+        },
+        "DR2700": {
+          "centerThrow": 1.45586,
+          "endThrow": 1.54758,
+          "greatestBodyRadius": 11.88062,
+          "profiles": [
+            26
+          ]
+        },
+        "E5": {
+          "centerThrow": 2.0859,
+          "endThrow": 2.51162,
+          "greatestBodyRadius": 13.66159,
+          "profiles": [
+            28,
+            29
+          ]
+        },
+        "MO": {
+          "centerThrow": 0.1365,
+          "endThrow": 0.43698,
+          "greatestBodyRadius": 10.09453,
+          "profiles": [
+            30
+          ]
+        }
+      },
+      "slices": 344,
+      "features": {},
+      "profiles": [
+        {
+          "halfWidth": 9.7,
+          "car": 148,
+          "pivot": 95.5,
+          "centerThrow": 1.58955,
+          "endThrow": 1.93984,
+          "greatestBodyRadius": 12.57537,
+          "maxTilt": 0.9228,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "383",
+              1
+            ],
+            [
+              "383",
+              6
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.7,
+          "car": 142,
+          "pivot": 95.5,
+          "centerThrow": 1.58955,
+          "endThrow": 1.64934,
+          "greatestBodyRadius": 12.27471,
+          "maxTilt": 0.9228,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "383",
+              2
+            ],
+            [
+              "383",
+              3
+            ],
+            [
+              "383",
+              4
+            ],
+            [
+              "383",
+              5
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.8,
+          "car": 135,
+          "pivot": 92,
+          "centerThrow": 1.47505,
+          "endThrow": 1.44012,
+          "greatestBodyRadius": 11.91755,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "313",
+              1
+            ],
+            [
+              "313",
+              2
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.275,
+          "car": 119,
+          "pivot": 65,
+          "centerThrow": 0.73593,
+          "endThrow": 1.50166,
+          "greatestBodyRadius": 11.42863,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "101",
+              1
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.33,
+          "car": 114,
+          "pivot": 68,
+          "centerThrow": 0.80547,
+          "endThrow": 1.23963,
+          "greatestBodyRadius": 11.2449,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "E238",
+              1
+            ],
+            [
+              "E201",
+              1
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.65,
+          "car": 136,
+          "pivot": 92,
+          "centerThrow": 1.47505,
+          "endThrow": 1.48526,
+          "greatestBodyRadius": 11.76691,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "E238",
+              2
+            ],
+            [
+              "E238",
+              3
+            ],
+            [
+              "E238",
+              4
+            ],
+            [
+              "R100",
+              2
+            ],
+            [
+              "R100",
+              3
+            ],
+            [
+              "R100",
+              4
+            ],
+            [
+              "E500",
+              2
+            ],
+            [
+              "E500",
+              3
+            ],
+            [
+              "E500",
+              4
+            ],
+            [
+              "E500",
+              5
+            ],
+            [
+              "E500",
+              6
+            ],
+            [
+              "E500",
+              7
+            ],
+            [
+              "E201",
+              2
+            ],
+            [
+              "E201",
+              3
+            ],
+            [
+              "E201",
+              4
+            ],
+            [
+              "E201",
+              5
+            ],
+            [
+              "E1000",
+              2
+            ],
+            [
+              "E1000",
+              3
+            ],
+            [
+              "E1000",
+              4
+            ],
+            [
+              "E1000",
+              5
+            ],
+            [
+              "E1000",
+              6
+            ],
+            [
+              "E1000",
+              7
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.33,
+          "car": 101,
+          "pivot": 65,
+          "centerThrow": 0.73593,
+          "endThrow": 0.84841,
+          "greatestBodyRadius": 10.8014,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "R40",
+              1
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.65,
+          "car": 135,
+          "pivot": 91,
+          "centerThrow": 1.44313,
+          "endThrow": 1.47192,
+          "greatestBodyRadius": 11.79897,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "R40",
+              2
+            ],
+            [
+              "R40",
+              3
+            ],
+            [
+              "R123",
+              2
+            ],
+            [
+              "R123",
+              3
+            ],
+            [
+              "R123",
+              4
+            ],
+            [
+              "CT273",
+              3
+            ],
+            [
+              "CT273",
+              4
+            ],
+            [
+              "CT273",
+              5
+            ],
+            [
+              "CT273",
+              6
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.33,
+          "car": 111,
+          "pivot": 70,
+          "centerThrow": 0.85357,
+          "endThrow": 1.08017,
+          "greatestBodyRadius": 11.04823,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "R123",
+              1
+            ],
+            [
+              "R100",
+              1
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.275,
+          "car": 94,
+          "pivot": 54,
+          "centerThrow": 0.50784,
+          "endThrow": 0.85231,
+          "greatestBodyRadius": 10.7731,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "CT273",
+              1
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.65,
+          "car": 51,
+          "pivot": 30,
+          "centerThrow": 0.1567,
+          "endThrow": 0.20212,
+          "greatestBodyRadius": 10.41618,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "CT273",
+              2
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.33,
+          "car": 134,
+          "pivot": 82,
+          "centerThrow": 1.17157,
+          "endThrow": 1.6976,
+          "greatestBodyRadius": 11.65737,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "R200",
+              1
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.455,
+          "car": 81,
+          "pivot": 53,
+          "centerThrow": 0.4892,
+          "endThrow": 0.50055,
+          "greatestBodyRadius": 10.55099,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "R200",
+              2
+            ],
+            [
+              "R200",
+              3
+            ],
+            [
+              "R200",
+              4
+            ],
+            [
+              "R200",
+              5
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.33,
+          "car": 133,
+          "pivot": 80,
+          "centerThrow": 1.11507,
+          "endThrow": 1.70945,
+          "greatestBodyRadius": 11.7141,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "E500",
+              1
+            ],
+            [
+              "E500",
+              8
+            ]
+          ]
+        },
+        {
+          "halfWidth": 8.49,
+          "car": 54,
+          "pivot": 28,
+          "centerThrow": 0.1365,
+          "endThrow": 0.27129,
+          "greatestBodyRadius": 9.34082,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "10T",
+              1
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.65,
+          "car": 115,
+          "pivot": 69,
+          "centerThrow": 0.82934,
+          "endThrow": 1.25367,
+          "greatestBodyRadius": 11.54941,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "E1000",
+              1
+            ],
+            [
+              "E1000",
+              8
+            ]
+          ]
+        },
+        {
+          "halfWidth": 8.1,
+          "car": 49,
+          "pivot": 23,
+          "centerThrow": 0.0921,
+          "endThrow": 0.23578,
+          "greatestBodyRadius": 8.92345,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "KISO",
+              1
+            ]
+          ]
+        },
+        {
+          "halfWidth": 8.085,
+          "car": 52,
+          "pivot": 31,
+          "centerThrow": 0.16732,
+          "endThrow": 0.20748,
+          "greatestBodyRadius": 8.86872,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "KISO",
+              2
+            ],
+            [
+              "KISO",
+              3
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.65,
+          "car": 135,
+          "pivot": 92,
+          "centerThrow": 1.47505,
+          "endThrow": 1.44012,
+          "greatestBodyRadius": 11.76691,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "E233",
+              1
+            ],
+            [
+              "E233",
+              2
+            ],
+            [
+              "E233",
+              3
+            ],
+            [
+              "E231",
+              1
+            ],
+            [
+              "E231",
+              2
+            ],
+            [
+              "E231",
+              3
+            ],
+            [
+              "E231",
+              4
+            ],
+            [
+              "E231",
+              5
+            ],
+            [
+              "E231",
+              6
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.265,
+          "car": 123.95,
+          "pivot": 78.4,
+          "centerThrow": 1.07088,
+          "endThrow": 1.36711,
+          "greatestBodyRadius": 11.27105,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "M2000",
+              1
+            ],
+            [
+              "M2000",
+              2
+            ],
+            [
+              "M2000",
+              3
+            ],
+            [
+              "M2000",
+              4
+            ],
+            [
+              "M2000",
+              5
+            ],
+            [
+              "M2000",
+              6
+            ]
+          ]
+        },
+        {
+          "halfWidth": 10.515,
+          "car": 171.25,
+          "pivot": 109.36,
+          "centerThrow": 2.08513,
+          "endThrow": 2.68999,
+          "greatestBodyRadius": 13.93388,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "923",
+              1
+            ],
+            [
+              "923",
+              7
+            ]
+          ]
+        },
+        {
+          "halfWidth": 10.515,
+          "car": 156.25,
+          "pivot": 109.36,
+          "centerThrow": 2.08513,
+          "endThrow": 1.86662,
+          "greatestBodyRadius": 13.11013,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "923",
+              2
+            ],
+            [
+              "923",
+              3
+            ],
+            [
+              "923",
+              4
+            ],
+            [
+              "923",
+              5
+            ],
+            [
+              "923",
+              6
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.65,
+          "car": 136,
+          "pivot": 95,
+          "centerThrow": 1.57293,
+          "endThrow": 1.38779,
+          "greatestBodyRadius": 11.73293,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "KiHa143",
+              1
+            ],
+            [
+              "KiHa143",
+              2
+            ],
+            [
+              "KiHa143",
+              3
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.8,
+          "car": 142,
+          "pivot": 96,
+          "centerThrow": 1.60625,
+          "endThrow": 1.63271,
+          "greatestBodyRadius": 12.07339,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "KiHa40",
+              1
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.5,
+          "car": 138.75,
+          "pivot": 92,
+          "centerThrow": 1.47505,
+          "endThrow": 1.61116,
+          "greatestBodyRadius": 11.80653,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "EMU700",
+              1
+            ],
+            [
+              "EMU700",
+              2
+            ],
+            [
+              "EMU700",
+              3
+            ],
+            [
+              "EMU700",
+              4
+            ],
+            [
+              "EMU700",
+              5
+            ],
+            [
+              "EMU700",
+              6
+            ],
+            [
+              "EMU700",
+              7
+            ],
+            [
+              "EMU700",
+              8
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.55,
+          "car": 136.95,
+          "pivot": 91.4,
+          "centerThrow": 1.45586,
+          "endThrow": 1.54758,
+          "greatestBodyRadius": 11.78018,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "SHAN",
+              1
+            ],
+            [
+              "SHAN",
+              2
+            ],
+            [
+              "SHAN",
+              3
+            ],
+            [
+              "SHAN",
+              4
+            ],
+            [
+              "EMU500",
+              1
+            ],
+            [
+              "EMU500",
+              2
+            ],
+            [
+              "EMU500",
+              3
+            ],
+            [
+              "EMU500",
+              4
+            ],
+            [
+              "HAI",
+              1
+            ],
+            [
+              "HAI",
+              2
+            ],
+            [
+              "HAI",
+              3
+            ],
+            [
+              "HAI",
+              4
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.65,
+          "car": 136.95,
+          "pivot": 91.4,
+          "centerThrow": 1.45586,
+          "endThrow": 1.54758,
+          "greatestBodyRadius": 11.88062,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "DR2700",
+              1
+            ],
+            [
+              "DR2700",
+              2
+            ],
+            [
+              "DR2700",
+              3
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.65,
+          "car": 142,
+          "pivot": 94,
+          "centerThrow": 1.53995,
+          "endThrow": 1.69871,
+          "greatestBodyRadius": 11.9893,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "583",
+              1
+            ],
+            [
+              "583",
+              2
+            ],
+            [
+              "583",
+              3
+            ],
+            [
+              "583",
+              4
+            ],
+            [
+              "583",
+              5
+            ],
+            [
+              "583",
+              6
+            ]
+          ]
+        },
+        {
+          "halfWidth": 10.47,
+          "car": 168.13,
+          "pivot": 109.38,
+          "centerThrow": 2.0859,
+          "endThrow": 2.51162,
+          "greatestBodyRadius": 13.66159,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "E5",
+              1
+            ],
+            [
+              "E5",
+              3
+            ]
+          ]
+        },
+        {
+          "halfWidth": 10.47,
+          "car": 156.25,
+          "pivot": 109.38,
+          "centerThrow": 2.0859,
+          "endThrow": 1.86586,
+          "greatestBodyRadius": 13.0659,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "E5",
+              2
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.085,
+          "car": 63,
+          "pivot": 28,
+          "centerThrow": 0.1365,
+          "endThrow": 0.43698,
+          "greatestBodyRadius": 10.09453,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "MO",
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    "C": {
+      "length": 9915.20337,
+      "lowestMargin": {
+        "roof": {
+          "gap": 4.29873,
+          "name": "2116@3021",
+          "s": 4021.67688
+        },
+        "collector": {
+          "gap": 7.467,
+          "name": "23-134@797",
+          "s": 2113.83017
+        },
+        "body": {
+          "gap": 1.377,
+          "name": "23-133@796",
+          "s": 1985.84045
+        },
+        "running gear": {
+          "gap": 1.727,
+          "name": "23-133@796",
+          "s": 1985.84045
+        }
+      },
+      "stock": {
+        "101": {
+          "centerThrow": 1.68107,
+          "endThrow": 3.40798,
+          "greatestBodyRadius": 13.44638,
+          "profiles": [
+            3
+          ]
+        },
+        "313": {
+          "centerThrow": 3.37683,
+          "endThrow": 3.26888,
+          "greatestBodyRadius": 13.8645,
+          "profiles": [
+            2
+          ]
+        },
+        "383": {
+          "centerThrow": 3.64018,
+          "endThrow": 4.3969,
+          "greatestBodyRadius": 15.53336,
+          "profiles": [
+            0,
+            1
+          ]
+        },
+        "583": {
+          "centerThrow": 3.52608,
+          "endThrow": 3.85299,
+          "greatestBodyRadius": 14.30563,
+          "profiles": [
+            29
+          ]
+        },
+        "923": {
+          "centerThrow": 4.78218,
+          "endThrow": 6.08422,
+          "greatestBodyRadius": 17.3832,
+          "profiles": [
+            20,
+            21
+          ]
+        },
+        "E238": {
+          "centerThrow": 3.37683,
+          "endThrow": 3.37091,
+          "greatestBodyRadius": 13.83072,
+          "profiles": [
+            4,
+            5
+          ]
+        },
+        "E201": {
+          "centerThrow": 3.37683,
+          "endThrow": 3.37091,
+          "greatestBodyRadius": 13.83072,
+          "profiles": [
+            4,
+            5
+          ]
+        },
+        "R100": {
+          "centerThrow": 3.37683,
+          "endThrow": 3.37091,
+          "greatestBodyRadius": 13.83072,
+          "profiles": [
+            5,
+            8
+          ]
+        },
+        "E500": {
+          "centerThrow": 3.37683,
+          "endThrow": 3.87723,
+          "greatestBodyRadius": 14.0129,
+          "profiles": [
+            5,
+            13
+          ]
+        },
+        "E1000": {
+          "centerThrow": 3.37683,
+          "endThrow": 3.37091,
+          "greatestBodyRadius": 13.83072,
+          "profiles": [
+            5,
+            15
+          ]
+        },
+        "R40": {
+          "centerThrow": 3.30343,
+          "endThrow": 3.34075,
+          "greatestBodyRadius": 13.78625,
+          "profiles": [
+            6,
+            7
+          ]
+        },
+        "R123": {
+          "centerThrow": 3.30343,
+          "endThrow": 3.34075,
+          "greatestBodyRadius": 13.78625,
+          "profiles": [
+            7,
+            8
+          ]
+        },
+        "CT273": {
+          "centerThrow": 3.30343,
+          "endThrow": 3.34075,
+          "greatestBodyRadius": 13.78625,
+          "profiles": [
+            7,
+            9,
+            10
+          ]
+        },
+        "R200": {
+          "centerThrow": 2.67965,
+          "endThrow": 3.85049,
+          "greatestBodyRadius": 13.9981,
+          "profiles": [
+            11,
+            12
+          ]
+        },
+        "10T": {
+          "centerThrow": 0.31126,
+          "endThrow": 0.61787,
+          "greatestBodyRadius": 9.78318,
+          "profiles": [
+            14
+          ]
+        },
+        "KISO": {
+          "centerThrow": 0.38158,
+          "endThrow": 0.53707,
+          "greatestBodyRadius": 9.29686,
+          "profiles": [
+            16,
+            17
+          ]
+        },
+        "E233": {
+          "centerThrow": 3.37683,
+          "endThrow": 3.26888,
+          "greatestBodyRadius": 13.71127,
+          "profiles": [
+            18
+          ]
+        },
+        "E231": {
+          "centerThrow": 3.37683,
+          "endThrow": 3.26888,
+          "greatestBodyRadius": 13.71127,
+          "profiles": [
+            18
+          ]
+        },
+        "EMU100": {
+          "centerThrow": 3.37683,
+          "endThrow": 3.26888,
+          "greatestBodyRadius": 13.71127,
+          "profiles": [
+            18
+          ]
+        },
+        "M2000": {
+          "centerThrow": 2.44863,
+          "endThrow": 3.10382,
+          "greatestBodyRadius": 13.16366,
+          "profiles": [
+            19
+          ]
+        },
+        "KiHa143": {
+          "centerThrow": 3.60194,
+          "endThrow": 3.15058,
+          "greatestBodyRadius": 13.76188,
+          "profiles": [
+            22
+          ]
+        },
+        "KiHa40": {
+          "centerThrow": 3.67862,
+          "endThrow": 3.70399,
+          "greatestBodyRadius": 14.30304,
+          "profiles": [
+            23
+          ]
+        },
+        "EMU700": {
+          "centerThrow": 3.37683,
+          "endThrow": 3.65533,
+          "greatestBodyRadius": 13.97361,
+          "profiles": [
+            24
+          ]
+        },
+        "SHAN": {
+          "centerThrow": 3.33269,
+          "endThrow": 3.51172,
+          "greatestBodyRadius": 13.87367,
+          "profiles": [
+            25
+          ]
+        },
+        "EMU500": {
+          "centerThrow": 3.33269,
+          "endThrow": 3.51172,
+          "greatestBodyRadius": 13.87367,
+          "profiles": [
+            25
+          ]
+        },
+        "HAI": {
+          "centerThrow": 3.33269,
+          "endThrow": 3.51172,
+          "greatestBodyRadius": 13.87367,
+          "profiles": [
+            25
+          ]
+        },
+        "DR2700": {
+          "centerThrow": 3.33269,
+          "endThrow": 3.51172,
+          "greatestBodyRadius": 13.97589,
+          "profiles": [
+            26
+          ]
+        },
+        "EMU900": {
+          "centerThrow": 3.33269,
+          "endThrow": 3.51172,
+          "greatestBodyRadius": 13.97589,
+          "profiles": [
+            26
+          ]
+        },
+        "EMU3000": {
+          "centerThrow": 3.52608,
+          "endThrow": 4.1772,
+          "greatestBodyRadius": 14.62435,
+          "profiles": [
+            27,
+            28
+          ]
+        },
+        "E5": {
+          "centerThrow": 4.78394,
+          "endThrow": 5.68364,
+          "greatestBodyRadius": 16.9423,
+          "profiles": [
+            30,
+            31
+          ]
+        },
+        "MO": {
+          "centerThrow": 0.31126,
+          "endThrow": 0.99476,
+          "greatestBodyRadius": 10.78731,
+          "profiles": [
+            32
+          ]
+        }
+      },
+      "slices": 2479,
+      "features": {
+        "approach": {
+          "lo": 8924.40253,
+          "hi": 9048.40253,
+          "margin": {
+            "running gear": {
+              "gap": 5.63647,
+              "name": "23-058-1@731",
+              "s": 9033.27423
+            },
+            "body": {
+              "gap": 5.21045,
+              "name": "23-058-1@731",
+              "s": 9033.27423
+            },
+            "roof": {
+              "gap": 6.41931,
+              "name": "23-058-1@731",
+              "s": 9033.27423
+            },
+            "collector": {
+              "gap": 10.97792,
+              "name": "23-058-1@731",
+              "s": 9033.27423
+            }
+          }
+        },
+        "firstHalf": {
+          "lo": 9048.40253,
+          "hi": 9172.40253,
+          "margin": {
+            "running gear": {
+              "gap": 3.87526,
+              "name": "C-040",
+              "s": 9053.27262
+            },
+            "body": {
+              "gap": 3.52526,
+              "name": "C-040",
+              "s": 9053.27262
+            },
+            "roof": {
+              "gap": 4.75847,
+              "name": "C-040",
+              "s": 9077.27069
+            },
+            "collector": {
+              "gap": 8.93847,
+              "name": "C-040",
+              "s": 9069.27134
+            }
+          }
+        },
+        "secondHalf": {
+          "lo": 9172.40253,
+          "hi": 9296.40253,
+          "margin": {
+            "collector": {
+              "gap": 8.93847,
+              "name": "C-040",
+              "s": 9265.25559
+            },
+            "roof": {
+              "gap": 4.75844,
+              "name": "C-040",
+              "s": 9281.25431
+            },
+            "body": {
+              "gap": 3.55153,
+              "name": "C-040",
+              "s": 9289.25366
+            },
+            "running gear": {
+              "gap": 3.86317,
+              "name": "C-040",
+              "s": 9293.25334
+            }
+          }
+        },
+        "departure": {
+          "lo": 9296.40253,
+          "hi": 9420.40253,
+          "margin": {
+            "running gear": {
+              "gap": 5.67954,
+              "name": "23-058-1@733",
+              "s": 9309.25206
+            },
+            "body": {
+              "gap": 5.25353,
+              "name": "23-058-1@733",
+              "s": 9309.25206
+            },
+            "roof": {
+              "gap": 6.50459,
+              "name": "23-058-1@733",
+              "s": 9309.25206
+            },
+            "collector": {
+              "gap": 10.98091,
+              "name": "23-058-1@733",
+              "s": 9309.25206
+            }
+          }
+        },
+        "portalA": {
+          "lo": 3961.80084,
+          "hi": 4057.80084,
+          "margin": {
+            "roof": {
+              "gap": 4.29873,
+              "name": "2116@3021",
+              "s": 4021.67688
+            },
+            "collector": {
+              "gap": 8.27264,
+              "name": "masonry@3027",
+              "s": 4021.67688
+            },
+            "running gear": {
+              "gap": 3.83457,
+              "name": "2116@3021",
+              "s": 4021.67688
+            },
+            "body": {
+              "gap": 2.35272,
+              "name": "masonry@3027",
+              "s": 4021.67688
+            }
+          }
+        },
+        "bore": {
+          "lo": 4057.80084,
+          "hi": 4360.80084,
+          "margin": {
+            "roof": {
+              "gap": 6.47701,
+              "name": "masonry@3027",
+              "s": 4057.67399
+            },
+            "collector": {
+              "gap": 9.22629,
+              "name": "masonry@3027",
+              "s": 4057.67399
+            },
+            "body": {
+              "gap": 4.44323,
+              "name": "masonry@3027",
+              "s": 4057.67399
+            },
+            "running gear": {
+              "gap": 5.2534,
+              "name": "masonry@3027",
+              "s": 4057.67399
+            }
+          }
+        },
+        "portalB": {
+          "lo": 4360.80084,
+          "hi": 4456.80084,
+          "margin": {
+            "roof": {
+              "gap": 4.94333,
+              "name": "2116@3024",
+              "s": 4397.64667
+            },
+            "collector": {
+              "gap": 8.56648,
+              "name": "masonry@3027",
+              "s": 4397.64667
+            },
+            "running gear": {
+              "gap": 4.48082,
+              "name": "2116@3024",
+              "s": 4397.64667
+            },
+            "body": {
+              "gap": 2.99967,
+              "name": "masonry@3027",
+              "s": 4397.64667
+            }
+          }
+        }
+      },
+      "profiles": [
+        {
+          "halfWidth": 9.7,
+          "car": 148,
+          "pivot": 95.5,
+          "centerThrow": 3.64018,
+          "endThrow": 4.3969,
+          "greatestBodyRadius": 15.53336,
+          "maxTilt": 2.10998,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "383",
+              1
+            ],
+            [
+              "383",
+              6
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.7,
+          "car": 142,
+          "pivot": 95.5,
+          "centerThrow": 3.64018,
+          "endThrow": 3.74154,
+          "greatestBodyRadius": 14.85742,
+          "maxTilt": 2.10998,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "383",
+              2
+            ],
+            [
+              "383",
+              3
+            ],
+            [
+              "383",
+              4
+            ],
+            [
+              "383",
+              5
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.8,
+          "car": 135,
+          "pivot": 92,
+          "centerThrow": 3.37683,
+          "endThrow": 3.26888,
+          "greatestBodyRadius": 13.8645,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "313",
+              1
+            ],
+            [
+              "313",
+              2
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.275,
+          "car": 119,
+          "pivot": 65,
+          "centerThrow": 1.68107,
+          "endThrow": 3.40798,
+          "greatestBodyRadius": 13.44638,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "101",
+              1
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.33,
+          "car": 114,
+          "pivot": 68,
+          "centerThrow": 1.8403,
+          "endThrow": 2.81542,
+          "greatestBodyRadius": 12.94701,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "E238",
+              1
+            ],
+            [
+              "E201",
+              1
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.65,
+          "car": 136,
+          "pivot": 92,
+          "centerThrow": 3.37683,
+          "endThrow": 3.37091,
+          "greatestBodyRadius": 13.83072,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "E238",
+              2
+            ],
+            [
+              "E238",
+              3
+            ],
+            [
+              "E238",
+              4
+            ],
+            [
+              "R100",
+              2
+            ],
+            [
+              "R100",
+              3
+            ],
+            [
+              "R100",
+              4
+            ],
+            [
+              "E500",
+              2
+            ],
+            [
+              "E500",
+              3
+            ],
+            [
+              "E500",
+              4
+            ],
+            [
+              "E500",
+              5
+            ],
+            [
+              "E500",
+              6
+            ],
+            [
+              "E500",
+              7
+            ],
+            [
+              "E201",
+              2
+            ],
+            [
+              "E201",
+              3
+            ],
+            [
+              "E201",
+              4
+            ],
+            [
+              "E201",
+              5
+            ],
+            [
+              "E1000",
+              2
+            ],
+            [
+              "E1000",
+              3
+            ],
+            [
+              "E1000",
+              4
+            ],
+            [
+              "E1000",
+              5
+            ],
+            [
+              "E1000",
+              6
+            ],
+            [
+              "E1000",
+              7
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.33,
+          "car": 101,
+          "pivot": 65,
+          "centerThrow": 1.68107,
+          "endThrow": 1.92908,
+          "greatestBodyRadius": 12.02699,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "R40",
+              1
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.65,
+          "car": 135,
+          "pivot": 91,
+          "centerThrow": 3.30343,
+          "endThrow": 3.34075,
+          "greatestBodyRadius": 13.78625,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "R40",
+              2
+            ],
+            [
+              "R40",
+              3
+            ],
+            [
+              "R123",
+              2
+            ],
+            [
+              "R123",
+              3
+            ],
+            [
+              "R123",
+              4
+            ],
+            [
+              "CT273",
+              3
+            ],
+            [
+              "CT273",
+              4
+            ],
+            [
+              "CT273",
+              5
+            ],
+            [
+              "CT273",
+              6
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.33,
+          "car": 111,
+          "pivot": 70,
+          "centerThrow": 1.95048,
+          "endThrow": 2.45438,
+          "greatestBodyRadius": 12.58239,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "R123",
+              1
+            ],
+            [
+              "R100",
+              1
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.275,
+          "car": 94,
+          "pivot": 54,
+          "centerThrow": 1.15928,
+          "endThrow": 1.9379,
+          "greatestBodyRadius": 11.97488,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "CT273",
+              1
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.65,
+          "car": 51,
+          "pivot": 30,
+          "centerThrow": 0.35735,
+          "endThrow": 0.46044,
+          "greatestBodyRadius": 10.77913,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "CT273",
+              2
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.33,
+          "car": 134,
+          "pivot": 82,
+          "centerThrow": 2.67965,
+          "endThrow": 3.85049,
+          "greatestBodyRadius": 13.9981,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "R200",
+              1
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.455,
+          "car": 81,
+          "pivot": 53,
+          "centerThrow": 1.11666,
+          "endThrow": 1.13927,
+          "greatestBodyRadius": 11.3313,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "R200",
+              2
+            ],
+            [
+              "R200",
+              3
+            ],
+            [
+              "R200",
+              4
+            ],
+            [
+              "R200",
+              5
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.33,
+          "car": 133,
+          "pivot": 80,
+          "centerThrow": 2.55,
+          "endThrow": 3.87723,
+          "greatestBodyRadius": 14.0129,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "E500",
+              1
+            ],
+            [
+              "E500",
+              8
+            ]
+          ]
+        },
+        {
+          "halfWidth": 8.49,
+          "car": 54,
+          "pivot": 28,
+          "centerThrow": 0.31126,
+          "endThrow": 0.61787,
+          "greatestBodyRadius": 9.78318,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "10T",
+              1
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.65,
+          "car": 115,
+          "pivot": 69,
+          "centerThrow": 1.89499,
+          "endThrow": 2.84719,
+          "greatestBodyRadius": 13.29505,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "E1000",
+              1
+            ],
+            [
+              "E1000",
+              8
+            ]
+          ]
+        },
+        {
+          "halfWidth": 8.1,
+          "car": 49,
+          "pivot": 23,
+          "centerThrow": 0.20999,
+          "endThrow": 0.53707,
+          "greatestBodyRadius": 9.29686,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "KISO",
+              1
+            ]
+          ]
+        },
+        {
+          "halfWidth": 8.085,
+          "car": 52,
+          "pivot": 31,
+          "centerThrow": 0.38158,
+          "endThrow": 0.47265,
+          "greatestBodyRadius": 9.22319,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "KISO",
+              2
+            ],
+            [
+              "KISO",
+              3
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.65,
+          "car": 135,
+          "pivot": 92,
+          "centerThrow": 3.37683,
+          "endThrow": 3.26888,
+          "greatestBodyRadius": 13.71127,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "E233",
+              1
+            ],
+            [
+              "E233",
+              2
+            ],
+            [
+              "E233",
+              3
+            ],
+            [
+              "E231",
+              1
+            ],
+            [
+              "E231",
+              2
+            ],
+            [
+              "E231",
+              3
+            ],
+            [
+              "E231",
+              4
+            ],
+            [
+              "E231",
+              5
+            ],
+            [
+              "E231",
+              6
+            ],
+            [
+              "EMU100",
+              1
+            ],
+            [
+              "EMU100",
+              2
+            ],
+            [
+              "EMU100",
+              3
+            ],
+            [
+              "EMU100",
+              4
+            ],
+            [
+              "EMU100",
+              5
+            ],
+            [
+              "EMU100",
+              6
+            ],
+            [
+              "EMU100",
+              7
+            ],
+            [
+              "EMU100",
+              8
+            ],
+            [
+              "EMU100",
+              9
+            ],
+            [
+              "EMU100",
+              10
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.265,
+          "car": 123.95,
+          "pivot": 78.4,
+          "centerThrow": 2.44863,
+          "endThrow": 3.10382,
+          "greatestBodyRadius": 13.16366,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "M2000",
+              1
+            ],
+            [
+              "M2000",
+              2
+            ],
+            [
+              "M2000",
+              3
+            ],
+            [
+              "M2000",
+              4
+            ],
+            [
+              "M2000",
+              5
+            ],
+            [
+              "M2000",
+              6
+            ]
+          ]
+        },
+        {
+          "halfWidth": 10.515,
+          "car": 171.25,
+          "pivot": 109.36,
+          "centerThrow": 4.78218,
+          "endThrow": 6.08422,
+          "greatestBodyRadius": 17.3832,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "923",
+              1
+            ],
+            [
+              "923",
+              7
+            ]
+          ]
+        },
+        {
+          "halfWidth": 10.515,
+          "car": 156.25,
+          "pivot": 109.36,
+          "centerThrow": 4.78218,
+          "endThrow": 4.23182,
+          "greatestBodyRadius": 15.80711,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "923",
+              2
+            ],
+            [
+              "923",
+              3
+            ],
+            [
+              "923",
+              4
+            ],
+            [
+              "923",
+              5
+            ],
+            [
+              "923",
+              6
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.65,
+          "car": 136,
+          "pivot": 95,
+          "centerThrow": 3.60194,
+          "endThrow": 3.15058,
+          "greatestBodyRadius": 13.76188,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "KiHa143",
+              1
+            ],
+            [
+              "KiHa143",
+              2
+            ],
+            [
+              "KiHa143",
+              3
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.8,
+          "car": 142,
+          "pivot": 96,
+          "centerThrow": 3.67862,
+          "endThrow": 3.70399,
+          "greatestBodyRadius": 14.30304,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "KiHa40",
+              1
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.5,
+          "car": 138.75,
+          "pivot": 92,
+          "centerThrow": 3.37683,
+          "endThrow": 3.65533,
+          "greatestBodyRadius": 13.97361,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "EMU700",
+              1
+            ],
+            [
+              "EMU700",
+              2
+            ],
+            [
+              "EMU700",
+              3
+            ],
+            [
+              "EMU700",
+              4
+            ],
+            [
+              "EMU700",
+              5
+            ],
+            [
+              "EMU700",
+              6
+            ],
+            [
+              "EMU700",
+              7
+            ],
+            [
+              "EMU700",
+              8
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.55,
+          "car": 136.95,
+          "pivot": 91.4,
+          "centerThrow": 3.33269,
+          "endThrow": 3.51172,
+          "greatestBodyRadius": 13.87367,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "SHAN",
+              1
+            ],
+            [
+              "SHAN",
+              2
+            ],
+            [
+              "SHAN",
+              3
+            ],
+            [
+              "SHAN",
+              4
+            ],
+            [
+              "EMU500",
+              1
+            ],
+            [
+              "EMU500",
+              2
+            ],
+            [
+              "EMU500",
+              3
+            ],
+            [
+              "EMU500",
+              4
+            ],
+            [
+              "HAI",
+              1
+            ],
+            [
+              "HAI",
+              2
+            ],
+            [
+              "HAI",
+              3
+            ],
+            [
+              "HAI",
+              4
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.65,
+          "car": 136.95,
+          "pivot": 91.4,
+          "centerThrow": 3.33269,
+          "endThrow": 3.51172,
+          "greatestBodyRadius": 13.97589,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "DR2700",
+              1
+            ],
+            [
+              "DR2700",
+              2
+            ],
+            [
+              "DR2700",
+              3
+            ],
+            [
+              "EMU900",
+              1
+            ],
+            [
+              "EMU900",
+              2
+            ],
+            [
+              "EMU900",
+              3
+            ],
+            [
+              "EMU900",
+              4
+            ],
+            [
+              "EMU900",
+              5
+            ],
+            [
+              "EMU900",
+              6
+            ],
+            [
+              "EMU900",
+              7
+            ],
+            [
+              "EMU900",
+              8
+            ],
+            [
+              "EMU900",
+              9
+            ],
+            [
+              "EMU900",
+              10
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.65,
+          "car": 145,
+          "pivot": 94,
+          "centerThrow": 3.52608,
+          "endThrow": 4.1772,
+          "greatestBodyRadius": 14.62435,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "EMU3000",
+              1
+            ],
+            [
+              "EMU3000",
+              12
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.65,
+          "car": 139,
+          "pivot": 94,
+          "centerThrow": 3.52608,
+          "endThrow": 3.53554,
+          "greatestBodyRadius": 14.00108,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "EMU3000",
+              2
+            ],
+            [
+              "EMU3000",
+              3
+            ],
+            [
+              "EMU3000",
+              4
+            ],
+            [
+              "EMU3000",
+              5
+            ],
+            [
+              "EMU3000",
+              6
+            ],
+            [
+              "EMU3000",
+              7
+            ],
+            [
+              "EMU3000",
+              8
+            ],
+            [
+              "EMU3000",
+              9
+            ],
+            [
+              "EMU3000",
+              10
+            ],
+            [
+              "EMU3000",
+              11
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.65,
+          "car": 142,
+          "pivot": 94,
+          "centerThrow": 3.52608,
+          "endThrow": 3.85299,
+          "greatestBodyRadius": 14.30563,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "583",
+              1
+            ],
+            [
+              "583",
+              2
+            ],
+            [
+              "583",
+              3
+            ],
+            [
+              "583",
+              4
+            ],
+            [
+              "583",
+              5
+            ],
+            [
+              "583",
+              6
+            ]
+          ]
+        },
+        {
+          "halfWidth": 10.47,
+          "car": 168.13,
+          "pivot": 109.38,
+          "centerThrow": 4.78394,
+          "endThrow": 5.68364,
+          "greatestBodyRadius": 16.9423,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "E5",
+              1
+            ],
+            [
+              "E5",
+              3
+            ]
+          ]
+        },
+        {
+          "halfWidth": 10.47,
+          "car": 156.25,
+          "pivot": 109.38,
+          "centerThrow": 4.78394,
+          "endThrow": 4.2301,
+          "greatestBodyRadius": 15.76387,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "E5",
+              2
+            ]
+          ]
+        },
+        {
+          "halfWidth": 9.085,
+          "car": 63,
+          "pivot": 28,
+          "centerThrow": 0.31126,
+          "endThrow": 0.99476,
+          "greatestBodyRadius": 10.78731,
+          "maxTilt": 0,
+          "nominalWireGap": 1.0315,
+          "cars": [
+            [
+              "MO",
+              1
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "triangles": 465012,
+  "instances": 12797,
+  "hits": [],
+  "outsideTable": [],
+  "summary": {
+    "overhangs": 0,
+    "solid": 0,
+    "foliage": 0
+  }
+}

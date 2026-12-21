@@ -1,0 +1,224 @@
+/* Safe area coordinates stay in viewport pixels. A camera pick or a map
+   marker uses the same coordinates on both sides of a notched display. */
+:root{
+  --left:max(var(--edge),env(safe-area-inset-left,0px));
+  --right:max(var(--edge),env(safe-area-inset-right,0px));
+  --top:max(var(--edge),env(safe-area-inset-top,0px));
+  --bottom:max(var(--edge),env(safe-area-inset-bottom,0px));
+  --inside:calc(100vw - var(--left) - var(--right));
+  -webkit-text-size-adjust:100%;
+  overscroll-behavior:none
+}
+#toolbar{left:var(--left);right:var(--right)}
+#controller{left:var(--left);bottom:var(--bottom)}
+#drawer{right:var(--right);max-width:var(--inside);max-height:calc(100% - var(--top) - var(--bottom) - 57px)}
+#seatBar{bottom:var(--bottom)}
+#seatBar select{min-width:0}
+#ui[data-panel=collection] #seatBar{visibility:hidden}
+@media(min-width:1240px) and (min-height:551px){
+  #drawer[data-view=collection]{max-width:calc(var(--inside) - 368px)}
+}
+@media(max-width:1239px){
+  #ui[data-panel=collection] #controller{visibility:hidden}
+}
+.languages b,.quickDrive{display:none}
+@media(orientation:landscape) and (max-height:550px){
+  #souvenir{max-width:var(--inside);max-height:calc(100% - var(--top) - var(--bottom))}
+  #souvenir section{box-sizing:border-box;max-width:var(--inside);padding:5px 10px;gap:4px}
+  #souvenir footer{flex-wrap:nowrap}
+  #souvenir small{display:none}
+  #souvenir label{min-width:0;flex:1 1 230px}
+  #souvenir button{min-height:36px}
+  #souvenir [data-save]{flex:none;white-space:nowrap}
+  #souvenir canvas{max-width:calc(var(--inside) - 20px);max-height:calc(100dvh - var(--top) - var(--bottom) - 102px)}
+  .touch #souvenir input{font-size:16px}
+}
+@media(orientation:landscape) and (max-height:550px),
+       (orientation:landscape) and (max-width:850px){
+  /* A cell roughly the size of a fingertip. Selecting it brings its list back. */
+  #ui[data-zoning] #drawer{visibility:hidden}
+  #ui[data-zoning] #atlasLayer{right:var(--right)!important;grid-template-rows:38px minmax(0,1fr);gap:0}
+  #ui[data-zoning] #surveyRect{margin:0}
+  #ui[data-zoning] .atlasActions{display:none}
+  #ui[data-zoning] .atlasStatus{justify-self:center}
+  #ui[data-zoning] .atlasStatus button{min-height:32px;padding-inline:12px}
+  #surveyGrid.tiny button{gap:2px}
+  #surveyGrid.tiny button small{display:block;font-size:10px}
+  #surveyGrid.tiny button b{font-size:12px}
+}
+#rotate{
+  position:fixed;inset:0;margin:0;padding:max(20px,env(safe-area-inset-top)) 24px var(--bottom);
+  color:#faf2d7;background:radial-gradient(ellipse at 42% 30%,#245648 0%,#123932 50%,#0e2825 100%);
+  width:100%;height:100%;max-width:none;max-height:none;border:0;text-align:center
+}
+#rotate::backdrop{background:#123932}
+#rotate[open]{display:grid;place-items:center}
+#rotate>div{display:grid;justify-items:center;max-width:360px}
+#rotate svg{color:#f5d79e}
+#rotate small{font-size:13px;margin-top:10px;color:#f3dda7;letter-spacing:2px}
+.rotateGlyph{margin:clamp(13px,6vh,55px) 0 13px;max-height:22vh}
+#rotate h1{font:600 clamp(24px,6vw,34px)/1.4 var(--font);letter-spacing:.04em;margin:0}
+#rotate p{margin:12px auto 24px;color:#deebe3;line-height:1.75;font-size:15px}
+#rotate b{font-size:12px;text-transform:uppercase;color:#ebcf9a;letter-spacing:.12em}
+.touch button,.touch #dial,.touch canvas{-webkit-touch-callout:none}
+.touch .navGroup button,.touch .views button,.touch .points button,.touch .settingsTabs button,
+.touch .rates button,.touch .runMode button,.touch .scope button,.touch .partSwitch button,
+.touch .switches button,.touch .accessories button,.touch .seatLine button,.touch .site button,
+.touch .pinModes button,.touch .stockInput button{min-height:38px}
+.touch .navGroup{height:46px;padding:3px}
+.touch #drawer>header [data-do=close]{min-width:38px;min-height:38px}
+.touch #controller header{min-height:46px}
+.touch #controller header>button:not(#model),.touch #controller .tab{height:36px;min-width:36px}
+.touch #model{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;text-align:left}
+.touch #controller .tabs{gap:3px}
+.touch #controller .accessories button{padding-inline:1px}
+.touch .settingsBody input[type=range]{min-height:34px}
+.touch input[type=search],.touch #spotQuery,.touch .settingsBody input[type=time]{font-size:16px}
+.touch .tools button{min-width:38px}
+@media(max-width:1000px){
+  .languages b{display:inline;font-size:13px;white-space:nowrap}
+  .languages span{display:none}
+  .languages button{min-width:39px}
+}
+@media(max-width:1170px){
+  #seatBar{right:var(--right);left:auto}
+}
+@media(max-width:950px){
+  .sections button span{display:none}
+  .sections button,.tools button{min-width:40px}
+  .tools [data-do=settings]{padding-inline:8px}
+}
+@media(orientation:landscape) and (max-height:550px),
+       (orientation:landscape) and (max-width:740px){
+  :root{--edge:8px}
+  #toolbar{flex-wrap:nowrap;gap:6px}
+  #toolbar .brand{margin-right:auto;padding:3px;align-items:center;min-height:44px}
+  #toolbar .brand svg{width:36px;height:36px}
+  .brand span,.brand i{display:none}
+  .sections,.tools,.languages{position:static;order:0;flex:none}
+  #toolbar .navGroup{height:44px;padding:2px;gap:0}
+  #toolbar .navGroup button{padding:3px 7px;min-width:40px;min-height:38px}
+  #toolbar .sections button{gap:4px}
+  #toolbar .sections button span{display:none}
+  #toolbar .sections button svg{width:21px;height:21px}
+  #toolbar .languages b{display:inline}
+  #toolbar .languages span{display:none}
+  #roomClock{font-size:12.5px}
+  #drawer,#drawer[data-view=parts],#drawer[data-view=settings],#drawer[data-view=collection]{
+    top:calc(var(--top) + 51px);max-height:calc(100% - var(--top) - var(--bottom) - 51px)
+  }
+  #drawer[data-view=parts],#ui[data-survey] #drawer[data-view=parts],#drawer[data-view=settings]{
+    height:100%;width:clamp(300px,47vw,377px)
+  }
+  #drawer[data-view=collection]{width:var(--inside)}
+  #drawer>header,#drawer[data-view=collection]>header{height:40px;padding:1px 4px 1px 12px}
+  #drawer>header h2{font-size:15px}
+  #drawer>header button{min-width:36px;min-height:36px}
+  #ui:not([data-panel=""]) :is(#controller,#seatBar){visibility:hidden}
+  #controller,#controller:not(.compact){transform:none;bottom:var(--bottom)}
+  #controller:not(.compact){width:min(369px,var(--inside));padding:0 9px 7px;max-height:calc(100% - var(--top) - var(--bottom) - 51px);overflow:auto}
+  #controller header,.touch #controller header{height:42px;min-height:42px}
+  #controller header>button:not(#model),#controller .tab{height:36px;min-width:36px}
+  #controller .speed{height:44px;gap:8px}
+  #controller .speed strong{font-size:40px}
+  #controller #state{margin:0 0 6px 4px}
+  #dial{width:106px;height:106px;margin:2px 0 0 5px}
+  #dial svg{width:100%;height:100%}
+  #controller .accessories{margin-top:6px;padding-top:6px}
+  #controller .switches button,#controller .accessories button{min-height:37px;font-size:12px;padding:5px 1px;gap:3px}
+  #controller.compact{display:flex;align-items:center;padding:2px;gap:2px;border-radius:10px}
+  #controller.compact .reopen{min-height:41px;padding:5px 8px;gap:6px}
+  #controller.compact .reopen b{font-size:19px;min-width:2ch}
+  .quickDrive{display:flex;gap:2px;border-left:1px solid #d8c69957;padding-left:3px}
+  .quickDrive button{min-width:42px;min-height:41px}
+  .quickDrive [data-do=horn]{color:#ffda8e;touch-action:none}
+  .quickDrive [data-do=horn].pressed{color:var(--pine);background:var(--brass)}
+  .quickDrive [data-do=brake]{background:#9b4830}
+  .seated .quickDrive [data-do=board]{display:none}
+  #seatBar,#controller.compact+#seatBar{left:auto;right:var(--right);bottom:var(--bottom);padding:3px;max-width:calc(var(--inside) - 278px);transform:none}
+  #controller:not(.compact)+#seatBar{bottom:var(--bottom);max-width:calc(var(--inside) - 377px)}
+  .seatLine{gap:2px}
+  .seatLine button{padding:5px 6px;min-height:40px;font-size:12px}
+  .seatLine label{gap:2px;margin:0 1px;min-width:0}
+  .seatLine select{width:100%;min-width:56px;max-width:170px;min-height:39px;font-size:13px;text-overflow:ellipsis}
+  #ui #message{bottom:calc(var(--bottom) + 55px);max-width:min(470px,var(--inside));padding:9px 14px}
+  #ui #controller:not(.compact)~#message{top:calc(var(--top) + 50px);bottom:auto}
+  #atlasLayer{top:calc(var(--top) + 51px);left:var(--left);bottom:var(--bottom);grid-template-rows:34px minmax(0,1fr) 48px;grid-template-columns:minmax(0,1fr)}
+  #atlasLayer[data-mode=here] .atlasActions{grid-row:3;justify-self:center}
+  #surveyRect{margin:10px 14px}
+  .atlasStatus{font-size:12px;padding:6px 8px}
+  .atlasStatus span{min-width:0}
+  .atlasStatus b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .atlasActions{gap:4px}
+  .viewModes{padding:2px;gap:1px}
+  .viewModes button,.atlasActions>button{min-width:38px;min-height:40px;padding:4px;gap:2px}
+  .viewModes button{flex-direction:column;font-size:11px}
+  .viewModes button span{white-space:nowrap}
+  .mapPin{width:40px;height:40px}
+  .mapPin:before{inset:12px}
+  .mapPin.cluster:before{inset:4px}
+  /* Product search and the drawer close key share a single vertical band. */
+  #drawer[data-view=parts]>header{height:45px;padding:0 2px;justify-content:flex-end}
+  #drawer[data-view=parts]>header :is(svg,h2){display:none}
+  #drawer[data-view=parts]>header button svg{display:block}
+  .partHead{padding:4px 7px}
+  [data-selected=true] .partHead{padding:0}
+  .filters{position:absolute;left:6px;right:43px;top:4px;color:var(--ink);gap:4px}
+  .filters input{font-size:16px}
+  .filters select{padding-inline:4px}
+  .filters label{height:36px;padding:4px}
+  .filters .export,.filters select,.filters [data-do=backParts]{height:36px;min-width:36px}
+  .filters .export span{display:none}
+  .partFacets{gap:3px}
+  .partFacets button{min-height:34px;font-size:12px;gap:4px}
+  .rows>.tip{margin:6px 10px;font-size:12px}
+  .rowButton{padding:7px 10px;gap:7px}
+  .rowButton img{width:62px}
+  .shopping{padding:4px 8px}
+  [data-selected=true]:not([data-tab=buyTab]) .shopping{display:none}
+  .partDetail{padding:7px 9px}
+  .productHead{align-items:center;gap:8px}
+  .productHead h3{font-size:14px;margin:0}
+  .productHead p{margin-top:2px}
+  .partSwitch{padding:2px;margin-bottom:7px}
+  .partSwitch button,.touch .partSwitch button{min-height:35px}
+  .counts{padding:5px 2px;margin:6px 0}
+  .counts div,.counts div:nth-child(2){padding-inline:4px;font-size:11px}
+  .counts strong{font-size:14px}
+  .where{gap:8px}
+  .where #mini{width:50%}
+  .settingsTabs button{padding-inline:5px;white-space:nowrap;font-size:12px}
+  .settingsBody{padding-inline:10px}
+}
+@media(orientation:landscape) and (max-height:550px) and (min-width:810px){
+  #toolbar .sections [data-do=parts] span,#toolbar .sections [data-do=collection] span{display:inline}
+}
+@media(orientation:landscape) and (max-width:795px){
+  .seated .quickDrive :is([data-do=pause],[data-do=brake]){display:none}
+  #ui.seated #controller.compact+#seatBar{max-width:calc(var(--inside) - 190px)}
+  .seatLine label svg,.seatLine [data-do=leave] svg{display:none}
+  .viewModes span{display:none}
+  .viewModes button,.atlasActions>button{min-width:36px}
+}
+@media(orientation:landscape) and (max-width:665px){
+  #toolbar{gap:4px}
+  #toolbar .navGroup button{min-width:37px;padding-inline:4px}
+  #toolbar .brand{padding:2px;min-width:36px}
+  #toolbar .brand svg{width:30px}
+  .tools [data-do=settings]{gap:3px}
+  #drawer[data-view=parts],#ui[data-survey] #drawer[data-view=parts]{width:min(53vw,302px)}
+  .seatLine button{padding-inline:5px}
+  .seatLine button svg{display:none}
+  #ui.seated #controller:not(.compact)+#seatBar{display:none}
+  #ui.seated #controller.compact .quickDrive{display:none}
+  #ui.seated #controller.compact+#seatBar{max-width:calc(var(--inside) - 140px)}
+  .atlasActions{gap:2px}
+  .viewModes button,.atlasActions>button{min-width:34px}
+  .settingsTabs svg{display:none}
+}
+@media(orientation:landscape) and (max-width:539px){
+  #toolbar .brand,#toolbar .tools button[data-do=moon],#toolbar .tools button[data-do=sun]{display:none}
+  #toolbar{justify-content:space-between}
+  #toolbar .navGroup button{min-width:33px}
+  #toolbar #roomClock{display:none}
+}

@@ -1,0 +1,31 @@
+# 水瀨川開發計畫 · Roadmap
+
+[進入模型室 · Play](https://swchen44.github.io/n-gauge-simulator/)　·　[圖面與用料 · Plans](https://swchen44.github.io/n-gauge-simulator/Album.html#plans)　·　[參與開發 · Contribute](https://github.com/swchen44/n-gauge-simulator/blob/main/CONTRIBUTING.md)
+
+## 目前版本 · Room 01
+
+三條環線、兩支側線及 53 篇車史已可遊玩。在 [383 系第 1 車](https://swchen44.github.io/n-gauge-simulator/?ride=383&car=1&aisle)沿走道往前看，或到 [F4 商店街](https://swchen44.github.io/n-gauge-simulator/?area=F4)反查桌面用料。時鐘可固定，也可選擇 1、60、120、240、360 倍。預設每一分鐘走過一小時。
+
+The simulator includes a multilingual train album, a 2D fallback, 3D cab and carriage views, stock import and export, room lighting and per-view focus controls. The initial 5 × 2.5 m layout is a digital proposal. Physical stock and clearances need confirmation before ordering.
+
+## 建議下一步 · Proposed work
+
+下列是可由不同協作者分別驗證的工作，尚未排定交付日期。請先查閱[目前議題](https://github.com/swchen44/n-gauge-simulator/issues)，避免重複工作。
+
+| 項目 | 驗收方式 |
+| --- | --- |
+| 實體 iPhone 和 iPad | 以 Safari 橫向開啟，持續跑兩圈。記錄機型、版本、畫質、平均與慢幀，並測雙指縮放、轉向暫停及背景恢復。 |
+| 實體鋪軌 | 鋪一段月台、第一個彎和橋口。記錄軌道與車體品號、實測最小間隙及相片，和數位掃掠結果比對。 |
+| 配件供貨 | 任選一個品號，對照原廠包裝、供貨日期和替代品限制。從位置、清單、庫存及 CSV 回查同一筆數量。 |
+| 語言校對 | 以母語檢閱車史、配件名及數量用語。附上修正前後的畫面及搜尋範例。 |
+
+### How to verify a proposed change
+
+1. **Physical devices.** Repeat two laps on real iOS hardware. Include the OS build, graphics profile and frame timings. Check rotation, backgrounding and the aisle controls.
+2. **Physical fit.** Compare measured platform, curve and bridge clearances with the sweep report. Identify the exact car and track sections.
+3. **Part availability.** Attach dated manufacturer and retailer links. Reconcile one SKU across the map, inventory and CSV.
+4. **Language review.** Validate search, labels, plurals and one story with a fluent reader. Keep the selected train and seat during a live language switch.
+
+## 交付方式 · Release checks
+
+Run the [verification checklist](https://github.com/swchen44/n-gauge-simulator/blob/main/docs/TESTING.md) from a clean checkout. Compare the game served by Pages with the built HTML. Check both a seat link and the 2D guide on the target device. PlayDrop uses its own published version, so check that listing separately.

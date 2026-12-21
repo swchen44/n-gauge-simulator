@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>水瀨川的一圈 · Minasegawa</title>
+<link rel="stylesheet" href="book.css">
+<style>
+#filmPage{margin-top:clamp(18px,3vw,44px);display:grid;align-items:start;grid-template-columns:minmax(0,1fr) minmax(263px,23%);gap:clamp(22px,3.6vw,60px)}
+video{display:block;width:100%;background:var(--dark);aspect-ratio:16/9;object-fit:cover}
+aside h1{font-size:clamp(24px,2.35vw,38px);margin:12px 0}
+aside p{font-size:15px;line-height:1.75;margin-top:12px}
+#chapters{margin-top:21px;border-top:1px solid var(--rule)}
+#chapters button{display:flex;gap:15px;align-items:baseline;width:100%;text-align:left;padding:10px 0;border-bottom:1px solid var(--rule);font-size:15px;color:#43554d}
+#chapters button[aria-current=true],#chapters button:hover{color:var(--rust)}
+#chapters button[aria-current=true]{font-weight:650}
+#chapters b{font:13px/1.5 var(--number)}
+.live{margin:18px 0 14px;display:flex;gap:14px;align-items:center;justify-content:space-between}
+.live a{white-space:nowrap}
+h2{font-size:21px}
+.note{color:var(--muted);font-size:14px;line-height:1.7;margin:6px 0 0}
+#track{min-height:2.15em;font-size:16px}
+#full{white-space:nowrap}
+footer{margin-top:27px}
+@media(max-width:910px){
+ #filmPage{grid-template-columns:1fr}
+ aside h1{font-size:30px}
+ aside p{margin-bottom:12px}
+ #chapters{margin-top:15px}
+ #chapters button{padding:9px 0}
+ header .wrap{padding-top:0;min-height:61px}
+ h2{font-size:18px}
+ .live{align-items:start;flex-wrap:wrap;gap:11px}
+ #track{font-size:15px}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<a href="index.html" class="brand">水瀨川 <span>MINASEGAWA / 01</span></a>
+<select id="language" aria-label="語言 / Language"></select>
+<a id="start" class="cta" href="../dist/index.html"><span class="tw">開始運轉 ↗</span><span class="en">Play ↗</span></a>
+</div>
+</header>
+<main id="filmPage" class="wrap">
+<div>
+<video src="minasegawa.mp4" poster="photos/station.png" id="ride" preload="metadata" controls playsinline aria-label="行車錄影 / Recorded run"></video>
+<div class="live"><h2 id="current"></h2><a class="playlink" id="seat" href="../dist/index.html"></a></div>
+<p id="track" class="note"></p>
+</div>
+<aside>
+<div class="kicker">WEBGL 2　/　01′36″</div>
+<h1 class="tw">水瀨川的一圈</h1><h1 class="en">A lap of Minasegawa</h1>
+<p class="tw">信濃號從長月台開走後，跟著汽笛去溪谷。選一段播放，或從畫面下方的連結上車，自己跑一趟。</p>
+<p class="en">Follow the whistle from the platform to the valley. Choose a chapter, or use the link below the film to drive a train yourself.</p>
+<div id="chapters"></div>
+</aside>
+</main>
+<footer class="wrap">
+<span class="tw">遊戲實錄　·　合成音效　·　1920 × 1080</span>
+<span class="en">Recorded gameplay　·　Synthesised sound　·　1920 × 1080</span>
+<a id="full" href="minasegawa.mp4" download>MP4 ↓</a>
+<a href="index.html#trains/5"><span class="tw">車輛圖鑑</span><span class="en">Trains</span></a>
+<a href="index.html"><span class="tw">寫真集</span><span class="en">Photographs</span></a>
+</footer>
+<script src="locale.js"></script>
+<script>
+const $=id=>document.getElementById(id),movie=$('ride'),list=$('chapters')
+const chapters=[
+  [0,'383 系從水瀨川出發','The 383 leaves Minasegawa','兩聲部風笛響起，信濃號的尾車從站名牌前掠過。','The twin air horn sounds as the rear of the Shinano glides past the station sign.','ride=383&view=station','駕駛信濃號','Drive the 383'],
+  [6.34,'平交道的警鈴','At the crossing','等最後一節通過。這副柵欄是兩股道共用的。','The two main lines share the barriers. Watch the last car clear the road.','view=crossing','看平交道','Visit the crossing'],
+  [13.40,'CT273 過朱橋','CT273 on the truss','這台從台灣來的蒸汽機車掛著四節藍皮客車。五音汽笛過後，還聽得到排汽聲。','Four blue coaches follow the visiting steam locomotive from Taiwan. Listen for the exhaust after the five-note whistle.','ride=CT273&side=right','坐進藍皮客車','Board a blue coach'],
+  [19.32,'兩層橋，兩列車','Two levels of bridges','溪水在石灘兩側分流。信濃號從下方綠色鋼梁橋通過。','Water divides around the shingle bar. The express passes on the green deck girders below.','view=valley','到溪谷看車','Visit the valley'],
+  [26.88,'313 系左窗與車頭','Left window and cab','坐在雙節普通車的左側。電笛響起，接著從車頭看進山洞。','Take a seat on the left of the two-car local. The electric horn sounds before the tunnel.','ride=313&side=left','坐左窗','Sit on the left'],
+  [46.10,'梯田與溫室','Rice terraces','山稜另一邊的田畦高低錯落。沿著擋土牆找出兩列反向行駛的電車。','Behind the ridge are staggered rice plots and greenhouses. Look along the retaining wall for the approaching trains.','view=fields','到山背','Visit the terraces'],
+  [52.80,'右窗交會','Passing at the right window','先從右窗看見一條平行的軌道。兩秒後，另一列的座椅從眼前掠過。','Look at the parallel track on the right. In a couple of seconds another row of seats sweeps past.','ride=313&side=right','坐右窗','Sit on the right'],
+  [58.62,'信濃號穿山','Through the mountain','從車頭移到車窗，玻璃上的座椅倒影漸漸浮現。出洞後可以看見車身內傾。','Move from the cab to the side window. Seats appear in the reflection before the train banks on the curve outside.','ride=383&side=right','坐進信濃號','Board the 383'],
+  [73.42,'全桌入夜，列車回站','The room after dark','展場燈光變暗。先看月台燈，再看車廂裡的燈，最後聽回站的開門聲。','The room lights dim. Watch the platform and coach lighting change, then listen for the doors opening back at the station.','view=opposite&speed=18&night&clean','從月台看夜車','Watch at night']
+]
+let active=-1
+const {launch:url,t}=BookUI
+function update(){
+  const i=chapters.findLastIndex(s=>movie.currentTime>=s[0])
+  if(i<0||i===active)return
+  active=i
+  const ch=chapters[i]
+  $('current').textContent=t(ch[1],ch[2])
+  $('track').textContent=t(ch[3],ch[4])
+  $('seat').href=url(ch[5])
+  $('seat').textContent=t(ch[6],ch[7])+' ↗'
+  for(const [j,b] of [...list.children].entries())b.setAttribute('aria-current',String(i===j))
+}
+const number=n=>String(Math.floor(n)).padStart(2,'0')
+function build(){
+  document.title=t('水瀨川的一圈','A lap of Minasegawa')+' · 01'
+  $('start').href=url('')
+  list.replaceChildren()
+  for(const chapter of chapters){
+    const b=document.createElement('button'),time=chapter[0]
+    b.type='button'
+    b.innerHTML='<b>'+number(time/60)+':'+number(time%60)+'</b><span>'+t(chapter[1],chapter[2])+'</span>'
+    b.onclick=()=>{movie.currentTime=time;movie.play().catch(()=>{});update()}
+    list.appendChild(b)
+  }
+  active=-1;update()
+}
+movie.addEventListener('timeupdate',update)
+movie.addEventListener('seeked',update)
+BookUI.bind(build)
+</script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+#seatBar [data-walk=toggle]{gap:3px;color:var(--pine);background:#e5eadd}
+#seatBar [data-walk=toggle][aria-expanded=true]{background:var(--pine);color:var(--brass)}
+#seatBar [data-walk=toggle] b{font-size:12px}
+#seatBar [data-do=leave] svg{display:none}
+#walkControls{
+  position:absolute;right:0;bottom:calc(100% + 8px);display:grid;grid-template-columns:auto minmax(102px,auto);
+  gap:12px;padding:10px 12px;border-radius:12px;color:var(--cream);background:var(--plaque);
+  box-shadow:var(--shade);border:1px solid #f5d19361;touch-action:none
+}
+#walkControls button{font-size:13px;line-height:1.15;padding:5px;background:#f8f6e610;touch-action:none}
+#walkControls button:hover{background:#f8f6e622}
+#walkControls button:active{background:var(--brass);color:var(--pine-dark)}
+.motionPad{display:grid;grid-template-columns:repeat(3,42px);grid-template-rows:repeat(3,40px);gap:3px}
+.motionPad button[data-step]{background-color:#fff9e524!important}
+.motionPad button[data-step]:active{background-color:var(--brass)!important}
+.motionPad [data-step=up] svg{transform:rotate(-90deg)}
+.motionPad [data-step=left] svg{transform:rotate(180deg)}
+.motionPad [data-step=down] svg{transform:rotate(90deg)}
+.motionPad [data-step=down]{grid-column:2}
+.motionPad [data-walk]{color:var(--brass)}
+.motionPad output{display:grid;place-items:center;font-size:13px;color:var(--brass);font-weight:600}
+.walkViews{display:grid;grid-template-rows:1fr 42px 42px;gap:5px}
+.walkViews strong{font-size:13px;line-height:1.2;text-align:center;align-self:center;color:var(--brass)}
+.walkViews button{white-space:nowrap}
+@media(max-width:1260px),(max-height:550px){
+  #seatBar .seatLine{max-width:100%}
+  #seatBar .seatLine label{min-width:0}
+  #seatBar .seatLine select{min-width:0;width:100%;max-width:122px;text-overflow:ellipsis}
+  #seatBar .seatLine [data-side] svg,#seatBar .seatLine label svg,#seatBar [data-do=leave] span{display:none}
+  #seatBar .seatLine [data-do=leave] svg{display:block}
+  #seatBar .seatLine [data-walk=toggle] svg{display:block}
+}
+@media(max-width:720px),(max-height:360px){
+  #seatBar .seatLine{gap:1px}
+  #seatBar .seatLine [data-walk=toggle] svg{display:none}
+  #seatBar .seatLine button{padding-inline:5px;font-size:12px}
+  #seatBar .seatLine select{max-width:95px}
+  #walkControls{gap:6px;padding:5px 6px;bottom:calc(100% + 5px)}
+  #walkControls button{font-size:12px}
+}
+@media(orientation:landscape) and (max-height:310px){
+  .motionPad{grid-template-rows:repeat(3,35px)}
+  .walkViews{grid-template-rows:1fr 37px 37px}
+}
+@media(orientation:landscape) and (max-height:550px){
+  #ui.seated #controller:not(.compact)+#seatBar:has([aria-expanded=true]){max-width:calc(var(--inside) - 332px)}
+}

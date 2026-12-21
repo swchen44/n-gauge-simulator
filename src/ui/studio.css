@@ -1,0 +1,117 @@
+/* Room controls */
+#roomClock{font:600 14px/1.1 "Segoe UI",var(--font);font-variant-numeric:tabular-nums}
+#roomClock.running:before{content:"";display:inline-block;vertical-align:2px;width:6px;height:6px;border-radius:50%;background:#d49738;margin-right:4px}
+.tools [data-do=settings]{gap:7px;border-radius:6px;background:#e8ebdc;padding-inline:10px}
+.cameraTools{display:grid;grid-template-columns:1.4fr 1fr;gap:6px}
+#drawer[data-view=settings]{width:min(392px,46vw);height:min(810px,100%);border:1px solid #e3dbc4}
+[data-view=settings] .drawerBody{min-height:0;display:flex;flex-direction:column;overflow:hidden;padding:0;flex:1}
+.settingsTabs{flex:none;padding:8px 10px;display:flex;align-items:stretch;gap:3px;background:#edecdf;box-shadow:0 1px 2px #143a3324;z-index:1}
+.settingsTabs button{min-height:36px;flex:1 0 auto;white-space:nowrap;padding-inline:7px;font-size:13px}
+.settingsBody{flex:1;min-height:0;padding:13px 16px 19px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#a2b0a1 transparent}
+.settingsBody button{min-height:35px;font-size:13px;font-weight:600}
+.settingsBody input,.settingsBody select{min-width:0;accent-color:var(--pine)}
+.settingsTabs button[aria-pressed=true],.settingsBody button[aria-pressed=true]{background:var(--pine);color:var(--cream)}
+.settingsBody .assist{font-size:12px;color:#4e635a;line-height:1.55;margin:8px 0 0}
+.skyStrip{background:linear-gradient(115deg,#163e36,#244d44);color:var(--paper);border-radius:8px;padding:10px 15px 8px}
+.timeRow,.timeRow span{display:flex;align-items:center;gap:8px}
+.timeRow{justify-content:space-between;font-weight:600}
+.timeRow svg{color:var(--brass)}
+.timeRow input{border:0;border-bottom:1px solid #efcf8c66;padding:0;background:transparent;font-size:22px;line-height:1.3;font-variant-numeric:tabular-nums;max-width:57%;font-weight:500;color:var(--cream);color-scheme:dark;text-align:right}
+.timeRow input::-webkit-calendar-picker-indicator{display:none}
+.timeRow input::-webkit-date-and-time-value{margin:0;text-align:right}
+.sunDial{position:relative;margin-top:6px}
+.dayline{pointer-events:none;position:absolute;top:11px;left:0;right:0;height:10px;border-radius:5px;
+  background:linear-gradient(90deg,#455b77,#7c89ad calc(var(--dawn) - 6%),#efa462 var(--dawn),#fae8ba calc(var(--dawn) + 9%),#f6efcf 50%,#f8d27c calc(var(--sunset) - 8%),#de8456 var(--sunset),#7a7395 calc(var(--sunset) + 6%),#445772);box-shadow:inset 0 0 0 1px #ffffff2b}
+.sunDial>div:last-child{display:flex;justify-content:space-between;color:#e1e4d9;font-size:11px;margin-top:-4px}
+.settingsBody input[type=range]{display:block;cursor:pointer;width:100%;padding:0;appearance:none;-webkit-appearance:none;height:32px;position:relative;background:transparent;margin:0;touch-action:none}
+.settingsBody input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:19px;height:19px;background:var(--pine);border:2px solid #fffdf1;border-radius:100%;box-shadow:0 0 0 1px #1846304d,0 1px 4px #0d191456}
+.settingsBody input[type=range]::-moz-range-thumb{width:16px;height:16px;background:var(--pine);border:2px solid #fffdf1;border-radius:100%;box-shadow:0 0 0 1px #1846304d,0 1px 4px #0d191456}
+.skyStrip input[type=range]::-webkit-slider-thumb{background:#fff8e3;border-color:#94502d}
+.skyStrip input[type=range]::-moz-range-thumb{background:#fff8e3;border-color:#94502d}
+.dayPhases,.settingStrip{display:flex;align-items:stretch;gap:5px;margin-top:9px}
+.dayPhases button,.settingStrip button{flex:1 1 0;min-width:0;border:1px solid #c7cdbf;padding:6px 3px;font-size:12px;text-align:center}
+.dayPhases button{flex-direction:column;gap:3px;padding-block:8px 6px}
+.dayPhases button svg{color:#9c5a2b}
+.dayPhases button:nth-child(n+4) svg{color:#455781}
+.dayPhases button[aria-pressed=true] svg{color:var(--brass)}
+.dayPhases small{font-size:11px;font-weight:400;opacity:.88}
+.runMode,.scope{margin-top:13px;padding:3px;background:#dfe4d8;border-radius:8px;gap:0}
+.runMode button,.scope button{border:0;gap:7px;font-size:13px}
+.rates{margin-top:7px}
+.rates button{font-weight:700;font-size:14px}
+.settingsBody .rates [aria-pressed=true]{background:#f4d699;border-color:#cb974b;color:#583c1a}
+.settingBlock,.schedule,.volume{border-top:1px solid #d7daca;margin-top:14px;padding-top:12px;font-size:13px}
+.tune{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 8px;margin:0 0 5px}
+.tune label,.settingBlock>b,.schedule summary{font-weight:600}
+.tune output{font-size:13px;color:#854827;font-weight:600}
+.tune input{grid-column:1/-1}
+.settingsBody .tune input{background:linear-gradient(90deg,#2d6054 var(--fill),#d4d9c9 var(--fill)) center/100% 5px no-repeat}
+.settingsBody #control-warmth{background:linear-gradient(90deg,#6397b9,#dbd7bf,#d08743) center/100% 6px no-repeat}
+.bulbs{margin-top:7px}
+.schedule summary{cursor:pointer;min-height:32px}
+.schedule>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 12px}
+.schedule label{display:grid;gap:4px;flex:1;min-width:0}
+.schedule input,.lensView select{border:1px solid #c5cbb8;border-radius:6px;padding:6px;background:#fffdf7;min-height:36px;max-width:100%}
+.volume{display:grid;grid-template-columns:1fr auto;gap:15px;align-items:center}
+.volume button{border:1px solid var(--rule);min-width:39px}
+.settingsBody .resetTune{color:var(--muted);width:100%;margin-top:12px;gap:8px}
+.liveStats{display:grid;grid-template-columns:1fr 1.35fr 1.1fr;background:#164339;color:#e0e8da;border-radius:8px;margin:0 0 12px;padding:14px 6px;font-size:12px;text-align:center}
+.liveStats div{display:grid;gap:3px}
+.liveStats div+div{border-left:1px solid #e6e1bf55}
+.liveStats b{color:#ffe4ae;font-weight:600;font-size:14px}
+.qualities{display:grid;gap:7px}
+.qualities button{justify-content:start;text-align:left;gap:12px;border:1px solid #d0d6c6;padding:12px}
+.qualities button span{display:grid;gap:5px;min-width:0}
+.qualities b{font-size:14px}
+.qualities small{font-weight:400;font-size:12.5px;line-height:1.45;opacity:.92}
+.qualities i{display:block;flex:none;width:17px;height:17px;border:1px solid #829e8a;border-radius:50%}
+.qualities [aria-pressed=true] i{border:2px solid var(--brass);box-shadow:inset 0 0 0 3px var(--pine);background:var(--brass)}
+.lensView{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;min-width:0}
+.lensView select{flex:1}
+.savedLenses{display:grid;gap:6px}
+.savedLenses>div{display:flex;gap:5px}
+.savedLenses button{border:1px solid var(--rule);min-height:37px}
+.savedLenses [data-lens]{flex:1;justify-content:space-between;font-size:13px;gap:6px}
+.savedLenses [data-lens] small{font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.savedLenses [data-lens][aria-pressed=true]{background:var(--pine);color:var(--paper)}
+.savedLenses [data-reset-lens]{min-width:40px}
+.settingsBody [data-local-note]{color:#85462b;font-weight:600}
+.settingsBody .focal .status{font-size:13px;font-weight:600;color:#7e4924}
+.flatGuide{display:flex;align-items:center;gap:7px;font-weight:600;font-size:13px;text-decoration:none;padding:9px 12px;border:1px solid var(--rule);border-radius:6px;background:#fffef9}
+.flatGuide svg:last-child{margin-left:auto}
+.storageNote{color:#94432c;font-size:12px}
+#focusMark{position:fixed;z-index:7;width:34px;height:34px;margin:-17px;display:grid;place-items:center;border:2px solid #fff2ba;box-shadow:0 0 0 1px #2415037a;pointer-events:none;border-radius:6px}
+#focusMark span{margin-left:16px;position:absolute;transform:translateX(-50%);margin-top:16px;border:1px solid #f6df9d75;background:#103831f5;color:ivory;padding:6px 10px;white-space:nowrap;border-radius:5px;font-size:13px}
+@media(max-width:1180px){
+  .brand span{display:none}
+  .brand{min-height:45px;padding-block:4px}
+  .brand i{margin:0}
+}
+@media(max-width:970px){
+  .brand i{display:none}
+  #roomClock{font-size:12px}
+  .tools [data-do=settings]{padding-inline:7px;gap:4px}
+  .sections button{padding-inline:7px}
+  .languages button{padding-inline:6px}
+  .navGroup{gap:0}
+}
+@media(max-width:865px){
+  .sections button span{display:none}
+  .sections button{padding-inline:9px}
+}
+@media(max-width:770px){
+  .settingsBody{padding:10px 12px 16px}
+  #drawer[data-view=settings]{width:min(340px,51vw)}
+}
+@media(max-width:660px){
+  #drawer[data-view=settings]{width:min(348px,100% - 2*var(--edge))}
+  .settingsTabs{padding:4px}
+  .settingsTabs button{gap:5px;padding:5px}
+}
+@media(max-height:535px){
+  .settingsTabs{padding:5px 6px}
+  .settingsBody{padding-top:8px}
+  .settingsBody .assist{font-size:12px}
+  .skyStrip{padding:6px 10px}
+  .dayPhases,.runMode,.rates,.scope{margin-top:6px}
+}
