@@ -1,0 +1,843 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 8400 5940" role="img" aria-label="02   桌架與配線   /   Access &amp; wiring"><title>02   桌架與配線   /   Access &amp; wiring</title>
+<defs><pattern id="stripe" width="30" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V30" stroke="#658084" stroke-width="5"/></pattern></defs>
+<style>text{font-family:Arial,"Microsoft JhengHei","PingFang TC","Noto Sans CJK TC",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="8400" height="5940" fill="#fffef9" />
+<rect x="210" y="202" width="7972" height="18" fill="#142f34" />
+<rect x="210" y="202" width="730" height="18" fill="#c34b2c" />
+<text x="220" y="419" font-size="112" font-weight="740" fill="#142f34" text-anchor="start" >水瀨川    MINASEGAWA</text>
+<text x="220" y="560" font-size="69" font-weight="500" fill="#47676a" text-anchor="start" >日本山城・溪谷驛前      /      Room 01     +     N   1∶150     /     9 mm</text>
+<text x="6585" y="447" font-size="112" font-weight="700" fill="#142f34" text-anchor="end" >02   桌架與配線   /   Access &amp; wiring</text>
+<text x="8161" y="423" font-size="109" font-weight="700" fill="#c34b2c" text-anchor="end" >A3     1∶20</text>
+<text x="8161" y="556" font-size="65" font-weight="500" fill="#47676a" text-anchor="end" >mm    •    100%    •    2026.12</text>
+<path fill="none" d="M210 704L8182 704" stroke="#142f34" stroke-width="5" />
+<g transform="translate(3680 2940)">
+<rect x="-3050" y="-1800" width="6100" height="3600" fill="#eeefe8" stroke="#142f34" stroke-width="18"/>
+<rect x="-2445" y="1782" width="850" height="40" fill="#fffef9" />
+<path fill="none" d="M-2435 1811L-1435 1811" stroke="#227271" stroke-width="14" />
+<path fill="none" d="M-1595 1754L-1465 1754" stroke="#227271" stroke-width="6" />
+<path fill="none" d="M-1498 1732l35 22 -35 22" stroke="#227271" stroke-width="6" />
+<text x="-2020" y="1619" font-size="62" font-weight="500" fill="#142f34" text-anchor="middle" >拉門  •  SLIDER</text>
+<path fill="none" d="M-2445 1839L-2445 1992" stroke="#47676a" stroke-width="3" />
+<path fill="none" d="M-2463 1983L-2427 1947" stroke="#142f34" stroke-width="7" />
+<path fill="none" d="M-1595 1839L-1595 1992" stroke="#47676a" stroke-width="3" />
+<path fill="none" d="M-1613 1983L-1577 1947" stroke="#142f34" stroke-width="7" />
+<path fill="none" d="M-2445 1965L-1595 1965" stroke="#47676a" stroke-width="3" />
+<text x="-2020" y="1947" font-size="70" font-weight="620" fill="#142f34" text-anchor="middle" >850</text>
+<path fill="none" d="M-3050 -1828L-3050 -2002" stroke="#47676a" stroke-width="3" />
+<path fill="none" d="M-3068 -1957L-3032 -1993" stroke="#142f34" stroke-width="7" />
+<path fill="none" d="M3050 -1828L3050 -2002" stroke="#47676a" stroke-width="3" />
+<path fill="none" d="M3032 -1957L3068 -1993" stroke="#142f34" stroke-width="7" />
+<path fill="none" d="M-3050 -1975L3050 -1975" stroke="#47676a" stroke-width="3" />
+<text x="0" y="-1993" font-size="70" font-weight="620" fill="#142f34" text-anchor="middle" >6 100</text>
+<g transform="rotate(-90)">
+<path fill="none" d="M-1800 -3077L-1800 -3357" stroke="#47676a" stroke-width="3" />
+<path fill="none" d="M-1818 -3312L-1782 -3348" stroke="#142f34" stroke-width="7" />
+<path fill="none" d="M1800 -3077L1800 -3357" stroke="#47676a" stroke-width="3" />
+<path fill="none" d="M1782 -3312L1818 -3348" stroke="#142f34" stroke-width="7" />
+<path fill="none" d="M-1800 -3330L1800 -3330" stroke="#47676a" stroke-width="3" />
+<text x="0" y="-3348" font-size="70" font-weight="620" fill="#142f34" text-anchor="middle" >3 600</text>
+</g>
+<path fill="none" d="M-2500 -1278L-2500 -1498" stroke="#47676a" stroke-width="3" />
+<path fill="none" d="M-2518 -1453L-2482 -1489" stroke="#142f34" stroke-width="7" />
+<path fill="none" d="M2500 -1278L2500 -1498" stroke="#47676a" stroke-width="3" />
+<path fill="none" d="M2482 -1453L2518 -1489" stroke="#142f34" stroke-width="7" />
+<path fill="none" d="M-2500 -1471L2500 -1471" stroke="#47676a" stroke-width="3" />
+<text x="0" y="-1489" font-size="70" font-weight="620" fill="#142f34" text-anchor="middle" >5 000</text>
+<g transform="rotate(-90)">
+<path fill="none" d="M-1250 -2522L-1250 -2720" stroke="#47676a" stroke-width="3" />
+<path fill="none" d="M-1268 -2675L-1232 -2711" stroke="#142f34" stroke-width="7" />
+<path fill="none" d="M1250 -2522L1250 -2720" stroke="#47676a" stroke-width="3" />
+<path fill="none" d="M1232 -2675L1268 -2711" stroke="#142f34" stroke-width="7" />
+<path fill="none" d="M-1250 -2693L1250 -2693" stroke="#47676a" stroke-width="3" />
+<text x="0" y="-2711" font-size="70" font-weight="620" fill="#142f34" text-anchor="middle" >2 500</text>
+</g>
+<path fill="none" d="M2500 -1272L2500 -1493" stroke="#47676a" stroke-width="3" />
+<path fill="none" d="M2482 -1448L2518 -1484" stroke="#142f34" stroke-width="7" />
+<path fill="none" d="M3050 -1272L3050 -1493" stroke="#47676a" stroke-width="3" />
+<path fill="none" d="M3032 -1448L3068 -1484" stroke="#142f34" stroke-width="7" />
+<path fill="none" d="M2500 -1466L3050 -1466" stroke="#47676a" stroke-width="3" />
+<text x="2775" y="-1484" font-size="70" font-weight="620" fill="#142f34" text-anchor="middle" >550</text>
+<g transform="rotate(-90)">
+<path fill="none" d="M-1800 2525L-1800 2794" stroke="#47676a" stroke-width="3" />
+<path fill="none" d="M-1818 2785L-1782 2749" stroke="#142f34" stroke-width="7" />
+<path fill="none" d="M-1250 2525L-1250 2794" stroke="#47676a" stroke-width="3" />
+<path fill="none" d="M-1268 2785L-1232 2749" stroke="#142f34" stroke-width="7" />
+<path fill="none" d="M-1800 2767L-1250 2767" stroke="#47676a" stroke-width="3" />
+<text x="-1525" y="2749" font-size="70" font-weight="620" fill="#142f34" text-anchor="middle" >550</text>
+</g>
+<text x="0" y="-1634" font-size="61" font-weight="600" fill="#47676a" text-anchor="middle" >北側  /  REAR       −Z</text>
+<text x="0" y="1623" font-size="64" font-weight="600" fill="#47676a" text-anchor="middle" >站前  /  PUBLIC AISLE       +Z</text>
+<text x="2474" y="1941" font-size="60" font-weight="500" fill="#47676a" text-anchor="end" >樓高 2820  /  Rail Y = 0  •  1000 above floor</text>
+<rect x="-2500" y="-1250" width="5000" height="2500" fill="#fffef9" stroke="#142f34" stroke-width="13"/>
+<path fill="none" d="M-2000 -1243L-2000 1243" stroke="#cfdbd5" stroke-width="3" stroke-dasharray="23 16"/>
+<path fill="none" d="M-1500 -1243L-1500 1243" stroke="#cfdbd5" stroke-width="3" stroke-dasharray="23 16"/>
+<path fill="none" d="M-1000 -1243L-1000 1243" stroke="#cfdbd5" stroke-width="3" stroke-dasharray="23 16"/>
+<path fill="none" d="M-500 -1243L-500 1243" stroke="#cfdbd5" stroke-width="3" stroke-dasharray="23 16"/>
+<path fill="none" d="M0 -1243L0 1243" stroke="#cfdbd5" stroke-width="3" stroke-dasharray="23 16"/>
+<path fill="none" d="M500 -1243L500 1243" stroke="#cfdbd5" stroke-width="3" stroke-dasharray="23 16"/>
+<path fill="none" d="M1000 -1243L1000 1243" stroke="#cfdbd5" stroke-width="3" stroke-dasharray="23 16"/>
+<path fill="none" d="M1500 -1243L1500 1243" stroke="#cfdbd5" stroke-width="3" stroke-dasharray="23 16"/>
+<path fill="none" d="M2000 -1243L2000 1243" stroke="#cfdbd5" stroke-width="3" stroke-dasharray="23 16"/>
+<path fill="none" d="M-2493 -1000L2493 -1000" stroke="#cfdbd5" stroke-width="3" stroke-dasharray="23 16"/>
+<path fill="none" d="M-2493 -500L2493 -500" stroke="#cfdbd5" stroke-width="3" stroke-dasharray="23 16"/>
+<path fill="none" d="M-2493 0L2493 0" stroke="#cfdbd5" stroke-width="3" stroke-dasharray="23 16"/>
+<path fill="none" d="M-2493 500L2493 500" stroke="#cfdbd5" stroke-width="3" stroke-dasharray="23 16"/>
+<path fill="none" d="M-2493 1000L2493 1000" stroke="#cfdbd5" stroke-width="3" stroke-dasharray="23 16"/>
+<path fill="none" d="M-2489 0L2489 0" stroke="#9eb2b1" stroke-width="4" stroke-dasharray="23 16"/>
+<path fill="none" d="M0 -1242L0 1242" stroke="#9eb2b1" stroke-width="4" stroke-dasharray="23 16"/>
+<rect x="2166.081" y="-274" width="328.919" height="554" fill="#e3e9e5" />
+<rect x="2166.081" y="-274" width="328.919" height="554" fill="url(#stripe)" stroke="#47676a" stroke-width="5" stroke-dasharray="23 16"/>
+<rect x="1873.681" y="-460.362" width="282" height="375" fill="#e3e9e5" />
+<rect x="1873.681" y="-460.362" width="282" height="375" fill="url(#stripe)" stroke="#47676a" stroke-width="5" stroke-dasharray="23 16"/>
+<g><title>A-001 · 20-000 · 248 mm</title>
+<path fill="none" d="M-1736 1007.081 L-1488 1007.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>A-002 · 20-000 · 248 mm</title>
+<path fill="none" d="M-1488 1007.081 L-1240 1007.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>A-003 · 20-020 · 124 mm</title>
+<path fill="none" d="M-1240 1007.081 L-1116 1007.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>A-004 · 20-026 · 124 mm</title>
+<path fill="none" d="M-1116 1007.081 L-992 1007.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>A-005 · 20-000 · 248 mm</title>
+<path fill="none" d="M-992 1007.081 L-744 1007.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>A-006 · 20-000 · 248 mm</title>
+<path fill="none" d="M-744 1007.081 L-496 1007.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>A-007 · 20-000 · 248 mm</title>
+<path fill="none" d="M-496 1007.081 L-248 1007.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>A-008 · 20-000 · 248 mm</title>
+<path fill="none" d="M-248 1007.081 L0 1007.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>A-009 · 20-000 · 248 mm</title>
+<path fill="none" d="M0 1007.081 L248 1007.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>A-010 · 20-000 · 248 mm</title>
+<path fill="none" d="M248 1007.081 L496 1007.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>A-011 · 20-000 · 248 mm</title>
+<path fill="none" d="M496 1007.081 L744 1007.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>A-012 · 20-000 · 248 mm</title>
+<path fill="none" d="M744 1007.081 L992 1007.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>A-013 · 20-040 · 62 mm</title>
+<path fill="none" d="M992 1007.081 L1054 1007.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>A-014 · 20-202 · 186 mm</title>
+<path fill="none" d="M1054 1007.081 L1240 1007.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>A-015 · 20-040 · 62 mm</title>
+<path fill="none" d="M1240 1007.081 L1302 1007.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>A-016 · 20-010 · 186 mm</title>
+<path fill="none" d="M1302 1007.081 L1488 1007.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>A-017 · 20-000 · 248 mm</title>
+<path fill="none" d="M1488 1007.081 L1736 1007.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>A-018 · 20-140 · 199.491 mm</title>
+<path fill="none" d="M1736 1007.081 A381 381 0 0 0 1926.5 956.036" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>A-019 · 20-010 · 186 mm</title>
+<path fill="none" d="M1926.5 956.036 L2087.581 863.036" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>A-020 · 20-140 · 199.491 mm</title>
+<path fill="none" d="M2087.581 863.036 A381 381 0 0 0 2227.036 723.581" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>A-021 · 20-010 · 186 mm</title>
+<path fill="none" d="M2227.036 723.581 L2320.036 562.5" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>A-022 · 20-140 · 199.491 mm</title>
+<path fill="none" d="M2320.036 562.5 A381 381 0 0 0 2371.081 372" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>A-023 · 20-000 · 248 mm</title>
+<path fill="none" d="M2371.081 372 L2371.081 124" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>A-024 · 20-000 · 248 mm</title>
+<path fill="none" d="M2371.081 124 L2371.081 -124" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>A-025 · 20-000 · 248 mm</title>
+<path fill="none" d="M2371.081 -124 L2371.081 -372" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>A-026 · 20-140 · 199.491 mm</title>
+<path fill="none" d="M2371.081 -372 A381 381 0 0 0 2320.036 -562.5" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>A-027 · 20-010 · 186 mm</title>
+<path fill="none" d="M2320.036 -562.5 L2227.036 -723.581" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>A-028 · 20-140 · 199.491 mm</title>
+<path fill="none" d="M2227.036 -723.581 A381 381 0 0 0 2087.581 -863.036" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>A-029 · 20-010 · 186 mm</title>
+<path fill="none" d="M2087.581 -863.036 L1926.5 -956.036" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>A-030 · 20-140 · 199.491 mm</title>
+<path fill="none" d="M1926.5 -956.036 A381 381 0 0 0 1736 -1007.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>A-031 · 20-000 · 248 mm</title>
+<path fill="none" d="M1736 -1007.081 L1488 -1007.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>A-032 · 20-000 · 248 mm</title>
+<path fill="none" d="M1488 -1007.081 L1240 -1007.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>A-033 · 20-010 · 186 mm</title>
+<path fill="none" d="M1240 -1007.081 L1054 -1007.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>A-034 · 20-000 · 248 mm</title>
+<path fill="none" d="M1054 -1007.081 L806 -1007.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>A-035 · 20-000 · 248 mm</title>
+<path fill="none" d="M806 -1007.081 L558 -1007.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>A-036 · 20-000 · 248 mm</title>
+<path fill="none" d="M558 -1007.081 L310 -1007.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>A-037 · 20-000 · 248 mm</title>
+<path fill="none" d="M310 -1007.081 L62 -1007.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>A-038 · 20-000 · 248 mm</title>
+<path fill="none" d="M62 -1007.081 L-186 -1007.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>A-039 · 20-000 · 248 mm</title>
+<path fill="none" d="M-186 -1007.081 L-434 -1007.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>A-040 · 20-000 · 248 mm</title>
+<path fill="none" d="M-434 -1007.081 L-682 -1007.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>A-041 · 20-000 · 248 mm</title>
+<path fill="none" d="M-682 -1007.081 L-930 -1007.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>A-042 · 20-040 · 62 mm</title>
+<path fill="none" d="M-930 -1007.081 L-992 -1007.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>A-043 · 20-040 · 62 mm</title>
+<path fill="none" d="M-992 -1007.081 L-1054 -1007.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>A-044 · 20-010 · 186 mm</title>
+<path fill="none" d="M-1054 -1007.081 L-1240 -1007.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>A-045 · 20-000 · 248 mm</title>
+<path fill="none" d="M-1240 -1007.081 L-1488 -1007.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>A-046 · 20-000 · 248 mm</title>
+<path fill="none" d="M-1488 -1007.081 L-1736 -1007.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>A-047 · 20-140 · 199.491 mm</title>
+<path fill="none" d="M-1736 -1007.081 A381 381 0 0 0 -1926.5 -956.036" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>A-048 · 20-010 · 186 mm</title>
+<path fill="none" d="M-1926.5 -956.036 L-2087.581 -863.036" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>A-049 · 20-140 · 199.491 mm</title>
+<path fill="none" d="M-2087.581 -863.036 A381 381 0 0 0 -2227.036 -723.581" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>A-050 · 20-010 · 186 mm</title>
+<path fill="none" d="M-2227.036 -723.581 L-2320.036 -562.5" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>A-051 · 20-140 · 199.491 mm</title>
+<path fill="none" d="M-2320.036 -562.5 A381 381 0 0 0 -2371.081 -372" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>A-052 · 20-000 · 248 mm</title>
+<path fill="none" d="M-2371.081 -372 L-2371.081 -124" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>A-053 · 20-461 · 124 mm</title>
+<path fill="none" d="M-2371.081 -124 L-2371.081 0" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>A-054 · 20-461 · 124 mm</title>
+<path fill="none" d="M-2371.081 0 L-2371.081 124" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>A-055 · 20-000 · 248 mm</title>
+<path fill="none" d="M-2371.081 124 L-2371.081 372" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>A-056 · 20-140 · 199.491 mm</title>
+<path fill="none" d="M-2371.081 372 A381 381 0 0 0 -2320.036 562.5" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>A-057 · 20-010 · 186 mm</title>
+<path fill="none" d="M-2320.036 562.5 L-2227.036 723.581" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>A-058 · 20-140 · 199.491 mm</title>
+<path fill="none" d="M-2227.036 723.581 A381 381 0 0 0 -2087.581 863.036" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>A-059 · 20-010 · 186 mm</title>
+<path fill="none" d="M-2087.581 863.036 L-1926.5 956.036" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>A-060 · 20-140 · 199.491 mm</title>
+<path fill="none" d="M-1926.5 956.036 A381 381 0 0 0 -1736 1007.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>As-001 · 20-202 · 187.972 mm</title>
+<path fill="none" d="M1240 1007.081 A718 718 0 0 0 1054.168 1031.546" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>As-002 · 20-150 · 187.972 mm</title>
+<path fill="none" d="M1054.168 1031.546 A718 718 0 0 1 868.336 1056.011" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>As-003 · 20-000 · 248 mm</title>
+<path fill="none" d="M868.336 1056.011 L620.336 1056.011" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>As-004 · 20-000 · 248 mm</title>
+<path fill="none" d="M620.336 1056.011 L372.336 1056.011" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>As-005 · 20-000 · 248 mm</title>
+<path fill="none" d="M372.336 1056.011 L124.336 1056.011" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>As-006 · 20-000 · 248 mm</title>
+<path fill="none" d="M124.336 1056.011 L-123.664 1056.011" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>As-007 · 20-000 · 248 mm</title>
+<path fill="none" d="M-123.664 1056.011 L-371.664 1056.011" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>As-008 · 20-000 · 248 mm</title>
+<path fill="none" d="M-371.664 1056.011 L-619.664 1056.011" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>As-009 · 20-046 · 62 mm</title>
+<path fill="none" d="M-619.664 1056.011 L-681.664 1056.011" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<rect x="-714.664" y="1040.511" width="33" height="31" fill="#bdcbc9" />
+<path fill="none" d="M-714.664 1032.011L-714.664 1080.011" stroke="#bdcbc9" stroke-width="11" />
+<g><title>B-001 · 20-000 · 248 mm</title>
+<path fill="none" d="M-1736 941.081 L-1488 941.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-002 · 20-000 · 248 mm</title>
+<path fill="none" d="M-1488 941.081 L-1240 941.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-003 · 20-020 · 124 mm</title>
+<path fill="none" d="M-1240 941.081 L-1116 941.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-004 · 20-026 · 124 mm</title>
+<path fill="none" d="M-1116 941.081 L-992 941.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-005 · 20-000 · 248 mm</title>
+<path fill="none" d="M-992 941.081 L-744 941.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-006 · 20-000 · 248 mm</title>
+<path fill="none" d="M-744 941.081 L-496 941.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-007 · 20-000 · 248 mm</title>
+<path fill="none" d="M-496 941.081 L-248 941.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-008 · 20-000 · 248 mm</title>
+<path fill="none" d="M-248 941.081 L0 941.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-009 · 20-000 · 248 mm</title>
+<path fill="none" d="M0 941.081 L248 941.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-010 · 20-000 · 248 mm</title>
+<path fill="none" d="M248 941.081 L496 941.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-011 · 20-000 · 248 mm</title>
+<path fill="none" d="M496 941.081 L744 941.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-012 · 20-000 · 248 mm</title>
+<path fill="none" d="M744 941.081 L992 941.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-013 · 20-040 · 62 mm</title>
+<path fill="none" d="M992 941.081 L1054 941.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-014 · 20-010 · 186 mm</title>
+<path fill="none" d="M1054 941.081 L1240 941.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-015 · 20-040 · 62 mm</title>
+<path fill="none" d="M1240 941.081 L1302 941.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-016 · 20-010 · 186 mm</title>
+<path fill="none" d="M1302 941.081 L1488 941.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-017 · 20-000 · 248 mm</title>
+<path fill="none" d="M1488 941.081 L1736 941.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-018 · 20-121 · 82.467 mm</title>
+<path fill="none" d="M1736 941.081 A315 315 0 0 0 1817.528 930.347" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-019 · 20-121 · 82.467 mm</title>
+<path fill="none" d="M1817.528 930.347 A315 315 0 0 0 1893.5 898.879" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-020 · 20-010 · 186 mm</title>
+<path fill="none" d="M1893.5 898.879 L2054.581 805.879" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-021 · 20-121 · 82.467 mm</title>
+<path fill="none" d="M2054.581 805.879 A315 315 0 0 0 2119.819 755.819" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-022 · 20-121 · 82.467 mm</title>
+<path fill="none" d="M2119.819 755.819 A315 315 0 0 0 2169.879 690.581" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-023 · 20-010 · 186 mm</title>
+<path fill="none" d="M2169.879 690.581 L2262.879 529.5" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-024 · 20-121 · 82.467 mm</title>
+<path fill="none" d="M2262.879 529.5 A315 315 0 0 0 2294.347 453.528" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-025 · 20-121 · 82.467 mm</title>
+<path fill="none" d="M2294.347 453.528 A315 315 0 0 0 2305.081 372" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-026 · 20-000 · 248 mm</title>
+<path fill="none" d="M2305.081 372 L2305.081 124" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-027 · 20-000 · 248 mm</title>
+<path fill="none" d="M2305.081 124 L2305.081 -124" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-028 · 20-000 · 248 mm</title>
+<path fill="none" d="M2305.081 -124 L2305.081 -372" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-029 · 20-121 · 82.467 mm</title>
+<path fill="none" d="M2305.081 -372 A315 315 0 0 0 2294.347 -453.528" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-030 · 20-121 · 82.467 mm</title>
+<path fill="none" d="M2294.347 -453.528 A315 315 0 0 0 2262.879 -529.5" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-031 · 20-010 · 186 mm</title>
+<path fill="none" d="M2262.879 -529.5 L2169.879 -690.581" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-032 · 20-121 · 82.467 mm</title>
+<path fill="none" d="M2169.879 -690.581 A315 315 0 0 0 2119.819 -755.819" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-033 · 20-121 · 82.467 mm</title>
+<path fill="none" d="M2119.819 -755.819 A315 315 0 0 0 2054.581 -805.879" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-034 · 20-010 · 186 mm</title>
+<path fill="none" d="M2054.581 -805.879 L1893.5 -898.879" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-035 · 20-121 · 82.467 mm</title>
+<path fill="none" d="M1893.5 -898.879 A315 315 0 0 0 1817.528 -930.347" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-036 · 20-121 · 82.467 mm</title>
+<path fill="none" d="M1817.528 -930.347 A315 315 0 0 0 1736 -941.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-037 · 20-000 · 248 mm</title>
+<path fill="none" d="M1736 -941.081 L1488 -941.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-038 · 20-000 · 248 mm</title>
+<path fill="none" d="M1488 -941.081 L1240 -941.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-039 · 20-202 · 186 mm</title>
+<path fill="none" d="M1240 -941.081 L1054 -941.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-040 · 20-000 · 248 mm</title>
+<path fill="none" d="M1054 -941.081 L806 -941.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-041 · 20-000 · 248 mm</title>
+<path fill="none" d="M806 -941.081 L558 -941.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-042 · 20-000 · 248 mm</title>
+<path fill="none" d="M558 -941.081 L310 -941.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-043 · 20-000 · 248 mm</title>
+<path fill="none" d="M310 -941.081 L62 -941.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-044 · 20-000 · 248 mm</title>
+<path fill="none" d="M62 -941.081 L-186 -941.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-045 · 20-000 · 248 mm</title>
+<path fill="none" d="M-186 -941.081 L-434 -941.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-046 · 20-000 · 248 mm</title>
+<path fill="none" d="M-434 -941.081 L-682 -941.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-047 · 20-000 · 248 mm</title>
+<path fill="none" d="M-682 -941.081 L-930 -941.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-048 · 20-040 · 62 mm</title>
+<path fill="none" d="M-930 -941.081 L-992 -941.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-049 · 20-040 · 62 mm</title>
+<path fill="none" d="M-992 -941.081 L-1054 -941.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-050 · 20-010 · 186 mm</title>
+<path fill="none" d="M-1054 -941.081 L-1240 -941.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-051 · 20-000 · 248 mm</title>
+<path fill="none" d="M-1240 -941.081 L-1488 -941.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-052 · 20-000 · 248 mm</title>
+<path fill="none" d="M-1488 -941.081 L-1736 -941.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-053 · 20-121 · 82.467 mm</title>
+<path fill="none" d="M-1736 -941.081 A315 315 0 0 0 -1817.528 -930.347" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-054 · 20-121 · 82.467 mm</title>
+<path fill="none" d="M-1817.528 -930.347 A315 315 0 0 0 -1893.5 -898.879" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-055 · 20-010 · 186 mm</title>
+<path fill="none" d="M-1893.5 -898.879 L-2054.581 -805.879" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-056 · 20-121 · 82.467 mm</title>
+<path fill="none" d="M-2054.581 -805.879 A315 315 0 0 0 -2119.819 -755.819" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-057 · 20-121 · 82.467 mm</title>
+<path fill="none" d="M-2119.819 -755.819 A315 315 0 0 0 -2169.879 -690.581" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-058 · 20-010 · 186 mm</title>
+<path fill="none" d="M-2169.879 -690.581 L-2262.879 -529.5" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-059 · 20-121 · 82.467 mm</title>
+<path fill="none" d="M-2262.879 -529.5 A315 315 0 0 0 -2294.347 -453.528" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-060 · 20-121 · 82.467 mm</title>
+<path fill="none" d="M-2294.347 -453.528 A315 315 0 0 0 -2305.081 -372" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-061 · 20-000 · 248 mm</title>
+<path fill="none" d="M-2305.081 -372 L-2305.081 -124" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-062 · 20-461 · 124 mm</title>
+<path fill="none" d="M-2305.081 -124 L-2305.081 0" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-063 · 20-461 · 124 mm</title>
+<path fill="none" d="M-2305.081 0 L-2305.081 124" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-064 · 20-000 · 248 mm</title>
+<path fill="none" d="M-2305.081 124 L-2305.081 372" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-065 · 20-121 · 82.467 mm</title>
+<path fill="none" d="M-2305.081 372 A315 315 0 0 0 -2294.347 453.528" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-066 · 20-121 · 82.467 mm</title>
+<path fill="none" d="M-2294.347 453.528 A315 315 0 0 0 -2262.879 529.5" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-067 · 20-010 · 186 mm</title>
+<path fill="none" d="M-2262.879 529.5 L-2169.879 690.581" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-068 · 20-121 · 82.467 mm</title>
+<path fill="none" d="M-2169.879 690.581 A315 315 0 0 0 -2119.819 755.819" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-069 · 20-121 · 82.467 mm</title>
+<path fill="none" d="M-2119.819 755.819 A315 315 0 0 0 -2054.581 805.879" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-070 · 20-010 · 186 mm</title>
+<path fill="none" d="M-2054.581 805.879 L-1893.5 898.879" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-071 · 20-121 · 82.467 mm</title>
+<path fill="none" d="M-1893.5 898.879 A315 315 0 0 0 -1817.528 930.347" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>B-072 · 20-121 · 82.467 mm</title>
+<path fill="none" d="M-1817.528 930.347 A315 315 0 0 0 -1736 941.081" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>Bs-001 · 20-202 · 187.972 mm</title>
+<path fill="none" d="M1240 -941.081 A718 718 0 0 0 1054.168 -916.615" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>Bs-002 · 20-150 · 187.972 mm</title>
+<path fill="none" d="M1054.168 -916.615 A718 718 0 0 1 868.336 -892.15" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>Bs-003 · 20-000 · 248 mm</title>
+<path fill="none" d="M868.336 -892.15 L620.336 -892.15" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>Bs-004 · 20-000 · 248 mm</title>
+<path fill="none" d="M620.336 -892.15 L372.336 -892.15" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>Bs-005 · 20-000 · 248 mm</title>
+<path fill="none" d="M372.336 -892.15 L124.336 -892.15" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>Bs-006 · 20-000 · 248 mm</title>
+<path fill="none" d="M124.336 -892.15 L-123.664 -892.15" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>Bs-007 · 20-046 · 62 mm</title>
+<path fill="none" d="M-123.664 -892.15 L-185.664 -892.15" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<rect x="-218.664" y="-907.65" width="33" height="31" fill="#bdcbc9" />
+<path fill="none" d="M-218.664 -916.15L-218.664 -868.15" stroke="#bdcbc9" stroke-width="11" />
+<g><title>C-001 · 20-000 · 248 mm</title>
+<path fill="none" d="M-1699.681 460 L-1451.681 460" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>C-002 · 20-000 · 248 mm</title>
+<path fill="none" d="M-1451.681 460 L-1203.681 460" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>C-003 · 20-000 · 248 mm</title>
+<path fill="none" d="M-1203.681 460 L-955.681 460" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>C-004 · 20-000 · 248 mm</title>
+<path fill="none" d="M-955.681 460 L-707.681 460" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>C-005 · 20-000 · 248 mm</title>
+<path fill="none" d="M-707.681 460 L-459.681 460" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>C-006 · 20-040 · 62 mm</title>
+<path fill="none" d="M-459.681 460 L-397.681 460" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>C-007 · 20-010 · 186 mm</title>
+<path fill="none" d="M-397.681 460 L-211.681 460" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>C-008 · 20-000 · 248 mm</title>
+<path fill="none" d="M-211.681 460 L36.319 460" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>C-009 · 20-000 · 248 mm</title>
+<path fill="none" d="M36.319 460 L284.319 460" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>C-010 · 20-000 · 248 mm</title>
+<path fill="none" d="M284.319 460 L532.319 460" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>C-011 · 20-000 · 248 mm</title>
+<path fill="none" d="M532.319 460 L780.319 460" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>C-012 · 20-000 · 248 mm</title>
+<path fill="none" d="M780.319 460 L1028.319 460" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>C-013 · 20-000 · 248 mm</title>
+<path fill="none" d="M1028.319 460 L1276.319 460" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>C-014 · 20-000 · 248 mm</title>
+<path fill="none" d="M1276.319 460 L1524.319 460" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>C-015 · 20-120 · 247.4 mm</title>
+<path fill="none" d="M1524.319 460 A315 315 0 0 0 1747.057 367.739" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>C-016 · 20-000 · 248 mm</title>
+<path fill="none" d="M1747.057 367.739 L1922.42 192.376" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>C-017 · 20-120 · 247.4 mm</title>
+<path fill="none" d="M1922.42 192.376 A315 315 0 0 0 2014.681 -30.362" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>C-018 · 20-000 · 248 mm</title>
+<path fill="none" d="M2014.681 -30.362 L2014.681 -278.362" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>C-019 · 20-000 · 248 mm</title>
+<path fill="none" d="M2014.681 -278.362 L2014.681 -526.362" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>C-020 · 20-120 · 247.4 mm</title>
+<path fill="none" d="M2014.681 -526.362 A315 315 0 0 0 1922.42 -749.101" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>C-021 · 20-120 · 247.4 mm</title>
+<path fill="none" d="M1922.42 -749.101 A315 315 0 0 0 1699.681 -841.362" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>C-022 · 20-000 · 248 mm</title>
+<path fill="none" d="M1699.681 -841.362 L1451.681 -841.362" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>C-023 · 20-000 · 248 mm</title>
+<path fill="none" d="M1451.681 -841.362 L1203.681 -841.362" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>C-024 · 20-000 · 248 mm</title>
+<path fill="none" d="M1203.681 -841.362 L955.681 -841.362" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>C-025 · 20-000 · 248 mm</title>
+<path fill="none" d="M955.681 -841.362 L707.681 -841.362" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>C-026 · 20-000 · 248 mm</title>
+<path fill="none" d="M707.681 -841.362 L459.681 -841.362" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>C-027 · 20-000 · 248 mm</title>
+<path fill="none" d="M459.681 -841.362 L211.681 -841.362" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>C-028 · 20-040 · 62 mm</title>
+<path fill="none" d="M211.681 -841.362 L149.681 -841.362" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>C-029 · 20-010 · 186 mm</title>
+<path fill="none" d="M149.681 -841.362 L-36.319 -841.362" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>C-030 · 20-000 · 248 mm</title>
+<path fill="none" d="M-36.319 -841.362 L-284.319 -841.362" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>C-031 · 20-000 · 248 mm</title>
+<path fill="none" d="M-284.319 -841.362 L-532.319 -841.362" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>C-032 · 20-000 · 248 mm</title>
+<path fill="none" d="M-532.319 -841.362 L-780.319 -841.362" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>C-033 · 20-000 · 248 mm</title>
+<path fill="none" d="M-780.319 -841.362 L-1028.319 -841.362" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>C-034 · 20-000 · 248 mm</title>
+<path fill="none" d="M-1028.319 -841.362 L-1276.319 -841.362" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>C-035 · 20-000 · 248 mm</title>
+<path fill="none" d="M-1276.319 -841.362 L-1524.319 -841.362" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>C-036 · 20-120 · 247.4 mm</title>
+<path fill="none" d="M-1524.319 -841.362 A315 315 0 0 0 -1747.057 -749.101" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>C-037 · 20-000 · 248 mm</title>
+<path fill="none" d="M-1747.057 -749.101 L-1922.42 -573.739" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>C-038 · 20-120 · 247.4 mm</title>
+<path fill="none" d="M-1922.42 -573.739 A315 315 0 0 0 -2014.681 -351" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>C-039 · 20-020 · 124 mm</title>
+<path fill="none" d="M-2014.681 -351 L-2014.681 -227" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>C-040 · 20-430 · 248 mm</title>
+<path fill="none" d="M-2014.681 -227 L-2014.681 21" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>C-041 · 20-020 · 124 mm</title>
+<path fill="none" d="M-2014.681 21 L-2014.681 145" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>C-042 · 20-120 · 247.4 mm</title>
+<path fill="none" d="M-2014.681 145 A315 315 0 0 0 -1922.42 367.739" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<g><title>C-043 · 20-120 · 247.4 mm</title>
+<path fill="none" d="M-1922.42 367.739 A315 315 0 0 0 -1699.681 460" stroke="#bdcbc9" stroke-width="8" />
+</g>
+<rect x="-2383.5" y="-1096" width="67" height="2192" fill="#d6bda2" />
+<rect x="-710.5" y="-1096" width="67" height="2192" fill="#d6bda2" />
+<rect x="813.5" y="-1096" width="67" height="2192" fill="#d6bda2" />
+<rect x="2316.5" y="-1096" width="67" height="2192" fill="#d6bda2" />
+<rect x="-2384.5" y="-1123" width="4769" height="54" fill="#bd9871" />
+<rect x="-2393.5" y="-1139.5" width="87" height="87" fill="#142f34" />
+<rect x="-720.5" y="-1139.5" width="87" height="87" fill="#142f34" />
+<rect x="803.5" y="-1139.5" width="87" height="87" fill="#142f34" />
+<rect x="2306.5" y="-1139.5" width="87" height="87" fill="#142f34" />
+<rect x="-2384.5" y="1069" width="4769" height="54" fill="#bd9871" />
+<rect x="-2393.5" y="1052.5" width="87" height="87" fill="#142f34" />
+<rect x="-720.5" y="1052.5" width="87" height="87" fill="#142f34" />
+<rect x="803.5" y="1052.5" width="87" height="87" fill="#142f34" />
+<rect x="2306.5" y="1052.5" width="87" height="87" fill="#142f34" />
+<rect x="-1281" y="-255" width="500" height="554" fill="#edf3ec" stroke="#227271" stroke-width="7" stroke-dasharray="23 16"/>
+<rect x="-1301.5" y="-286" width="41" height="616" fill="#a3b9ab" />
+<rect x="-801.5" y="-286" width="41" height="616" fill="#a3b9ab" />
+<circle cx="-1031" cy="-113" r="70" fill="#227271" stroke="#fffef9" stroke-width="9"/>
+<text x="-1031" y="-87.1" font-size="73.14999999999999" font-weight="750" fill="#fffef9" text-anchor="middle" >H1</text>
+<text x="-1031" y="32" font-size="61" font-weight="650" fill="#142f34" text-anchor="middle" >500 × 554</text>
+<text x="-1031" y="110" font-size="55" font-weight="500" fill="#227271" text-anchor="middle" >淨寬  459</text>
+<text x="-1031" y="201" font-size="53" font-weight="500" fill="#47676a" text-anchor="middle" >(-1031, 22)</text>
+<rect x="-275" y="-307" width="550" height="580" fill="#edf3ec" stroke="#227271" stroke-width="7" stroke-dasharray="23 16"/>
+<rect x="-295.5" y="-338" width="41" height="642" fill="#a3b9ab" />
+<rect x="254.5" y="-338" width="41" height="642" fill="#a3b9ab" />
+<circle cx="0" cy="-152" r="70" fill="#227271" stroke="#fffef9" stroke-width="9"/>
+<text x="0" y="-126.1" font-size="73.14999999999999" font-weight="750" fill="#fffef9" text-anchor="middle" >H2</text>
+<text x="0" y="-7" font-size="61" font-weight="650" fill="#142f34" text-anchor="middle" >550 × 580</text>
+<text x="0" y="71" font-size="55" font-weight="500" fill="#227271" text-anchor="middle" >淨寬  509</text>
+<text x="0" y="162" font-size="53" font-weight="500" fill="#47676a" text-anchor="middle" >(0, -17)</text>
+<rect x="1117.5" y="-388.5" width="541" height="553" fill="#edf3ec" stroke="#227271" stroke-width="7" stroke-dasharray="23 16"/>
+<rect x="1097" y="-419.5" width="41" height="615" fill="#a3b9ab" />
+<rect x="1638" y="-419.5" width="41" height="615" fill="#a3b9ab" />
+<circle cx="1388" cy="-247" r="70" fill="#227271" stroke="#fffef9" stroke-width="9"/>
+<text x="1388" y="-221.1" font-size="73.14999999999999" font-weight="750" fill="#fffef9" text-anchor="middle" >H3</text>
+<text x="1388" y="-102" font-size="61" font-weight="650" fill="#142f34" text-anchor="middle" >541 × 553</text>
+<text x="1388" y="-24" font-size="55" font-weight="500" fill="#227271" text-anchor="middle" >淨寬  500</text>
+<text x="1388" y="67" font-size="53" font-weight="500" fill="#47676a" text-anchor="middle" >(1388, -112)</text>
+<rect x="158.5" y="998.5" width="589" height="243" fill="#ead7bc" stroke="#142f34" stroke-width="5"/>
+<rect x="204" y="1100.5" width="138" height="125" fill="#c34b2c" />
+<text x="273" y="1185" font-size="65" font-weight="650" fill="#fffef9" text-anchor="middle" >A</text>
+<rect x="342.5" y="1105" width="23" height="116" fill="#142f34" />
+<rect x="378" y="1100.5" width="138" height="125" fill="#217e74" />
+<text x="447" y="1185" font-size="65" font-weight="650" fill="#fffef9" text-anchor="middle" >B</text>
+<rect x="516.5" y="1105" width="23" height="116" fill="#142f34" />
+<rect x="552" y="1100.5" width="138" height="125" fill="#935a23" />
+<text x="621" y="1185" font-size="65" font-weight="650" fill="#fffef9" text-anchor="middle" >C</text>
+<path fill="none" d="M354,1109 354,886 354,886 1147,886 1147,1007.081 1147,1007.081" stroke="#c34b2c" stroke-width="11" stroke-dasharray="25 15"/>
+<rect x="1130" y="990.081" width="34" height="34" fill="#c34b2c" />
+<path fill="none" d="M1147 1007.081L1343 645" stroke="#c34b2c" stroke-width="4" />
+<circle cx="1343" cy="645" r="62" fill="#c34b2c" stroke="#fffef9" stroke-width="9"/>
+<text x="1343" y="667.94" font-size="64.78999999999999" font-weight="750" fill="#fffef9" text-anchor="middle" >AT</text>
+<path fill="none" d="M262.9,963.39 262.9,874 262.9,874 1302,874 1302,1007.081 1302,1007.081" stroke="#c34b2c" stroke-width="8" />
+<circle cx="1302" cy="1007.081" r="16" fill="#c34b2c" stroke="#fffef9" stroke-width="3"/>
+<path fill="none" d="M1302 1007.081L1592 1155" stroke="#c34b2c" stroke-width="4" />
+<circle cx="1592" cy="1155" r="62" fill="#c34b2c" stroke="#fffef9" stroke-width="9"/>
+<text x="1592" y="1177.94" font-size="64.78999999999999" font-weight="750" fill="#fffef9" text-anchor="middle" >A1</text>
+<path fill="none" d="M283.1,963.39 283.1,880 283.1,880 -1334,880 -1334,-1007.081 -1054,-1007.081 -1054,-1007.081" stroke="#c34b2c" stroke-width="8" />
+<circle cx="-1054" cy="-1007.081" r="16" fill="#c34b2c" stroke="#fffef9" stroke-width="3"/>
+<path fill="none" d="M-1054 -1007.081L-1277 -1151" stroke="#c34b2c" stroke-width="4" />
+<circle cx="-1277" cy="-1151" r="62" fill="#c34b2c" stroke="#fffef9" stroke-width="9"/>
+<text x="-1277" y="-1128.06" font-size="64.78999999999999" font-weight="750" fill="#fffef9" text-anchor="middle" >A2</text>
+<path fill="none" d="M436.9,963.39 436.9,892 436.9,892 1302,892 1302,941.081 1302,941.081" stroke="#217e74" stroke-width="8" />
+<circle cx="1302" cy="941.081" r="16" fill="#217e74" stroke="#fffef9" stroke-width="3"/>
+<path fill="none" d="M1302 941.081L1731 739" stroke="#217e74" stroke-width="4" />
+<circle cx="1731" cy="739" r="62" fill="#217e74" stroke="#fffef9" stroke-width="9"/>
+<text x="1731" y="761.94" font-size="64.78999999999999" font-weight="750" fill="#fffef9" text-anchor="middle" >B1</text>
+<path fill="none" d="M528,1109 528,904 528,904 1043,904 1043,-941.081 1147,-941.081 1147,-941.081" stroke="#217e74" stroke-width="11" stroke-dasharray="25 15"/>
+<rect x="1130" y="-958.081" width="34" height="34" fill="#217e74" />
+<path fill="none" d="M1147 -941.081L1364 -720" stroke="#217e74" stroke-width="4" />
+<circle cx="1364" cy="-720" r="62" fill="#217e74" stroke="#fffef9" stroke-width="9"/>
+<text x="1364" y="-697.06" font-size="64.78999999999999" font-weight="750" fill="#fffef9" text-anchor="middle" >BT</text>
+<path fill="none" d="M457.1,963.39 457.1,898 457.1,898 -1334,898 -1334,-941.081 -1054,-941.081 -1054,-941.081" stroke="#217e74" stroke-width="8" />
+<circle cx="-1054" cy="-941.081" r="16" fill="#217e74" stroke="#fffef9" stroke-width="3"/>
+<path fill="none" d="M-1054 -941.081L-1214 -694" stroke="#217e74" stroke-width="4" />
+<circle cx="-1214" cy="-694" r="62" fill="#217e74" stroke="#fffef9" stroke-width="9"/>
+<text x="-1214" y="-671.06" font-size="64.78999999999999" font-weight="750" fill="#fffef9" text-anchor="middle" >B2</text>
+<path fill="none" d="M610.9,963.39 610.9,910 610.9,910 -397.681,910 -397.681,460 -397.681,460" stroke="#935a23" stroke-width="8" />
+<circle cx="-397.681" cy="460" r="16" fill="#935a23" stroke="#fffef9" stroke-width="3"/>
+<path fill="none" d="M-397.681 460L-401 634" stroke="#935a23" stroke-width="4" />
+<circle cx="-401" cy="634" r="62" fill="#935a23" stroke="#fffef9" stroke-width="9"/>
+<text x="-401" y="656.94" font-size="64.78999999999999" font-weight="750" fill="#fffef9" text-anchor="middle" >C1</text>
+<path fill="none" d="M631.1,963.39 631.1,916 631.1,916 344,916 344,-841.362 149.681,-841.362 149.681,-841.362" stroke="#935a23" stroke-width="8" />
+<circle cx="149.681" cy="-841.362" r="16" fill="#935a23" stroke="#fffef9" stroke-width="3"/>
+<path fill="none" d="M149.681 -841.362L535 -625" stroke="#935a23" stroke-width="4" />
+<circle cx="535" cy="-625" r="62" fill="#935a23" stroke="#fffef9" stroke-width="9"/>
+<text x="535" y="-602.06" font-size="64.78999999999999" font-weight="750" fill="#fffef9" text-anchor="middle" >C2</text>
+<text x="-2350" y="1402" font-size="57" font-weight="650" fill="#47676a" text-anchor="middle" stroke="#fffef9" stroke-width="16" stroke-linejoin="round" paint-order="stroke">X -2350</text>
+<text x="-677" y="1402" font-size="57" font-weight="650" fill="#47676a" text-anchor="middle" stroke="#fffef9" stroke-width="16" stroke-linejoin="round" paint-order="stroke">X -677</text>
+<text x="847" y="1402" font-size="57" font-weight="650" fill="#47676a" text-anchor="middle" stroke="#fffef9" stroke-width="16" stroke-linejoin="round" paint-order="stroke">X 847</text>
+<text x="2350" y="1402" font-size="57" font-weight="650" fill="#47676a" text-anchor="middle" stroke="#fffef9" stroke-width="16" stroke-linejoin="round" paint-order="stroke">X 2350</text>
+<text x="-1947" y="526" font-size="62" font-weight="650" fill="#9a5017" text-anchor="middle" stroke="#fffef9" stroke-width="16" stroke-linejoin="round" paint-order="stroke">框架  •  Bents</text>
+<text x="-1855" y="657" font-size="56" font-weight="650" fill="#9a5017" text-anchor="middle" stroke="#fffef9" stroke-width="16" stroke-linejoin="round" paint-order="stroke">79 × 79   /   Y −563</text>
+<path fill="none" d="M-2133 568L-2345 581" stroke="#9a5017" stroke-width="5" />
+<text x="0" y="-539" font-size="60" font-weight="650" fill="#227271" text-anchor="middle" stroke="#fffef9" stroke-width="16" stroke-linejoin="round" paint-order="stroke">檢修口  •  Access openings</text>
+<text x="-1985" y="-442" font-size="60" font-weight="650" fill="#227271" text-anchor="middle" stroke="#fffef9" stroke-width="16" stroke-linejoin="round" paint-order="stroke">溪谷   /   River</text>
+<text x="-1966" y="-344" font-size="56" font-weight="650" fill="#227271" text-anchor="middle" stroke="#fffef9" stroke-width="16" stroke-linejoin="round" paint-order="stroke">X &lt; −1440</text>
+<path fill="none" d="M-1424 -676L-1424 700" stroke="#227271" stroke-width="4" stroke-dasharray="23 16"/>
+<text x="567" y="632" font-size="57" font-weight="650" fill="#142f34" text-anchor="middle" stroke="#fffef9" stroke-width="16" stroke-linejoin="round" paint-order="stroke">控制托盤   589 × 243</text>
+<text x="567" y="709" font-size="52" font-weight="650" fill="#142f34" text-anchor="middle" stroke="#fffef9" stroke-width="16" stroke-linejoin="round" paint-order="stroke">SX • Y -345</text>
+<path fill="none" d="M566 757L566 991" stroke="#142f34" stroke-width="4" />
+<text x="1441" y="-563" font-size="54" font-weight="650" fill="#47676a" text-anchor="middle" stroke="#fffef9" stroke-width="16" stroke-linejoin="round" paint-order="stroke">山蓋 C   282 × 375</text>
+<text x="1441" y="-486" font-size="49" font-weight="650" fill="#47676a" text-anchor="middle" stroke="#fffef9" stroke-width="16" stroke-linejoin="round" paint-order="stroke">X +1874…2156</text>
+<path fill="none" d="M1770 -525L1972 -436" stroke="#47676a" stroke-width="4" />
+<text x="2016" y="450" font-size="54" font-weight="650" fill="#47676a" text-anchor="middle" stroke="#fffef9" stroke-width="16" stroke-linejoin="round" paint-order="stroke">山蓋 A + B    329 × 554</text>
+<text x="2016" y="527" font-size="49" font-weight="650" fill="#47676a" text-anchor="middle" stroke="#fffef9" stroke-width="16" stroke-linejoin="round" paint-order="stroke">X +2166…2495</text>
+<path fill="none" d="M2182 372L2236 264" stroke="#47676a" stroke-width="4" />
+</g>
+<path fill="none" d="M6897 886L6897 4925" stroke="#cfdbd5" stroke-width="6" />
+<path fill="none" d="M7040 908L8175 908" stroke="#142f34" stroke-width="4" />
+<text x="7040" y="1020" font-size="72" font-weight="680" fill="#142f34" text-anchor="start" >配線  /  Runs</text>
+<text x="7040" y="1154" font-size="59" font-weight="500" fill="#47676a" text-anchor="start" >代碼      淨長      延長線</text>
+<text x="7040" y="1242" font-size="59" font-weight="500" fill="#47676a" text-anchor="start" >ID         mm         × 900</text>
+<text x="7040" y="1397" font-size="68" font-weight="680" fill="#c34b2c" text-anchor="start" >AT</text>
+<text x="7682" y="1397" font-size="68" font-weight="500" fill="#142f34" text-anchor="end" >1461</text>
+<text x="8043" y="1397" font-size="68" font-weight="680" fill="#c34b2c" text-anchor="end" >2</text>
+<text x="7040" y="1547" font-size="68" font-weight="680" fill="#c34b2c" text-anchor="start" >A1</text>
+<text x="7682" y="1547" font-size="68" font-weight="500" fill="#142f34" text-anchor="end" >1571</text>
+<text x="8043" y="1547" font-size="68" font-weight="680" fill="#c34b2c" text-anchor="end" >1</text>
+<text x="7040" y="1697" font-size="68" font-weight="680" fill="#c34b2c" text-anchor="start" >A2</text>
+<text x="7682" y="1697" font-size="68" font-weight="500" fill="#142f34" text-anchor="end" >4177</text>
+<text x="8043" y="1697" font-size="68" font-weight="680" fill="#c34b2c" text-anchor="end" >5</text>
+<text x="7040" y="1847" font-size="68" font-weight="680" fill="#217e74" text-anchor="start" >B1</text>
+<text x="7682" y="1847" font-size="68" font-weight="500" fill="#142f34" text-anchor="end" >1295</text>
+<text x="8043" y="1847" font-size="68" font-weight="680" fill="#217e74" text-anchor="end" >1</text>
+<text x="7040" y="1997" font-size="68" font-weight="680" fill="#217e74" text-anchor="start" >BT</text>
+<text x="7682" y="1997" font-size="68" font-weight="500" fill="#142f34" text-anchor="end" >2993</text>
+<text x="8043" y="1997" font-size="68" font-weight="680" fill="#217e74" text-anchor="end" >4</text>
+<text x="7040" y="2147" font-size="68" font-weight="680" fill="#217e74" text-anchor="start" >B2</text>
+<text x="7682" y="2147" font-size="68" font-weight="500" fill="#142f34" text-anchor="end" >4285</text>
+<text x="8043" y="2147" font-size="68" font-weight="680" fill="#217e74" text-anchor="end" >5</text>
+<text x="7040" y="2297" font-size="68" font-weight="680" fill="#935a23" text-anchor="start" >C1</text>
+<text x="7682" y="2297" font-size="68" font-weight="500" fill="#142f34" text-anchor="end" >1898</text>
+<text x="8043" y="2297" font-size="68" font-weight="680" fill="#935a23" text-anchor="end" >2</text>
+<text x="7040" y="2447" font-size="68" font-weight="680" fill="#935a23" text-anchor="start" >C2</text>
+<text x="7682" y="2447" font-size="68" font-weight="500" fill="#142f34" text-anchor="end" >2672</text>
+<text x="8043" y="2447" font-size="68" font-weight="680" fill="#935a23" text-anchor="end" >3</text>
+<text x="7040" y="2632" font-size="58" font-weight="680" fill="#9a5017" text-anchor="start" >長度另加 10% 安裝餘裕</text>
+<text x="7040" y="2728" font-size="59" font-weight="500" fill="#47676a" text-anchor="start" >Add 10% to each run</text>
+<path fill="none" d="M7040 2875L8175 2875" stroke="#142f34" stroke-width="4" />
+<text x="7040" y="2987" font-size="72" font-weight="680" fill="#142f34" text-anchor="start" >圖例  /  Key</text>
+<path fill="none" d="M7040 3130L7160 3130" stroke="#227271" stroke-width="13" />
+<text x="7221" y="3152" font-size="62" font-weight="500" fill="#142f34" text-anchor="start" >牽引   Feeder</text>
+<path fill="none" d="M7040 3271L7160 3271" stroke="#227271" stroke-width="13" stroke-dasharray="23 16"/>
+<text x="7221" y="3293" font-size="62" font-weight="500" fill="#142f34" text-anchor="start" >道岔   Turnout</text>
+<rect x="7040" y="3381" width="119" height="58" fill="#bd9871" />
+<text x="7221" y="3434" font-size="62" font-weight="500" fill="#142f34" text-anchor="start" >桌架   Frame</text>
+<rect x="7040" y="3522" width="119" height="58" fill="#142f34" />
+<text x="7221" y="3575" font-size="62" font-weight="500" fill="#142f34" text-anchor="start" >桌腳   Leg</text>
+<rect x="7040" y="3663" width="119" height="58" fill="url(#stripe)" />
+<text x="7221" y="3716" font-size="62" font-weight="500" fill="#142f34" text-anchor="start" >可拆   Lift-off</text>
+<path fill="none" d="M7040 3880L8175 3880" stroke="#142f34" stroke-width="4" />
+<text x="7040" y="3992" font-size="72" font-weight="680" fill="#142f34" text-anchor="start" >配置  /  Layout</text>
+<text x="7040" y="4132" font-size="65" font-weight="680" fill="#142f34" text-anchor="start" >24-825    × 17</text>
+<text x="7040" y="4222" font-size="59" font-weight="500" fill="#47676a" text-anchor="start" >扣除 900 mm 接頭線</text>
+<text x="7040" y="4312" font-size="59" font-weight="500" fill="#47676a" text-anchor="start" >Credit 900 mm leads</text>
+<text x="7040" y="4460" font-size="65" font-weight="680" fill="#142f34" text-anchor="start" >24-841    × 6</text>
+<text x="7040" y="4550" font-size="59" font-weight="500" fill="#47676a" text-anchor="start" >轉轍機自帶線長待量</text>
+<text x="7040" y="4640" font-size="59" font-weight="500" fill="#47676a" text-anchor="start" >Check motor leads</text>
+<text x="7040" y="4794" font-size="60" font-weight="500" fill="#47676a" text-anchor="start" >上視  /  From above</text>
+<path fill="none" d="M210 5037L8182 5037" stroke="#142f34" stroke-width="6" />
+<text x="226" y="5236" font-size="82" font-weight="700" fill="#142f34" text-anchor="start" >控制器與檢修  /  Under the table</text>
+<text x="232" y="5389" font-size="67" font-weight="500" fill="#142f34" text-anchor="start" >三個檢修蓋均向上取出。山蓋可從右側走道接近。托盤完全收於桌腳之間。</text>
+<text x="232" y="5514" font-size="64" font-weight="500" fill="#47676a" text-anchor="start" >Lift the three hatches. Reach both tunnel caps from the east. Trial-fit covers and cable routes.</text>
+<text x="232" y="5652" font-size="63" font-weight="500" fill="#9a5017" text-anchor="start" >僅為低壓線長估算  /  Cable estimate only. Verify access, loading and electrical compatibility.</text>
+<text x="7539" y="5254" font-size="61" font-weight="600" fill="#142f34" text-anchor="middle" >校尺   /   Check 50 mm</text>
+<rect x="7039" y="5389" width="250" height="65" fill="#142f34" stroke="#142f34" stroke-width="4"/>
+<rect x="7289" y="5389" width="250" height="65" fill="#fffef9" stroke="#142f34" stroke-width="4"/>
+<rect x="7539" y="5389" width="250" height="65" fill="#142f34" stroke="#142f34" stroke-width="4"/>
+<rect x="7789" y="5389" width="250" height="65" fill="#fffef9" stroke="#142f34" stroke-width="4"/>
+<text x="7039" y="5575" font-size="62" font-weight="500" fill="#142f34" text-anchor="middle" >0</text>
+<text x="7539" y="5575" font-size="62" font-weight="500" fill="#142f34" text-anchor="middle" >500</text>
+<text x="8039" y="5575" font-size="62" font-weight="500" fill="#142f34" text-anchor="middle" >1000</text>
+</svg>

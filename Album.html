@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>水瀨川的初夏　|　Minasegawa · Room 01</title>
+  <link rel="stylesheet" href="book.css">
+  <script defer src="data.js"></script>
+  <script defer src="audio.js"></script>
+  <script defer src="locale.js"></script>
+  <script defer src="gallery.js"></script>
+</head>
+<body data-travel>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#gallery">水瀨川 <span>MINASEGAWA / 01</span></a>
+    <nav aria-label="寫真集 / Field book">
+      <a href="#gallery"><span class="tw">寫真集</span><span class="en">Photographs</span></a>
+      <a href="#trains"><span class="tw">車輛圖鑑</span><span class="en">Trains</span></a>
+      
+      <a href="#plans"><span class="tw">圖面與用料</span><span class="en">Plans & parts</span></a>
+    </nav>
+    <select id="language" aria-label="語言 / Language"></select>
+    <a class="cta" href="index.html"><span class="tw">開始運轉 ↗</span><span class="en">Play ↗</span></a>
+  </div>
+</header>
+<main class="wrap" id="book">
+  <section id="gallery" aria-label="照片 / Photographs">
+    <div class="show">
+      <figure class="photo">
+        <a id="openImage" href="photos/station.webp" target="_blank" rel="noopener"><img id="hero" src="photos/station.webp" width="1920" height="1200" alt="水瀨川"></a>
+        <figcaption><span id="code"></span><a id="raw" href="photos/station.webp" target="_blank" rel="noopener">1,920 × 1,200 WebP ↗</a></figcaption>
+      </figure>
+      <article class="letter">
+        <span class="kicker"><span class="tw">小寫真集</span><span class="en">ROOM 01</span>　/　N · 1∶150</span>
+        <h1 id="pictureTitle"></h1>
+        <p id="caption"></p>
+        <a class="playlink" id="go" href="index.html"></a>
+        <div class="move"><button id="prev" aria-label="上一張 / Previous">←</button>
+          <span id="position" aria-live="polite"></span>
+          <button id="next" aria-label="下一張 / Next">→</button></div>
+      </article>
+    </div>
+    <div class="film" id="film"></div>
+  </section>
+  <section id="trains" hidden aria-label="車輛 / Trains">
+    <div class="trainsTop">
+      <div>
+        <div class="kicker"><span class="tw">車輛</span><span class="en">ROLLING STOCK</span>　/　53</div>
+        <h1 class="tw">選一扇車窗</h1><h1 class="en">A seat by the window</h1>
+        <a class="albumFile" href="minasegawa-album.pdf"><span class="tw">下載雙語圖鑑</span><span class="en">Bilingual album</span> · PDF / A5 ↗</a>
+      </div>
+      <label class="search"><span class="tw">搜尋車名或年代</span><span class="en">Find a train or year</span>
+        <input type="search" id="query" placeholder="CT273 · 383 · 1994">
+      </label>
+    </div>
+    <div class="show train">
+      <figure class="photo" id="vehicle"></figure>
+      <article id="story"></article>
+    </div>
+    <div id="rostercount"></div>
+    <div id="roster"></div>
+  </section>
+  
+  <section id="plans" hidden aria-label="文件 / Documents">
+    <div class="kicker"><span class="tw">模型工房</span><span class="en">WORKSHOP</span>　/　5,000 × 2,500 mm</div>
+    <h1 class="tw">桌下與桌上</h1><h1 class="en">Under the scenery</h1>
+    <div class="plans">
+      <div class="sheets">
+        <a href="layout-A3.pdf"><img src="track-plan.svg" loading="lazy" alt="軌道 / Track plan"></a>
+        <a href="layout-A3.pdf#page=2"><img src="access.svg" loading="lazy" alt="檢修 / Access"></a>
+      </div>
+      <div id="papers"></div>
+    </div>
+  </section>
+  <footer>
+    <span class="tw">第 01 間　日本山城・溪谷驛前</span><span class="en">Room 01 · Minasegawa Valley</span>
+    
+    <a href="Guide.html"><span class="tw">操作指南</span><span class="en">Player guide</span></a>
+    
+    
+  <a href="journey.html">行車實錄 · Watch</a><a href="minasegawa-01.zip">隨行包 · ZIP</a><a href="plan/">開發計畫 · Roadmap</a><a href="https://github.com/swchen44/n-gauge-simulator">GitHub ↗</a></footer>
+</main>
+</body>
+</html>

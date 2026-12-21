@@ -1,0 +1,1565 @@
+{
+  "shots": [
+    {
+      "name": "station",
+      "ui": false,
+      "lang": "zh-TW",
+      "drawer": "",
+      "picked": null,
+      "view": "station",
+      "eye": [
+        -352,
+        202,
+        1425
+      ],
+      "target": [
+        -5,
+        14,
+        955
+      ],
+      "aperture": 0.9,
+      "focus": 526,
+      "fov": 26,
+      "night": 0,
+      "selected": "A",
+      "traffic": [
+        [
+          "A",
+          "383",
+          2034,
+          -1,
+          1
+        ],
+        [
+          "B",
+          "313",
+          1686,
+          1,
+          0
+        ]
+      ],
+      "t": 0,
+      "pause": true,
+      "webgl": 0
+    },
+    {
+      "name": "platform",
+      "ui": false,
+      "lang": "zh-TW",
+      "drawer": "",
+      "picked": null,
+      "view": "platform",
+      "eye": [
+        -261,
+        46,
+        1110
+      ],
+      "target": [
+        -98,
+        13,
+        1002.0807251039056
+      ],
+      "aperture": 2.35,
+      "focus": 166,
+      "fov": 26,
+      "night": 0,
+      "selected": "A",
+      "traffic": [
+        [
+          "A",
+          "383",
+          2034,
+          -1,
+          1
+        ],
+        [
+          "B",
+          "313",
+          1686,
+          1,
+          0
+        ]
+      ],
+      "t": 0,
+      "pause": true,
+      "webgl": 0
+    },
+    {
+      "name": "street",
+      "ui": false,
+      "lang": "zh-TW",
+      "drawer": "",
+      "picked": null,
+      "view": "street",
+      "eye": [
+        -173,
+        107,
+        960
+      ],
+      "target": [
+        -50,
+        17,
+        750.0807251039056
+      ],
+      "aperture": 0.942,
+      "focus": 259.41299499620686,
+      "fov": 32,
+      "night": 0,
+      "selected": "A",
+      "traffic": [
+        [
+          "A",
+          "383",
+          2034,
+          -1,
+          1
+        ],
+        [
+          "B",
+          "313",
+          1686,
+          1,
+          0
+        ]
+      ],
+      "t": 0,
+      "pause": true,
+      "webgl": 0
+    },
+    {
+      "name": "night",
+      "ui": false,
+      "lang": "zh-TW",
+      "drawer": "",
+      "picked": null,
+      "view": "night",
+      "eye": [
+        -352,
+        202,
+        1425
+      ],
+      "target": [
+        -5,
+        14,
+        955
+      ],
+      "aperture": 0.9,
+      "focus": 526,
+      "fov": 26,
+      "night": 1,
+      "selected": "A",
+      "traffic": [
+        [
+          "A",
+          "383",
+          2034,
+          -1,
+          1
+        ],
+        [
+          "B",
+          "313",
+          1686,
+          1,
+          0
+        ]
+      ],
+      "t": 0,
+      "pause": true,
+      "webgl": 0
+    },
+    {
+      "name": "opposite",
+      "ui": false,
+      "lang": "zh-TW",
+      "drawer": "",
+      "picked": null,
+      "view": "opposite",
+      "eye": [
+        -212,
+        32,
+        1092
+      ],
+      "target": [
+        -93,
+        14,
+        1006
+      ],
+      "aperture": 1.12,
+      "focus": 125,
+      "fov": 29,
+      "night": 0,
+      "selected": "A",
+      "traffic": [
+        [
+          "A",
+          "383",
+          2034,
+          -1,
+          1
+        ],
+        [
+          "B",
+          "313",
+          1686,
+          1,
+          0
+        ]
+      ],
+      "t": 0,
+      "pause": true,
+      "webgl": 0
+    },
+    {
+      "name": "all",
+      "ui": false,
+      "lang": "zh-TW",
+      "drawer": "",
+      "picked": null,
+      "view": "all",
+      "eye": [
+        -394,
+        3032,
+        3982
+      ],
+      "target": [
+        -57,
+        -31,
+        -121
+      ],
+      "aperture": 0,
+      "focus": 5131.2909681677575,
+      "fov": 45.208151950489466,
+      "night": 0,
+      "selected": "A",
+      "traffic": [
+        [
+          "A",
+          "383",
+          2034,
+          -1,
+          1
+        ],
+        [
+          "B",
+          "313",
+          1686,
+          1,
+          0
+        ]
+      ],
+      "t": 0,
+      "pause": true,
+      "webgl": 0
+    },
+    {
+      "name": "power",
+      "ui": false,
+      "lang": "zh-TW",
+      "drawer": "",
+      "picked": null,
+      "view": "power",
+      "eye": [
+        572,
+        -164,
+        1655
+      ],
+      "target": [
+        475,
+        -313,
+        1164
+      ],
+      "aperture": 0.61,
+      "focus": 522.1982382199312,
+      "fov": 45.80159617787954,
+      "night": 0,
+      "selected": "A",
+      "traffic": [
+        [
+          "A",
+          "383",
+          2034,
+          -1,
+          1
+        ],
+        [
+          "B",
+          "313",
+          1686,
+          1,
+          0
+        ]
+      ],
+      "t": 0,
+      "pause": true,
+      "webgl": 0
+    },
+    {
+      "name": "fields",
+      "ui": false,
+      "lang": "zh-TW",
+      "drawer": "",
+      "picked": null,
+      "view": "fields",
+      "eye": [
+        820,
+        475,
+        -1700
+      ],
+      "target": [
+        405,
+        25,
+        -715
+      ],
+      "aperture": 0.8,
+      "focus": 1159.719793743299,
+      "fov": 35,
+      "night": 0,
+      "selected": "A",
+      "traffic": [
+        [
+          "A",
+          "383",
+          2034,
+          -1,
+          1
+        ],
+        [
+          "B",
+          "313",
+          1686,
+          1,
+          0
+        ]
+      ],
+      "t": 0,
+      "pause": true,
+      "webgl": 0
+    },
+    {
+      "name": "produce",
+      "ui": false,
+      "lang": "zh-TW",
+      "drawer": "",
+      "picked": null,
+      "view": "produce",
+      "eye": [
+        -84.6,
+        82.73,
+        -735
+      ],
+      "target": [
+        -91,
+        76.47,
+        -695.61
+      ],
+      "aperture": 0.193,
+      "focus": 36,
+      "fov": 35,
+      "night": 0,
+      "selected": "A",
+      "traffic": [
+        [
+          "A",
+          "383",
+          2034,
+          -1,
+          1
+        ],
+        [
+          "B",
+          "313",
+          1686,
+          1,
+          0
+        ]
+      ],
+      "t": 0,
+      "pause": true,
+      "webgl": 0
+    },
+    {
+      "name": "switch",
+      "ui": false,
+      "lang": "zh-TW",
+      "drawer": "",
+      "picked": null,
+      "view": "switch",
+      "eye": [
+        1265,
+        56,
+        1096
+      ],
+      "target": [
+        1164,
+        -1,
+        1013
+      ],
+      "aperture": 0.25,
+      "focus": 142.6148659852822,
+      "fov": 36,
+      "night": 0,
+      "selected": "A",
+      "traffic": [
+        [
+          "A",
+          "383",
+          2034,
+          -1,
+          1
+        ],
+        [
+          "B",
+          "313",
+          1686,
+          1,
+          0
+        ]
+      ],
+      "t": 0,
+      "pause": true,
+      "webgl": 0
+    },
+    {
+      "name": "wagashi",
+      "ui": false,
+      "lang": "zh-TW",
+      "drawer": "",
+      "picked": null,
+      "view": "wagashi",
+      "eye": [
+        182,
+        41,
+        828
+      ],
+      "target": [
+        90,
+        20,
+        737
+      ],
+      "aperture": 0.597,
+      "focus": 122,
+      "fov": 34,
+      "night": 0,
+      "selected": "A",
+      "traffic": [
+        [
+          "A",
+          "383",
+          2034,
+          -1,
+          1
+        ],
+        [
+          "B",
+          "313",
+          1686,
+          1,
+          0
+        ]
+      ],
+      "t": 0,
+      "pause": true,
+      "webgl": 0
+    },
+    {
+      "name": "entrance",
+      "ui": false,
+      "lang": "zh-TW",
+      "drawer": "",
+      "picked": null,
+      "view": "entrance",
+      "eye": [
+        -48,
+        20.55,
+        786
+      ],
+      "target": [
+        -23.45,
+        18.5,
+        861
+      ],
+      "aperture": 0.37,
+      "focus": 74,
+      "fov": 37,
+      "night": 0,
+      "selected": "A",
+      "traffic": [
+        [
+          "A",
+          "383",
+          2034,
+          -1,
+          1
+        ],
+        [
+          "B",
+          "313",
+          1686,
+          1,
+          0
+        ]
+      ],
+      "t": 0,
+      "pause": true,
+      "webgl": 0
+    },
+    {
+      "name": "gate",
+      "ui": false,
+      "lang": "zh-TW",
+      "drawer": "",
+      "picked": null,
+      "view": "gate",
+      "eye": [
+        -26.81,
+        15.88,
+        923
+      ],
+      "target": [
+        -21.85,
+        14.6,
+        892
+      ],
+      "aperture": 0.17,
+      "focus": 30.5,
+      "fov": 41,
+      "night": 0,
+      "selected": "A",
+      "traffic": [
+        [
+          "A",
+          "383",
+          2034,
+          -1,
+          1
+        ],
+        [
+          "B",
+          "313",
+          1686,
+          1,
+          0
+        ]
+      ],
+      "t": 0,
+      "pause": true,
+      "webgl": 0
+    },
+    {
+      "name": "heritage",
+      "ui": false,
+      "lang": "zh-TW",
+      "drawer": "",
+      "picked": null,
+      "view": "heritage",
+      "eye": [
+        613,
+        42,
+        1077
+      ],
+      "target": [
+        522,
+        14,
+        1164
+      ],
+      "aperture": 0.48,
+      "focus": 121,
+      "fov": 31,
+      "night": 0,
+      "selected": "A",
+      "traffic": [
+        [
+          "A",
+          "383",
+          2034,
+          -1,
+          1
+        ],
+        [
+          "B",
+          "313",
+          1686,
+          1,
+          0
+        ]
+      ],
+      "t": 0,
+      "pause": true,
+      "webgl": 0
+    },
+    {
+      "name": "creek",
+      "ui": false,
+      "lang": "zh-TW",
+      "drawer": "",
+      "picked": null,
+      "view": "creek",
+      "eye": [
+        -2198,
+        -70,
+        -15
+      ],
+      "target": [
+        -2135,
+        -82.76,
+        -10.9
+      ],
+      "aperture": 0.26,
+      "focus": 57,
+      "fov": 30.5,
+      "night": 0,
+      "selected": "A",
+      "traffic": [
+        [
+          "A",
+          "383",
+          2034,
+          -1,
+          1
+        ],
+        [
+          "B",
+          "313",
+          1686,
+          1,
+          0
+        ]
+      ],
+      "t": 0,
+      "pause": true,
+      "webgl": 0
+    },
+    {
+      "name": "top",
+      "ui": false,
+      "lang": "zh-TW",
+      "drawer": "",
+      "picked": null,
+      "view": "top",
+      "eye": [
+        0,
+        4460,
+        11
+      ],
+      "target": [
+        0,
+        -7,
+        0
+      ],
+      "aperture": 0,
+      "focus": 4467.013543744859,
+      "fov": 42.57,
+      "night": 0,
+      "selected": "A",
+      "traffic": [
+        [
+          "A",
+          "383",
+          2034,
+          -1,
+          1
+        ],
+        [
+          "B",
+          "313",
+          1686,
+          1,
+          0
+        ]
+      ],
+      "t": 0,
+      "pause": true,
+      "webgl": 0
+    },
+    {
+      "name": "window-right",
+      "ui": false,
+      "lang": "zh-TW",
+      "drawer": "",
+      "picked": null,
+      "view": "window",
+      "side": 1,
+      "eye": [
+        80.9,
+        16.3,
+        1002.7307251039056
+      ],
+      "target": [
+        75.81206417148586,
+        12.665203843576087,
+        935.0188268443961
+      ],
+      "aperture": 0.069,
+      "focus": 56,
+      "fov": 72.35227611391903,
+      "night": 0,
+      "selected": "A",
+      "traffic": [
+        [
+          "A",
+          "383",
+          2034,
+          -1,
+          1
+        ],
+        [
+          "B",
+          "313",
+          1686,
+          1,
+          0
+        ]
+      ],
+      "passenger": {
+        "x": 4.1,
+        "y": 16.3,
+        "z": 4.35,
+        "look": 0,
+        "tilt": 0,
+        "zoom": 1
+      },
+      "t": 0,
+      "pause": true,
+      "webgl": 0
+    },
+    {
+      "name": "window-left",
+      "ui": false,
+      "lang": "zh-TW",
+      "drawer": "",
+      "picked": null,
+      "view": "window",
+      "side": -1,
+      "eye": [
+        80.9,
+        16.3,
+        1011.4307251039056
+      ],
+      "target": [
+        75.81206417148589,
+        12.665203843576087,
+        1079.1426233634152
+      ],
+      "aperture": 0.069,
+      "focus": 56,
+      "fov": 72.35227611391903,
+      "night": 0,
+      "selected": "A",
+      "traffic": [
+        [
+          "A",
+          "383",
+          2034,
+          -1,
+          1
+        ],
+        [
+          "B",
+          "313",
+          1686,
+          1,
+          0
+        ]
+      ],
+      "passenger": {
+        "x": 4.1,
+        "y": 16.3,
+        "z": -4.35,
+        "look": 0,
+        "tilt": 0,
+        "zoom": 1
+      },
+      "t": 0,
+      "pause": true,
+      "webgl": 0
+    },
+    {
+      "name": "catalogue-zh-TW",
+      "ui": true,
+      "lang": "zh-TW",
+      "drawer": "collection",
+      "picked": null,
+      "view": "station",
+      "eye": [
+        -352,
+        202,
+        1425
+      ],
+      "target": [
+        -5,
+        14,
+        955
+      ],
+      "aperture": 0.9,
+      "focus": 526,
+      "fov": 26,
+      "night": 0,
+      "selected": "A",
+      "traffic": [
+        [
+          "A",
+          "383",
+          2034,
+          -1,
+          1
+        ],
+        [
+          "B",
+          "313",
+          1686,
+          1,
+          0
+        ]
+      ],
+      "t": 0,
+      "pause": true,
+      "webgl": 0
+    },
+    {
+      "name": "catalogue-en",
+      "ui": true,
+      "lang": "en",
+      "drawer": "collection",
+      "picked": null,
+      "view": "station",
+      "eye": [
+        -352,
+        202,
+        1425
+      ],
+      "target": [
+        -5,
+        14,
+        955
+      ],
+      "aperture": 0.9,
+      "focus": 526,
+      "fov": 26,
+      "night": 0,
+      "selected": "A",
+      "traffic": [
+        [
+          "A",
+          "383",
+          2034,
+          -1,
+          1
+        ],
+        [
+          "B",
+          "313",
+          1686,
+          1,
+          0
+        ]
+      ],
+      "t": 0,
+      "pause": true,
+      "webgl": 0
+    },
+    {
+      "name": "farewell",
+      "ui": false,
+      "lang": "zh-TW",
+      "drawer": "",
+      "picked": null,
+      "view": "farewell",
+      "eye": [
+        -537,
+        26,
+        1029
+      ],
+      "target": [
+        -475,
+        13,
+        997
+      ],
+      "aperture": 0.34,
+      "focus": 66,
+      "fov": 30,
+      "night": 0,
+      "selected": "A",
+      "traffic": [
+        [
+          "A",
+          "383",
+          1694,
+          -1,
+          1
+        ],
+        [
+          "B",
+          "313",
+          1686,
+          1,
+          0
+        ]
+      ],
+      "t": 0,
+      "pause": true,
+      "webgl": 0
+    },
+    {
+      "name": "tunnel",
+      "ui": false,
+      "lang": "zh-TW",
+      "drawer": "",
+      "picked": null,
+      "view": "tunnel",
+      "eye": [
+        2223,
+        119,
+        531
+      ],
+      "target": [
+        2361,
+        11,
+        308
+      ],
+      "aperture": 1.31,
+      "focus": 268,
+      "fov": 31,
+      "night": 0,
+      "selected": "A",
+      "traffic": [
+        [
+          "A",
+          "383",
+          4939.473400508856,
+          -1,
+          1
+        ],
+        [
+          "B",
+          "313",
+          1686,
+          1,
+          0
+        ]
+      ],
+      "t": 0,
+      "pause": true,
+      "webgl": 0
+    },
+    {
+      "name": "cab",
+      "ui": false,
+      "lang": "zh-TW",
+      "drawer": "",
+      "picked": null,
+      "view": "cab",
+      "eye": [
+        2373.1807251039054,
+        18.05,
+        208.65000000000194
+      ],
+      "target": [
+        2370.8714067321635,
+        9.690000000000001,
+        281.6134637929027
+      ],
+      "aperture": 0.136,
+      "focus": 94,
+      "fov": 55,
+      "night": 0,
+      "selected": "A",
+      "traffic": [
+        [
+          "A",
+          "383",
+          5038.473400508856,
+          -1,
+          1
+        ],
+        [
+          "B",
+          "313",
+          1686,
+          1,
+          0
+        ]
+      ],
+      "t": 0,
+      "pause": true,
+      "webgl": 0
+    },
+    {
+      "name": "bend",
+      "ui": false,
+      "lang": "zh-TW",
+      "drawer": "",
+      "picked": null,
+      "view": "bend",
+      "eye": [
+        2298.706,
+        22,
+        646.455
+      ],
+      "target": [
+        2347,
+        12.5,
+        505.754
+      ],
+      "aperture": 0.6,
+      "focus": 135.2,
+      "fov": 23,
+      "night": 0,
+      "selected": "A",
+      "traffic": [
+        [
+          "A",
+          "383",
+          4712.982267005904,
+          -1,
+          1
+        ],
+        [
+          "B",
+          "313",
+          1686,
+          1,
+          0
+        ]
+      ],
+      "t": 0,
+      "pause": true,
+      "webgl": 0
+    },
+    {
+      "name": "service",
+      "ui": false,
+      "lang": "zh-TW",
+      "drawer": "",
+      "picked": null,
+      "view": "service",
+      "eye": [
+        2698,
+        925,
+        -62
+      ],
+      "target": [
+        2217,
+        25,
+        -77
+      ],
+      "aperture": 0.22,
+      "focus": 1020.5812069600341,
+      "fov": 44,
+      "night": 0,
+      "selected": "A",
+      "traffic": [
+        [
+          "A",
+          "383",
+          4828.473400508856,
+          -1,
+          1
+        ],
+        [
+          "B",
+          "313",
+          4665.800842940393,
+          1,
+          0
+        ],
+        [
+          "C",
+          "313",
+          4209.300842940393,
+          1,
+          0
+        ]
+      ],
+      "t": 0,
+      "pause": true,
+      "webgl": 0
+    },
+    {
+      "name": "crossing",
+      "ui": false,
+      "lang": "zh-TW",
+      "drawer": "",
+      "picked": null,
+      "view": "crossing",
+      "eye": [
+        -1036,
+        109,
+        1204
+      ],
+      "target": [
+        -1052,
+        9,
+        983
+      ],
+      "aperture": 1.14,
+      "focus": 201,
+      "fov": 41,
+      "night": 0,
+      "selected": "A",
+      "traffic": [
+        [
+          "A",
+          "383",
+          1148,
+          -1,
+          1
+        ],
+        [
+          "B",
+          "313",
+          4665.800842940393,
+          1,
+          0
+        ],
+        [
+          "C",
+          "313",
+          9192.402528821178,
+          1,
+          0
+        ]
+      ],
+      "t": 0,
+      "pause": true,
+      "webgl": 0
+    },
+    {
+      "name": "bridge",
+      "ui": false,
+      "lang": "zh-TW",
+      "drawer": "",
+      "picked": null,
+      "view": "bridge",
+      "eye": [
+        -2316.681240867132,
+        170,
+        -343
+      ],
+      "target": [
+        -2014.681240867132,
+        76,
+        -103
+      ],
+      "aperture": 1.75,
+      "focus": 397.03904090152156,
+      "fov": 33,
+      "night": 0,
+      "selected": "B",
+      "traffic": [
+        [
+          "B",
+          "383",
+          10307.402528821178,
+          1,
+          1
+        ],
+        [
+          "C",
+          "313",
+          9192.402528821178,
+          1,
+          0
+        ]
+      ],
+      "t": 0,
+      "pause": true,
+      "webgl": 0
+    },
+    {
+      "name": "valley",
+      "ui": false,
+      "lang": "zh-TW",
+      "drawer": "",
+      "picked": null,
+      "view": "valley",
+      "eye": [
+        -2660,
+        296,
+        271
+      ],
+      "target": [
+        -2172,
+        5,
+        -28
+      ],
+      "aperture": 1.1,
+      "focus": 642.048284788613,
+      "fov": 39,
+      "night": 0,
+      "selected": "B",
+      "traffic": [
+        [
+          "B",
+          "383",
+          10307.402528821178,
+          1,
+          1
+        ],
+        [
+          "C",
+          "313",
+          9192.402528821178,
+          1,
+          0
+        ]
+      ],
+      "t": 0,
+      "pause": true,
+      "webgl": 0
+    },
+    {
+      "name": "parts-zh-TW",
+      "ui": true,
+      "lang": "zh-TW",
+      "drawer": "parts",
+      "picked": "C-040",
+      "view": "valley",
+      "eye": [
+        -2660,
+        296,
+        271
+      ],
+      "target": [
+        -2172,
+        5,
+        -28
+      ],
+      "aperture": 1.1,
+      "focus": 642.048284788613,
+      "fov": 39,
+      "night": 0,
+      "selected": "B",
+      "traffic": [
+        [
+          "B",
+          "383",
+          10307.402528821178,
+          1,
+          1
+        ],
+        [
+          "C",
+          "313",
+          9192.402528821178,
+          1,
+          0
+        ]
+      ],
+      "t": 0,
+      "pause": true,
+      "webgl": 0
+    },
+    {
+      "name": "parts-en",
+      "ui": true,
+      "lang": "en",
+      "drawer": "parts",
+      "picked": "C-040",
+      "view": "valley",
+      "eye": [
+        -2660,
+        296,
+        271
+      ],
+      "target": [
+        -2172,
+        5,
+        -28
+      ],
+      "aperture": 1.1,
+      "focus": 642.048284788613,
+      "fov": 39,
+      "night": 0,
+      "selected": "B",
+      "traffic": [
+        [
+          "B",
+          "383",
+          10307.402528821178,
+          1,
+          1
+        ],
+        [
+          "C",
+          "313",
+          9192.402528821178,
+          1,
+          0
+        ]
+      ],
+      "t": 0,
+      "pause": true,
+      "webgl": 0
+    },
+    {
+      "name": "valley-ct273",
+      "ui": false,
+      "lang": "en",
+      "drawer": "",
+      "picked": null,
+      "view": "valley",
+      "eye": [
+        -2660,
+        296,
+        271
+      ],
+      "target": [
+        -2172,
+        5,
+        -28
+      ],
+      "aperture": 1.1,
+      "focus": 642.048284788613,
+      "fov": 39,
+      "night": 0,
+      "selected": "B",
+      "traffic": [
+        [
+          "B",
+          "CT273",
+          10368.902528821178,
+          1,
+          2
+        ],
+        [
+          "C",
+          "313",
+          9192.402528821178,
+          1,
+          0
+        ]
+      ],
+      "t": 0,
+      "pause": true,
+      "webgl": 0
+    },
+    {
+      "name": "high-window",
+      "ui": false,
+      "lang": "en",
+      "drawer": "",
+      "picked": null,
+      "view": "window",
+      "side": 1,
+      "eye": [
+        -2019.3312408671318,
+        93.53,
+        -42.32500000000012
+      ],
+      "target": [
+        -2087.043139126641,
+        89.89520384357608,
+        -37.237064171485976
+      ],
+      "aperture": 0.069,
+      "focus": 56,
+      "fov": 72.35227611391903,
+      "night": 0,
+      "selected": "C",
+      "traffic": [
+        [
+          "B",
+          "CT273",
+          10368.902528821178,
+          1,
+          2
+        ],
+        [
+          "C",
+          "313",
+          9192.402528821178,
+          1,
+          0
+        ]
+      ],
+      "passenger": {
+        "x": -26.825,
+        "y": 17.53,
+        "z": 4.65,
+        "look": 0,
+        "tilt": 0,
+        "zoom": 1
+      },
+      "t": 0,
+      "pause": true,
+      "webgl": 0
+    },
+    {
+      "name": "aisle",
+      "ui": false,
+      "lang": "zh-TW",
+      "drawer": "",
+      "picked": null,
+      "view": "window",
+      "side": 1,
+      "eye": [
+        -138.1,
+        18.41688,
+        1007.0807251039056
+      ],
+      "target": [
+        -205.24786231590136,
+        7.685403568271129,
+        1007.0807251039056
+      ],
+      "aperture": 0.069,
+      "focus": 56,
+      "fov": 82.48159476986768,
+      "night": 0,
+      "selected": "A",
+      "traffic": [
+        [
+          "A",
+          "383",
+          1815,
+          -1,
+          1
+        ],
+        [
+          "B",
+          "313",
+          1686,
+          1,
+          0
+        ]
+      ],
+      "passenger": {
+        "x": 4.1,
+        "y": 18.41688,
+        "z": 0,
+        "look": -1.4957963267948966,
+        "tilt": -0.105,
+        "zoom": 1.14
+      },
+      "t": 0,
+      "pause": true,
+      "webgl": 0
+    },
+    {
+      "name": "observation",
+      "ui": false,
+      "lang": "zh-TW",
+      "drawer": "",
+      "picked": null,
+      "view": "window",
+      "side": 1,
+      "eye": [
+        -180.55,
+        18.41688,
+        1007.0807251039056
+      ],
+      "target": [
+        -247.5057333712961,
+        6.545495552012994,
+        1007.0807251039056
+      ],
+      "aperture": 0.069,
+      "focus": 56,
+      "fov": 63.670002980248746,
+      "night": 0,
+      "selected": "A",
+      "traffic": [
+        [
+          "A",
+          "383",
+          1960,
+          -1,
+          0
+        ],
+        [
+          "B",
+          "313",
+          1686,
+          1,
+          0
+        ]
+      ],
+      "passenger": {
+        "x": 46.550000000000004,
+        "y": 18.41688,
+        "z": 0,
+        "look": -1.4957963267948966,
+        "tilt": -0.122,
+        "zoom": 0.88
+      },
+      "t": 0,
+      "pause": true,
+      "webgl": 0
+    },
+    {
+      "name": "vestibule",
+      "ui": false,
+      "lang": "zh-TW",
+      "drawer": "",
+      "picked": null,
+      "view": "window",
+      "side": 1,
+      "eye": [
+        -128.675,
+        18.9,
+        1007.0807251039056
+      ],
+      "target": [
+        -128.675,
+        10.659772496950037,
+        939.5818462191569
+      ],
+      "aperture": 0.069,
+      "focus": 56,
+      "fov": 82.48159476986768,
+      "night": 0,
+      "selected": "A",
+      "traffic": [
+        [
+          "A",
+          "313",
+          1669.5,
+          -1,
+          0
+        ],
+        [
+          "B",
+          "313",
+          1686,
+          1,
+          0
+        ]
+      ],
+      "passenger": {
+        "x": -5.324999999999999,
+        "y": 18.9,
+        "z": 0,
+        "look": 0.07499999999999996,
+        "tilt": -0.068,
+        "zoom": 1.14
+      },
+      "t": 0,
+      "pause": true,
+      "webgl": 0
+    }
+  ],
+  "start": {
+    "toInteractive": 5345,
+    "toLoad": 5348,
+    "toScene": 5449
+  },
+  "environment": {
+    "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 (0x00002206) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "viewport": [
+      1920,
+      1200
+    ],
+    "buffer": [
+      1920,
+      1200
+    ]
+  },
+  "beam": [
+    1010,
+    300
+  ],
+  "errors": [],
+  "warnings": []
+}

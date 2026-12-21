@@ -1,0 +1,1283 @@
+{
+  "sampleStep": 1,
+  "stripHalfWidth": 4.28,
+  "nominalWireHeight": 35.17,
+  "minimumVerticalAllowance": 1.0315000000000012,
+  "paths": {
+    "A": {
+      "masts": 81,
+      "maximumOpenSpan": 280,
+      "maximumWireOffset": 0.7600000000003798,
+      "wireSamples": 12378,
+      "collectors": {
+        "101": {
+          "maximumLateralOffset": 1.0760526331851707,
+          "margin": 3.2039473668148295,
+          "sampled": 98512,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 6094,
+            "orientation": -1,
+            "x": 36.67
+          }
+        },
+        "313": {
+          "maximumLateralOffset": 2.0814556860277804,
+          "margin": 2.19854431397222,
+          "sampled": 98512,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 12214,
+            "orientation": 1,
+            "x": 33.35
+          }
+        },
+        "383": {
+          "maximumLateralOffset": 1.610895452807295,
+          "margin": 2.6671257791293037,
+          "sampled": 49256,
+          "missed": 0,
+          "maxTilt": 1.7423280385367825,
+          "stripHigh": 33.87802361027467,
+          "at": {
+            "s": 12200,
+            "orientation": 1,
+            "x": 47.35
+          }
+        },
+        "583": {
+          "maximumLateralOffset": 1.420321497216392,
+          "margin": 2.8596785027836082,
+          "sampled": 98512,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 12206,
+            "orientation": 1,
+            "x": 41.33
+          }
+        },
+        "923": {
+          "maximumLateralOffset": 1.6296954463726738,
+          "margin": 2.6503045536273264,
+          "sampled": 98512,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 12199,
+            "orientation": -1,
+            "x": -48.33
+          }
+        },
+        "E238": {
+          "maximumLateralOffset": 0.8689190655873498,
+          "margin": 3.4110809344126505,
+          "sampled": 98512,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 12250,
+            "orientation": 1,
+            "x": -35.88
+          }
+        },
+        "E500": {
+          "maximumLateralOffset": 1.3999220550847777,
+          "margin": 2.8800779449152225,
+          "sampled": 98512,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 12214,
+            "orientation": 1,
+            "x": 33.33
+          }
+        },
+        "E201": {
+          "maximumLateralOffset": 0.8689190655873498,
+          "margin": 3.4110809344126505,
+          "sampled": 98512,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 12250,
+            "orientation": 1,
+            "x": -35.88
+          }
+        },
+        "E1000": {
+          "maximumLateralOffset": 1.3371830102546651,
+          "margin": 2.942816989745335,
+          "sampled": 98512,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 12220,
+            "orientation": 1,
+            "x": 27.33
+          }
+        },
+        "E233": {
+          "maximumLateralOffset": 1.8071814337021301,
+          "margin": 2.47281856629787,
+          "sampled": 49256,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 12211,
+            "orientation": 1,
+            "x": 36.33
+          }
+        },
+        "E231": {
+          "maximumLateralOffset": 1.8071814337021301,
+          "margin": 2.47281856629787,
+          "sampled": 49256,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 12211,
+            "orientation": 1,
+            "x": 36.33
+          }
+        },
+        "EMU700": {
+          "maximumLateralOffset": 1.5091976196956747,
+          "margin": 2.7708023803043256,
+          "sampled": 49256,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 12208,
+            "orientation": 1,
+            "x": 39.33
+          }
+        },
+        "SHAN": {
+          "maximumLateralOffset": 1.472830963098053,
+          "margin": 2.8071690369019473,
+          "sampled": 49256,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 12208,
+            "orientation": 1,
+            "x": 39.33
+          }
+        },
+        "EMU900": {
+          "maximumLateralOffset": 1.472830963098053,
+          "margin": 2.8071690369019473,
+          "sampled": 49256,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 12208,
+            "orientation": 1,
+            "x": 39.33
+          }
+        },
+        "EMU500": {
+          "maximumLateralOffset": 1.472830963098053,
+          "margin": 2.8071690369019473,
+          "sampled": 49256,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 12208,
+            "orientation": 1,
+            "x": 39.33
+          }
+        },
+        "EMU100": {
+          "maximumLateralOffset": 1.5091976196956747,
+          "margin": 2.7708023803043256,
+          "sampled": 49256,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 12208,
+            "orientation": 1,
+            "x": 39.33
+          }
+        },
+        "EMU3000": {
+          "maximumLateralOffset": 1.6321642347748977,
+          "margin": 2.6478357652251026,
+          "sampled": 49256,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 12208,
+            "orientation": 1,
+            "x": 39.33
+          }
+        },
+        "HAI": {
+          "maximumLateralOffset": 1.472830963098053,
+          "margin": 2.8071690369019473,
+          "sampled": 49256,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 12208,
+            "orientation": 1,
+            "x": 39.33
+          }
+        },
+        "E5": {
+          "maximumLateralOffset": 1.631145764884037,
+          "margin": 2.648854235115963,
+          "sampled": 49256,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 12199,
+            "orientation": 1,
+            "x": 48.33
+          }
+        }
+      }
+    },
+    "As": {
+      "masts": 10,
+      "maximumOpenSpan": 279.66414899999995,
+      "maximumWireOffset": 1.6316977270448882,
+      "wireSamples": 1911,
+      "collectors": {
+        "101": {
+          "maximumLateralOffset": 1.8347269937318682,
+          "margin": 2.445273006268132,
+          "sampled": 14960,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 260,
+            "orientation": 1,
+            "x": 36.67
+          }
+        },
+        "313": {
+          "maximumLateralOffset": 1.679578053552313,
+          "margin": 2.600421946447687,
+          "sampled": 14942,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 270,
+            "orientation": -1,
+            "x": -46.690000000000005
+          }
+        },
+        "383": {
+          "maximumLateralOffset": 1.7790280540798786,
+          "margin": 2.5008934250331434,
+          "sampled": 7455,
+          "missed": 0,
+          "maxTilt": 0.922799999554029,
+          "stripHigh": 33.82553349561434,
+          "at": {
+            "s": 170,
+            "orientation": -1,
+            "x": 48.690000000000005
+          }
+        },
+        "583": {
+          "maximumLateralOffset": 1.5694485562593963,
+          "margin": 2.710551443740604,
+          "sampled": 14934,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 175,
+            "orientation": 1,
+            "x": -42.67
+          }
+        },
+        "923": {
+          "maximumLateralOffset": 1.6014916967669492,
+          "margin": 2.678508303233051,
+          "sampled": 14906,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 167,
+            "orientation": -1,
+            "x": 49.67
+          }
+        },
+        "E238": {
+          "maximumLateralOffset": 1.7250633975295546,
+          "margin": 2.5549366024704456,
+          "sampled": 14962,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 259,
+            "orientation": -1,
+            "x": -35.88
+          }
+        },
+        "E500": {
+          "maximumLateralOffset": 1.5197614982724712,
+          "margin": 2.760238501727529,
+          "sampled": 14966,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 183,
+            "orientation": -1,
+            "x": 34.67
+          }
+        },
+        "E201": {
+          "maximumLateralOffset": 1.7250633975295546,
+          "margin": 2.5549366024704456,
+          "sampled": 14962,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 259,
+            "orientation": -1,
+            "x": -35.88
+          }
+        },
+        "E1000": {
+          "maximumLateralOffset": 1.4847585623656059,
+          "margin": 2.7952414376343944,
+          "sampled": 14980,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 189,
+            "orientation": -1,
+            "x": 28.67
+          }
+        },
+        "E233": {
+          "maximumLateralOffset": 1.5052286407548792,
+          "margin": 2.774771359245121,
+          "sampled": 7477,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 175,
+            "orientation": -1,
+            "x": 37.67
+          }
+        },
+        "E231": {
+          "maximumLateralOffset": 1.5052286407548792,
+          "margin": 2.774771359245121,
+          "sampled": 7477,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 175,
+            "orientation": -1,
+            "x": 37.67
+          }
+        },
+        "EMU700": {
+          "maximumLateralOffset": 1.549958486894269,
+          "margin": 2.730041513105731,
+          "sampled": 7471,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 176,
+            "orientation": -1,
+            "x": 40.67
+          }
+        },
+        "SHAN": {
+          "maximumLateralOffset": 1.5528800281498834,
+          "margin": 2.727119971850117,
+          "sampled": 7471,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 176,
+            "orientation": -1,
+            "x": 40.67
+          }
+        },
+        "EMU900": {
+          "maximumLateralOffset": 1.5528800281498834,
+          "margin": 2.727119971850117,
+          "sampled": 7471,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 176,
+            "orientation": -1,
+            "x": 40.67
+          }
+        },
+        "EMU500": {
+          "maximumLateralOffset": 1.5528800281498834,
+          "margin": 2.727119971850117,
+          "sampled": 7471,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 176,
+            "orientation": -1,
+            "x": 40.67
+          }
+        },
+        "EMU100": {
+          "maximumLateralOffset": 1.549958486894269,
+          "margin": 2.730041513105731,
+          "sampled": 7471,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 176,
+            "orientation": -1,
+            "x": 40.67
+          }
+        },
+        "EMU3000": {
+          "maximumLateralOffset": 1.5413033108004681,
+          "margin": 2.738696689199532,
+          "sampled": 7471,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 175,
+            "orientation": -1,
+            "x": 40.67
+          }
+        },
+        "HAI": {
+          "maximumLateralOffset": 1.5528800281498834,
+          "margin": 2.727119971850117,
+          "sampled": 7471,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 176,
+            "orientation": -1,
+            "x": 40.67
+          }
+        },
+        "E5": {
+          "maximumLateralOffset": 1.6014885529213316,
+          "margin": 2.6785114470786686,
+          "sampled": 7453,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 167,
+            "orientation": -1,
+            "x": 49.67
+          }
+        }
+      }
+    },
+    "B": {
+      "masts": 92,
+      "maximumOpenSpan": 280.90000000000146,
+      "maximumWireOffset": 0.7600000000003239,
+      "wireSamples": 11973,
+      "collectors": {
+        "101": {
+          "maximumLateralOffset": 0.7600000000002805,
+          "margin": 3.51999999999972,
+          "sampled": 95200,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 9733,
+            "orientation": 1,
+            "x": 36.67
+          }
+        },
+        "313": {
+          "maximumLateralOffset": 2.370567349690857,
+          "margin": 1.9094326503091432,
+          "sampled": 95200,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 4223,
+            "orientation": 1,
+            "x": 33.35
+          }
+        },
+        "383": {
+          "maximumLateralOffset": 1.7930271103546325,
+          "margin": 2.484071032914903,
+          "sampled": 47600,
+          "missed": 0,
+          "maxTilt": 2.109979665809797,
+          "stripHigh": 33.899823129788544,
+          "at": {
+            "s": 11472,
+            "orientation": -1,
+            "x": 47.35
+          }
+        },
+        "583": {
+          "maximumLateralOffset": 1.5685673990456497,
+          "margin": 2.7114326009543506,
+          "sampled": 95200,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 11115,
+            "orientation": 1,
+            "x": -41.33
+          }
+        },
+        "923": {
+          "maximumLateralOffset": 1.819835703803875,
+          "margin": 2.460164296196125,
+          "sampled": 95200,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 11473,
+            "orientation": 1,
+            "x": -48.33
+          }
+        },
+        "E238": {
+          "maximumLateralOffset": 0.7600000000002591,
+          "margin": 3.519999999999741,
+          "sampled": 95200,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 9730,
+            "orientation": 1,
+            "x": 34.54
+          }
+        },
+        "E500": {
+          "maximumLateralOffset": 1.5453441416271723,
+          "margin": 2.734655858372828,
+          "sampled": 95200,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 9512,
+            "orientation": 1,
+            "x": 33.33
+          }
+        },
+        "E201": {
+          "maximumLateralOffset": 0.7600000000002591,
+          "margin": 3.519999999999741,
+          "sampled": 95200,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 9730,
+            "orientation": 1,
+            "x": 34.54
+          }
+        },
+        "E1000": {
+          "maximumLateralOffset": 1.4699683680270894,
+          "margin": 2.810031631972911,
+          "sampled": 95200,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 10192,
+            "orientation": 1,
+            "x": -27.33
+          }
+        },
+        "E233": {
+          "maximumLateralOffset": 2.0391553389030985,
+          "margin": 2.2408446610969017,
+          "sampled": 47600,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 4220,
+            "orientation": 1,
+            "x": 36.33
+          }
+        },
+        "E231": {
+          "maximumLateralOffset": 2.0391553389030985,
+          "margin": 2.2408446610969017,
+          "sampled": 47600,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 4220,
+            "orientation": 1,
+            "x": 36.33
+          }
+        },
+        "EMU700": {
+          "maximumLateralOffset": 1.6765661036755901,
+          "margin": 2.60343389632441,
+          "sampled": 47600,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 4217,
+            "orientation": 1,
+            "x": 39.33
+          }
+        },
+        "SHAN": {
+          "maximumLateralOffset": 1.6326634970641791,
+          "margin": 2.647336502935821,
+          "sampled": 47600,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 4217,
+            "orientation": 1,
+            "x": 39.33
+          }
+        },
+        "EMU900": {
+          "maximumLateralOffset": 1.6326634970641791,
+          "margin": 2.647336502935821,
+          "sampled": 47600,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 4217,
+            "orientation": 1,
+            "x": 39.33
+          }
+        },
+        "EMU500": {
+          "maximumLateralOffset": 1.6326634970641791,
+          "margin": 2.647336502935821,
+          "sampled": 47600,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 4217,
+            "orientation": 1,
+            "x": 39.33
+          }
+        },
+        "EMU100": {
+          "maximumLateralOffset": 1.6765661036755901,
+          "margin": 2.60343389632441,
+          "sampled": 47600,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 4217,
+            "orientation": 1,
+            "x": 39.33
+          }
+        },
+        "EMU3000": {
+          "maximumLateralOffset": 1.8253603359759296,
+          "margin": 2.4546396640240706,
+          "sampled": 47600,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 11113,
+            "orientation": -1,
+            "x": 39.33
+          }
+        },
+        "HAI": {
+          "maximumLateralOffset": 1.6326634970641791,
+          "margin": 2.647336502935821,
+          "sampled": 47600,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 4217,
+            "orientation": 1,
+            "x": 39.33
+          }
+        },
+        "E5": {
+          "maximumLateralOffset": 1.8215985024224821,
+          "margin": 2.458401497577518,
+          "sampled": 47600,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 11473,
+            "orientation": -1,
+            "x": 48.33
+          }
+        }
+      }
+    },
+    "Bs": {
+      "masts": 8,
+      "maximumOpenSpan": 258.50000000000006,
+      "maximumWireOffset": 1.63169772704483,
+      "wireSamples": 1412,
+      "collectors": {
+        "101": {
+          "maximumLateralOffset": 1.8347269937315662,
+          "margin": 2.445273006268434,
+          "sampled": 10992,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 260,
+            "orientation": -1,
+            "x": 36.67
+          }
+        },
+        "313": {
+          "maximumLateralOffset": 1.6795780535521239,
+          "margin": 2.6004219464478764,
+          "sampled": 10974,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 270,
+            "orientation": 1,
+            "x": -46.690000000000005
+          }
+        },
+        "383": {
+          "maximumLateralOffset": 1.7790280540798786,
+          "margin": 2.5008934250331434,
+          "sampled": 5471,
+          "missed": 0,
+          "maxTilt": 0.922799999554029,
+          "stripHigh": 33.82553349561434,
+          "at": {
+            "s": 170,
+            "orientation": 1,
+            "x": 48.690000000000005
+          }
+        },
+        "583": {
+          "maximumLateralOffset": 1.5694485562591414,
+          "margin": 2.710551443740859,
+          "sampled": 10966,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 175,
+            "orientation": -1,
+            "x": -42.67
+          }
+        },
+        "923": {
+          "maximumLateralOffset": 1.6014916967667663,
+          "margin": 2.678508303233234,
+          "sampled": 10938,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 167,
+            "orientation": 1,
+            "x": 49.67
+          }
+        },
+        "E238": {
+          "maximumLateralOffset": 1.7250633975296665,
+          "margin": 2.5549366024703337,
+          "sampled": 10994,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 259,
+            "orientation": 1,
+            "x": -35.88
+          }
+        },
+        "E500": {
+          "maximumLateralOffset": 1.519761498272124,
+          "margin": 2.7602385017278763,
+          "sampled": 10998,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 183,
+            "orientation": -1,
+            "x": -34.67
+          }
+        },
+        "E201": {
+          "maximumLateralOffset": 1.7250633975296665,
+          "margin": 2.5549366024703337,
+          "sampled": 10994,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 259,
+            "orientation": 1,
+            "x": -35.88
+          }
+        },
+        "E1000": {
+          "maximumLateralOffset": 1.4847585623653456,
+          "margin": 2.7952414376346546,
+          "sampled": 11012,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 189,
+            "orientation": -1,
+            "x": -28.67
+          }
+        },
+        "E233": {
+          "maximumLateralOffset": 1.5052286407548943,
+          "margin": 2.774771359245106,
+          "sampled": 5493,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 175,
+            "orientation": 1,
+            "x": 37.67
+          }
+        },
+        "E231": {
+          "maximumLateralOffset": 1.5052286407548943,
+          "margin": 2.774771359245106,
+          "sampled": 5493,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 175,
+            "orientation": 1,
+            "x": 37.67
+          }
+        },
+        "EMU700": {
+          "maximumLateralOffset": 1.5499584868940897,
+          "margin": 2.7300415131059106,
+          "sampled": 5487,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 176,
+            "orientation": 1,
+            "x": 40.67
+          }
+        },
+        "SHAN": {
+          "maximumLateralOffset": 1.5528800281498834,
+          "margin": 2.727119971850117,
+          "sampled": 5487,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 176,
+            "orientation": 1,
+            "x": 40.67
+          }
+        },
+        "EMU900": {
+          "maximumLateralOffset": 1.5528800281498834,
+          "margin": 2.727119971850117,
+          "sampled": 5487,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 176,
+            "orientation": 1,
+            "x": 40.67
+          }
+        },
+        "EMU500": {
+          "maximumLateralOffset": 1.5528800281498834,
+          "margin": 2.727119971850117,
+          "sampled": 5487,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 176,
+            "orientation": 1,
+            "x": 40.67
+          }
+        },
+        "EMU100": {
+          "maximumLateralOffset": 1.5499584868940897,
+          "margin": 2.7300415131059106,
+          "sampled": 5487,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 176,
+            "orientation": 1,
+            "x": 40.67
+          }
+        },
+        "EMU3000": {
+          "maximumLateralOffset": 1.5413033108002674,
+          "margin": 2.738696689199733,
+          "sampled": 5487,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 175,
+            "orientation": 1,
+            "x": 40.67
+          }
+        },
+        "HAI": {
+          "maximumLateralOffset": 1.5528800281498834,
+          "margin": 2.727119971850117,
+          "sampled": 5487,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 176,
+            "orientation": 1,
+            "x": 40.67
+          }
+        },
+        "E5": {
+          "maximumLateralOffset": 1.6014885529213316,
+          "margin": 2.6785114470786686,
+          "sampled": 5469,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.97,
+          "at": {
+            "s": 167,
+            "orientation": 1,
+            "x": 49.67
+          }
+        }
+      }
+    },
+    "C": {
+      "masts": 64,
+      "maximumOpenSpan": 274,
+      "maximumWireOffset": 0.7604618234836,
+      "wireSamples": 9938,
+      "collectors": {
+        "101": {
+          "maximumLateralOffset": 1.226323532553268,
+          "margin": 3.0536764674467323,
+          "sampled": 79328,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.970000000000006,
+          "at": {
+            "s": 4828,
+            "orientation": 1,
+            "x": 36.67
+          }
+        },
+        "313": {
+          "maximumLateralOffset": 2.3692296118483522,
+          "margin": 1.910770388151648,
+          "sampled": 79328,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.970000000000006,
+          "at": {
+            "s": 9763,
+            "orientation": -1,
+            "x": 33.35
+          }
+        },
+        "383": {
+          "maximumLateralOffset": 1.7882231768601287,
+          "margin": 2.488907224083121,
+          "sampled": 39664,
+          "missed": 0,
+          "maxTilt": 2.109979665809797,
+          "stripHigh": 33.899823129788544,
+          "at": {
+            "s": 3424,
+            "orientation": 1,
+            "x": 47.35
+          }
+        },
+        "583": {
+          "maximumLateralOffset": 1.569534091876145,
+          "margin": 2.7104659081238553,
+          "sampled": 79328,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.970000000000006,
+          "at": {
+            "s": 4566,
+            "orientation": -1,
+            "x": 41.33
+          }
+        },
+        "923": {
+          "maximumLateralOffset": 1.8164430835847512,
+          "margin": 2.463556916415249,
+          "sampled": 79328,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.970000000000006,
+          "at": {
+            "s": 9805,
+            "orientation": -1,
+            "x": -48.33
+          }
+        },
+        "E238": {
+          "maximumLateralOffset": 0.9752906904248082,
+          "margin": 3.304709309575192,
+          "sampled": 79328,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.970000000000006,
+          "at": {
+            "s": 9539,
+            "orientation": 1,
+            "x": 35.88
+          }
+        },
+        "E500": {
+          "maximumLateralOffset": 1.5450082898131186,
+          "margin": 2.7349917101868817,
+          "sampled": 79328,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.970000000000006,
+          "at": {
+            "s": 8272,
+            "orientation": 1,
+            "x": 33.33
+          }
+        },
+        "E201": {
+          "maximumLateralOffset": 0.9752906904248082,
+          "margin": 3.304709309575192,
+          "sampled": 79328,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.970000000000006,
+          "at": {
+            "s": 9539,
+            "orientation": 1,
+            "x": 35.88
+          }
+        },
+        "E1000": {
+          "maximumLateralOffset": 1.4699450194476702,
+          "margin": 2.81005498055233,
+          "sampled": 79328,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.970000000000006,
+          "at": {
+            "s": 8828,
+            "orientation": 1,
+            "x": -27.33
+          }
+        },
+        "E233": {
+          "maximumLateralOffset": 2.0377589291177944,
+          "margin": 2.242241070882206,
+          "sampled": 39664,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.970000000000006,
+          "at": {
+            "s": 8269,
+            "orientation": 1,
+            "x": 36.33
+          }
+        },
+        "E231": {
+          "maximumLateralOffset": 2.0377589291177944,
+          "margin": 2.242241070882206,
+          "sampled": 39664,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.970000000000006,
+          "at": {
+            "s": 8269,
+            "orientation": 1,
+            "x": 36.33
+          }
+        },
+        "EMU700": {
+          "maximumLateralOffset": 1.676921719348723,
+          "margin": 2.6030782806512773,
+          "sampled": 39664,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.970000000000006,
+          "at": {
+            "s": 9769,
+            "orientation": -1,
+            "x": 39.33
+          }
+        },
+        "SHAN": {
+          "maximumLateralOffset": 1.6327849952909155,
+          "margin": 2.6472150047090848,
+          "sampled": 39664,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.970000000000006,
+          "at": {
+            "s": 9769,
+            "orientation": -1,
+            "x": 39.33
+          }
+        },
+        "EMU900": {
+          "maximumLateralOffset": 1.6327849952909155,
+          "margin": 2.6472150047090848,
+          "sampled": 39664,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.970000000000006,
+          "at": {
+            "s": 9769,
+            "orientation": -1,
+            "x": 39.33
+          }
+        },
+        "EMU500": {
+          "maximumLateralOffset": 1.6327849952909155,
+          "margin": 2.6472150047090848,
+          "sampled": 39664,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.970000000000006,
+          "at": {
+            "s": 9769,
+            "orientation": -1,
+            "x": 39.33
+          }
+        },
+        "EMU100": {
+          "maximumLateralOffset": 1.676921719348723,
+          "margin": 2.6030782806512773,
+          "sampled": 39664,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.970000000000006,
+          "at": {
+            "s": 9769,
+            "orientation": -1,
+            "x": 39.33
+          }
+        },
+        "EMU3000": {
+          "maximumLateralOffset": 1.8261761475214353,
+          "margin": 2.453823852478565,
+          "sampled": 39664,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.970000000000006,
+          "at": {
+            "s": 9769,
+            "orientation": -1,
+            "x": 39.33
+          }
+        },
+        "HAI": {
+          "maximumLateralOffset": 1.6327849952909155,
+          "margin": 2.6472150047090848,
+          "sampled": 39664,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.970000000000006,
+          "at": {
+            "s": 9769,
+            "orientation": -1,
+            "x": 39.33
+          }
+        },
+        "E5": {
+          "maximumLateralOffset": 1.8182058822024594,
+          "margin": 2.461794117797541,
+          "sampled": 39664,
+          "missed": 0,
+          "maxTilt": 0,
+          "stripHigh": 33.970000000000006,
+          "at": {
+            "s": 9805,
+            "orientation": 1,
+            "x": 48.33
+          }
+        }
+      }
+    }
+  }
+}
