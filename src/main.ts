@@ -12,6 +12,7 @@ import { cabinSpace } from './rooms/01/boarding.ts'
 import { Studio } from './core/studio.ts'
 import { PerformancePlan,ratioFor } from './core/quality.ts'
 import { device,Landscape } from './ui/device.ts'
+import { platform } from './platform/playdrop.ts'
 
 const sound=new RoomSound()
 const params=new URLSearchParams(location.search)
@@ -62,11 +63,16 @@ function renderer(){
 let started=false
 function start(){
   orientation.sync()
+  if(__PLAYDROP__&&orientation.blocked)platform!.ready()
   if(started||orientation.blocked)return
   started=true
   const available=!params.has('guide')&&typeof WebGL2RenderingContext!=='undefined'
   const gl=available?renderer():undefined
-  if(!gl){paperGuide(root,params,!params.has('guide'));return}
+  if(!gl){
+    paperGuide(root,params,!params.has('guide'))
+    if(__PLAYDROP__)requestAnimationFrame(()=>platform!.ready())
+    return
+  }
   const stage=gl
   let last=0,ready=false,lost=false
   canvas.addEventListener('webglcontextrestored',()=>{
@@ -139,8 +145,18 @@ function start(){
     ui.open('settings')
   }
   const times:number[]=[]
+  if(__PLAYDROP__)platform!.onPauseChange=()=>{
+    last=0
+    plan.reset()
+    if(platform!.paused){
+      camera.cancelMotion()
+      sound.release()
+    }
+  }
   function animate(now:number){
     requestAnimationFrame(animate)
+    // Render once even if the host starts paused behind its loading cover.
+    if(__PLAYDROP__&&platform!.paused&&ready){last=0;return}
     if(orientation.blocked||document.hidden||lost){
       if(last)sound.update(rail,camera)
       last=0;return
@@ -165,6 +181,7 @@ function start(){
       // A callback queued while the first scene was being built can carry
       // the time of navigation. Loading must not advance the room clock.
       last=0;ready=true;plan.reset()
+      if(__PLAYDROP__)platform!.ready()
     }else if(plan.sample(now))configure()
   }
   Object.assign(window,{game:{ui,stage,rail,fleet,bill,sound,camera,ground,times,studio,plan,orientation,get ready(){return ready}}})
@@ -172,5 +189,12 @@ function start(){
 }
 // A phone held vertically stays on the inexpensive orientation cue. Rotating
 // mid-journey suspends the same scene without changing the user's pause state.
-window.addEventListener('resize',start)
-start()
+if(__PLAYDROP__){
+  platform!.connect().catch(()=>console.warn('PlayDrop host unavailable')).then(()=>{
+    window.addEventListener('resize',start)
+    try{start()}catch(error){platform!.fail();throw error}
+  })
+}else{
+  window.addEventListener('resize',start)
+  start()
+}

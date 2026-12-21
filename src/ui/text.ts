@@ -1,5 +1,6 @@
 import type { Bilingual } from '../core/geometry.ts'
 import type { Failure } from '../core/operation.ts'
+import { platform } from '../platform/playdrop.ts'
 import type { Lang } from '../core/bill.ts'
 import { codeOf,counted,languageOf } from '../i18n/index.ts'
 import {atlasText} from './atlas-text.ts'
@@ -109,6 +110,10 @@ export function preference():Lang {
   // File URLs need not share storage between the field book and the game.
   const requested=languageOf(new URLSearchParams(location.search).get('lang'))
   if(requested!==undefined)return requested
+  if(typeof __PLAYDROP__!=='undefined'&&__PLAYDROP__){
+    const fallback=languageOf(platform!.language)??1
+    try{return languageOf(localStorage.getItem('layout.language'))??fallback}catch{return fallback}
+  }
   try{return languageOf(localStorage.getItem('layout.language'))??0}catch{return 0}
 }
 export function setPreference(l:Lang){

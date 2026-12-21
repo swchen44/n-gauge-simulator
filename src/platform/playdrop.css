@@ -1,0 +1,28 @@
+/* Reserve the measured corners only in the row containing host controls.
+   The canvas and panels keep all remaining vertical space. */
+#toolbar{
+  left:max(var(--left),var(--host-left,0px));
+  right:max(var(--right),var(--host-right,0px));
+  container-type:inline-size;
+  container-name:host-toolbar;
+}
+@container host-toolbar (max-width:1200px){
+  #toolbar .brand span,#toolbar .brand i,#toolbar .navGroup.sections button[data-do] span{display:none}
+  #toolbar .navGroup.languages .locale span{display:none}
+  #toolbar .navGroup.languages .locale b{display:inline}
+  #toolbar .navGroup button{min-width:40px;padding-inline:6px}
+}
+@container host-toolbar (max-width:650px){
+  #toolbar .brand,#toolbar .languages button[data-lang]{display:none}
+  #toolbar .sections{margin-right:auto}
+}
+@container host-toolbar (max-width:490px){
+  #toolbar .tools [data-do=moon],#toolbar .tools [data-do=sun],#roomClock{display:none}
+  #toolbar .navGroup button{min-width:35px;padding-inline:5px}
+  #toolbar .navGroup.languages .locale b{display:none}
+}
+@container host-toolbar (max-width:390px){
+  #toolbar .navGroup button{min-width:32px;padding-inline:3px}
+  #toolbar .languages svg:last-of-type{display:none}
+  #toolbar .locale{min-width:30px;padding-inline:4px}
+}

@@ -1,0 +1,112 @@
+{
+  "apps": [
+    {
+      "name": "n-gauge-simulator",
+      "displayName": "n-gauge-simulator",
+      "version": "1.0.0",
+      "file": "index.html",
+      "authMode": "NONE",
+      "subtitle": "Ride a miniature railway through Japan’s Kiso Valley",
+      "description": "The Shinano glides into Minasegawa, a fictional mountain town on a 5 × 2.5 m N-scale layout. Follow the rails across the river, take a window seat or walk to the glass behind the driver. Set the room clock to watch the shop lights come on.\n\nChoose from 31 formations, browse 53 illustrated stories and listen to each train's horn. Select a track section or building to see its model number, locations and pack quantities. Check real dimensions and availability before buying.\n\nSolo play in ten languages. Use landscape on phones and tablets. The 3D room uses WebGL 2. The 2D parts guide also works without it.",
+      "controls": "Drag to look around, scroll or pinch to zoom, and choose Window then 360° to walk. Use WASD to move, 0 to sit down, J for the horn and L or I for the lights.",
+      "releaseNotes": "Explore Minasegawa, ride three routes and trace parts from the scenery to your shopping list.",
+      "sourceRepository": "https://github.com/swchen44/n-gauge-simulator",
+      "emoji": "🚆",
+      "color": "#143830",
+      "types": [
+        "solo"
+      ],
+      "controller": {
+        "support": "off"
+      },
+      "surfaceTargets": {
+        "desktop": true,
+        "mobileLandscape": true,
+        "mobilePortrait": false
+      },
+      "primarySurface": "DESKTOP",
+      "instant": false,
+      "tags": [
+        "game-genre/simulation",
+        "game-genre/educational",
+        "game-subgenre/driving",
+        "game-play-mode/single-player",
+        "game-feel/relaxed"
+      ],
+      "design": {
+        "genre": "game-genre/simulation",
+        "coreGameplay": "core-gameplay/explore",
+        "perspective": "perspective/3d-first-person",
+        "feel": "game-feel/relaxed"
+      },
+      "sourceLocale": "en",
+      "listing": {
+        "icon": "listing/icon.png",
+        "heroLandscape": "listing/landscape.png",
+        "heroPortrait": "listing/portrait.png",
+        "screenshotsLandscape": [
+          "listing/station.png",
+          "listing/valley-ct273.png",
+          "listing/aisle.png",
+          "listing/observation.png",
+          "listing/night.png",
+          "listing/parts-en.png"
+        ],
+        "videosLandscape": [
+          "listing/journey.mp4"
+        ]
+      },
+      "listingLocalizations": {
+        "zh-Hant": {
+          "displayName": "n-gauge-simulator",
+          "subtitle": "在木曾谷的山城，開一趟 N 規列車",
+          "description": "信濃號滑進水瀨川站。走到車頭隔窗後方，看鐵軌沿著河流轉彎。把時鐘調到傍晚，等商店街的燈一盞盞亮起。這座虛構山城建在 5 × 2.5 公尺的模型桌上。\n\n從 31 組列車中選車，閱讀 53 篇車史，試聽不同鳴笛。點選軌道或街屋即可查看品號、位置和用量。實物尺寸和供貨需另行確認。\n\n單人遊玩，支援十種語言。手機和平板請橫放。3D 場景使用 WebGL 2，也可開啟 2D 配件圖鑑。",
+          "controls": "拖曳轉頭，滾輪或雙指縮放。點「窗邊」再點 360° 走動，也能按 WASD 移動、0 回座、J 鳴笛、L 和 I 控制車燈。"
+        },
+        "zh-Hans": {
+          "displayName": "n-gauge-simulator",
+          "subtitle": "驶入木曾谷的 N 比例铁路小镇",
+          "description": "信浓号缓缓进站。沿过道走到驾驶室后方，看铁轨顺着河岸转弯。把时钟拨到黄昏，等街边的店铺亮灯。虚构的水濑川小镇坐落在 5 × 2.5 米的模型桌上。\n\n选择 31 组列车，阅读 53 篇车辆故事，试听不同的鸣笛声。点击轨道或建筑即可查看配件编号、位置与用量。购买前请核实尺寸和库存。\n\n单人游戏，支持十种语言。手机和平板请横屏游玩。3D 场景使用 WebGL 2，也可以打开 2D 配件图鉴。",
+          "controls": "拖动转头，滚轮或双指缩放。选车窗和 360° 进入过道，也可用 WASD 移动、0 回座、J 鸣笛、L 和 I 控制车灯。"
+        },
+        "ja": {
+          "displayName": "n-gauge-simulator",
+          "subtitle": "木曽谷の小さな町を走る N ゲージ鉄道",
+          "description": "特急しなのが水瀬川駅に到着。通路を歩いて運転室の後ろから線路を眺めたり、時計を夕方に合わせて商店街に明かりがともるのを待ったり。架空の町を 5 × 2.5 m のレイアウトに仕立てました。\n\n31 編成から選んで運転し、53 本の車両の物語を読み、警笛を聴き比べられます。線路や建物を選ぶと、品番や配置、必要数を確認できます。実物の寸法や在庫は購入前にご確認ください。\n\n1 人用、10 言語対応。スマートフォンとタブレットは横向きでお楽しみください。3D には WebGL 2 を使用。2D の部品図鑑もあります。",
+          "controls": "ドラッグで見回し、ホイールかピンチでズーム。窓辺で 360° を選び、方向ボタンか WASD で移動、0 で着席、J で警笛、L と I でライトを操作します。"
+        },
+        "es": {
+          "displayName": "n-gauge-simulator",
+          "subtitle": "Un ferrocarril en miniatura por el valle de Kiso",
+          "description": "El Shinano llega a Minasegawa. Recorre el pasillo hasta la cabina, cruza el río o adelanta el reloj para ver cómo se ilumina el pueblo. Esta maqueta de escala N mide 5 × 2,5 m.\n\nElige entre 31 composiciones, lee 53 historias y escucha las bocinas. Selecciona una vía o un edificio para ver sus referencias, ubicaciones y cantidades. Comprueba las medidas y la disponibilidad antes de comprar.\n\nPara un jugador, en diez idiomas. En móviles y tabletas, juega en horizontal. La vista 3D usa WebGL 2. También hay una guía de piezas en 2D.",
+          "controls": "Arrastra para mirar y usa la rueda o dos dedos para acercarte. Elige una ventana y pulsa 360° para caminar con WASD, 0 para sentarte, J para la bocina y L o I para las luces."
+        },
+        "pt-BR": {
+          "displayName": "n-gauge-simulator",
+          "subtitle": "Uma ferrovia em miniatura no vale do Kiso",
+          "description": "O Shinano chega a Minasegawa. Caminhe pelo corredor até a cabine, atravesse o rio ou adiante o relógio para ver as luzes das lojas ao anoitecer. A cidade fictícia ocupa uma maquete de 5 × 2,5 m em escala N.\n\nEscolha entre 31 composições, leia 53 histórias e ouça as buzinas. Toque em uma via ou construção para ver códigos, locais e quantidades das peças. Confira as medidas e o estoque antes da compra.\n\nUm jogador, dez idiomas. Jogue na horizontal em celulares e tablets. A cena 3D usa WebGL 2. Há também um guia 2D de peças.",
+          "controls": "Arraste para olhar e use a roda do mouse ou dois dedos para ajustar o zoom. Na janela, toque em 360° para andar com WASD, 0 para sentar, J para buzinar e L ou I para as luzes."
+        },
+        "fr": {
+          "displayName": "n-gauge-simulator",
+          "subtitle": "Un réseau miniature dans la vallée de Kiso",
+          "description": "Le Shinano entre en gare de Minasegawa. Remontez le couloir jusqu’à la cabine et regardez défiler les berges. À la tombée du jour, les boutiques s’éclairent. Cette ville imaginaire occupe un réseau de 5 × 2,5 m à l’échelle N.\n\nChoisissez parmi 31 rames, lisez 53 récits et écoutez les avertisseurs. Sélectionnez une voie ou un bâtiment pour retrouver les références, les emplacements et les quantités. Vérifiez les dimensions et la disponibilité avant tout achat.\n\nJeu solo en dix langues. Sur mobile et tablette, jouez en mode paysage. La 3D utilise WebGL 2. Un guide des pièces en 2D est aussi disponible.",
+          "controls": "Faites glisser pour regarder, pincez pour zoomer. Choisissez Fenêtre puis 360° pour marcher avec WASD, 0 pour vous asseoir, J pour le klaxon et L ou I pour les feux."
+        },
+        "de": {
+          "displayName": "n-gauge-simulator",
+          "subtitle": "Mit der Spur N durch das Kiso-Tal",
+          "description": "Der Shinano fährt in Minasegawa ein. Gehe durch den Wagen bis zum Führerstand oder stelle die Uhr auf Abend und sieh zu, wie in der Einkaufsstraße die Lichter angehen. Die fiktive Stadt liegt auf einer 5 × 2,5 m großen Modellbahnanlage.\n\nWähle aus 31 Zuggarnituren, lies 53 Fahrzeuggeschichten und höre dir die Signalhörner an. Wähle ein Gleis oder ein Gebäude aus, um Artikelnummern, Standorte und Mengen zu sehen. Prüfe Maße und Verfügbarkeit vor dem Kauf.\n\nFür eine Person in zehn Sprachen. Auf Mobilgeräten im Querformat spielen. Die 3D-Ansicht verwendet WebGL 2. Ein 2D-Teilekatalog ist ebenfalls verfügbar.",
+          "controls": "Zum Umsehen ziehen, zum Zoomen das Mausrad oder zwei Finger benutzen. Am Fenster 360° wählen, mit WASD gehen, mit 0 hinsetzen, mit J das Horn und mit L oder I das Licht betätigen."
+        },
+        "it": {
+          "displayName": "n-gauge-simulator",
+          "subtitle": "Un plastico ferroviario nella valle del Kiso",
+          "description": "Lo Shinano arriva a Minasegawa. Percorri il corridoio fino alla cabina e osserva il fiume dal finestrino. Al tramonto si accendono le luci dei negozi. Il paese immaginario sorge su un plastico di 5 × 2,5 m in scala N.\n\nScegli tra 31 convogli, leggi 53 storie e ascolta le trombe. Seleziona un binario o un edificio per consultare codici, posizioni e quantità dei componenti. Verifica misure e disponibilità prima di acquistare.\n\nUn giocatore, dieci lingue. Su smartphone e tablet gioca in orizzontale. La scena 3D usa WebGL 2. È disponibile anche un catalogo in 2D.",
+          "controls": "Trascina per guardarti intorno e usa la rotellina o due dita per lo zoom. Dal finestrino seleziona 360° per camminare con WASD, 0 per sederti, J per la tromba e L o I per le luci."
+        }
+      },
+      "visibility": "PRIVATE"
+    }
+  ]
+}

@@ -9,6 +9,9 @@
   "scripts": {
     "dev": "node tools/dev.mjs",
     "build": "node tools/build.mjs",
+    "build:playdrop": "node tools/build.mjs --playdrop",
+    "test:playdrop": "node tools/playdropcheck.mjs",
+    "listing:playdrop": "node tools/listing.mjs",
     "check": "tsc --noEmit",
     "test": "node --test test/*.test.mjs",
     "capture": "node tools/capture.mjs",
@@ -23,7 +26,8 @@
     "phone": "node tools/phone.mjs",
     "mobile": "node tools/mobile.mjs",
     "preview": "node tools/preview.mjs",
-    "pages": "node tools/pages.mjs"
+    "pages": "node tools/pages.mjs",
+    "pages:check": "node tools/pagescheck.mjs"
   },
   "dependencies": {
     "three": "0.187.0"

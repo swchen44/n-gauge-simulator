@@ -2,6 +2,7 @@ import { clamp,mod,rng,type Path } from './geometry.ts'
 import { isInside,type Car,type Railway,type Train } from './operation.ts'
 import type { Stock } from './types.ts'
 import { soundHorn,type Whistle } from './whistles.ts'
+import { platform } from '../platform/playdrop.ts'
 import type { CameraRig } from '../render/camera.ts'
 
 const ramp=(p:AudioParam,v:number,now:number,t=.037)=>p.setTargetAtTime(v,now,t)
@@ -218,7 +219,8 @@ export class RoomSound {
       this.analyser=ctx.createAnalyser()
       this.trumpet=ctx.createGain()
       this.trumpet.connect(compressor)
-      master.connect(compressor).connect(this.analyser).connect(ctx.destination)
+      master.connect(compressor).connect(this.analyser).connect(
+        typeof __PLAYDROP__!=='undefined'&&__PLAYDROP__?platform!.destination(ctx):ctx.destination)
     }
     if(!this.ctx)return
     if(on)await this.ctx.resume()

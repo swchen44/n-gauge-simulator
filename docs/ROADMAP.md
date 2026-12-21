@@ -1,6 +1,6 @@
 # 水瀨川開發計畫 · Roadmap
 
-[進入模型室 · Play](https://swchen44.github.io/n-gauge-simulator/)　·　[圖面與用料 · Plans](https://swchen44.github.io/n-gauge-simulator/Album.html#plans)　·　[參與開發 · Contribute](https://github.com/swchen44/n-gauge-simulator/blob/main/CONTRIBUTING.md)
+[進入模型室 · Play](https://swchen44.github.io/n-gauge-simulator/)　·　[PlayDrop](https://www.playdrop.ai/@swchen/n-gauge-simulator)　·　[圖面與用料 · Plans](https://swchen44.github.io/n-gauge-simulator/Album.html#plans)　·　[參與開發 · Contribute](https://github.com/swchen44/n-gauge-simulator/blob/main/CONTRIBUTING.md)
 
 ## 目前版本 · Room 01
 

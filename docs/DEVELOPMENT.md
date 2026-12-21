@@ -58,4 +58,24 @@ Settings, favourites and inventory are local to the browser and origin. An offli
 - **Single file.** The public entry is `dist/index.html`. Keep the Three.js and QR code notices embedded. Keep all private design references, OAuth credentials and local export files out of the build.
 - **Pages.** `npm run pages` stages a fresh site under `.work/pages` from the game and public travel pack. On a clean clone, `npm run pages -- --published-pack` reads the last public pack for the optional reader and supporting files. It works for code-only changes. Rebuild the pack when its content changes. Inspect the result before publishing only that directory to the root of `gh-pages`. No push to `main` changes production.
 - **Release extras.** [Player guide](../PLAYER.md) lists optional PDF, workbook, photography and video prerequisites. The reference library, past developer studies, test recordings and generated binary downloads are separate from the source checkout.
-- **PlayDrop.** Keep the permanent game name `n-gauge-simulator`. Use the PlayDrop MCP tools with the owner's session. Check the live version before preparing an update. Test its private snapshot and publish that exact version. Keep connector credentials, temporary uploads and signed URLs outside Git.
+### PlayDrop
+
+一般版與 PlayDrop 版共用模擬器。一般版可離線遊玩，平台版另載入 PlayDrop SDK。維護者可在本機測試兩個版本。以下建置與檢查指令都不會發布遊戲。
+
+[Platform support](../src/platform/playdrop.ts) is compiled only for PlayDrop. The hosted build loads the SDK, reports its first usable frame, honours platform audio and pause events, uses the player's language and reserves space for the platform controls. The normal player and offline ZIP use the independent build.
+
+```sh
+npm run build
+npm run build:playdrop
+npm run test:playdrop
+npm run listing:playdrop -- --stills
+```
+
+The listing command uses Chrome to photograph the room directly. The last command is a local preview that omits the trailer. For a full release, record the 96-second lap as `docs/minasegawa.mp4` with its audio, install FFmpeg and run `npm run listing:playdrop` without `--stills`. See [the player guide](../PLAYER.md) for filming. Check [the catalogue](../release/playdrop.json), the image sizes, spelling, release notes and version. The title and slug both stay `n-gauge-simulator`. The platform lists nine languages. Russian is selectable inside the player.
+
+Use the owner's [PlayDrop MCP connection](https://www.playdrop.ai/create/learn/mcp-publishing) only for an authorised release.
+
+1. Check `list_games` and `get_game_version` for the current public version. Keep the same game ID. Assign a new semantic version for changed content.
+2. Send a complete private snapshot with `prepare_catalogue_upload`. Use the generated catalogue in `.work/playdrop` and its referenced runtime and listing files. Match `expectedCurrentVersion` to the current public version. Keep temporary links, credentials and receipts out of Git.
+3. Finish with `complete_catalogue_upload`. Retry a pending completion using the same request ID. Compare the saved file hashes with the local build, then check the private version. Verify rotation, audio, pause and relaunch.
+4. Use `publish_game_version` with the tested version and intended visibility. Check the permanent share link without a signed-in session. An update to Pages does not change the PlayDrop version.

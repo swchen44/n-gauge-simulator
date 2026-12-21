@@ -80,6 +80,7 @@ export function paperGuide(root:HTMLElement,params:URLSearchParams,failed=false)
   // idle guide, even with several thousand markers on the current sheet.
   for(const type of ['input','change','keyup','click'])root.addEventListener(type,()=>requestAnimationFrame(display))
   window.addEventListener('keydown',e=>{
+    if(typeof __PLAYDROP__!=='undefined'&&__PLAYDROP__)return
     if(e.key==='Escape'&&parts.sku&&!viewer.open){parts.choose(parts.sku);display()}
   })
   render()

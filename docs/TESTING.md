@@ -40,6 +40,23 @@ For emulated touch layouts, run `node node_modules/playwright-core/cli.js instal
 
 For every UI change, check Traditional Chinese, English and one long-label locale. Switch language with a specific car or map pin selected. Test an 844 × 390 landscape viewport and a desktop viewport. Inspect control reachability, layout, focus and the browser console.
 
+## 發行檢查 · Release tests
+
+`npm run build:playdrop` writes the hosted HTML. Run `npm run test:playdrop` with Chrome to check the first frame, the simulated host's pause and audio policy, the 2D fallback, ten languages and reserved screen space. This local test substitutes a host. Verify the exact private version inside PlayDrop before release.
+
+上架後，請在沒有登入的瀏覽器開啟 [PlayDrop](https://www.playdrop.ai/@swchen/n-gauge-simulator)，分別測試桌機及橫放手機。按下 Play 後，應看到 383 系行駛，時鐘為 60 倍。切換車窗、打開 360°、試用平台的暫停、繼續和靜音。確認平台按鈕沒有遮住車次、設定或語言選單。
+
+For a full offline release, generate the supporting media listed in [the player guide](../PLAYER.md). Run the following after building the game and the album.
+
+```sh
+npm run pack
+node tools/packcheck.mjs .work/offline
+```
+
+The packer checks every archived file and the local links in the four reader pages. The second command opens the extracted copy in a disconnected browser. Confirm `sameGame`, an empty `external` array, a working aisle and the F4 shop selection in `.work/offline/offline.json`. Local phone sharing is tested on loopback only.
+
+After Pages finishes publishing, run `npm run pages:check` against the public site. The check compares the served HTML with the local build, drives the train, boards through the translated album, opens the 2D guide, checks the plan at phone width and seeks within the movie. Use `.work/live/check.json` and the accompanying screenshots to diagnose a failure. A stale cached copy is a possible reason for a byte mismatch.
+
 ## Release baseline
 
 The initial standalone player passed 52 Node tests, 32 verification groups and five emulated mobile workflows on Windows. The layout checks covered 20 viewport sizes, ten languages and eight states. A 60.0149-second clock sample advanced the room by 60.0149 model minutes at 60×. Desktop captures used Chrome 159 with a GeForce RTX 3080. These results do not predict battery, heat or frame rate on a phone.

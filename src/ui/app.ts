@@ -447,6 +447,7 @@ export class Interface {
   private keydown(e:KeyboardEvent){
     if(this.sound.blocked||e.ctrlKey||e.metaKey||e.altKey||e.isComposing||this.viewer.open||this.postcard.dialog.open)return
     if(e.code==='Escape'){
+      if(typeof __PLAYDROP__!=='undefined'&&__PLAYDROP__)return
       if(this.dragging)this.cancel()
       else if(this.hidden)this.hide(false)
       else this.open('')
