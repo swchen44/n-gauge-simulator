@@ -18,10 +18,10 @@ export class Still {
   builds=0
   enabled=true
   constructor(stage:Stage){
-    const {uNight,uTime,uTrainLights,uBeams,uCars,uUnder}=stage.uniform
+    const {uNight,uTime,uTrainLights,uBeams,uCars,uUnder,tBores,uBoreScale}=stage.uniform
     const quad=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({
       vertexShader:fullscreen,fragmentShader:recompose,depthTest:true,depthWrite:true,depthFunc:T.AlwaysDepth,
-      uniforms:{uNight,uTime,uTrainLights,uBeams,uCars,uUnder,
+      uniforms:{uNight,uTime,uTrainLights,uBeams,uCars,uUnder,tBores,uBoreScale,
         tStatic:{value:this.buffer.texture},tSurface:{value:this.buffer.depthTexture},inverseView:this.inverseView}
     }))
     quad.frustumCulled=false

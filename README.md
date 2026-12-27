@@ -1,6 +1,8 @@
 # n-gauge-simulator
 
-**[直接遊玩 · Play](https://swchen44.github.io/n-gauge-simulator/)　·　[PlayDrop](https://www.playdrop.ai/@swchen/n-gauge-simulator)　·　[走進 383 系 · Board](https://swchen44.github.io/n-gauge-simulator/?ride=383&car=1&aisle)　·　[配件圖鑑 · Parts](https://swchen44.github.io/n-gauge-simulator/?area=F4)　·　[開發計畫 · Roadmap](https://swchen44.github.io/n-gauge-simulator/plan/)**
+**[水瀨川 · Play 01](https://swchen44.github.io/n-gauge-simulator/)　·　[鷹谷 · Play 02](https://swchen44.github.io/n-gauge-simulator/?room=02)　·　[PlayDrop](https://www.playdrop.ai/@swchen/n-gauge-simulator)　·　[走進 383 系 · Board](https://swchen44.github.io/n-gauge-simulator/?ride=383&car=1&aisle)　·　[配件圖鑑 · Parts](https://swchen44.github.io/n-gauge-simulator/?area=F4)　·　[開發計畫 · Roadmap](https://swchen44.github.io/n-gauge-simulator/plan/)**
+
+## 01　水瀨川 · Minasegawa
 
 [![水瀨川站的信濃號與普通車 · Two trains at Minasegawa](docs/photos/station.png)](https://swchen44.github.io/n-gauge-simulator/)
 
@@ -20,9 +22,27 @@ A browser-based model railway in a fictional Japanese mountain town. Drive three
 
 Use landscape on phones and tablets. The 3D room needs WebGL 2. For an older device, try [Economy](https://swchen44.github.io/n-gauge-simulator/?lang=en&quality=eco&dof=0) or the [2D parts guide](https://swchen44.github.io/n-gauge-simulator/?lang=en&guide). Preferences and stock live in your browser. Export stock before switching devices or hosts.
 
+## 02　鷹谷・鐘堡山線 · Falkental
+
+跟著冰河特快沿木棧橋爬坡，坐在車窗旁看瀑布，或從 644 號駕駛台穿過岩廊。鷹谷模型桌為 3,048 × 1,524 mm，三層地形上有四條環線、六座隧道與七座橋。在遊戲左上角點房間名稱，選 **02**，也能直接從下方任一場景出發。
+
+[![鷹谷・鐘堡山線 · The Alpine room](docs/falkental/images/terraces.webp)](https://swchen44.github.io/n-gauge-simulator/?room=02)
+
+| 探索鷹谷 | Explore Falkental |
+| --- | --- |
+| [從木棧橋上山](https://swchen44.github.io/n-gauge-simulator/?room=02&journey=ascent) | [Drive the Glacier Express](https://swchen44.github.io/n-gauge-simulator/?room=02&journey=driver&lang=en) |
+| [窗邊看雪峰](https://swchen44.github.io/n-gauge-simulator/?room=02&journey=snowline) | [Meet Heidi at Falkental](https://swchen44.github.io/n-gauge-simulator/?room=02&journey=heidi&lang=en) |
+| [比較兩張桌子放不放得下](https://swchen44.github.io/n-gauge-simulator/?room=02&guide&space) | [Try either table at home](https://swchen44.github.io/n-gauge-simulator/?room=02&guide&space&lang=en) |
+| [用自家月台比較五組列車](https://swchen44.github.io/n-gauge-simulator/falkental/#fleet) | [Try five trains on your platform](https://swchen44.github.io/n-gauge-simulator/falkental/?lang=en#fleet) |
+| [找塔爾溪第 7 排架](https://swchen44.github.io/n-gauge-simulator/?room=02&guide&part=BT-S5-07) | [Find the timber and its pattern](https://swchen44.github.io/n-gauge-simulator/?room=02&guide&part=BT-S5-07&lang=en) |
+| [山線導覽、圖面與影片](https://swchen44.github.io/n-gauge-simulator/falkental/) | [Guide, plans and film](https://swchen44.github.io/n-gauge-simulator/falkental/?lang=en) |
+| [下載鷹谷隨行包](https://swchen44.github.io/n-gauge-simulator/falkental-02.zip) | [Offline pack with both rooms and the Alpine guide](https://swchen44.github.io/n-gauge-simulator/falkental-02.zip) |
+
+The fictional Swiss room has 17 playable starts. Its album includes the original 53 stories and six more for five Swiss formations. See the [field guide and design notes](docs/FALKENTAL.md), [track drawing](docs/falkental/track-plan.svg), [parts](docs/falkental/parts-en.csv) and [purchase estimate](docs/falkental/shopping-en.csv). The 5 by 10 ft design still needs a physical trial.
+
 ## 本機開發 · Development
 
-Use Node.js 24.22 or newer in the 24.x line and npm. From a clean checkout run
+Use Node.js 24.22 or newer in the 24.x line and npm. To start from the public release run
 
 ```sh
 git clone https://github.com/swchen44/n-gauge-simulator.git
@@ -31,7 +51,7 @@ npm ci
 npm run dev
 ```
 
-Open [localhost on port 5180](http://127.0.0.1:5180/). In a second terminal run
+Open [Room 01](http://127.0.0.1:5180/) or [Room 02](http://127.0.0.1:5180/?room=02) on the local server. In a second terminal run
 
 ```sh
 npm run check

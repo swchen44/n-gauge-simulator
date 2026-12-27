@@ -10,6 +10,7 @@ export const categories:Record<Category,Bilingual>={
   life:['人物車輛','People & vehicles'],plants:['植被','Vegetation'],land:['造景耗材','Scenic materials'],trains:['列車','Trains']
 }
 export const availability:Record<Supply,Bilingual>={
+  handmade:['自製件・無商品型號','Handmade · no retail number'],
   listed:['有通路，庫存待確認','Listed · check stock'],order:['可選購，數量待確認','Order option · check quantity'],
   absent:['查核通路缺貨','Unavailable at checked shop'],reserve:['預約，交期待確認','Pre-order · confirm date'],
   custom:['接單製作，交期另洽','Made to order · confirm lead time'],
@@ -19,7 +20,7 @@ export const units:Record<Unit,Bilingual>={
   piece:['件','pcs'],car:['輛','cars'],m:['m','m'],'m²':['m²','m²'],'m³':['m³','m³'],g:['g','g'],ml:['mL','mL'],
   tree:['株','trees'],figure:['人','figures'],vehicle:['台','vehicles'],building:['棟','buildings'],set:['組','sets']
 }
-export const regions:Record<string,Bilingual>={JP:['日本','Japan'],TW:['台灣','Taiwan'],US:['美國','United States'],GB:['英國','United Kingdom'],DE:['德國','Germany'],local:['自備','On site']}
+export const regions:Record<string,Bilingual>={JP:['日本','Japan'],TW:['台灣','Taiwan'],US:['美國','United States'],GB:['英國','United Kingdom'],DE:['德國','Germany'],CH:['瑞士','Switzerland'],FR:['法國','France'],local:['自備','On site']}
 export const idOf=(p:Product)=>p.number??p.sku
 export const fmt=(n:number)=>String(+n.toFixed(5))
 export const boxes=(used:number,pack:number)=>pack?Math.ceil(Math.max(0,used/pack-1e-10)):0
@@ -39,8 +40,9 @@ export function count(p:Product,items:Allocation[]):Row{
     const details=checks.map(i=>({name:i.name,used:i.used,spare:packs*i.pack-i.used}))
     return {product:p,locations,used,packs,spare:details.reduce((a,b)=>a+b.spare,0),details}
   }
-  const packs=boxes(used,p.pack)
-  return {product:p,locations,used,packs,spare:Math.max(0,packs*p.pack-used),details:[]}
+  const gross=used>0?used+(p.allowance??0):0
+  const packs=boxes(gross,p.pack)
+  return {product:p,locations,used,packs,spare:Math.max(0,packs*p.pack-gross),details:[]}
 }
 // The item list is the scene registry. A surface can also consume a second
 // material, e.g. the cut sheet beneath the finish. Keep its real position.

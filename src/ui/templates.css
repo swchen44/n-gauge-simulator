@@ -1,0 +1,75 @@
+#elevation+[data-do=template]{display:flex;width:100%;margin:7px 0 9px;background:#fffdf5;border:1px solid #98aa95;min-height:35px;font-size:13px}
+#areaSheet [data-do=template],.cutRow [data-do=template]{background:#e4ecdf;color:#214635;border:1px solid #9aae98}
+#elevation+[data-do=template]:hover,#areaSheet [data-do=template]:hover,.cutRow [data-do=template]:hover{background:#d9e5d3}
+[data-do=template] small{font:600 13px/1 var(--font);color:#73582e}
+#templates{background:var(--paper);color:var(--ink);border:none;padding:0;border-radius:12px;box-shadow:var(--shade);
+  width:min(1240px,calc(100% - var(--left,14px) - var(--right,14px) - 20px));max-width:none;
+  max-height:calc(100% - 28px);overflow:hidden;font-size:14px}
+#templates[open]{display:flex;flex-direction:column}
+#templates::backdrop{background:#051916bb}
+#templates header,#templates footer,#templates nav,#templates .layerOptions,#templates .lineOptions{display:flex;align-items:center;gap:7px}
+#templates header,#templates footer{border-bottom:1px solid var(--rule);gap:12px;padding:7px 17px;flex:none}
+#templates h2{font-size:19px}
+#templates header small{letter-spacing:.13em;font-weight:600;color:#816032}
+#templates header button{margin-left:auto;width:40px;height:40px}
+#templates section{min-height:0;display:grid;grid-template-columns:minmax(310px,30%) minmax(0,1fr)}
+.templatePicker{min-height:0;overflow:auto;overscroll-behavior:contain;padding:17px;display:flex;flex-direction:column;gap:10px}
+.templatePicker>*{flex:none}
+.templatePicker button,.templatePicker select,#templates footer button{font-size:14px;border:1px solid #bdc5b7;min-height:38px;border-radius:6px;padding:6px 8px}
+.layerOptions button,.lineOptions button{flex:1 1 auto}
+.lineOptions [data-line]:not([data-line=""]){flex:1 0 33px;color:var(--rail)}
+.lineOptions [aria-pressed=true],.layerOptions [aria-pressed=true],#templates footer button:first-child{color:white!important;background:var(--rail,var(--pine));border-color:transparent}
+.templatePicker .pickTip{font-size:13px;color:var(--muted);margin:3px 0 -4px}
+.templatePicker [data-map-tile]{position:relative;display:block;width:100%;border-radius:2px;cursor:crosshair;background:white;padding:0}
+.templatePicker [data-map-tile] svg{width:100%;display:block}
+.templatePicker nav button{width:36px;padding:3px}
+.templatePicker select{background:white;font-weight:650;min-width:80px}
+.templatePicker nav small{flex:1;font-size:12px;text-align:right;color:#7f422d}
+#printGuide{font-size:14px;line-height:1.55;border-top:1px solid var(--rule);padding-top:10px}
+.tileSample{background:#d1d9cd;min-height:0;padding:18px;position:relative;display:flex;align-items:stretch;justify-content:stretch;max-height:min(69vh,635px)}
+.tileSample>div{scrollbar-gutter:stable;overflow:auto;overscroll-behavior:contain;width:100%;min-height:0;aspect-ratio:297/210;display:flex}
+.tileSample>div svg{display:block;max-width:100%;max-height:100%;height:auto;width:100%;margin:auto}
+.tileSample>div.enlarged svg{width:max(1140px,162%);max-width:none;max-height:none}
+.tileSample button{position:absolute;right:6px;top:6px;width:34px;height:34px;background:#fffcf4;box-shadow:var(--shade)}
+#templates footer{gap:9px;border-bottom:none;border-top:1px solid var(--rule);background:#eeeddf;padding-block:10px}
+#templates footer button{min-height:40px;padding-inline:16px}
+#templates footer button:hover{box-shadow:0 0 0 2px #bd913f}
+#templates [data-svg]{margin-left:auto}
+.stockPick svg{width:100%;background:white;display:block}
+.stockPick [data-blank],.stockPick [data-stand]{cursor:pointer}
+.stockPick [data-stand]:hover rect:last-child{fill:#dd824630}
+.stockPick [data-blank]:hover rect{fill:#dd8246}
+.templatePicker .patternSize{line-height:1.65;font-size:13px;margin:0}
+.templatePicker [data-position]{color:var(--pine);background:#e4ecdf}
+.templatePicker .paperPages button{font-weight:700}
+#templates [hidden]{display:none}
+@media(max-height:560px),(max-width:835px){
+  #templates{width:calc(100% - var(--left,6px) - var(--right,6px) - 4px);max-height:calc(100% - 10px);border-radius:7px}
+  #templates header,#templates footer{gap:5px;padding:3px 8px}
+  #templates header button{height:32px}
+  #templates header small{font-size:10px}
+  #templates h2{font-size:16px}
+  #templates section{grid-template-columns:minmax(226px,36%) minmax(0,1fr)}
+  .templatePicker{padding:7px;gap:5px}
+  .templatePicker button,.templatePicker select,#templates footer button{font-size:12px;padding:3px 5px;min-height:32px}
+  .templatePicker nav,.templatePicker .layerOptions,.templatePicker .lineOptions{gap:3px!important}
+  .lineOptions [data-line]:not([data-line=""]){flex-basis:26px}
+  .templatePicker select{min-width:62px}
+  .templatePicker nav small{font-size:11px}
+  .templatePicker .pickTip{display:none}
+  .templatePicker .patternSize{font-size:12px;line-height:1.3}
+  #printGuide{font-size:12px;line-height:1.3;padding-top:4px}
+  .tileSample{padding:6px;max-height:calc(100vh - 91px)}
+  #areaSheet footer [data-do=template] small,#areaSheet footer [data-do=template] svg{display:none}
+  #areaSheet footer [data-do=template]{padding-inline:6px}
+}
+#tilePrint{display:none}
+@page template{size:297mm 210mm;margin:0}
+@media print{
+  html:has(#tilePrint),body:has(#tilePrint){height:auto;max-height:none;overflow:visible;margin:0;padding:0;background:#fff;width:297mm;page:template}
+  body:has(#tilePrint)>*:not(#tilePrint),body:has(#tilePrint) dialog[open]::backdrop{display:none!important;background:transparent}
+  #tilePrint{display:block;width:297mm;page:template;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  #tilePrint>div{width:297mm;height:209.4mm;break-inside:avoid}
+  #tilePrint>div+div{break-before:page}
+  #tilePrint svg{display:block;width:297mm;height:210mm}
+}

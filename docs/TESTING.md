@@ -13,6 +13,21 @@ npm run build
 
 The build is a single file at `dist/index.html`. Start with a new browser profile or a private window if testing defaults. Avoid clearing someone's saved stock. Record the commit, tested URL or build digest, browser, GPU, viewport, device pixel ratio, quality and reproduction steps.
 
+## 鷹谷 · Room 02
+
+The same build includes both rooms. After the checks above, run the two suites in sequence on an idle GPU.
+
+```sh
+npm run verify:alpine
+npm run verify
+node tools/mobile.mjs .work/mobile-alpine --alpine
+node tools/mobile.mjs .work/mobile-minasegawa
+```
+
+For a quick check, `npm run verify:alpine -- .work/alpine-smoke alpine-check space` exercises both languages and the floor planner. Choose a fresh folder. Each suite records the SHA-256 digest of the tested HTML. The detailed [Room 02 notes](FALKENTAL.md) explain plate capture, ruler checks and how to build the guide locally.
+
+In the room picker switch 01 → 02 → 01, checking that the clock, per-room trains and language survive. Exercise `?room=02&journey=driver`, `?room=02&journey=allegra` and `?room=02&journey=bernina`. Change direction at rest. Use both side windows, turn through two full revolutions, zoom and walk. Try the full 2D flow with WebGL disabled. On a phone, test the orientation prompt, loss and restoration of focus, touch gestures and menu reach.
+
 ## Browser checks
 
 Install Google Chrome locally for the Playwright Core harness. Run the following commands after building. Use a new output directory per run. The first argument after `--` names the output, followed by optional group names.
@@ -42,6 +57,10 @@ For every UI change, check Traditional Chinese, English and one long-label local
 
 ## 發行檢查 · Release tests
 
+`npm run test:arrival` opens each room twice with animation callbacks withheld. One trial reports the page hidden. The other reports it visible, as an embedded browser sometimes does before its first paint. Check that the canvas has the correct room name from the loading stage onward, the opening scene is drawn once, and the clock and trains stay at their start until animation resumes. The four trials write measurements and screenshots to `.work/arrival`.
+
+For the Alpine comparison, `npm run alpine:fleet` prepares the five formations and the two sets of A4 cutouts. `npm run alpine:guide -- --play` checks both languages, lengths above and below each critical stop, story and ride destinations, and video seeking. After `npm run alpine:pack`, `npm run alpine:guide -- --pack` repeats those checks from a newly extracted copy and verifies the phone helper on loopback.
+
 `npm run build:playdrop` writes the hosted HTML. Run `npm run test:playdrop` with Chrome to check the first frame, the simulated host's pause and audio policy, the 2D fallback, ten languages and reserved screen space. This local test substitutes a host. Verify the exact private version inside PlayDrop before release.
 
 上架後，請在沒有登入的瀏覽器開啟 [PlayDrop](https://www.playdrop.ai/@swchen/n-gauge-simulator)，分別測試桌機及橫放手機。按下 Play 後，應看到 383 系行駛，時鐘為 60 倍。切換車窗、打開 360°、試用平台的暫停、繼續和靜音。確認平台按鈕沒有遮住車次、設定或語言選單。
@@ -55,7 +74,7 @@ node tools/packcheck.mjs .work/offline
 
 The packer checks every archived file and the local links in the four reader pages. The second command opens the extracted copy in a disconnected browser. Confirm `sameGame`, an empty `external` array, a working aisle and the F4 shop selection in `.work/offline/offline.json`. Local phone sharing is tested on loopback only.
 
-After Pages finishes publishing, run `npm run pages:check` against the public site. The check compares the served HTML with the local build, drives the train, boards through the translated album, opens the 2D guide, checks the plan at phone width and seeks within the movie. Use `.work/live/check.json` and the accompanying screenshots to diagnose a failure. A stale cached copy is a possible reason for a byte mismatch.
+After Pages finishes publishing, run `npm run pages:check` against the public site. The check compares the served HTML with the local build, drives the train, boards through the translated album, opens the 2D guide, checks the plan at phone width and seeks within the movie. Use `.work/live/check.json` and the accompanying screenshots to diagnose a failure. A stale cached copy is a possible reason for a byte mismatch. Use the public Room 02 URL with `npm run alpine:guide -- https://swchen44.github.io/n-gauge-simulator/falkental/ .work/live-02 --play` to check its links, video chapters, parts, cab and steam train. Repeat from a signed-out browser and switch between rooms.
 
 ## Release baseline
 

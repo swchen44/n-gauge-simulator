@@ -2,12 +2,11 @@ import {openBrowser,frames} from './browser.mjs'
 import {join} from 'node:path'
 import assert from 'node:assert/strict'
 
-// Use the room's high-resolution river view as the two title backgrounds.
+// Both title formats use the same live view of the Glacier Express.
 export async function coverPhoto(path){
   const r=await openBrowser(1920,1200,process.env.URL||'dist/index.html')
   try{
-    await r.go('clean&freeze')
-    await r.page.evaluate(()=>game.camera.preset('opposite',true,true))
+    await r.go('room=02&journey=trestle&clean&freeze&quality=high&time=daytime')
     await frames(r.page,24)
     await r.page.screenshot({path})
     assert.deepEqual(r.errors,[])
@@ -26,28 +25,24 @@ export async function listingPhotos(out,width=960){
   try{
     await r.go('freeze&clean&quality=high&time=12:00')
     await shot('station')
-    await p.evaluate(()=>game.camera.preset('night',true,true))
-    await shot('night')
-    await p.evaluate(()=>{
-      const {camera,rail}=game
-      camera.preset('valley',true,true)
-      const error=rail.place('B','CT273',1,true)
-      if(error)throw Error(error)
-      const t=rail.active
-      t.s=t.route.path.named('girder2').s+51-t.stock.lengths.reduce((a,b)=>a+b)/2
-    })
-    await shot('valley-ct273')
     await r.go('freeze&lang=en&view=valley&quality=high&part=20-430')
     await p.waitForFunction(()=>game.ui.parts.sku==='20-430')
     await shot('parts-en')
-    for(const car of [2,1]){
-      await r.go('clean&freeze&time=12:00&quality=high&ride=383&aisle&car='+car)
-      await p.evaluate(n=>{
-        const c=game.camera
-        if(n===2)c.tilt-=.105
-        else{c.step(200,0);c.tilt-=.122;c.followZoom=.88}
-      },car)
-      await shot(car===2?'aisle':'observation')
+    await r.go('clean&freeze&time=12:00&quality=high&ride=383&aisle&car=2')
+    await p.evaluate(()=>{game.camera.tilt-=.105})
+    await shot('aisle')
+    await r.go('room=02&clean&freeze&time=daytime&quality=high')
+    await shot('terraces')
+    for(const [id,seconds] of [['viaduct',1.75],['driver',0],['heidi',5.15]]){
+      await p.evaluate(({id,seconds})=>{
+        const {stage,rail,ui}=game
+        ui.journey(id)
+        rail.paused=false
+        if(seconds)rail.tick(seconds)
+        rail.paused=true
+        stage.pausedFrame.invalidate()
+      },{id,seconds})
+      await shot(id)
     }
     assert.deepEqual(r.errors,[])
   }finally{await r.browser.close()}

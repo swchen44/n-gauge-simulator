@@ -1,6 +1,6 @@
 import { tr } from '../i18n/index.ts'
 import {categories,fmt,idOf,units,type Lang,type Row} from './bill.ts'
-import {belowDeck,square} from './locations.ts'
+import {belowDeck,onWall,square,type TableGrid} from './locations.ts'
 import {charge,csv,type Cupboard} from './purchase.ts'
 import type {Installation} from './types.ts'
 
@@ -11,18 +11,18 @@ export const layers=['deck','bench','shared'] as const
 export type Layer=typeof layers[number]
 export type AreaRow={row:Row,indices:number[],used:number}
 export function areaLayer(part:Installation):Layer{
-  if(Math.max(part.size[0],part.size[2])>=4000)return 'shared'
+  if(Math.max(part.size[0],part.size[2])>=4000||onWall(part)||part.sku==='timber'&&part.size[0]>=3048)return 'shared'
   return belowDeck(part)?'bench':'deck'
 }
 
-export function areaRows(rows:Row[],code:string,layer:Layer){
+export function areaRows(rows:Row[],code:string,layer:Layer,grid?:TableGrid){
   const entries:AreaRow[]=[]
   for(const row of rows){
     const indices:number[]=[]
     let used=0
     for(let i=0;i<row.locations.length;i++){
       const part=row.locations[i]
-      if(part.moving||areaLayer(part)!==layer||layer!=='shared'&&square(part)!==code)continue
+      if(part.moving||areaLayer(part)!==layer||layer!=='shared'&&square(part,grid?.w,grid?.d)!==code)continue
       indices.push(i)
       used+=charge(row.product,part).qty
     }

@@ -1,7 +1,7 @@
 import { tr } from '../i18n/index.ts'
 import { Vector3 } from 'three'
 import { type Lang,type Row } from '../core/bill.ts'
-import { belowDeck,bounds,groupPins,zone,square,squares,type Pin,type GroupPin } from '../core/locations.ts'
+import { belowDeck,bounds,groupPins,onWall,TableGrid,square,squares,type Pin,type GroupPin } from '../core/locations.ts'
 import type { Item } from '../render/workshop.ts'
 import type { Example } from '../rooms/01/finishes.ts'
 import type { CameraRig } from '../render/camera.ts'
@@ -39,8 +39,10 @@ export class Locator {
   private title:HTMLElement
   private buttons:HTMLElement
   private busy=false
+  private table:TableGrid
   constructor(rig:CameraRig|PaperView,layer:HTMLElement,state:Selection){
     this.rig=rig;this.root=layer;this.state=state;layer.hidden=true
+    this.table=new TableGrid(rig.rail.layout.table)
     layer.innerHTML='<div class="atlasStatus"></div><div id="surveyRect"><div id="surveyGrid" hidden></div><div id="surveyPins"></div></div><div class="atlasActions"></div>'
     this.cells=layer.querySelector('#surveyGrid')!
     this.pins=layer.querySelector('#surveyPins')!
@@ -49,7 +51,7 @@ export class Locator {
     this.title=layer.querySelector('.atlasStatus')!
     this.buttons=layer.querySelector('.atlasActions')!
     this.pins.parentElement!.addEventListener('pointerdown',()=>{this.busy=true})
-    for(const type of ['pointerup','pointercancel'])window.addEventListener(type,()=>{this.busy=false})
+    for(const type of ['pointerup','pointercancel'])window.addEventListener(type,()=>{this.busy=false},{signal:rig.signal})
   }
   t=(key:Key)=>tr(messages[key],this.state.lang)
   get visible(){return !this.root.hidden}
@@ -89,7 +91,8 @@ export class Locator {
     const places=current?.locations??[]
     const set=!item||item.example||solo||this.marks==='off'?[]:this.marks==='one'?[item]:
       this.group?this.group.map(i=>places[i]).filter(Boolean):places
-    this.rig.stage.highlight(set,item,solo?item:undefined)
+    const softTint=this.mode==='inspect'&&this.rig.rail.layout.id==='02'&&item?.sku!=='plinth'&&item?.sku!=='riser'&&item?.sku!=='rib'
+    this.rig.stage.highlight(set,item,solo?item:undefined,softTint)
     this.nextDraw=0
   }
   setMarks(mark:Mark){
@@ -100,6 +103,7 @@ export class Locator {
   frame(mode:Frame,instant=false,dividing=false){
     const {current,item}=this.state,rig=this.rig
     if(!current||!item)return
+    if(onWall(item)&&mode!=='here'&&mode!=='solo')mode='paper' in rig?'above':'inspect'
     if('paper' in rig&&(mode==='inspect'||mode==='solo'))mode='above'
     this.mode=mode
     if(mode==='overview'){this.group=undefined;this.area=''}
@@ -111,10 +115,11 @@ export class Locator {
     rig.survey(this.rect)
     const [w,,d]=rig.rail.layout.table
     const below=belowDeck(item)
-    if(mode==='overview')rig.overhead({x:0,y:below?-292:10,z:0,w,d,below},instant)
+    const covered=this.table.step===381&&item.underCover&&!item.moving?item:undefined
+    if(mode==='overview')rig.overhead({x:0,y:below?-292:10,z:0,w,d,below,item:covered},instant)
     if(mode==='range'&&this.group?.length){
       const list=this.group.map(i=>current.locations[i])
-      rig.overhead({...bounds(list),below},instant)
+      rig.overhead({...bounds(list),below,item:covered},instant)
     }
     if(mode==='above'&&item.example){
       const [x,y,z]=item.pos
@@ -129,7 +134,16 @@ export class Locator {
         d:Math.max(68,Math.min(d,Math.max(size.z*1.47+20,side/Math.max(1,ar),size.y*1.9,Math.abs(Math.sin(item.yaw))*side)))},instant)
     }
     if(!('paper' in rig)&&(mode==='inspect'||mode==='solo')){
-      if(item.example){
+      // A few single installations live behind tall piers or trees. Keep
+      // the physical location and pin, but use a known clear line of sight.
+      const shot=mode==='inspect'?item.inspection??(current.locations.length===1?
+        rig.rail.layout.shots.find(s=>s.subject===item.sku):undefined):undefined
+      if(shot){
+        const aspect=this.rect.w/this.rect.h
+        const fov=360/Math.PI*Math.atan(Math.tan(shot.fov*Math.PI/360)*Math.max(1,1.48/aspect))
+        this.centre.set(...shot.target)
+        rig.example({...shot,fov},instant)
+      }else if(item.example){
         this.centre.set(...item.example.target)
         rig.example(item.example,instant)
       }else if(item.moving){
@@ -147,6 +161,9 @@ export class Locator {
       }
     }
     this.highlight()
+    // The paper guide has no render loop. Dialog buttons live outside the
+    // normal UI event root, so project again after the new camera is set.
+    if('paper' in rig)this.tick(performance.now())
   }
   paint(){
     const {item,current,index,lang}=this.state
@@ -162,15 +179,15 @@ export class Locator {
     const lead=mode==='overview'&&item.example?t('examples')+' · '+sites(current.locations.length):
       mode==='overview'?(this.dividing?tr(current.product.title,lang):t('viewSheet'))+' · '+sites(current.locations.length):
       mode==='range'?(this.area||t('clusterList'))+' · '+sites(this.group?.length??0):
-      square(item)+' · '+zone(item,lang)
+      this.table.square(item)+' · '+this.table.zone(item,lang)
     const layer=mode!=='here'&&belowDeck(item)?' · '+t('underBoard'):''
-    const hint=this.dividing?t('gridHelp'):item.example?t('exampleHint'):mode==='overview'&&current.locations.length>1?t('clusterHelp'):
+    const hint=this.dividing?t(this.table.step===381?'alpineGrid':'gridHelp'):item.example?t('exampleHint'):mode==='overview'&&current.locations.length>1?t('clusterHelp'):
       item.underCover&&mode!=='here'&&!('paper' in this.rig)?t('coverNote'):item.key
     this.cells.hidden=true
     this.layoutKey=''
     this.wiring=''
     this.title.innerHTML=`${mode!=='here'&&!('paper' in this.rig)?'<button class="pinPause" data-do="pause"></button>':''}<span>${icon(solo?'parts':'pin',17)}<b>${esc(lead+layer)}</b></span><small>${esc(hint)}</small>
-      ${mode==='overview'&&current.locations.length>1?`<button data-do="partition" aria-pressed="${this.dividing}" title="${t('gridHelp')}">${icon(this.dividing?'pin':'overhead',16)} ${t(this.dividing?'pinView':'zoneView')}</button>`:''}`
+      ${mode==='overview'&&current.locations.length>1?`<button data-do="partition" aria-pressed="${this.dividing}" title="${t(this.table.step===381?'alpineGrid':'gridHelp')}">${icon(this.dividing?'pin':'overhead',16)} ${t(this.dividing?'pinView':'zoneView')}</button>`:''}`
     const views=[['overview','overhead','overview'],['above','pinOne','above'],['inspect','locate','zoomHere'],['solo','parts','preview']] as const
     this.buttons.innerHTML=`<div class="viewModes" role="group" aria-label="${t('framing')}">${views.filter(([view])=>!item.example||view!=='solo').map(([view,symbol,key])=>
       `<button data-frame="${view}" aria-pressed="${mode===view}" title="${t(key)}" aria-label="${t(key)}">${icon(symbol,16)}<span>${t(key)}</span></button>`).join('')}</div>
@@ -197,7 +214,7 @@ export class Locator {
     cells.hidden=false
     if(key===this.layoutKey)return
     this.layoutKey=key
-    const columns=Math.ceil(w/500),rows=Math.ceil(d/500)
+    const {cols:columns,rows}=this.table
     const places=squares(row.locations,w,d)
     const tiny=size/columns<37
     Object.assign(cells.style,{left:left+'px',top:top+'px',width:size+'px',height:h+'px',
@@ -257,7 +274,7 @@ export class Locator {
       this.prev='';this.groups=[]
       return
     }
-    if(this.mode!=='inspect'&&(item.sku==='24-825'||item.sku==='24-841'))this.showCables(current,item)
+    if(this.mode!=='inspect'&&(item.sku==='24-825'||item.sku==='24-841'||item.sku==='harness'))this.showCables(current,item)
     else this.lines.hidden=true
     const v=this.sample,points:Pin[]=[],rect=this.rect
     const gap=this.coarse?42:32
@@ -299,7 +316,7 @@ export class Locator {
       let b=this.pins.children[j] as HTMLButtonElement|undefined
       if(!b){b=document.createElement('button');this.pins.append(b)}
       const part=current.locations[g.index],n=g.members.length
-      const label=n>1?n+' '+counter(lang,'positions',n)+' · '+this.t('clusterList'):part.key+' · '+zone(part,lang)
+      const label=n>1?n+' '+counter(lang,'positions',n)+' · '+this.t('clusterList'):part.key+' · '+this.table.zone(part,lang)
       b.className='mapPin'+(g.index===index?' active':'')+(n>1?' cluster':'')
       b.dataset.pin=String(j)
       b.dataset.where=part.key

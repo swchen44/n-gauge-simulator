@@ -40,8 +40,11 @@ export function controlTray(g:Shop,stage:Stage,updates:Update[]){
     g.beam([x,-221,1090],[x,-342,1216],10.14,0x363732,M.zinc,11.43)
     g.box(x,-372,1122,17,7,237,0x212124,M.zinc)
   }
-  for(const [i,x] of controllers.entries()){
-    const y=packY,z=packZ,id='ABC'[i]
+  controllerBank(g,stage,updates,controllers,packY,packZ,'水 瀬 川',{switches:true})
+}
+export function controllerBank(g:Shop,stage:Stage,updates:Update[],xs:number[],y:number,z:number,name:string,{switches,tagged}:{switches?:boolean,tagged?:boolean}){
+  for(const [i,x] of xs.entries()){
+    const id='ABCD'[i]
     const item=g.kit('22-018BK',[x,y,z],[138,74,125],()=>{
       for(const a of sides)for(const b of sides)g.cyl(a*55,1.3,b*48,10,2.6,0x181919,M.satin)
       g.box(0,7.51,0,136.42,10.31,123.34,caseGrey,M.satin)
@@ -67,8 +70,8 @@ export function controlTray(g:Shop,stage:Stage,updates:Update[]){
       g.cyl(-37,38.25,16,14.6,5,dark,M.satin)
       for(const [j,label] of ['FWD','OFF','REV'].entries())
         g.sign(-18.8,35.906,6.13+j*10.16,11.4,5.2,label,{bg:'#202225',ink:'#ebebdc'},[-PI/2,0,0])
-      g.sign(0,23.71,62.72,91,13.48,'水 瀬 川    /    '+id,{bg:'#232627',ink:'#edd3a0'})
-    },0,1,[id+' 線調速器。旋鈕按目前供電指令轉動。','Power pack '+id+'. Dial follows the current drive command.'])
+      g.sign(0,23.71,62.72,91,13.48,name+'    /    '+id,{bg:'#232627',ink:'#edd3a0'})
+    },0,1,[id+' 線調速器。旋鈕按目前供電指令轉動。','Power pack '+id+'. Dial follows the current drive command.'],tagged?'Throttle-'+id:undefined)
     const dial=linkage(stage,item,[x+27,y+41,z+9],h=>{
       h.cyl(0,2,0,45,6.25,silver,M.satin)
       h.cyl(0,5.15,0,34,1.23,ivory,M.satin)
@@ -81,13 +84,13 @@ export function controlTray(g:Shop,stage:Stage,updates:Update[]){
       h.box(-11.6,4.38,0,21.19,4.69,5.38,ivory,M.satin)
       h.cyl(0,9.571,0,12,.59,ivory,M.satin)
     })
-    g.kit('22-082',[x+36,y+17,1049],[51,34,85],()=>adaptor(g))
+    g.kit('22-082',[x+36,y+17,z-114],[51,34,85],()=>adaptor(g),0,1,undefined,tagged?'Adapter-'+id:undefined)
     updates.push(r=>{
       const t=r.trains.get(id)
       dial.rotation.y=2.41-4.82*(t&&!t.hold?Math.min(t.v,t.requested)/120:0)
       handle.rotation.y=t?-.495*t.dir:0
     })
-    if(i===2)continue
+    if(!switches||i===2)continue
     const u=x+switchOffset
     const sw=g.kit('24-840BK',[u,y,z],[23,71,116],()=>{
       g.box(0,15.857,0,23,31.64,116,caseGrey,M.satin)

@@ -1,4 +1,5 @@
 const paths={
+  rooms:'M2 22h20M4 22V4l10-2v20M14 6h6v16M10 12v2M16.5 9h1m-1 4h1',
   magnify:'M17.6 10.5a7.1 7.1 0 1 1-14.2 0 7.1 7.1 0 0 1 14.2 0M16 16l5 5M7.5 10.5h6m-3-3v6',
   import:'M4 15v5h16v-5M12 15V3M7 8l5-5 5 5',
   print:'M6 8V3h12v5M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h1',

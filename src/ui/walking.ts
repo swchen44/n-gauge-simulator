@@ -34,8 +34,8 @@ export class WalkPad {
     for(const name of ['pointercancel','lostpointercapture'] as const){
       bar.addEventListener(name,e=>{if(e.pointerId===this.held?.id)this.release()})
     }
-    window.addEventListener('blur',()=>this.release())
-    document.addEventListener('visibilitychange',()=>{if(document.hidden)this.release()})
+    window.addEventListener('blur',()=>this.release(),{signal:rig.signal})
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)this.release()},{signal:rig.signal})
     bar.addEventListener('click',e=>{
       const data=(e.target as Element).closest('button')?.dataset
       if(!data)return

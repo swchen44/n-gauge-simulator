@@ -1,4 +1,5 @@
-import { clamp,mod,rng,type Path } from './geometry.ts'
+import { clamp,rng } from './geometry.ts'
+import { bridgeDeck,exhaustBeat,railSection,resonance } from './wheel-sound.ts'
 import { isInside,type Car,type Railway,type Train } from './operation.ts'
 import type { Stock } from './types.ts'
 import { soundHorn,type Whistle } from './whistles.ts'
@@ -7,22 +8,6 @@ import type { CameraRig } from '../render/camera.ts'
 
 const ramp=(p:AudioParam,v:number,now:number,t=.037)=>p.setTargetAtTime(v,now,t)
 const attenuate=(d:number)=>1/(1+(d/476)**1.83)
-function section(path:Path,s:number) {
-  if(path.loop)s=mod(s,path.length)
-  const list=path.pieces
-  let l=0,r=list.length
-  while(l+1<r){
-    const i=(l+r)>>1
-    if(list[i].s>s)r=i
-    else l=i
-  }
-  return list[l]
-}
-function piece(t:Train,s:number){
-  const j=t.route.siding
-  if(t.onSpur && j && (s-j.joint)*j.sign>=0)return section(j.path,(s-j.joint)*j.sign)
-  return section(t.route.path,s)
-}
 function tone(ctx:AudioContext,dest:AudioNode,hz:number,v:number,span:number,delay=0){
   const n=ctx.currentTime+delay
   const osc=ctx.createOscillator(),env=ctx.createGain()
@@ -40,7 +25,6 @@ function randomBuffer(ctx:AudioContext,duration:number,decay=0) {
   for(let j=0;j<data.length;j++)data[j]=r(-1,1)*Math.exp(-j/data.length*decay)
   return b
 }
-type TrackEffect={bridge:boolean,tunnel:boolean}
 type SoundBank={noise:AudioBuffer,clack:AudioBuffer,air:AudioBuffer}
 class Voice {
   ctx:AudioContext
@@ -90,6 +74,7 @@ class Voice {
     this.source.connect(this.delay).connect(damper).connect(this.feedback).connect(this.delay)
     damper.connect(this.echo).connect(this.main)
     this.door=t.door
+    this.beat=exhaustBeat(t)
   }
   transient(air:boolean,gain:number,rate:number,when=0){
     const ctx=this.ctx,node=ctx.createBufferSource(),env=ctx.createGain()
@@ -104,8 +89,10 @@ class Voice {
     const close=selected&&(cam.mode==='window'||cam.mode==='cab')
     let closest=1e8,pan=0,count=0
     let bridge=0,tunnel=0
+    let material:keyof typeof resonance|undefined
     if(this.train!==t){
       this.joints=[];this.door=t.door;this.train=t
+      this.beat=exhaustBeat(t)
     }
     for(const [index,body] of state.entries()){
       const car=t.stock.vehicles?.[index]
@@ -117,24 +104,29 @@ class Voice {
         pan=((x-eye.x)*e[0]+(z-eye.z)*e[2])/Math.max(170,d)
       }
       if(isInside(t,body.s))tunnel++
-      for(const bogie of [-1,1]){
-        const center=body.s+bogie*body.pitch
-        const track=piece(t,center)
-        const steel=!!(track.name==='truss'||track.name?.startsWith('girder'))
-        if(steel)bridge+=.5
-        const axles=car?.axles??2
-        for(let axle=0;axle<axles;axle++){
-          const wheel=axles===1?0:axle*2/(axles-1)-1
-          const seg=piece(t,center+wheel*(car?.wheelbase??t.stock.wheelbase)/2)
-          const prev=this.joints[count]
-          this.joints[count++]=seg.id
-          if(prev && prev!==seg.id && t.v>1 && d<2310){
-            const g=(.024+.062*clamp(t.v/74))*attenuate(Math.max(0,d-closest))
-            const rate=1+.073*wheel+.038*bogie
-            this.transient(false,g,rate)
-            tone(ctx,this.source,(steel?143:267)*rate,g*(steel?1.14:.61),steel?.36:.099)
-            stats.joints++
-          }
+      // A rigid frame can have a leading axle ahead of three drivers.
+      // Ordinary cars still take their axle spacing from the trucks.
+      const frame=car?.drivers?.centers,axles=car?.axles??2
+      const n=frame?.length??2*axles
+      for(let i=0;i<n;i++){
+        const bogie=i<n/2?-1:1
+        const wheel=axles===1?0:(i%axles)*2/(axles-1)-1
+        const offset=frame?.[i]??(bogie*body.pitch+wheel*(car?.wheelbase??t.stock.wheelbase)/2)
+        const s=body.s+offset*t.orientation
+        const deck=bridgeDeck(t,s)
+        if(deck){
+          material=deck
+          bridge+=1/n
+        }
+        const seg=railSection(t,s)
+        const prev=this.joints[count]
+        this.joints[count++]=seg
+        if(prev && prev!==seg && t.v>1 && d<2310){
+          const g=(.024+.062*clamp(t.v/74))*attenuate(Math.max(0,d-closest))
+          const rate=1+.073*wheel+.038*bogie
+          this.transient(false,g,rate)
+          tone(ctx,this.source,(deck?resonance[deck].clack:267)*rate,g*(deck?1.14:.61),deck?resonance[deck].tail:.099)
+          stats.joints++
         }
       }
     }
@@ -148,7 +140,13 @@ class Voice {
     const harmonic=t.stock.lengths.length>2?1.57:2.09
     const wet=clamp(1.74*tunnel/state.length)
     const metal=clamp(.71*bridge)
-    if(metal>0)stats.bridgeFrames++
+    if(material){
+      stats.bridgeFrames++
+      stats[material]++
+      const profile=resonance[material]
+      ramp(this.resonator.frequency,profile.hz,now)
+      ramp(this.resonator.Q,profile.q,now)
+    }
     if(tunnel>0)stats.tunnelFrames++
     ramp(this.output.pan,close?0:clamp(pan,-.9,.9),now,.074)
     ramp(this.main.gain,(close?1.02:.74)*attenuate(closest)*(1-(close?.025:.63)*wet),now)
@@ -159,13 +157,18 @@ class Voice {
     if(steam){
       // Four exhaust strokes per wheel revolution. The wheel itself is
       // driven by the same signed distance as the rods and crank pins.
-      const r=family==='steam'?5.83:3.49
-      const beat=Math.floor(2*t.travelled/(Math.PI*r))
+      const beat=exhaustBeat(t)
       if(t.v>1&&beat!==this.beat){
         const power=rolling*(.11+.14*drive)
-        this.transient(true,power,1.63+.12*(beat&1)+.63*rolling)
-        tone(ctx,this.source,84+17*rolling,power*.39,.172)
-        stats.exhaust++
+        // At economy frame rates two or three quarter-turns may land in
+        // one update. Spread them out, dropping stale beats on a seek.
+        const gap=beat-this.beat,n=Math.abs(gap)>3?1:Math.abs(gap)
+        for(let k=0;k<n;k++){
+          const phase=beat-(n-k-1)*Math.sign(gap),delay=k*.094/n
+          this.transient(true,power,1.63+.12*(phase&1)+.63*rolling,delay)
+          tone(ctx,this.source,84+17*rolling,power*.39,.172,delay)
+          stats.exhaust++
+        }
       }
       this.beat=beat
     }
@@ -173,7 +176,7 @@ class Voice {
     ramp(this.hiss.gain,(.117+drive*.032+speed*.057)*rolling,now)
     ramp(this.noise.playbackRate,.73+speed*.49,now)
     ramp(this.echo.gain,wet*(close?.97:.46),now)
-    ramp(this.bar.gain,.97*metal*rolling,now,.059)
+    ramp(this.bar.gain,material?resonance[material].gain*metal*rolling:0,now,.059)
     if(this.door>.88&&t.door<=.88){
       this.transient(true,.063,1)
       this.transient(false,.159,.65,.43)
@@ -207,7 +210,16 @@ export class RoomSound {
   volume=1
   blocked=false
   bell=0
-  events={joints:0,bridgeFrames:0,tunnelFrames:0,doorClose:0,doorOpen:0,bells:0,horns:0,exhaust:0}
+  events={joints:0,bridgeFrames:0,steel:0,wood:0,stone:0,tunnelFrames:0,doorClose:0,doorOpen:0,bells:0,horns:0,exhaust:0}
+  leave(){
+    this.sequence++
+    this.hold=false
+    this.whistle?.release(true)
+    this.whistle=undefined
+    for(const voice of this.voices.values())voice.release()
+    this.voices.clear()
+    this.bell=0
+  }
   async set(on:boolean){
     if(on && !this.ctx){
       const ctx=this.ctx=new AudioContext()

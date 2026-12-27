@@ -9,6 +9,8 @@ import {Catalog,type Paints,type Item} from './workshop.ts'
 import {CabinMirror} from './cabin.ts'
 import {Resin} from './resin.ts'
 import {Still} from './still.ts'
+import {ShadowCache} from './shadow-cache.ts'
+import {localLamps} from './lamps.ts'
 import {PausedFrame} from './pause.ts'
 import {Reflections} from './reflections.ts'
 import {makeNoise,makeLeaves,makeFlock} from './textures.ts'
@@ -24,10 +26,14 @@ function makeTarget(size:number,compare=false,samples=0) {
   return target
 }
 const value=<T>(value:T)=>({value})
+/** Report completed assembly work and give the browser a turn between layers. */
+export type Assembly=(fraction:number)=>Promise<void>
 export class Stage {
   scene=new T.Scene()
+  obstacle?:(x:number,z:number)=>number
   fixed=new T.Group()
   tiles=new Tiles()
+  shadowCache=new ShadowCache()
   moving=new T.Group()
   sceneryLids=new T.Group()
   get below(){return this.uniform.uSection.value<0}
@@ -53,6 +59,7 @@ export class Stage {
   }
   camera=new T.PerspectiveCamera(26,1,2,11000)
   renderer:T.WebGLRenderer
+  private compiled:Promise<void>
   catalog:Catalog
   profile:Profile
   materials:Paints
@@ -101,6 +108,14 @@ export class Stage {
   private farSun=new T.Vector3()
   private tint=new T.Vector3()
   night=0
+  dialMinute=-1
+  clock(minute:number){
+    const tick=Math.floor(minute)%720
+    if(tick===this.dialMinute)return
+    this.dialMinute=tick
+    const hour=tick*Math.PI/360,hand=tick*Math.PI/30
+    this.uniform.uDials.value.set(Math.sin(hour),Math.cos(hour),Math.sin(hand),Math.cos(hand))
+  }
   isolate=0
   selected=0
   private marked=new T.DataTexture(new Uint8Array(256*256),256,256,T.RedFormat)
@@ -125,18 +140,23 @@ export class Stage {
     this.fixed.add(this.sceneryLids)
     this.sun=new T.Vector3(...layout.light.sun).normalize()
     const u=this.uniform={
+      uDials:value(new T.Vector4()),
+      uLampGrid:value(new T.Vector4()),tLampGrid:value<T.DataTexture|null>(null),
+      tBores:value<T.DataTexture|null>(null),uBoreScale:value(new T.Vector2()),
+      tStone:value<T.DataTexture|null>(null),tGravel:value<T.DataTexture|null>(null),
       ...this.reflections.uniforms,...this.resin.uniforms,...this.cabin.uniforms,
       uTime:value(0),uHeight:value(1),uSolo:value(0),uSelected:value(0),uMeasure:value(0),tSelected:value(this.marked),uDetail:value(1),uNight:value(0),uRange:value(3072),uGlobal:value(0),
       uBounds:value(new T.Vector4(layout.table[0]/2,layout.table[2]/2,layout.room[0]/2,layout.room[2]/2)),
       uSun:value(this.sun),uInside:value(0),uDirect:value(layout.light.strength),uFill:value(layout.light.fill),uExposure:value(1),
       uSunColor:value(new T.Vector3(1,1,1)),uSky:value(new T.Vector3(1,1,1)),uRoomLight:value(new T.Vector3(1,1,1)),uLamp:value(0),
       uBudget:value(0),uSection:value(10000),uStatic:value(0),uCeiling:value(new T.Vector3()),uUnlit:value(0),
-      tLeaves:value(makeLeaves(false)),tPine:value(makeLeaves(true)),tAtlas:value(this.catalog.letters.texture),tNoise:value(makeNoise()),tFlock:value(makeFlock()),
+      tLeaves:value<T.CanvasTexture|null>(null),tPine:value<T.CanvasTexture|null>(null),tAtlas:value(this.catalog.letters.texture),
+      tNoise:value<T.DataTexture|null>(null),tFlock:value<T.DataTexture|null>(null),
       tNear:value(this.nearTarget.depthTexture),tFar:value(this.farTarget.depthTexture),
       uNear:value(new T.Matrix4()),uFar:value(new T.Matrix4()),
-      uCars:value(0),uUnder:value(Array.from({length:72},()=>new T.Vector4())),
-      uCabin:value(new Float32Array(40).fill(1)),
-      uBeams:value(0),uTrainLights:value(Array.from({length:6},()=>new T.Vector4())),
+      uCars:value(0),uUnder:value(Array.from({length:96},()=>new T.Vector4())),
+      uCabin:value(new Float32Array(52).fill(1)),
+      uBeams:value(0),uTrainLights:value(Array.from({length:8},()=>new T.Vector4())),
       uCount:value(0),uLights:value(Array.from({length:24},()=>new T.Vector4()))
     }
     const common={vertexShader:vertex,side:T.DoubleSide,uniforms:u}
@@ -163,7 +183,7 @@ export class Stage {
     const f=this.filters={
       discTex:value(this.nearDisc.texture),blended:value(0),
       history:value(this.image[0].texture),sharpTex:value(this.image[1].texture),
-      reproject:value(Array.from({length:40},()=>new T.Matrix4())),mixHistory:value(0),sequence:value(0),
+      reproject:value(Array.from({length:52},()=>new T.Matrix4())),mixHistory:value(0),sequence:value(0),
       colorTex:value(this.renderTarget.texture),depthTex:value(this.renderTarget.depthTexture),
       px:value(new T.Vector2()),zMin:value(1),zMax:value(1),focus:value(1),aperture:value(1),quality:value(1),
       focalPx:value(1),evening:u.uNight,detail:u.uDetail,isolated:u.uSolo
@@ -182,16 +202,66 @@ export class Stage {
     // Submit both vertex formats while the CPU builds the terrain. The boxes
     // are only used by compile(), never drawn or inserted in the layout.
     const warm=new T.Scene(),sample=new T.BoxGeometry()
-    const instanced=new T.InstancedMesh(sample,solid,1)
-    warm.add(new T.Mesh(sample,solid),instanced)
+    const instanced=new T.InstancedMesh(sample,this.depthPass,1),plain=new T.Mesh(sample,this.depthPass)
+    warm.add(plain,instanced)
     renderer.setRenderTarget(this.renderTarget)
+    // Queue the small shadow programs before the expensive colour shaders.
+    // The shadow pass can then upload the static table during compilation.
     renderer.compile(warm,this.camera)
+    instanced.material=plain.material=solid
+    this.compiled=renderer.compileAsync(warm,this.camera).then(()=>{})
     renderer.compile(this.accumulation,this.lens)
     renderer.compile(this.defocus,this.lens)
     renderer.setRenderTarget(null)
     renderer.compile(this.fullscreen,this.lens)
     renderer.getContext().flush()
     instanced.dispose();sample.dispose()
+    u.tLeaves.value=makeLeaves(false);u.tPine.value=makeLeaves(true)
+    u.tNoise.value=makeNoise();u.tFlock.value=makeFlock()
+  }
+  /** Release model-specific GPU buffers at the door. Keep one WebGL
+   * context, the warmed shader programs and the display-sized targets.
+   * This avoids two full layouts resident at once on iOS. */
+  changeRoom(layout:Layout){
+    const r=this.renderer,u=this.uniform
+    r.setRenderTarget(null)
+    this.scene.traverse(mesh=>{
+      if(mesh instanceof T.InstancedMesh)mesh.dispose()
+      if(mesh instanceof T.Mesh)mesh.geometry.dispose()
+    })
+    r.renderLists.dispose()
+    this.fixed.clear();this.moving.clear();this.roomSet.clear()
+    this.sceneryLids.clear();this.fixed.add(this.sceneryLids)
+    this.motion.clear();this.walls.clear();this.lightPositions.length=0
+    this.tiles=new Tiles()
+    this.reflections.views.length=0
+    this.resin.clear()
+    u.tStone.value?.dispose()
+    u.tStone.value=null
+    u.tGravel.value?.dispose()
+    u.tGravel.value=null
+    u.tLampGrid.value?.dispose()
+    u.tLampGrid.value=null
+    u.uLampGrid.value.set(0,0,0,0)
+    u.tBores.value?.dispose()
+    u.tBores.value=null
+    u.uBoreScale.value.set(0,0)
+    this.cabin.slot=0
+    this.terrainRadius=3000
+    this.obstacle=undefined
+    this.serviceView(false)
+    this.highlight([])
+    this.camera.clearViewOffset()
+    this.camera.up.set(0,1,0)
+    this.focusOverride=undefined;this.extraBlur=false
+    this.catalog.clear()
+    this.sun.set(...layout.light.sun).normalize()
+    u.uBounds.value.set(layout.table[0]/2,layout.table[2]/2,layout.room[0]/2,layout.room[2]/2)
+    u.uFill.value=layout.light.fill;u.uDirect.value=layout.light.strength
+    u.uInside.value=u.uBeams.value=u.uCars.value=u.uCount.value=0
+    u.uDarkBore.value=0
+    u.uCabin.value.fill(1)
+    this.restoreSurfaces()
   }
   restoreSurfaces(){
     // Three rebuilds the framebuffers with their default black clear colour
@@ -206,6 +276,7 @@ export class Stage {
   configure(profile:Profile){
     this.profile=profile
     this.still.clear(profile!=='eco')
+    this.shadowCache.clear(true)
     const b=budgets[profile],caps=this.renderer.capabilities
     const size=(n:number)=>Math.min(n,caps.maxTextureSize)
     const samples=Math.min(b.samples,caps.maxSamples)
@@ -245,20 +316,21 @@ export class Stage {
     this.uniform.uCabin.value[slot]=1
     this.savedFrame=false
   }
-  headlamp(origin:V3,angle:number,strength=1) {
+  headlamp(origin:V3,angle:number,strength=1,rise=0) {
     const u=this.uniform
-    if(u.uBeams.value>=3)return
+    if(u.uBeams.value>=4)return
     const i=u.uBeams.value++*2
     u.uTrainLights.value[i].set(...origin,strength)
-    u.uTrainLights.value[i+1].set(Math.cos(angle),-.12,Math.sin(angle),0)
+    u.uTrainLights.value[i+1].set(Math.cos(angle),-.12+rise,Math.sin(angle),0)
   }
-  highlight(items:Installation[],chosen?:Item,isolated?:Item){
+  highlight(items:Installation[],chosen?:Item,isolated?:Item,closeUp=false){
     this.pausedFrame.invalidate()
     const target=isolated?.id??0
     this.still.clear()
-    if(target!==this.isolate||this.selected!==Number(items.length>0))this.savedFrame=false
+    const selection=items.length?(closeUp?2:1):0
+    if(target!==this.isolate||this.selected!==selection)this.savedFrame=false
     this.isolate=target
-    this.selected=items.length?1:0
+    this.selected=selection
     if(!this.selected)return
     const mask=this.marked.image.data!
     mask.fill(0)
@@ -282,6 +354,13 @@ export class Stage {
     if(this.sun.distanceToSquared(this.farSun)>(instant?.0000001:.00081))this.farValid=false
   }
   light(p:V3,range:number){this.lightPositions.push(new T.Vector4(...p,range))}
+  arrangeLights(){
+    const u=this.uniform,{x,y}=u.uBounds.value
+    const {map,step,stride,cols,rows}=localLamps(this.lightPositions,2*x,2*y)
+    u.tLampGrid.value?.dispose()
+    u.tLampGrid.value=map
+    u.uLampGrid.value.set(1/step,stride,cols,rows)
+  }
   resize(width:number,height:number,ratio=1){
     this.pausedFrame.invalidate()
     this.still.clear()
@@ -313,10 +392,33 @@ export class Stage {
     matrix.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse)
     this.roomSet.visible=false
     this.scene.overrideMaterial=this.depthPass
-    this.renderer.setRenderTarget(target)
-    this.renderer.render(this.scene,cam)
+    const near=target===this.nearTarget
+    if(near&&!this.nearValid)this.shadowCache.clear()
+    if(!near||radius<580||!this.shadowCache.render(this.renderer,this.scene,cam,target,matrix)){
+      this.renderer.setRenderTarget(target)
+      this.renderer.render(this.scene,cam)
+    }
     this.roomSet.visible=true
     this.scene.overrideMaterial=null
+  }
+  private distantShadow(){
+    this.still.clear()
+    this.moving.visible=false
+    this.uniform.uSolo.value=0
+    this.shadow(this.farTarget,new T.Vector3(),this.terrainRadius,this.uniform.uFar.value)
+    this.farSun.copy(this.sun)
+    this.moving.visible=true
+    this.farValid=true
+  }
+  // After the chosen time of day is known, upload the scenery independently
+  // of the first visible frame. Do not advance trains or take a second photo.
+  prepareLight(){
+    if(!this.renderer.getContext().isContextLost()){
+      this.distantShadow()
+      this.renderer.setRenderTarget(null)
+      this.renderer.getContext().flush()
+    }
+    return this.compiled
   }
   frame(time:number,freeze=false){
     this.draws++
@@ -328,28 +430,27 @@ export class Stage {
     u.uTime.value=time;u.uNight.value=this.night;u.uDetail.value=this.detail;u.uSolo.value=0
     u.uSelected.value=this.selected
     u.uGlobal.value=cutoff?1:0
-    if(u.uLamp.value>.001) {
+    if(u.tBores.value&&this.sceneryLids.visible&&!this.below&&!this.isolate)
+      u.uBoreScale.value.set(.5/u.uBounds.value.x,.5/u.uBounds.value.y)
+    else u.uBoreScale.value.set(0,0)
+    if(u.tLampGrid.value)u.uCount.value=u.uLampGrid.value.y
+    else if(u.uLamp.value>.001){
       const target=this.aim
       const distance=(p:T.Vector4)=>Math.hypot(p.x-target.x,p.z-target.z,p.y-target.y)
       const lights=this.lightPositions.slice().sort((a,b)=>distance(a)-distance(b)).slice(0,budget.pointLights)
       u.uCount.value=lights.length
       lights.forEach((l,i)=>u.uLights.value[i].copy(l))
     }else u.uCount.value=0
-    if(!this.farValid){
-      this.still.clear()
+    if(!this.farValid)this.distantShadow()
+    if(budget.reflections&&this.reflections.views.length&&!this.reflections.uniforms.tSurroundings.value){
       this.moving.visible=false
-      this.shadow(this.farTarget,new T.Vector3(),this.terrainRadius,u.uFar.value)
-      this.farSun.copy(this.sun)
-      if(budget.reflections&&!this.reflections.uniforms.tSurroundings.value){
-        this.roomSet.visible=false
-        u.tNear.value=this.farTarget.depthTexture
-        u.uGlobal.value=1;u.uNight.value=0;u.uSelected.value=0;u.uCars.value=0
-        this.reflections.initialise(r,this.scene)
-        u.uGlobal.value=cutoff?1:0;u.uNight.value=this.night;u.uSelected.value=this.selected
-        this.roomSet.visible=true
-      }
+      this.roomSet.visible=false
+      u.tNear.value=this.farTarget.depthTexture
+      u.uGlobal.value=1;u.uNight.value=0;u.uSelected.value=0;u.uCars.value=0
+      this.reflections.initialise(r,this.scene)
+      u.uGlobal.value=cutoff?1:0;u.uNight.value=this.night;u.uSelected.value=this.selected
+      this.roomSet.visible=true
       this.moving.visible=true
-      this.farValid=true
     }
     if(!cutoff && (!freeze || !this.nearValid)){
       const radius=clamp(this.focus*1.05,235,2100)
@@ -367,7 +468,7 @@ export class Stage {
     u.uCars.value=0
     this.motion.forEach(({body,old,extent,pin},i)=>{
       body.updateWorldMatrix(true,false)
-      if(body.parent?.visible && u.uCars.value<36){
+      if(extent>0 && body.parent?.visible && u.uCars.value<48){
         const j=u.uCars.value++*2,e=body.matrixWorld.elements
         u.uUnder.value[j].set(e[12],e[13],e[14],extent)
         u.uUnder.value[j+1].set(e[0],e[2],pin,0)

@@ -1,16 +1,25 @@
 import { clamp,lerp,PI,smooth } from './geometry.ts'
-import type { ViewSeat } from './types.ts'
+import type { ViewSeat,LowFloor } from './types.ts'
 
 // Distances are model mm in the moving car, with the origin on its centreline.
 // The room supplies the usable saloon, including the ends of long curved noses.
 export type CabinSpace={
   minX:number,maxX:number,halfWidth:number,standing:number,high:number,aisle:number,crew:boolean
   row?:{back:number,ahead:number,low?:number,shelf?:{z:number,y:number}}
+  well?:LowFloor
 }
 export const seatDip=Math.atan2(-3.64,68)
 export const pitchLimit=PI/2-.003
 export const heading=(side:number,turn:number)=>side*(PI/2-.075)+turn
 export const fieldAtWindow=(aspect:number)=>2*Math.atan(1.17/clamp(aspect,1.35,2.35))*180/PI
+
+// Keep all four near-plane vertices in the sphere checked by the saloon
+// survey. Include a shifted film gate, e.g. while inspecting an album.
+export function saloonNear(fov:number,aspect:number,dx=0,dy=0){
+  const h=Math.tan(fov*PI/360)
+  const radius=Math.hypot(1,h*aspect*(1+Math.abs(dx)*2),h*(1+Math.abs(dy)*2))
+  return Math.min(.22,.5/radius)
+}
 
 export class Passenger {
   seat:ViewSeat
@@ -30,11 +39,15 @@ export class Passenger {
     const {seat,room}=this
     return room.crew?0:1-smooth(room.aisle,seat.z,Math.abs(this.z))
   }
-  private get eye(){return lerp(this.seat.y,this.room.standing,this.rise)}
+  private get deck(){
+    const w=this.room.well
+    return w?w.drop*smooth(w.half+w.run,w.half,Math.abs(this.x)):0
+  }
+  private get eye(){return lerp(this.seat.y,this.room.standing-this.deck,this.rise)}
   get y(){
     const {seat,room}=this,shelf=room.row?.shelf
     const high=shelf?lerp(room.high,shelf.y,smooth(shelf.z-1.4,shelf.z,Math.abs(this.z))):room.high
-    const low=lerp(room.row?.low??seat.y-1.53,room.standing-2.25,this.rise)
+    const low=lerp(room.row?.low??seat.y-1.53,room.standing-2.25-this.deck,this.rise)
     return clamp(this.eye+this.lift,low,high)
   }
   centre(){

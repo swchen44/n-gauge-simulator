@@ -1,11 +1,12 @@
 import {openBrowser,frames,measure,save} from './browser.mjs'
 import {mkdir} from 'node:fs/promises'
 import {join} from 'node:path'
-const dir=process.argv[2]||'.work/motion'
+const alpine=process.argv.includes('--alpine')
+const dir=process.argv.slice(2).find(a=>!a.startsWith('--'))||'.work/motion'
 await mkdir(dir,{recursive:true})
 const run=await openBrowser(1440,900),p=run.page
 try{
-  await run.go('freeze&clean')
+  await run.go('freeze&clean&quality=high&room='+(alpine?'02':'01'))
   const report={environment:await run.info()}
   for(const temporal of [false,true]){
     const name=temporal?'temporal':'spatial'
@@ -13,7 +14,7 @@ try{
     // sequence. It is separate from wall-clock frame measurements below.
     const sample=await p.evaluate(temporal=>{
       const {stage:s,rail:r,camera}=game,c=s.camera
-      s.temporal=temporal
+      s.temporal=temporal;s.jitter=0;s.savedFrame=false
       const gl=s.renderer.getContext()
       camera.preset('station',true,true)
       r.paused=true
@@ -22,7 +23,8 @@ try{
         Object.assign(t,{s:flow.center,dir:flow.dir,v:flow.speed,requested:t.route.speed,hold:flow.hold})
       }
       r.time=0;game.fleet.update(r)
-      const zones=[[100,442,215,92],[467,348,371,109],[833,541,275,121]]
+      const zones=r.layout.id==='02'?[[117,360,222,112],[641,214,329,125],[953,582,300,140]]
+        :[[100,442,215,92],[467,348,371,109],[833,541,275,121]]
       const buffers=zones.map(([,,w,h])=>new Uint8Array(w*h*4))
       const base=c.projectionMatrix.elements[8]
       const data=zones.map(()=>[])

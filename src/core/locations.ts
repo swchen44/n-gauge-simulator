@@ -5,10 +5,12 @@ import type { Installation,Shot } from './types.ts'
 export type Pin={x:number,y:number,index:number}
 export type GroupPin=Pin & {members:number[]}
 
+export const onWall=(p:Installation)=>p.sku==='case-415'||p.sku==='alpenbild'
+
 // The switchboard and the horizontal runs are below the lowest girder.
 // A terminal joiner remains located at the rails on the upper side.
 export function belowDeck(p:Installation){
-  return p.pos[1]<-258&&p.sku!=='shell'
+  return p.pos[1]<-258&&p.sku!=='shell'&&!onWall(p)
 }
 
 /** Cluster in display pixels, never in track millimetres. The marker stays on
@@ -49,10 +51,23 @@ export function bounds(list:Installation[]){
     w:Math.max(155,x1-x0+80),d:Math.max(98,z1-z0+76)}
 }
 
-// A numbered 10 by 5 grid with 500 mm cells for this table. Rows advance
-// from the back edge towards the operator, irrespective of camera direction.
+// Keep whole cells at both edges. The 10 × 5 ft alpine bench divides
+// evenly into 15-inch squares. The Japanese room uses half metres.
+export const gridStep=(width:number)=>width===3048?381:500
+export class TableGrid {
+  w:number;d:number;step:number;cols:number;rows:number
+  constructor([w,,d]:[number,number,number]){
+    this.w=w;this.d=d;this.step=gridStep(w)
+    this.cols=Math.ceil(w/this.step);this.rows=Math.ceil(d/this.step)
+  }
+  square(p:Installation){return square(p,this.w,this.d)}
+  squares(list:Installation[]){return squares(list,this.w,this.d)}
+  zone(p:Installation,l:Lang){return zone(p,l,this.w)}
+}
 export function square(p:Installation,width=5000,depth=2500){
-  const address=(v:number,length:number)=>Math.max(0,Math.min(Math.ceil(length/500)-1,Math.floor((v+length/2)/500)))
+  if(onWall(p))return '—'
+  const step=gridStep(width)
+  const address=(v:number,length:number)=>Math.max(0,Math.min(Math.ceil(length/step)-1,Math.floor((v+length/2)/step)))
   return String.fromCharCode(65+address(p.pos[0],width))+String(1+address(p.pos[2],depth))
 }
 export function squares(places:Installation[],width=5000,depth=2500){
@@ -64,15 +79,37 @@ export function squares(places:Installation[],width=5000,depth=2500){
   }
   return cells
 }
-export function zone(p:Installation & {example?:Shot},l:Lang){
+export function zone(p:Installation & {example?:Shot},l:Lang,width=5000){
   if(p.example)return tr(p.example.name,l)
   if(p.moving){
     const car=Number(p.key.split('-').at(-1))+1
     return p.key.split('-')[0]+(l===0?' 線 · ':l===3?' 线 · ':' · ')+carName(car,l)
   }
   const [x,y,z]=p.pos
-  if(p.sku==='timber'||p.sku==='ground'||p.sku==='shell')return tr(['全桌範圍','Whole layout'],l)
+  if(p.sku==='shell'||p.size[0]>=width*.8&&p.sku!=='vault')return tr(['全桌範圍','Whole layout'],l)
+  if(p.sku==='riser')return tr(['路基支架','Roadbed risers'],l)
+  if(p.sku==='plinth')return tr(['橋墩承座','Bridge foundations'],l)
+  if(p.sku==='rib')return tr(['木製路基','Plywood roadbed'],l)
   if(p.underCover)return tr(['隧道內','Tunnel'],l)
+  if(width===3048){
+    if(onWall(p))return tr(['壁掛收藏','Wall display'],l)
+    if(p.sku==='fenster')return tr(['岩廊站','Felsgalerie'],l)
+    if(belowDeck(p))return tr(['桌下','Under table'],l)
+    if(y>=380)return tr(['鐘堡山巔','Castle summit'],l)
+    if(y>=240)return tr(z< -560?['眺望台站','Belvedere station']:['鐘堡高線','Castle line'],l)
+    if(y>=52){
+      if(z< -552&&x>80&&x<780)return tr(['岩廊站','Felsgalerie'],l)
+      if(x<200&&z<57&&y>150)return tr(['高山牧場','Alpine pastures'],l)
+      return tr(['螺旋登山線','Helix line'],l)
+    }
+    if(z>454&&x< -521&&x> -1150)return tr(['鷹谷站','Falkental station'],l)
+    if(x< -1204&&z>125)return tr(['水磨坊','Water mill'],l)
+    if(x< -560&&z> -331)return tr(z>274?['車站老街','Bahnhofplatz']:['老城早市','Market square'],l)
+    if(Math.abs(x)<221&&z>269)return tr(['溪谷雙橋','Talbach twin bridges'],l)
+    if(x>1200&&z<199)return tr(['雙洞口','Twin portals'],l)
+    return tr(['溪谷','Valley'],l)
+  }
+  if(p.sku==='timber'||p.sku==='ground')return tr(['全桌範圍','Whole layout'],l)
   if(y< -140)return tr(['桌下','Under table'],l)
   if(/^[AB]s-/.test(p.key))return p.key[0]+tr([' 線側線',' siding'],l)
   if(x< -1740&&Math.abs(z)<480)return tr(['溪谷','Valley'],l)

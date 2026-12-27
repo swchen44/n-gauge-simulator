@@ -145,3 +145,21 @@ test('24/30/60 fps limits keep fractional deadlines across 60, 90 and 120 Hz dis
     assert(Math.abs(rendered-cap*10)<=1,[hz,cap,rendered].join('/'))
   }
 })
+
+test('Lens overrides belong to the visited table, including legacy saved shots with matching names',()=>{
+  const a=new Studio('{"minute":1215,"scenes":{"platform":{"strength":140,"focus":212}}}')
+  a.useRoom('02')
+  assert.deepEqual(a.depth('platform'),{strength:100})
+  a.scenes.platform={strength:170,focus:381}
+  a.useRoom('01')
+  assert.deepEqual(a.depth('platform'),{strength:140,focus:212})
+  const b=new Studio(a.serialize())
+  b.useRoom('02')
+  assert.deepEqual(b.depth('platform'),{strength:170,focus:381})
+  assert.equal(b.minute,1215)
+  delete b.scenes.platform
+  b.useRoom('01')
+  assert.equal(b.depth('platform').focus,212)
+  b.useRoom('02')
+  assert.equal(b.depth('platform').focus,undefined)
+})

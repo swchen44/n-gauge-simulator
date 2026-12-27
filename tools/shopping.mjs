@@ -79,8 +79,12 @@ try{
     await check(size);await snap('en-'+size[0])
   }
   await p.keyboard.press('Escape')
+  // Native Escape closes the dialog immediately. The close event that
+  // retires its nodes arrives in a later browser task.
+  await p.locator('#orderSheet').waitFor({state:'detached',timeout:2000})
   assert.equal(await p.evaluate(()=>game.ui.panel),'parts')
   assert.equal(await p.locator('#orderSheet').count(),0)
+  assert.equal(await p.locator('#paperOrder').count(),0)
   details.checkedTrack=count
   details.estimated=estimates
   details.errors=r.errors;details.warnings=r.warnings

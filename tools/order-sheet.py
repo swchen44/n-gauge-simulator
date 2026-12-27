@@ -3,16 +3,22 @@ import base64
 from collections import defaultdict
 from io import BytesIO
 import json
+import sys
 from pathlib import Path
 from datetime import datetime
 import xlsxwriter
 from xlsxwriter.utility import xl_col_to_name as col
 from PIL import Image
 
-out = Path('.work/order')
+out = Path(sys.argv[1] if len(sys.argv)>1 else '.work/order')
 data = json.loads((out / 'origin.json').read_text(encoding='utf-8'))
 entries, sites = data['entries'], data['sites']
-photos = json.loads(Path('src/rooms/01/parts.generated.json').read_text(encoding='utf-8'))
+room=data.get('id','01')
+alpine=room=='02'
+width,depth=data.get('width',5000),data.get('depth',2500)
+packs=sum(p['packs'] for p in entries)
+to_buy=sum(p['packs']>0 for p in entries)
+photos = json.loads((Path('src/rooms') / room / 'parts.generated.json').read_text(encoding='utf-8'))
 first = 7
 last = first + len(entries) - 1
 ranks = {layer: i for i,layer in enumerate(['deck','bench','shared','rolling'])}
@@ -28,7 +34,10 @@ for i,p in enumerate(entries):
     if p['details']:
         starts[i]=first+len(seq)
         seq.extend((i,j) for j in range(len(p['details'])))
-assert len(seq)==22
+assert len(seq)==sum(len(p.get('components', [])) for p in entries)
+for p in entries:
+    if p['details']:
+        assert p['pack']==sum(c['pack'] for c in p['components']), p['sku']
 
 ink='#153D35'
 forest='#1F574E'
@@ -44,8 +53,9 @@ def make(l):
     def tr(zh,en):return (zh,en)[l]
     name='estimate-'+tr('zh-TW','en')+'.xlsx'
     book=xlsxwriter.Workbook(str(out/name),{'strings_to_urls':False,'strings_to_formulas':False})
-    book.set_properties({'title':tr('水瀨川站 · 備料與詢價','Minasegawa · Shop planner'),
-                         'author':'N 01','created':datetime(2026,12,21)})
+    railway=tr('鷹谷・鐘堡山線','Falkental') if alpine else tr('水瀨川站','Minasegawa')
+    book.set_properties({'title':railway+tr(' · 備料與詢價',' · Shop planner'),
+                         'author':'N '+room,'created':datetime(2026,12,24 if alpine else 21)})
     book.set_calc_mode('auto')
     names=tr(['使用說明','備料','散件','地圖','位置','來源'],['Guide','Order','Loose','Map','Sites','Sources'])
     guide,order,loose,grid,places,refs=[book.add_worksheet(n) for n in names]
@@ -86,14 +96,14 @@ def make(l):
         ws.set_landscape()
         ws.set_paper(8 if wide else 9)
         ws.set_margins(.31,.31,.41,.44)
-        ws.set_footer('&LN  01     /     MINASEGAWA&C&A&R&P  /  &N')
+        ws.set_footer('&LN  '+room+'     /     '+railway.upper()+'&C&A&R&P  /  &N')
         ws.fit_to_pages(1,0)
         ws.center_horizontally()
         ws.set_zoom(90)
         for i,width in enumerate(widths):ws.set_column(i,i,width)
         end=len(widths)-1
         ws.set_row(0,38)
-        ws.merge_range(0,0,0,end,'N    01     /     '+heading,title)
+        ws.merge_range(0,0,0,end,'N    '+room+'     /     '+heading,title)
         ws.set_row(1,31)
         ws.merge_range(1,0,1,end,description,strip)
         if columns:
@@ -129,7 +139,9 @@ def make(l):
 
     # Each visible result has a cached answer for offline viewers without calculation.
     common(guide,[16,16,16,16,16,16,16,16],
-        tr('備料與詢價     水瀨川站','MINASEGAWA     /     Shop planner'),
+        tr('備料與詢價     '+railway,railway.upper()+'     /     Shop planner'),
+        tr('鷹谷開場配置　　3 048 × 1 524 mm　　N 規 1∶150　　冰河快車、黃電車、海蒂號、Allegra',
+           'Room 02    •    3 048 × 1 524 mm    •    1∶150    •    Glacier Express, BB 30, Heidi and Allegra') if alpine else
         tr('第 01 間模型室　　開場配置　　5 × 2.5 公尺　　N 規 1∶150　　383 系信濃號與 313 系',
            'Room 01    •    Opening layout    •    5 × 2.5 m    •    N scale 1∶150    •    383 Shinano and 313 local'))
     navigation(guide)
@@ -142,9 +154,9 @@ def make(l):
     guide.set_row(5,38)
     orders=f'{shopping}!I{first}:I{last}'
     charges=f'{shopping}!L{first}:L{last}'
-    value(guide,'A6:B6','0',f'=COUNTIF({orders},">0")',80)
-    value(guide,'C6:D6','0',f'=SUM({orders})',562)
-    value(guide,'E6:F6','0',f'=A6-COUNT({charges})',80)
+    value(guide,'A6:B6','0',f'=COUNTIF({orders},">0")',to_buy)
+    value(guide,'C6:D6','0',f'=SUM({orders})',packs)
+    value(guide,'E6:F6','0',f'=A6-COUNT({charges})',to_buy)
     guide.merge_range('G6:H6','',currency)
     guide.data_validation('G6',{'validate':'length','criteria':'between','minimum':3,'maximum':3,
        'input_message':tr('請輸入三碼幣別，如 TWD、JPY。','Use a three-letter code such as TWD or JPY.')})
@@ -170,12 +182,21 @@ def make(l):
         'Click a grid square. Search a location ID in the app to inspect it. Long parts use their anchor. Zero use means the charge is assigned elsewhere.')),
       (sources+'!A1',tr('05    查規格','05    Sources'),tr('點品號開啟規格與通路。價格由你填寫，供貨依查核日記錄。購買前請向通路確認數量和交期。',
         'Use the code links to check packs and sellers. Add your own quotes. Supply was checked on the date shown. Confirm quantity and lead time.'))]
+    if alpine:
+        tips[1]=(pieces+'!G7',tr('02    組合包','02    Mixed packs'),tr(
+            'H 欄有底線時，到「散件」分款填寫。牛群分成牛、小牛，針葉樹按顏色和大小計算，採購包數以缺最多的款式為準。',
+            'Follow the link in H to enter calves and cows separately. Split conifers by colour and size. Buy enough packs for the largest shortfall.'))
+        tips[4]=(sources+'!A1',tr('05    查規格','05    Sources'),tr(
+            '點品號開啟規格和通路。列品與現貨有別，請先確認數量和交期。自製件免填單價，材料另列。換車請從 App 重新匯出清單。',
+            'Codes open sources. Confirm availability and lead time. Handmade items use separate material lines. Export again in the app after a swap.'))
     for i,(target,label,helptext) in enumerate(tips,12):
         guide.set_row(i-1,38)
         guide.merge_range(f'A{i}:B{i}','',jump)
         internal(guide,f'A{i}',target,label)
         guide.merge_range(f'C{i}:H{i}',helptext,rowfmt[i%2]['long'])
-    bar(guide,'A18:H18',tr('核對範例　　KATO 20-000 需 94 段，每包 4 段。若有 1 整包和 2 段散件，還要買 22 包，無餘料。',
+    bar(guide,'A18:H18',tr('Atlas 2500　　淨長 26.933 m，另留彎軌外側與鋸縫，預切共 27.238 m。第 37 支共切兩段。只填未裁的 749.3 mm 原軌。',
+        'Atlas 2500   /   26.933 m net, 27.238 m with curves and saw loss. Stick 37 supplies two cuts. Enter whole 749.3 mm lengths only.') if alpine else
+        tr('核對範例　　KATO 20-000 需 94 段，每包 4 段。若有 1 整包和 2 段散件，還要買 22 包，無餘料。',
         'Check   /   KATO 20-000 needs 94 straights. With one four-pack and two loose straights, buy 22 packs with none left.'),small,31)
     bar(guide,'A19:H19',tr('全冊使用同一幣別，不換算匯率。用量可能含估算，實物仍需核對尺寸、配線和相容性。請勿將此表當作整桌施工認證。',
         'Keep one currency per copy. No exchange calculation. Quantities include estimates. Verify sizes, wiring and fit before building.'),alert,32)
@@ -194,7 +215,7 @@ def make(l):
     navigation(order)
     bar(order,'G3:N3',tr('只計開場列車，供貨與實物規格請見來源。','Opening trains only. See Sources for supply and specifications.'),strip,25)
     bar(order,'A4:C4',tr('待購數量  /  全表合計','Whole order   /   packs to buy'),band)
-    order.write_formula('D4',f'={start}!C6',strong,562)
+    order.write_formula('D4',f'={start}!C6',strong,packs)
     bar(order,'E4:H4',tr('幣別　·　點使用說明至 G6 填寫','Currency   /   enter in Guide G6'),small)
     order.write_formula('I4',f'=IF({start}!G6="","—",{start}!G6)',strong,'—')
     bar(order,'J4:K4',tr('已報價小計','Quotes only'),band)
@@ -228,11 +249,18 @@ def make(l):
         order.write(f'E{r}',p['measure'][l],f['c'])
         if not p['pack']:
             for k in 'FGHIJKLM':order.write_blank(k+str(r),None,blank)
-            order.write(f'N{r}',tr('自備房間','Existing'),plain)
+            order.write(f'N{r}',tr('自製','Handmade') if p.get('availability')=='handmade' else tr('自備房間','Existing'),plain)
             continue
         order.write_number(f'F{r}',p['pack'],f['count' if p['pack']%1==0 else 'n'])
         order.write_blank(f'G{r}',None,inputfmt)
         whole(order,f'G{r}')
+        demand=f'D{r}'
+        if p.get('allowance'):
+            extra=p['allowance']
+            demand=f'(D{r}+{extra:.12f})'
+            order.write_comment(f'D{r}',tr(
+                f'淨長另加 {extra:.6f} m 彎軌外側與裁切餘量，再計算應購支數和餘料。詳見裁切表。',
+                f'Count an extra {extra:.6f} m for curves and cutting in both pack and spare calculations. See the cutting list.'))
         if i in starts:
             a=starts[i]
             b=a+len(p['details'])-1
@@ -246,9 +274,9 @@ def make(l):
                 order.write_blank(f'H{r}',None,decimal if dec else inputfmt)
                 (amount if dec else whole)(order,f'H{r}')
             else:order.write_blank(f'H{r}',None,blank)
-            calc=f'=MAX(0,ROUNDUP((D{r}-G{r}*F{r}-H{r})/F{r}-0.0000000001,0))'
+            calc=f'=MAX(0,ROUNDUP(({demand}-G{r}*F{r}-H{r})/F{r}-0.0000000001,0))'
         order.write_formula(f'I{r}',calc,due,p['packs'])
-        order.write_formula(f'J{r}',f'=MAX(0,ROUND((I{r}+G{r})*F{r}+H{r}-D{r},8))',f['count' if p['unit'] not in ('g','ml','m','m²','m³') else 'n'],p['spare'])
+        order.write_formula(f'J{r}',f'=MAX(0,ROUND((I{r}+G{r})*F{r}+H{r}-{demand},8))',f['count' if p['unit'] not in ('g','ml','m','m²','m³') else 'n'],p['spare'])
         order.write_blank(f'K{r}',None,money)
         order.data_validation(f'K{r}',{'validate':'decimal','criteria':'>=','value':0})
         order.write_blank(f'M{r}',None,inputtext)
@@ -296,37 +324,42 @@ def make(l):
 
     layer_names=tr({'deck':'桌面','bench':'桌下','shared':'整區計量','rolling':'隨車'},
         {'deck':'Tabletop','bench':'Under table','shared':'Layout-wide','rolling':'On board'})
-    common(grid,[13]*10,tr('模型桌分區　/　50 公分一格','MAP    /    50 cm squares'),
+    cols,rows=(8,4) if alpine else (10,5)
+    highlight=('A2','E1','F1','E4') if alpine else ('F4','A3','F5')
+    common(grid,[16 if alpine else 13]*cols,
+        tr('模型桌分區　/　每格 381 mm','MAP    /    381 mm squares') if alpine else tr('模型桌分區　/　50 公分一格','MAP    /    50 cm squares'),
         tr('面向車站，從左後角數起。格內數字是不同品項數，點格號跳至該格第一筆。灰底空格沒有安裝參考點。',
            'Count from the far left corner, facing the station. Counts show distinct products. Click a cell for the first item. Grey cells have no anchors.'))
     navigation(grid)
     for layer,base in [('deck',5),('bench',12)]:
-        bar(grid,f'A{base}:J{base}',layer_names[layer],band,21)
-        for y in range(5):
+        bar(grid,f'A{base}:{col(cols-1)}{base}',layer_names[layer],band,21)
+        for y in range(rows):
             r=base+1+y
             grid.set_row(r-1,30)
-            for x in range(10):
+            for x in range(cols):
                 key=col(x)+str(y+1)
                 subset=groups[(layer,key)]
                 n=len(set(i for _,i in subset))
                 cell=col(x)+str(r)
                 if subset:
-                    internal(grid,cell,f'{where}!A{subset[0][0]}',key+'    '+str(n),tab if key in ('F4','A3','F5') else jump)
+                    internal(grid,cell,f'{where}!A{subset[0][0]}',key+'    '+str(n),tab if key in highlight else jump)
                 else:grid.write(cell,key+'    ·',dot)
-    for rng,key in [('A19:E19','shared'),('F19:J19','rolling')]:
+    for rng,key in [(f'A19:{col(cols//2-1)}19','shared'),(f'{col(cols//2)}19:{col(cols-1)}19','rolling')]:
         grid.merge_range(rng,'',jump)
         items=groups[key,'']
         internal(grid,rng.split(':')[0],f'{where}!A{items[0][0]}',layer_names[key]+'    /    '+str(len(set(i for _,i in items))))
     grid.set_row(18,28)
-    bar(grid,'A20:J20',tr('橙色範例　　A3 朱橋　　F4 站前街屋　　F5 車站與桌下調速器',
+    bar(grid,'A20:'+col(cols-1)+'20',tr('橙色範例　　A2 木料棚　　E1 岩廊窗　　F1 眺望台站　　E4 塔爾溪木棧橋',
+          'Try the gold squares    /    A2 lumber yard    •    E1 arches    •    F1 Belvedere    •    E4 trestles') if alpine else
+          tr('橙色範例　　A3 朱橋　　F4 站前街屋　　F5 車站與桌下調速器',
           'Try the gold squares     /     A3 truss     •     F4 shops     •     F5 station and controls'),strip,25)
-    bar(grid,'A21:J21',tr('同一品號可能跨區，請依備料表決定購買包數。若已篩選位置表，請先清除篩選再跳轉。',
+    bar(grid,'A21:'+col(cols-1)+'21',tr('同一品號可能跨區，請依備料表決定購買包數。若已篩選位置表，請先清除篩選再跳轉。',
           'Products can span squares. Use Order for pack totals. Clear filters in Sites before following a link.'),alert,26)
     grid.fit_to_pages(1,1)
-    grid.print_area('A1:J21')
+    grid.print_area('A1:'+col(cols-1)+'21')
     guard(grid)
 
-    common(places,[16,10,23,22,19,25,17,17,9,15,15,13,11],tr('位置清冊　/　8,004 筆用料','SITES    /    8,004 allocations'),
+    common(places,[16,10,23,22,19,25,17,17,9,15,15,13,11],tr(f'位置清冊　/　{len(sites):,} 筆用料',f'SITES    /    {len(sites):,} allocations'),
         tr('可依圖層、格號、品號或位置編號篩選。起點為左後角。位置是安裝參考點，車上位置是開場瞬間值。',
            'Filter by layer, grid, code or location ID. Anchors are measured from the far left. Rolling positions show the opening instant.'),
         tr(['圖層','格號','位置編號','區域','品號或條碼','名稱','款式','本處用量','單位','距左緣 mm','距後緣 mm','標高 mm','角度 °'],
@@ -350,7 +383,7 @@ def make(l):
         places.write(f'G{r}',s.get('variant',['',''])[l],f['text'])
         places.write_number(f'H{r}',s['qty'],f['count' if s['qty']%1==0 else 'n'])
         places.write(f'I{r}',p['measure'][l],f['c'])
-        for j,v in enumerate([x+2500,z+1250,y,s['yaw']],9):
+        for j,v in enumerate([x+width/2,z+depth/2,y,s['yaw']],9):
             places.write_number(col(j)+str(r),v,f['coord'])
     places.print_area(f'A1:M{first+len(sites)-1}')
     guard(places)

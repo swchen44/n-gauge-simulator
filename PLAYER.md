@@ -2,6 +2,8 @@
 
 **[開始運轉](https://swchen44.github.io/n-gauge-simulator/index.html)　·　[打開寫真集](https://swchen44.github.io/n-gauge-simulator/Album.html)　·　[從月台對面看信濃號](https://swchen44.github.io/n-gauge-simulator/index.html?view=opposite&speed=18&clean)　·　[隨行包](https://swchen44.github.io/n-gauge-simulator/minasegawa-01.zip)　·　[English](#english)**
 
+**[02 鷹谷・鐘堡山線 · Falkental](https://swchen44.github.io/n-gauge-simulator/?room=02)**　·　[山線操作與用料 · Field guide](docs/FALKENTAL.md)　·　[列車試擺 · Compare trains](https://swchen44.github.io/n-gauge-simulator/falkental/#fleet)
+
 ![水瀨川站兩列車交會](docs/photos/station.png)
 
 這是第 01 間模型室。初夏的木曾谷，山線高出溪邊本線 76 mm。近處的 383 系信濃號先開，另一側的 313 系在月台等幾秒。往和菓子店找站牌旁的旅客，或把鏡頭轉向月台盡頭，等一個穿黃外套的人揮手送車。本站為虛構，常設列車和街景的年代設定在 2020 年代中期。不同年代與地區的收藏車可以來這裡交流運轉。

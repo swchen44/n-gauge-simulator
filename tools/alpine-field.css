@@ -1,0 +1,24 @@
+.cover nav{gap:11px}.cover nav a{padding-inline:11px}
+.list .r{height:29.5px;grid-template-columns:16px 97px minmax(0,1fr) 66px 45px 45px 28px}
+.list .qty{white-space:nowrap}.index .next,.related,.key{display:flex;gap:6px;align-items:center}
+.index .next{margin:14px 0 6px;gap:11px}.next a,.related a,.sources a.trial{padding:6px 9px;background:var(--soft);color:var(--pine);font-weight:650}
+.related{font-size:10px;flex-wrap:wrap;margin-top:8px}
+.related a{padding:3px 6px}.related b{color:var(--rust)}
+.key{margin-top:2px;align-items:stretch;gap:12px}
+.key>div{flex:1;border-top:3px solid;padding:6px 1px 3px}
+.card>*,.index>*,.read>*,.record>*{flex-shrink:0}
+.card .location strong{overflow-wrap:anywhere;line-height:1.25}
+.card .facts div{min-width:0}
+.card .facts b{display:block}
+.card.compact header{margin-bottom:5px}
+.card.compact .hero{min-height:105px}
+.card.compact .specs{padding-block:3px;gap:1px}
+.card.compact .site{grid-template-columns:244px 1fr}
+.card.compact .specs .detail{display:block;line-height:1.36}
+.card.compact .specs .detail strong{margin-right:12px}
+.card.compact .related{margin-top:2px}
+.card.compact .sources{padding-top:5px;margin-bottom:6px}
+.card.compact .intro small{font-size:10.5px}
+.record>div:not(.heading){font-size:11px;font-weight:560;color:var(--pine);border-bottom:.9px solid #a5afa3;line-height:1.2;height:45px;padding-top:10px}
+.record p{font-size:12px;margin:6px 0}
+.record small{margin-bottom:11px}

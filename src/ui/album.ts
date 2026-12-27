@@ -97,7 +97,8 @@ export class Album{
       <button data-album="starred" title="${t('favourites')}" aria-label="${t('favourites')}" aria-pressed="${this.region==='favourites'}">${icon('star',17)}</button>
       </div>
       <div class="narrow">
-        <select id="collectionRegion" aria-label="${t('allRegions')}">${(['allRegions','TW','JP','DE','workshop','favourites'] as const).map(k=>
+        <select id="collectionRegion" aria-label="${t('allRegions')}">${(['allRegions','CH','TW','JP','DE','workshop','favourites'] as const)
+          .filter(k=>k==='allRegions'||k==='favourites'||this.rail.layout.catalogue.some(e=>e.region===k)).map(k=>
           `<option value="${k}" ${this.region===k?'selected':''}>${t(k)}</option>`).join('')}</select>
         <select id="collectionType" aria-label="${t('all')}">${(['all',...categories] as const).map(k=>
           `<option value="${k}" ${this.kind===k?'selected':''}>${typeLabels[k]}</option>`).join('')}</select>
@@ -249,7 +250,10 @@ export class Album{
     const {title,subtitle,story,region,kind,year,id,sources}=e
     const marked=this.stars.has(e.id),fav=t(marked?'removeFavourite':'addFavourite')
     const vehicle=m.vehicles?.[e.car]
-    const models=[...new Set(m.vehicles?.map(v=>v.sku)??[m.sku])]
+    const models=[...new Set((m.vehicles?.map(v=>v.sku)??[m.sku]).map(id=>{
+      const p=this.rail.layout.products.find(p=>p.sku===id)
+      return p?.availability==='handmade'?t('handmade'):id
+    }))]
     const links=sources.map((url,i)=>{
       const label=new URL(url).hostname.replace(/^www\./,'')
       return `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" title="${esc(url)}">${label}${icon('link',12)}</a>`

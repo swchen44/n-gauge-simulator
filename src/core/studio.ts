@@ -1,4 +1,5 @@
 import { clamp,mod,smooth,type V3 } from './geometry.ts'
+import type { Layout } from './types.ts'
 
 export const rates=[1,60,120,240,360] as const
 export const defaultRate=60
@@ -11,10 +12,11 @@ export type Speed=typeof rates[number]
 export type Cap=0|24|30|60
 export type Lamp='autoLamp'|'onLamp'|'offLamp'
 export type Depth={strength:number,focus?:number}
+type Lenses=Record<string,Depth>
 type Saved={
   minute:number,flow:boolean,speed:Speed,dawn:number,set:number,noon:number,duskDelay:number,nightAt:number,
   brightness:number,ceiling:number,warmth:number,
-  lights:Lamp,quality:Quality,cap:Cap,blur:number,scenes:Record<string,Depth>,volume:number
+  lights:Lamp,quality:Quality,cap:Cap,blur:number,scenes:Lenses,roomLenses?:Record<string,Lenses>,volume:number
 }
 export type RoomLight={
   night:number,sun:V3,direct:V3,sky:V3,glow:number,brightness:number,ceiling:number,warmth:number,phase:Phase,unlit:boolean
@@ -33,6 +35,18 @@ export function depthKey(view:string){
   return view||'orbit'
 }
 const validScene=(k:string)=>/^[a-z][a-z0-9-]{0,40}$/.test(k)&&!Object.hasOwn(Object.prototype,k)
+function readLenses(saved?:Lenses):Lenses{
+  const scenes:Lenses=Object.create(null)
+  if(saved&&typeof saved==='object'){
+    for(const [k,v] of Object.entries(saved)){
+      if(!validScene(k)||!v||typeof v!=='object'||!Number.isFinite(v.strength))continue
+      const depth:Depth={strength:Math.round(clamp(v.strength,0,240))}
+      if(v.focus!==undefined&&Number.isFinite(v.focus))depth.focus=clamp(v.focus,1,10000)
+      scenes[k]=depth
+    }
+  }
+  return scenes
+}
 export const settingsKey='layout.studio.v1'
 export class Studio {
   minute=720
@@ -50,7 +64,14 @@ export class Studio {
   quality:Quality='autoQuality'
   cap:Cap=0
   blur=100
-  scenes:Record<string,Depth>=Object.create(null)
+  private primary:Lenses=readLenses()
+  private lenses:Record<string,Lenses>=Object.create(null)
+  scenes:Lenses=this.primary
+  // Global camera preferences and the clock travel with the visitor.
+  // A millimetre focus distance belongs to the specific physical table.
+  useRoom(id:string){
+    this.scenes=id==='01'?this.primary:(this.lenses[id]??=readLenses())
+  }
   volume=100
   saved=true
   constructor(raw?:string|null){
@@ -74,14 +95,9 @@ export class Studio {
     if(s.cap===24||s.cap===30||s.cap===60)this.cap=s.cap
     this.volume=number(s.volume,0,100,100)
     this.blur=Math.round(number(s.blur,0,240,100))
-    if(s.scenes&&typeof s.scenes==='object'){
-      for(const [k,v] of Object.entries(s.scenes)){
-        if(!validScene(k)||!v||typeof v!=='object'||!Number.isFinite(v.strength))continue
-        const depth:Depth={strength:Math.round(clamp(v.strength,0,240))}
-        if(v.focus!==undefined&&Number.isFinite(v.focus))depth.focus=clamp(v.focus,1,10000)
-        this.scenes[k]=depth
-      }
-    }
+    this.primary=this.scenes=readLenses(s.scenes)
+    for(const [id,map] of Object.entries(s.roomLenses??{}))
+      if(/^\d{2}$/.test(id)&&id!=='01')this.lenses[id]=readLenses(map)
   }
   static read(){
     try{return new Studio(localStorage.getItem(settingsKey))}
@@ -92,8 +108,9 @@ export class Studio {
     catch{this.saved=false}
   }
   serialize(){
-    const {minute,flow,speed,dawn,set,noon,duskDelay,nightAt,brightness,ceiling,warmth,lights,quality,cap,blur,scenes,volume}=this
-    const s:Saved={minute,flow,speed,dawn,set,noon,duskDelay,nightAt,brightness,ceiling,warmth,lights,quality,cap,blur,scenes,volume}
+    const {minute,flow,speed,dawn,set,noon,duskDelay,nightAt,brightness,ceiling,warmth,lights,quality,cap,blur,volume}=this
+    const s:Saved={minute,flow,speed,dawn,set,noon,duskDelay,nightAt,brightness,ceiling,warmth,lights,quality,cap,blur,scenes:this.primary,volume}
+    if(Object.keys(this.lenses).length)s.roomLenses=this.lenses
     return JSON.stringify(s)
   }
   limits(phase:Phase):[number,number]{
@@ -142,7 +159,7 @@ export class Studio {
     const key=depthKey(view)
     return this.scenes[key]??{strength:this.blur}
   }
-  light():RoomLight{
+  light(room?:Layout['light']):RoomLight{
     const m=this.minute
     // Preserve a neutral midday and a continuous transition even with a
     // shortened day. Anchor the blue hour between sunset and full night.
@@ -164,6 +181,16 @@ export class Studio {
     // the room's authored key direction at noon and under the night lights.
     const low=smooth(-92,6,d)*(1-smooth(20,184,d))
     const sun:V3=[-.63+(nearRise?1.95:-.91)*low,1-.36*low,.37+(nearRise?.13:-.56)*low]
+    // Fade in each room's photographed daylight rig without moving the
+    // warm horizon light or tinting the night lighting controls.
+    if(room){
+      const mix=day*(1-low),baseline=[-.63,1,.37]
+      for(let i=0;i<3;i++){
+        sun[i]+=(room.sun[i]-baseline[i])*mix
+        direct[i]*=1+((room.keyColor?.[i]??1)-1)*mix
+        sky[i]*=1+((room.skyColor?.[i]??1)-1)*mix
+      }
+    }
     return {night,phase,sun,direct,sky,glow:this.lights==='autoLamp'?night:this.lights==='onLamp'?1:0,
       brightness:this.brightness/100,ceiling:this.ceiling/100,warmth:this.warmth/100,unlit:this.lights==='offLamp'}
   }

@@ -2,29 +2,35 @@ import { tr } from '../i18n/index.ts'
 import {areaCSV,areaRows,layers,type AreaRow,type Layer} from '../core/area.ts'
 import {categories,idOf,type Lang,type Row} from '../core/bill.ts'
 import {charge,readable,type Cupboard} from '../core/purchase.ts'
-import plan from '../rooms/01/plan.generated.json'
+import plan from '../rooms/01/plan.generated.json' with {type:'json'}
+import alpine from '../rooms/02/plan.generated.json' with {type:'json'}
+import type {TableGrid} from '../core/locations.ts'
 import {icon} from './marks.ts'
+import {templateButton,templates} from './templates.ts'
 import {messages,counter,esc,type Key} from './text.ts'
 
-const columns='ABCDEFGHIJ'
 const names={deck:'areaDeck',bench:'areaBench',shared:'areaShared'} as const
 
 export class AreaMap{
   code='F4'
   layer:Layer='deck'
   refresh?:(stock:Cupboard)=>void
-  open(rows:Row[],stock:Cupboard,photos:Record<string,string>,l:Lang,locate:(entry:AreaRow)=>void,
+  open(sheet:TableGrid,rows:Row[],stock:Cupboard,photos:Record<string,string>,l:Lang,locate:(entry:AreaRow)=>void,
     file:(csv:string,area:string)=>void,code?:string,layer?:string){
     if(document.getElementById('areaSheet'))return
-    if(code&&/^[a-j][1-5]$/i.test(code))this.code=code.toUpperCase()
+    const {step,cols,rows:height}=sheet
+    const columns='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.slice(0,cols)
+    const room=step===381?alpine:plan
+    if(code&&code.length===2&&columns.includes(code[0].toUpperCase())&&+code[1]>0&&+code[1]<=height)this.code=code.toUpperCase()
     if(layer)this.layer=layers.find(k=>k===layer)??'deck'
     const t=(key:Key)=>tr(messages[key],l)
     const dialog=document.createElement('dialog')
     dialog.id='areaSheet'
     dialog.setAttribute('aria-labelledby','areaTitle')
-    const grid=Array.from({length:50},(_,index)=>{
-      const cell=columns[index%10]+(1+Math.floor(index/10))
-      const edge=index===0?cell:index<10?cell[0]:index%10===0?cell[1]:''
+    dialog.style.setProperty('--columns',String(cols));dialog.style.setProperty('--rows',String(height))
+    const grid=Array.from({length:cols*height},(_,index)=>{
+      const cell=columns[index%cols]+(1+Math.floor(index/cols))
+      const edge=index===0?cell:index<cols?cell[0]:index%cols===0?cell[1]:''
       return `<button data-cell="${cell}" title="${cell}" aria-label="${cell}"><b>${cell}</b>${edge?'<i>'+edge+'</i>':''}</button>`
     }).join('')
     dialog.innerHTML=`<header>${icon('overhead',22)}<h2 id="areaTitle">${t('areaTitle')}</h2>
@@ -47,6 +53,7 @@ export class AreaMap{
         </div>
       </section>
       <footer><p>${t('packCaution')}</p>
+        ${step===381?templateButton(l):''}
         <button data-map-csv class="dark">${icon('export',16)}${t('areaList')} CSV</button></footer>`
     const list=dialog.querySelector<HTMLElement>('.areaList')!
     const field=dialog.querySelector<HTMLElement>('.areaField')!
@@ -74,10 +81,12 @@ export class AreaMap{
     }
     const draw=()=>{
       const layer=this.layer,shared=layer==='shared'
+      const template=dialog.querySelector<HTMLButtonElement>('[data-do=template]')
+      if(template)template.hidden=shared
       for(const button of dialog.querySelectorAll<HTMLButtonElement>('[data-layer]')){
         button.setAttribute('aria-pressed',String(button.dataset.layer===layer))
       }
-      const src=layer==='bench'?plan.bench:plan.photo
+      const src=layer==='bench'?room.bench:room.photo
       if(photo.getAttribute('src')!==src)photo.src=src
       magnify()
       for(const b of allCells){
@@ -85,11 +94,11 @@ export class AreaMap{
         b.setAttribute('aria-pressed',String(active))
         b.tabIndex=active?0:-1
       }
-      const x=columns.indexOf(this.code[0])*500,z=(Number(this.code[1])-1)*500
+      const x=columns.indexOf(this.code[0])*step,z=(Number(this.code[1])-1)*step
       dialog.querySelector('.areaHelp b')!.textContent=shared?t('areaShared'):
-        `${this.code}　${t('edgeLeft')} ${x}–${x+500} mm　${t('edgeBack')} ${z}–${z+500} mm`
-      dialog.querySelector('.areaHelp p')!.textContent=t(shared?'sharedNote':'areaNote')
-      const entries=areaRows(rows,this.code,this.layer)
+        `${this.code}　${t('edgeLeft')} ${x}–${x+step} mm　${t('edgeBack')} ${z}–${z+step} mm`
+      dialog.querySelector('.areaHelp p')!.textContent=t(shared?'sharedNote':step===381?'alpineArea':'areaNote')
+      const entries=areaRows(rows,this.code,this.layer,sheet)
       visible=entries.filter(({row})=>!filter.value||row.product.cat===filter.value)
       const n=visible.length
       dialog.querySelector('.areaStatus strong')!.textContent=shared?t('areaShared'):this.code
@@ -104,7 +113,7 @@ export class AreaMap{
             <small>${indices.length} ${counter(l,'positions',indices.length)} · ${used?t('areaUse')+' '+qty.quantity+' '+qty.unit:t('coveredShort')}
             ${included?' · '+t('areaIncluded'):''}</small></span>
           <span><small>${t('areaPack')}</small>
-            <strong>${!p.pack?t('existing'):packs?packs+' '+counter(l,'packages',packs):t('readyCount')}</strong>
+            <strong>${!p.pack?t(p.availability==='handmade'?'handmade':'existing'):packs?packs+' '+counter(l,'packages',packs):t('readyCount')}</strong>
           </span>${icon('next',15)}</button>`
       }).join('')||`<p>${t('areaEmpty')}</p>`
       list.scrollTop=0
@@ -118,6 +127,7 @@ export class AreaMap{
       if(!b)return
       const d=b.dataset
       if(d.mapClose!==undefined)dialog.close()
+      if(d.do==='template')templates(l,{col:columns.indexOf(this.code[0])*2,row:(+this.code[1]-1)*2,line:'',base:this.layer==='bench'})
       if(d.enlarge!==undefined||d.wide!==undefined){
         zoom=!zoom
         magnify()
@@ -142,9 +152,9 @@ export class AreaMap{
       e.preventDefault()
       const x=columns.indexOf(cell[0])+(e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0)
       const y=Number(cell[1])+(e.key==='ArrowUp'?-1:e.key==='ArrowDown'?1:0)
-      if(x<0||x>=10||y<1||y>5)return
+      if(x<0||x>=cols||y<1||y>height)return
       choose(columns[x]+y)
-      allCells[(y-1)*10+x].focus()
+      allCells[(y-1)*cols+x].focus()
     }
     filter.onchange=draw
     exportList.onclick=()=>file(areaCSV(visible,this.code,this.layer,stock,l),

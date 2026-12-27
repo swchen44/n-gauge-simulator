@@ -11,7 +11,12 @@ import type { Item } from '../render/workshop.ts'
 import { Postcard } from './postcard.ts'
 import { WalkPad } from './walking.ts'
 import { languagePicker,bindLanguage } from './languages.ts'
+import { labelRoom,roomPicker,switchLabel } from './rooms.ts'
+import { tripPicker,tripButton } from './journeys.ts'
+import { startJourney,returnFromJourney } from '../core/launch.ts'
 import { PartsPanel } from './parts.ts'
+import { templates } from './templates.ts'
+import { tileAt } from '../rooms/02/template.ts'
 import { ControlDesk,dirKey } from './controls.ts'
 import { icon,crest } from './marks.ts'
 import { messages,failures,preference,setPreference,type Key } from './text.ts'
@@ -35,9 +40,11 @@ export class Interface {
   album:Album
   seatBar:HTMLElement
   private walk:WalkPad
+  private originalView?:()=>void
   viewer:HTMLDialogElement
   private hornPointer?:number
   panel:Drawer=''
+  changeRoom?:(id:string)=>void
   lang=preference()
   hidden=false
   private toast:HTMLElement
@@ -81,8 +88,10 @@ export class Interface {
       this.drop(e)
     })
     container.addEventListener('pointercancel',()=>{this.endHorn();this.cancel()})
-    window.addEventListener('keyup',e=>{if(e.code==='KeyJ')this.endHorn()})
-    window.addEventListener('keydown',e=>this.keydown(e))
+    const {signal}=camera
+    signal.addEventListener('abort',()=>this.postcard.dialog.remove(),{once:true})
+    window.addEventListener('keyup',e=>{if(e.code==='KeyJ')this.endHorn()},{signal})
+    window.addEventListener('keydown',e=>this.keydown(e),{signal})
     let compact=innerHeight<=550
     window.addEventListener('resize',()=>{
       if(this.sound.blocked){this.cancel();this.endHorn();this.walk.release();this.rig.cancelMotion();return}
@@ -90,8 +99,8 @@ export class Interface {
       if(next&&!compact&&!this.desk.folded){this.desk.folded=true;this.desk.paint(this.lang)}
       compact=next
       this.parts.locator.resize();this.parts.update(true);this.ticker=0
-    })
-    window.addEventListener('blur',()=>{this.endHorn();this.cancel()})
+    },{signal})
+    window.addEventListener('blur',()=>{this.endHorn();this.cancel()},{signal})
     camera.change=()=>{
       this.seats()
       this.previous=''
@@ -100,12 +109,25 @@ export class Interface {
     camera.click=part=>{
       if(this.hidden){this.hide(false);return}
       if(!part){this.open('');return}
+      if(part.exhibit!==undefined){this.open('collection',part.exhibit);return}
       this.identify(part)
     }
     this.language(this.lang)
     this.hide(clean)
   }
-  t=(key:Key)=>tr(messages[key],this.lang)
+  t=(key:Key)=>{
+    if(this.rail.layout.id==='02'){
+      if(key==='album')key='alpineAlbum'
+      if(key==='guideMap')key='mountainMap'
+      if(key==='guideCameraText'){
+        const {shortcuts,shots}=this.rail.layout
+        return tr(messages.mountainCamera,this.lang)+' '+shortcuts.map((id,i)=>
+          (i+1)+' · '+tr(shots.find(s=>s.id===id)!.name,this.lang)).join('  /  ')
+      }
+    }
+    const value=tr(messages[key],this.lang)
+    return this.rail.layout.id==='02'&&key==='guidePartsText'?value.replace('A-024','A-02'):value
+  }
   startInAisle(){
     if(this.rig.mode!=='window')return
     this.rig.centreAisle()
@@ -128,9 +150,7 @@ export class Interface {
   }
   language(l:Lang){
     this.lang=l;setPreference(l)
-    document.title=tr(this.rail.layout.title,l)+' ｜ N '+this.rail.layout.id
-    const canvas=this.rig.stage.renderer.domElement
-    canvas.setAttribute('aria-label',tr(this.rail.layout.title,l)+' 1:'+this.rail.layout.scale)
+    labelRoom(this.rail.layout,l)
     if(this.message)this.toast.textContent=this.message()
     this.draw()
   }
@@ -160,9 +180,10 @@ export class Interface {
     const mode=this.rig.night>=.5?'sun':'moon'
     const audio=this.sound.enabled?'audio':'mute'
     this.previous=mode+audio
-    this.toolbar.innerHTML=`<button data-do="home" class="brand" aria-label="${tr(r.layout.shots[0].name,l)}" title="${tr(r.layout.shots[0].name,l)}">
-      ${crest}<span><b>${tr(r.layout.title,l)}</b><small>N &nbsp;1:${r.layout.scale} &nbsp; / &nbsp; ${r.layout.gauge} mm</small></span><i>${r.layout.id}</i>
-      </button>
+    this.toolbar.innerHTML=`<div class="brand roomBrand"><button data-do="home" aria-label="${tr(r.layout.shots[0].name,l)}" title="${tr(r.layout.shots[0].name,l)}">
+      ${crest}<span><b>${tr(r.layout.title,l)}</b><small>N &nbsp;1:${r.layout.scale} &nbsp; / &nbsp; ${r.layout.gauge} mm</small></span></button>
+      <button data-do="rooms" aria-haspopup="dialog" aria-label="${switchLabel(l)}" title="${switchLabel(l)}">
+      ${icon('rooms',22)}<i>${r.layout.id}</i>${icon('fold',13)}</button></div>
       <div class="navGroup sections">${(['camera','map','collection','parts'] as const).map(k=>
         `<button data-do="${k}" aria-pressed="${k===this.panel}" aria-label="${t(k)}" title="${t(k)}">${icon(k)} <span>${t(k)}</span></button>`).join('')}</div>
       <div class="navGroup tools"><button data-do="settings" aria-pressed="${this.panel==='settings'}" aria-label="${t('settings')}" title="${t('settings')}">
@@ -173,7 +194,7 @@ export class Interface {
   open(which:Drawer,entry?:number){
     if(which)this.walk.release()
     this.toast.hidden=true
-    if(which==='collection'&&this.panel!==which){
+    if(which==='collection'&&(this.panel!==which||entry!==undefined)){
       this.album.open(this.rail.active)
       if(entry!==undefined)this.album.choose(entry,true)
     }
@@ -206,22 +227,26 @@ export class Interface {
     }
     if(k==='map')this.desk.routing(body)
     if(k==='camera'){
-      body.innerHTML=`<div class="rides">${moving.map(k=>`<button data-ride="${k}" aria-pressed="${this.rig.mode===k}">${icon(k,21)}${t(k)}</button>`).join('')}
+      body.innerHTML=`<div class="rides">${moving.map(k=>`<button data-ride="${k}" aria-pressed="${this.rig.mode===k&&!this.rig.atDesk}">${icon(k,21)}${t(k)}</button>`).join('')}
       </div>
+      ${this.rig.desk?`<button class="keepsake deskSeat" data-do="desk" aria-pressed="${this.rig.atDesk}">
+        ${icon('cab',17)}${tr(['司機員旁座','Cab observer seat'],l)}<kbd>⇧ C</kbd></button>`:''}
       <div class="cameraTools"><button class="keepsake" data-do="photo">${icon('camera',17)}${t('keepsake')}<kbd>K</kbd></button>
       <button class="keepsake" data-do="depth">${icon('aperture',17)}${t('depth')}</button></div>
+      ${tripButton(this.rail,l)}
+      <button class="keepsake roomSwitch" data-do="rooms" aria-haspopup="dialog">${icon('rooms',17)}${switchLabel(l)} · ${tr(this.rail.layout.title,l)}</button>
       <h3>${t('viewLabel')}</h3>
       <div class="views">${this.rail.layout.shots.map((s,i)=>
         `<button data-view="${s.id}" aria-pressed="${s.id===this.rig.view}"><small>${String(i+1).padStart(2,'0')}</small>${tr(s.name,l)}</button>`).join('')}</div>`
     }
     if(k==='help'){
       body.innerHTML=`<section class="guide">${(['guideCamera','guideControls','guideMap','guideStock','guideTable'] as const).map((title,i)=>
-        `<h3>${t(title)}</h3><p>${t((title==='guideTable'?'guidePartsText':title+'Text') as Key)}</p>${i===0?'<p>'+t('guideRideText')+'</p><p>'+t('guideWhistleText')+'</p><p>'+t('postGuide')+'</p>':''}`).join('')}
-        <p>${t('howPins')}</p><p>${t('areaGuide')}</p><p>${t('howBuy')}</p>
+        `<h3>${t(title)}</h3><p>${t((title==='guideMap'&&this.rail.layout.outline?'helixGuide':title==='guideTable'?'guidePartsText':title+'Text') as Key)}</p>${i===0?'<p>'+t('guideRideText')+'</p><p>'+t('guideWhistleText')+'</p><p>'+t('postGuide')+'</p>':''}`).join('')}
+        ${this.rail.layout.id==='02'?`<p>${t('alpinePins')}</p><p>${t('alpineSize')}</p>`:`<p>${t('howPins')}</p><p>${t('areaGuide')}</p>`}<p>${t('howBuy')}</p>
         <h3>${t('walkMode')}</h3><p>${t('walkGuide')}</p>
         <h3>${t('touchControls')}</h3><p>${t('touchNote')}</p>
         <h3>${t('settings')}</h3><p>${t('roomGuide')}</p>
-        <h3>${t('guideSigns')}</h3>${this.rail.layout.signs.map(([ja,zh,en])=>`<div><b lang="ja">${ja}</b> <span>${tr([zh,en],l)}</span></div>`).join('')}</section>`
+        <h3>${t(this.rail.layout.id==='02'?'alpineSigns':'guideSigns')}</h3>${this.rail.layout.signs.map(([name,zh,en])=>`<div><b lang="${this.rail.layout.id==='02'?'de':'ja'}">${name}</b> <span>${tr([zh,en],l)}</span></div>`).join('')}</section>`
     }
     if(original)body.scrollTop=scroll
   }
@@ -274,8 +299,8 @@ export class Interface {
     if(!viaDrop&&this.rig.mode==='orbit'&&!this.rig.inFrame(id))this.ride('follow')
     this.say(()=>this.t(swap?'swapped':'added')+(through?' '+this.t('throughNote'):''),4000)
   }
-  private ride(mode:MovingView,side?:number){
-    if(!this.rig.ride(mode,side))this.handle('noTrain')
+  private ride(mode:MovingView,side?:number,desk=false){
+    if(!this.rig.ride(mode,side,desk))this.handle('noTrain')
     else this.open('')
   }
   private seats(){
@@ -334,10 +359,53 @@ export class Interface {
   private keysound() {
     this.sound.set(!this.sound.enabled).then(()=>this.renderNav()).catch(()=>this.say('audioError'))
   }
+  private journey(id:string){
+    const r=this.rail,c=this.rig
+    this.open('')
+    this.endHorn();this.sound.leave();c.cancelMotion()
+    if(id==='return'){
+      if(!returnFromJourney(r))return
+      this.sync()
+      if(this.originalView)this.originalView()
+      else c.preset(r.layout.shots[0].id,true)
+      this.originalView=undefined
+    }else{
+      this.originalView??=c.bookmark()
+      const frame=startJourney(r,id)
+      if(!frame)return
+      this.sync()
+      c.side=frame.side??-1;c.followAngle=.68;c.followHeight=.43
+      if(frame.view==='window'||frame.view==='cab'||frame.view==='follow'){
+        c.ride(frame.view,c.side,frame.desk)
+        if(frame.seatView)c.frameSeat(frame.seatView)
+      }else c.preset(frame.view,true)
+    }
+    c.stage.pausedFrame.invalidate()
+    this.draw()
+    c.stage.renderer.domElement.focus({preventScroll:true})
+  }
   private click(e:MouseEvent){
     const button=(e.target as HTMLElement).closest('button')
     if(!button||this.suppress)return
     const d=button.dataset,a=d.do,r=this.rail
+    if(a==='rooms'){
+      this.rig.cancelMotion()
+      roomPicker(r.layout,this.lang,id=>this.changeRoom?.(id),r)
+      return
+    }
+    if(a==='desk'){this.ride('cab',undefined,true);return}
+    if(a==='journeys'){
+      this.rig.cancelMotion()
+      tripPicker(r,this.lang,id=>this.journey(id))
+      return
+    }
+    if(a==='return'){this.journey('return');return}
+    if(a==='template'&&this.panel==='map'){
+      const line=r.selected,route=r.layout.circuits.find(c=>c.id===line)!
+      const p=route.path.at(r.active?.s??route.stop.s)
+      templates(this.lang,{...tileAt(p.x,p.z),line,base:false})
+      return
+    }
     if(this.panel==='settings'){
       if(d.room==='sound')this.keysound()
       else this.settings.act(d)
@@ -421,7 +489,8 @@ export class Interface {
     const box=this.root.querySelector<HTMLElement>('#dropNote')!
     const p=d.view.preview,t=this.t
     box.hidden=false
-    const info=p?(p.route.id+' · '+tr(p.route.name,this.lang)+' / '+(p.error?tr(failures[p.error],this.lang):p.through?t('through'):t('drop'))):t('dragTo')
+    const height=p?.route.path.pieces[0].profile?' · '+p.route.path.at(p.s).y.toFixed(1)+' mm':''
+    const info=p?(p.route.id+' · '+tr(p.route.name,this.lang)+height+' / '+(p.error?tr(failures[p.error],this.lang):p.through?t('through'):t('drop'))):t('dragTo')
     box.textContent=tr(m.title,this.lang)+' · '+trainLength(m)+' · '+t(dirKey(d.view.dir))+'\n'+info
     box.classList.toggle('rejected',!!p?.error)
     box.style.left=clamp(x+19,9,innerWidth-box.offsetWidth-9)+'px'
@@ -445,7 +514,7 @@ export class Interface {
     this.root.querySelector<HTMLElement>('#dropNote')!.hidden=true
   }
   private keydown(e:KeyboardEvent){
-    if(this.sound.blocked||e.ctrlKey||e.metaKey||e.altKey||e.isComposing||this.viewer.open||this.postcard.dialog.open)return
+    if(this.sound.blocked||e.ctrlKey||e.metaKey||e.altKey||e.isComposing||this.viewer.open||this.postcard.dialog.open||document.querySelector('#rooms[open],#space[open],#excursions[open],#templates[open]'))return
     if(e.code==='Escape'){
       if(typeof __PLAYDROP__!=='undefined'&&__PLAYDROP__)return
       if(this.dragging)this.cancel()
@@ -466,7 +535,7 @@ export class Interface {
       case 'KeyP':r.paused=!r.paused;break
       case 'KeyR':this.handle(r.reverse());break
       case 'KeyF':this.ride('follow');break
-      case 'KeyC':this.ride('cab');break
+      case 'KeyC':this.ride('cab',undefined,e.shiftKey);break
       case 'KeyV':this.ride('window');break
       case 'KeyG':if(!this.hidden&&this.rig.mode==='window'){this.open('');this.walk.toggle()}else return;break
       case 'Digit0':case 'Numpad0':if(this.rig.mode==='window')this.rig.ride('window',this.rig.side);else return;break

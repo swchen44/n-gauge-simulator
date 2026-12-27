@@ -26,7 +26,7 @@ export class PausedFrame {
       s.profile,s.detail,s.temporal,s.isolate,s.selected,s.below,s.sceneryLids.visible,
       ...c.matrixWorld.elements,...c.projectionMatrix.elements,...s.aim.toArray(),
       s.focus,s.focusDistance,s.lensAperture,s.cabin.slot,u.uInside.value,
-      s.night,u.uLamp.value,u.uUnlit.value,u.uExposure.value,...light,
+      s.night,s.dialMinute,u.uLamp.value,u.uUnlit.value,u.uExposure.value,...light,
       rail.time,...rail.points.values(),
       ...Array.from(rail.trains.values(),t=>[t.route.id,t.stock.id,t.s,t.orientation,t.dir,
         t.requested,t.v,t.hold,t.door,t.onSpur,t.headlights,t.interior,t.chosenCar]).flat()

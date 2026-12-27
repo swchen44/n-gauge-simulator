@@ -2,7 +2,8 @@ import {openBrowser,frames,save} from './browser.mjs'
 import {mkdir} from 'node:fs/promises'
 import {join} from 'node:path'
 import {languages} from '../src/i18n/index.ts'
-const dir=process.argv[2]||'.work/sizes'
+const alpine=process.argv.includes('--alpine')
+const dir=process.argv.slice(2).find(a=>!a.startsWith('--'))||(alpine?'.work/room02/sizes':'.work/sizes')
 await mkdir(dir,{recursive:true})
 const run=await openBrowser(),p=run.page
 const tests=[]
@@ -10,7 +11,7 @@ const screens=[[568,320],[640,360],[667,375],[720,480],[736,414],[780,360],[812,
   [915,650],[940,600],[960,540],[1024,768],[1180,820],[1194,834],[1240,768],[1280,800],[1366,768],[1440,900],[1920,1080]]
 const panels=['','camera','map','parts','collection','help','settings']
 try{
-  await run.go('freeze')
+  await run.go(alpine?'room=02&freeze':'freeze')
   for(const [width,height] of screens){
     await p.setViewportSize({width,height})
     await frames(p,2)

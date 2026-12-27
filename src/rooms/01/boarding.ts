@@ -24,6 +24,11 @@ export function cabinSpace(m:Stock,w:ViewSeat):CabinSpace{
     // A locomotive crew cab is much shorter than the vehicle.
     return {minX:w.x-1.12,maxX:w.x+2.3,halfWidth,standing:w.y,high:w.y+1.33,aisle:halfWidth,crew:true}
   }
+  if(v.saloon){
+    const {minX,maxX,high,aisle}=v.saloon
+    return {minX,maxX,halfWidth,standing:Math.min(high-.57,19.02),high,aisle,crew:false,well:v.saloon.well,
+      row:{back:v.saloon.back,ahead:v.saloon.ahead,low:15.27,shelf:v.saloon.shelf}}
+  }
   const {lo,hi}=coachPlan(v),style=finish(v)
   const high=Math.min(21.92,style.shoulder-.02)-1.36
   const bench=style.double&&v.shell!=='taiwan'

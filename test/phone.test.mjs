@@ -23,7 +23,10 @@ test('the local preview serves one document and the local QR page only',async()=
     const body=await home.text()
     assert(body.includes('href="'+origin+'"'))
     assert(body.includes('<svg')&&body.includes('This computer only'))
-    for(const path of ['','index.html?part=FC183','?guide&part=20-000']){
+    const alpine=await (await fetch(qr+'?room=02')).text()
+    assert(alpine.includes('href="'+origin+'?room=02"')&&alpine.includes('href="'+origin+'?guide&amp;room=02"'))
+    assert.notDeepEqual(alpine.match(/<svg.*?<\/svg>/g),body.match(/<svg.*?<\/svg>/g))
+    for(const path of ['','index.html?part=FC183','?guide&part=20-000','?room=02','?guide&room=02']){
       const page=await fetch(origin+path)
       assert.equal(page.status,200)
       assert.equal(page.headers.get('Content-Encoding'),'gzip')

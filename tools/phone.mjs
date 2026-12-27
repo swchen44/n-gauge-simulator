@@ -29,9 +29,12 @@ function scan(url){
   qr.addData(url);qr.make()
   return qr.createSvgTag({cellSize:8,margin:32,scalable:true})
 }
-function landing(origin,local){
+function landing(origin,local,alpine){
+  const game=alpine?origin+'?room=02':origin
+  const guide=origin+'?guide'+(alpine?'&room=02':'')
+  const link=guide.replace('&','&amp;')
   return `<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,"><title>水瀨川站 · 連上手機</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,"><title>N Gauge · 連上手機</title>
   <style>
     *{box-sizing:border-box}body{margin:0;display:grid;min-height:100vh;place-items:center;background:#103831;color:#153e35;font:16px/1.65 "Segoe UI","Microsoft JhengHei",sans-serif}
     main{margin:1rem;padding:24px 32px;border-radius:14px;max-width:640px;text-align:center;background:#fffbed}
@@ -40,16 +43,25 @@ function landing(origin,local){
     aside{color:#8b3818;font-weight:600}section{margin-top:19px;border-top:1px solid #d8daca;padding-top:12px;font-size:14px}
     code{padding:1px 4px;border-radius:4px;background:#eee6d1}
     summary{cursor:pointer}details{margin-top:16px}details p{font-size:14px}
-  </style></head><body><main><small>水瀬川駅　·　MINASEGAWA　01</small>
+    main{max-width:min(100vw - 2rem,640px);padding:24px clamp(12px,5vw,32px)}
+    nav{display:flex;justify-content:center;gap:5px;margin:0 auto 14px}
+    nav a{padding:5px 10px;flex:1;border-radius:5px;color:#124638;border:1px solid #cbcabc;
+      text-decoration:none;font-weight:600;line-height:1.35}
+    nav span{display:block;font-size:12px}nav [aria-current=true]{background:#164d41;color:#ffe3ad}
+    svg{max-width:100%}a{overflow-wrap:anywhere}
+  </style></head><body><main><nav aria-label="選擇房間 · Choose a room">
+    <a href="?room=01" aria-current="${!alpine}">01　水瀨川<span>MINASEGAWA</span></a>
+    <a href="?room=02" aria-current="${alpine}">02　鷹谷<span>FALKENTAL</span></a>
+  </nav>
   <h1>橫放手機或平板</h1>
   ${local?'<aside>本機測試模式 · This computer only</aside>':''}
   <p>連到這台電腦所在的 Wi-Fi，用相機掃描下方圖碼。<br>Connect to the same Wi-Fi, scan and turn to landscape.</p>
-  <div id="gameCode">${scan(origin)}</div>
-  <a id="link" href="${origin}">${origin}</a>
+  <div id="gameCode">${scan(game)}</div>
+  <a id="link" href="${game}">${game}</a>
   <details><summary>只查配件、用量與位置 · 2D parts guide</summary>
     <p>舊裝置可用平面圖，直接查看開場配置。<br>Open the starting layout without 3D.</p>
-    <div id="guideCode">${scan(origin+'?guide')}</div>
-    <a href="${origin}?guide">${origin}?guide</a>
+    <div id="guideCode">${scan(guide)}</div>
+    <a id="guideLink" href="${link}">${link}</a>
   </details>
   <section>同網路可連到此位址的裝置可開啟遊戲。要停止分享，請在執行視窗按 <code>Ctrl+C</code>。<br>
   Devices that can reach this address can open the game. Press <code>Ctrl+C</code> in the terminal to stop sharing.
@@ -59,7 +71,7 @@ export async function servePhone({address=loopback,port=5183,game=gameURL}={}){
   const local=address===loopback
   if(!local&&!connections().some(n=>n.address===address))throw Error('請選擇本機的區域網路位址。 Select a local network address.')
   const file=await readFile(game),small=gzipSync(file,{level:5})
-  let page,origin
+  let pages,origin
   const servers=[]
   function listen(host,port){
     return new Promise((ok,fail)=>{
@@ -72,7 +84,7 @@ export async function servePhone({address=loopback,port=5183,game=gameURL}={}){
         const isPage=host===loopback&&path==='/phone'
         if(!isPage&&path!=='/'&&path!=='/index.html'){response.writeHead(404);response.end();return}
         const zip=!isPage&&/\bgzip\b/.test(request.headers['accept-encoding']??'')
-        const data=isPage?page:zip?small:file
+        const data=isPage?pages?.[new URLSearchParams(request.url.split('?')[1]).get('room')==='02'?1:0]:zip?small:file
         if(!data){response.writeHead(503);response.end();return}
         response.setHeader('Content-Type','text/html; charset=utf-8')
         response.setHeader('Content-Length',data.byteLength)
@@ -88,7 +100,7 @@ export async function servePhone({address=loopback,port=5183,game=gameURL}={}){
   try{
     const chosen=await listen(address,port)
     origin='http://'+address+':'+chosen+'/'
-    page=Buffer.from(landing(origin,local))
+    pages=[false,true].map(alpine=>Buffer.from(landing(origin,local,alpine)))
     if(!local)await listen(loopback,chosen)
     return {origin,qr:'http://'+loopback+':'+chosen+'/phone',close}
   }catch(error){close();throw error}
@@ -106,7 +118,7 @@ async function main(args){
   console.log('正在開啟遊戲　'+fileURLToPath(gameURL))
   const server=await servePhone({address,port:Number(process.env.PORT)||5183})
   console.log('手機或平板　Landscape  '+server.origin)
-  console.log('電腦開啟掃碼頁　Scan here  '+server.qr)
+  console.log('電腦開啟掃碼頁　Scan here  '+server.qr+(args.includes('--alpine')?'?room=02':''))
   console.log(local?'僅供本機測試　Local only':'同網路裝置可開啟此遊戲。 Other devices on this network can load the game.')
   console.log('Ctrl+C 停止　Stop')
   process.once('SIGINT',server.close)

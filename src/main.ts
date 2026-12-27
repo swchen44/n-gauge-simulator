@@ -1,13 +1,16 @@
 import { Interface } from './ui/app.ts'
 import { paperGuide } from './ui/guide.ts'
+import { prepareRoom,roomAddress,roomFit } from './ui/rooms.ts'
 import { messages,preference } from './ui/text.ts'
 import { tr } from './i18n/index.ts'
 import { Bill } from './core/bill.ts'
 import { RoomSound } from './core/sound.ts'
 import { CameraRig } from './render/camera.ts'
-import { Stage } from './render/stage.ts'
+import { type Assembly, Stage } from './render/stage.ts'
 import { entryFor,launch } from './core/launch.ts'
-import { room, furnish, photographs } from './rooms/01/index.ts'
+import type { Railway } from './core/operation.ts'
+import * as minase from './rooms/01/index.ts'
+import * as alpine from './rooms/02/index.ts'
 import { cabinSpace } from './rooms/01/boarding.ts'
 import { Studio } from './core/studio.ts'
 import { PerformancePlan,ratioFor } from './core/quality.ts'
@@ -16,12 +19,16 @@ import { platform } from './platform/playdrop.ts'
 
 const sound=new RoomSound()
 const params=new URLSearchParams(location.search)
+const initial=Number(params.get('room'))===2?alpine:minase
+const station=(layout:typeof initial)=>layout.room.postmark+'　·　N '+layout.room.id
+const trains=new Map<string,Railway>()
 const canvas=document.querySelector<HTMLCanvasElement>('#layout')!
-const root=document.querySelector<HTMLElement>('#ui')!
+let root=document.querySelector<HTMLElement>('#ui')!
 const studio=Studio.read()
 studio.query(params)
 const plan=new PerformancePlan(studio.quality,studio.cap,device)
-const orientation=new Landscape(sound)
+const orientation=new Landscape(sound,station(initial))
+let activeRoom=initial.room.id
 
 function warning(part?:string){
   if(document.getElementById('warning'))return
@@ -37,10 +44,15 @@ function warning(part?:string){
     button.textContent=tr(messages[key],l)
     button.dataset.retry=key
     button.onclick=()=>{
-      const url=new URL(location.href)
+      const here=Number(new URLSearchParams(location.search).get('room'))===2?'02':'01'
+      const url=here===activeRoom?new URL(location.href):roomAddress(activeRoom)
       if(key==='paper')url.searchParams.set('guide','1')
       if(key==='ecoRetry')url.searchParams.set('quality','eco')
-      if(part)url.searchParams.set('part',part)
+      if(part){
+        url.searchParams.set('part',part)
+        url.searchParams.delete('sample')
+        url.searchParams.delete('clean')
+      }
       if(url.href===location.href)location.reload()
       else location.assign(url)
     }
@@ -56,7 +68,7 @@ function renderer(){
       powerPreference:plan.profile==='eco'?'low-power':'high-performance'})
     if(!context)return undefined
     plan.assess(context.getParameter(context.MAX_TEXTURE_SIZE))
-    return new Stage(canvas,room,plan.profile)
+    return new Stage(canvas,initial.room,plan.profile)
   }
   catch(e){console.warn('3D unavailable',e);return undefined}
 }
@@ -67,35 +79,75 @@ function start(){
   if(started||orientation.blocked)return
   started=true
   const available=!params.has('guide')&&typeof WebGL2RenderingContext!=='undefined'
-  const gl=available?renderer():undefined
-  if(!gl){
-    paperGuide(root,params,!params.has('guide'))
-    if(__PLAYDROP__)requestAnimationFrame(()=>platform!.ready())
-    return
-  }
-  const stage=gl
+  if(!available){guide();return}
+  prepareRoom(initial.room,preference(),progress=>{
+    const gl=renderer()
+    if(!gl){guide();return}
+    enter(initial,gl,params,progress).catch(failed)
+  })
+}
+function failed(error:unknown){
+  if(__PLAYDROP__)platform!.fail()
+  warning()
+  throw error
+}
+function guide(){
+  document.getElementById('arrival')?.remove()
+  paperGuide(root,params,!params.has('guide'))
+  if(__PLAYDROP__)requestAnimationFrame(()=>platform!.ready())
+}
+
+async function enter(place:typeof initial,stage:Stage,params:URLSearchParams,advance:Assembly){
+  const {room,furnish,photographs}=place
+  studio.useRoom(room.id)
+  const session=new AbortController(),{signal}=session
   let last=0,ready=false,lost=false
+  let interrupted:undefined|(()=>string|undefined)
+  canvas.addEventListener('webglcontextlost',e=>{
+    e.preventDefault()
+    lost=true
+    sound.blocked=true;sound.release()
+    warning(interrupted?.()??params.get('part')??undefined)
+  },{signal})
   canvas.addEventListener('webglcontextrestored',()=>{
     stage.restoreSurfaces()
     const alert=document.querySelector<HTMLDialogElement>('#warning')
     alert?.close();alert?.remove()
     lost=false;sound.blocked=orientation.blocked
     resize()
-  })
-  const {rail,view}=launch(room,params)
-  const {fleet,updates,ground}=furnish(stage,rail)
+  },{signal})
+  const saved=trains.get(room.id)
+  const {rail,view,side,seatView,desk}=saved?{rail:saved,view:room.shots[0].id}:launch(room,params)
+  trains.set(room.id,rail)
+  const progress:Assembly=async done=>{
+    await advance(done)
+    // A rotation during assembly is still subject to the landscape gate.
+    while(orientation.blocked||lost)await new Promise<void>(resolve=>{
+      if(lost)canvas.addEventListener('webglcontextrestored',()=>resolve(),{once:true})
+      else window.addEventListener('resize',()=>resolve(),{once:true})
+    })
+  }
+  await progress(.07)
+  const {fleet,updates,ground}=await furnish(stage,rail,progress)
+  await progress(.83)
   fleet.update(rail)
   const bill=new Bill(room.products,stage.catalog.items)
   const camera=new CameraRig(stage,rail,id=>fleet.models.get(id)?.state,
-    (id,i)=>fleet.models.get(id)?.parts[i]?.slot??0,cabinSpace)
+    (id,i)=>fleet.models.get(id)?.parts[i]?.slot??0,cabinSpace,signal)
   camera.studio=studio
+  if(room.id==='02')camera.side=-1
   camera.preset(view,true)
   // A night deep link can also specify a clock time or a running rate.
   studio.query(params)
   if(rail.active&&(view==='window'||view==='follow'||view==='cab'))
-    camera.ride(view,params.get('side')==='left'?-1:1)
+    camera.ride(view,params.get('side')==='left'?-1:params.get('side')==='right'?1:side??camera.side,desk)
   stage.detail=params.get('shade')==='a'?0:1
   camera.illuminate(true)
+  await progress(.87)
+  const lighting=stage.prepareLight()
+  await progress(.93)
+  await lighting
+  await progress(.98)
   sound.volume=studio.volume/100
   function resize(){
     last=0
@@ -110,25 +162,44 @@ function start(){
     resize()
   }
   resize()
-  window.addEventListener('resize',resize)
+  if(view==='window'&&seatView&&!params.has('aisle'))camera.frameSeat(seatView)
+  window.addEventListener('resize',resize,{signal})
   document.addEventListener('visibilitychange',()=>{
     last=0;plan.reset();stage.pausedFrame.invalidate()
     if(document.hidden){
       sound.release();sound.update(rail,camera)
       if(studio.flow&&!params.has('flow'))studio.save()
     }
-  })
-  rail.paused=params.has('freeze')
+  },{signal})
+  if(!saved)rail.paused=params.has('freeze')
   function sync(){return fleet.update(rail)&&bill.refresh()}
   const ui=new Interface(root,camera,sound,bill,photographs,sync,params.has('clean'),plan,configure)
-  if(params.has('aisle'))ui.startInAisle()
-  canvas.addEventListener('webglcontextlost',e=>{
-    e.preventDefault()
-    lost=true
-    sound.blocked=true;sound.release();sound.update(rail,camera)
+  ui.changeRoom=id=>{
+    if(id===room.id||signal.aborted||lost)return
+    const next=id===alpine.room.id?alpine:minase
+    activeRoom=next.room.id
+    const url=roomAddress(activeRoom)
+    if(!__PLAYDROP__)try{history.replaceState(history.state,'',url)}catch{/* Embedded file viewer. */}
+    const options=new URLSearchParams()
+    if(rail.paused)options.set('freeze','')
+    sound.leave()
     camera.cancelMotion()
-    warning(ui.panel==='parts'?ui.parts.sku:undefined)
-  })
+    session.abort()
+    root.inert=true
+    orientation.station=station(next)
+    prepareRoom(next.room,ui.lang,progress=>{
+      const blank=document.createElement('div')
+      blank.id='ui';root.replaceWith(blank);root=blank
+      stage.changeRoom(next.room)
+      enter(next,stage,options,progress).catch(failed)
+    })
+  }
+  if(params.has('aisle'))ui.startInAisle()
+  interrupted=()=>{
+    sound.update(rail,camera)
+    camera.cancelMotion()
+    return ui.panel==='parts'?ui.parts.sku:undefined
+  }
   const album=params.get('album')
   if(album!==null&&!ui.hidden){
     const entry=entryFor(room,album)
@@ -144,6 +215,7 @@ function start(){
     if(settings==='display'||settings==='depth'||settings==='clock')ui.settings.tab=settings
     ui.open('settings')
   }
+  if(params.has('space')&&!ui.hidden)roomFit(room,ui.lang,rail)
   const times:number[]=[]
   if(__PLAYDROP__)platform!.onPauseChange=()=>{
     last=0
@@ -154,10 +226,11 @@ function start(){
     }
   }
   function animate(now:number){
+    if(signal.aborted)return
     requestAnimationFrame(animate)
     // Render once even if the host starts paused behind its loading cover.
     if(__PLAYDROP__&&platform!.paused&&ready){last=0;return}
-    if(orientation.blocked||document.hidden||lost){
+    if(orientation.blocked||(ready&&document.hidden)||lost){
       if(last)sound.update(rail,camera)
       last=0;return
     }
@@ -181,11 +254,14 @@ function start(){
       // A callback queued while the first scene was being built can carry
       // the time of navigation. Loading must not advance the room clock.
       last=0;ready=true;plan.reset()
+      document.getElementById('arrival')?.remove()
       if(__PLAYDROP__)platform!.ready()
     }else if(plan.sample(now))configure()
   }
   Object.assign(window,{game:{ui,stage,rail,fleet,bill,sound,camera,ground,times,studio,plan,orientation,get ready(){return ready}}})
-  requestAnimationFrame(animate)
+  // Submit the opening still even if the host is withholding animation
+  // callbacks. In a hidden tab the train stays at its initial position.
+  animate(performance.now())
 }
 // A phone held vertically stays on the inexpensive orientation cue. Rotating
 // mid-journey suspends the same scene without changing the user's pause state.

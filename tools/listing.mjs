@@ -1,5 +1,5 @@
 // Capture the railway's own title cards and live game views. No external
-// art is downloaded. The optional MP4 is cut from the room's recorded lap.
+// art is downloaded. The optional MP4 is cut from both rooms’ recorded journeys.
 import {chromium} from 'playwright-core'
 import {mkdir,readFile,writeFile,stat} from 'node:fs/promises'
 import {resolve,join} from 'node:path'
@@ -49,7 +49,7 @@ try{
     .rail::before{position:absolute;right:0;content:'';border-radius:50%;width:15px;height:15px;background:#ff8c4d;top:-6px}
     h1{font:600 7.5vw/.93 Georgia,serif;margin:12px 0;letter-spacing:-.05em;text-shadow:0 3px 20px #17241a77}
     @media(orientation:portrait){
-      img{object-position:27% 50%}
+      img{object-position:60% 50%}
       .title{left:8%;top:11%}
       .brand{font-size:3.2vw;gap:15px}
       svg{width:7vw;height:7vw}.rail{width:11vw}
@@ -60,11 +60,11 @@ try{
     <img alt="" src="playdrop-cover.png">
     <aside></aside>
     <div class="title">
-      <div class="brand">${crest} MINASEGAWA <span class="rail"></span> N &nbsp;1∶150</div>
+      <div class="brand">${crest} MINASEGAWA <span class="rail"></span> FALKENTAL</div>
       <h1>n-gauge-<wbr>simulator</h1>
     </div>
   `
-  await capture('landscape',1600,900,card)
+  await capture('landscape',1440,810,card)
   await capture('portrait',900,1600,card)
 }finally{await browser.close()}
 
@@ -75,13 +75,14 @@ const app=catalogue.apps[0]
 const trailer=join(out,'journey.mp4')
 if(!process.argv.includes('--stills')){
   // Individual audio fades avoid abrupt cuts in the synthesized train sounds.
-  const cuts=[[1,4],[13.6,3.9],[20,3.6],[32.4,3.1],[53.3,4],[78.9,4.2]]
-  const filters=cuts.flatMap(([start,duration],i)=>[
-    `[0:v]trim=start=${start}:duration=${duration},setpts=PTS-STARTPTS,scale=1280:720:flags=lanczos[v${i}]`,
-    `[0:a]atrim=start=${start}:duration=${duration},asetpts=PTS-STARTPTS,afade=t=in:d=0.09,afade=t=out:st=${duration-.16}:d=0.15[a${i}]`
+  // [film, first second, duration] with 0 = Minasegawa and 1 = Falkental.
+  const cuts=[[1,11.3,4.2],[1,16.5,3.8],[1,22.5,4.2],[0,1,4],[0,13.6,3.9],[0,32.4,3.1],[1,48.7,4],[1,107.6,5.5]]
+  const filters=cuts.flatMap(([film,start,duration],i)=>[
+    `[${film}:v]trim=start=${start}:duration=${duration},setpts=PTS-STARTPTS,scale=1280:720:flags=lanczos[v${i}]`,
+    `[${film}:a]atrim=start=${start}:duration=${duration},asetpts=PTS-STARTPTS,afade=t=in:d=0.09,afade=t=out:st=${duration-.16}:d=0.15[a${i}]`
   ])
   filters.push(cuts.map((_,i)=>`[v${i}][a${i}]`).join('')+'concat=n='+cuts.length+':v=1:a=1[v][a]')
-  execFileSync('ffmpeg',['-nostdin','-loglevel','error','-y','-i','docs/minasegawa.mp4','-filter_complex',filters.join(';'),
+  execFileSync('ffmpeg',['-nostdin','-loglevel','error','-y','-i','docs/minasegawa.mp4','-i','docs/falkental/falkental.mp4','-filter_complex',filters.join(';'),
     '-map','[v]','-map','[a]','-c:v','libx264','-crf','20','-threads','5','-pix_fmt','yuv420p','-movflags','+faststart','-c:a','aac','-b:a','128k',trailer])
 }else delete app.listing.videosLandscape
 const all=['index.html',...Object.values(app.listing).flat()]
@@ -89,6 +90,8 @@ let size=0
 for(const name of all){
   const bytes=(await stat(join(project,name))).size
   assert.ok(bytes>0&&bytes<50*1024*1024,name)
+  if([app.listing.heroLandscape,app.listing.heroPortrait].includes(name))
+    assert.ok(bytes<=2_000_000,'Keep the PlayDrop hero PNG under 2 MB: '+name)
   size+=bytes
 }
 assert.ok(size<=200*1024*1024)

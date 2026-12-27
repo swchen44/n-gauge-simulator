@@ -6,15 +6,24 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { strict as assert } from 'node:assert'
 
-const out=process.argv[2]||'.work/checks',only=process.argv.slice(3)
+const alpine=process.argv.includes('--alpine')
+const [out=alpine?'.work/falkental-qa':'.work/checks',...only]=process.argv.slice(2).filter(k=>k!=='--alpine')
 await mkdir(out,{recursive:true})
-const tests=[
+const tests=alpine?[
+  ['clearances','sweep.json','--alpine'],['alpine-ground','ground.json','--strict','--motion'],
+  ['alpine-camera','camera.json'],['alpine-lining','linings.json','--strict'],
+  ['alpine-cabin','cabin.json'],['alpine-wire','wire.json'],['alpine-print','print'],
+  ['alpine-roster','roster'],
+  ['lighting','lighting','--alpine'],['motion','motion','--alpine'],['trails','trails','--alpine'],
+  ['sizes','sizes','--alpine'],['recovery','recovery','--alpine'],['efficiency','efficiency','--alpine'],['alpine-check','interactions'],
+  ['space'],['shadows'],['alpine-journeys','journeys'],['alpine-desk','desk'],['alpine-drive','driving']
+]:[
   ['clearances','sweep.json'],['landcheck','ground.json'],['plots','plots.json'],['wirecheck','wire.json'],
   ['lighting','final-lighting'],['motion','final-motion'],['trails'],['detail','final-detail'],['efficiency'],
   ['atlas'],['areas'],['shopping'],['inventory'],['studio'],['clockcheck'],['paused'],['recovery'],['lights'],['cabin'],['tilt'],['service'],['sizes'],['boarding','touch'],['postcard'],
   ['links'],['play'],['collection'],['walking'],['locales'],['windows','left','--left'],['windows','right'],['drive']
 ]
-const summary={build:process.env.VERIFY_PAGE||'dist/index.html',node:process.version,checks:[]}
+const summary={build:process.env.VERIFY_PAGE||'dist/index.html',room:alpine?'02':'01',node:process.version,checks:[]}
 const buildId=async()=>createHash('sha256').update(await readFile(summary.build)).digest('hex')
 if(!/^https?:\/\//i.test(summary.build))summary.sha256=await buildId()
 const result=async name=>JSON.parse(await readFile(join(out,name),'utf8'))
@@ -43,6 +52,17 @@ async function evaluate(name,folder){
   if(name==='sizes'){
     const r=await result(join(folder,'layout.json'))
     empty(r.errors,'browser');empty(r.failures,'overflow')
+  }
+  if(name==='lighting'||name==='motion'){
+    const r=await result(join(folder,name==='lighting'?'performance.json':'motion.json'))
+    empty(r.errors,'browser')
+    if(name==='motion')for(const method of [r.spatial,r.temporal])
+      for(const crop of method.subpixel)assert(crop.rms>0,'No image in motion crop')
+  }
+  if(name==='alpine-check'){
+    const r=await result(join(folder,'check.json'))
+    empty(r.errors,'browser')
+    for(const lang of ['zh-TW','en'])assert.equal(r.passes.filter(p=>p.lang===lang).length,5)
   }
   if(name==='windows'){
     const r=await result(join(folder,'positions.json'))

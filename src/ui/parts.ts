@@ -2,7 +2,7 @@ import { codeOf,tr } from '../i18n/index.ts'
 import { availability, categories, fmt, idOf, regions, units, type Bill, type Lang, type Row } from '../core/bill.ts'
 import type { Category, Installation } from '../core/types.ts'
 import { byWeightOrVolume,charge,Cupboard,foldCode,matchesProduct,placementCSV,readable,stockLimit } from '../core/purchase.ts'
-import { square,squares,zone } from '../core/locations.ts'
+import { TableGrid } from '../core/locations.ts'
 import { areaLayer } from '../core/area.ts'
 import { AreaMap } from './area.ts'
 import type { CameraRig } from '../render/camera.ts'
@@ -11,6 +11,19 @@ import type { Item } from '../render/workshop.ts'
 import { uses } from '../rooms/01/uses.ts'
 import { samples,sampleMap,type Example } from '../rooms/01/finishes.ts'
 import photos from '../rooms/01/parts.generated.json'
+import localPhotos from '../rooms/02/parts.generated.json'
+import { byCut,headings,cutCSV,riserCSV,pierCSV,bedCSV } from '../rooms/02/schedule.ts'
+import { byBed } from '../rooms/02/beds.ts'
+import { divideStock,longStock,stockCSV,stockLabels } from '../rooms/02/cut-stock.ts'
+import { patterns } from './patterns.ts'
+import { bents } from './bents.ts'
+import { bentByKey,timberBySite } from '../rooms/02/carpentry.ts'
+import { lumber,lindenCSV } from '../rooms/02/bent-drawing.ts'
+import { bridgesByKey } from '../rooms/02/bridgeplan.ts'
+import { byFrame } from '../rooms/02/trestles.ts'
+import { templateAt } from '../rooms/02/template.ts'
+import { relatedSites } from '../rooms/02/assemblies.ts'
+import { templates,templateButton } from './templates.ts'
 import { messages, esc,counter,type Key } from './text.ts'
 import { icon } from './marks.ts'
 import { plan,closestLocation } from './plan.ts'
@@ -20,8 +33,7 @@ import { ShoppingList } from './shopping.ts'
 import { applyInventory,inventoryFile,stocked } from '../core/inventory.ts'
 import { inventoryImport } from './inventory.ts'
 
-const storageKey='layout.packs.01'
-const pictures:Record<string,string>=photos
+const alpine={...photos,...localPhotos}
 const perPage=16
 type Tab='siteTab'|'buyTab'|'infoTab'
 type Filter='allItems'|'onlyBuy'|'onlyOwned'
@@ -48,23 +60,35 @@ export class PartsPanel {
   private matches:Row[]=[]
   private review=new ShoppingList()
   private map=new AreaMap()
+  private storageKey:string
+  private grid:TableGrid
+  private pictures:Record<string,string>
+  private assemblies?:Map<string,Installation[]>
+  private samples(sku:string){return this.rail.layout.id==='01'?samples(sku):undefined}
   private examples?:Row
   container?:HTMLElement
   constructor(bill:Bill,rig:CameraRig|PaperView,layer:HTMLElement){
     this.bill=bill;this.rig=rig
+    this.storageKey='layout.packs.'+this.rail.layout.id
+    this.grid=new TableGrid(this.rail.layout.table)
+    this.pictures=this.rail.layout.id==='02'?alpine:photos
+    if(this.rail.layout.id==='02'){
+      this.map.code='B4'
+      this.assemblies=relatedSites(bill.records)
+    }
     this.locator=new Locator(rig,layer,this)
     this.readStock()
     // A second window may be running either the room or the 2D guide.
     // Re-read the current value, since queued events can arrive in a batch.
     window.addEventListener('storage',e=>{
-      if(e.key===storageKey||e.key===null)this.refreshStock()
-    })
-    window.addEventListener('pageshow',e=>{if(e.persisted)this.refreshStock()})
+      if(e.key===this.storageKey||e.key===null)this.refreshStock()
+    },{signal:rig.signal})
+    window.addEventListener('pageshow',e=>{if(e.persisted)this.refreshStock()},{signal:rig.signal})
   }
   private readStock(){
     if(!this.saved)return false
     try{
-      const source=localStorage.getItem(storageKey)
+      const source=localStorage.getItem(this.storageKey)
       if((source||'{}')===this.cupboard.serialize())return false
       this.cupboard=new Cupboard(source)
       return true
@@ -82,7 +106,7 @@ export class PartsPanel {
   get current(){return this.examples??this.measured}
   get item(){return this.current?.locations[this.index] as (Item & Example)|undefined}
   t=(key:Key)=>tr(messages[key],this.lang)
-  get image(){return pictures[this.sku]}
+  get image(){return this.pictures[this.sku]}
   private get list(){return this.container!.querySelector<HTMLElement>('.rows')!}
   private get rail(){return this.rig.rail}
   select(sku:string,part?:Installation){
@@ -113,7 +137,7 @@ export class PartsPanel {
     const row=this.bill.total.find(r=>foldCode(r.product.sku)===token||foldCode(idOf(r.product))===token)
     if(token&&row){
       this.choose(row.product.sku)
-      const sites=samples(this.sku),i=Number(sample)-1
+      const sites=this.samples(this.sku),i=Number(sample)-1
       if(sites&&sample!==null){
         if(sites[i])this.showExamples(true,'inspect',i)
         else this.showExamples(true)
@@ -127,7 +151,7 @@ export class PartsPanel {
     }
   }
   browse(code?:string,layer?:string){
-    this.map.open(this.bill.total,this.cupboard,pictures,this.lang,({row,indices})=>{
+    this.map.open(this.grid,this.bill.total,this.cupboard,this.pictures,this.lang,({row,indices})=>{
       this.query='';this.cat='';this.filter='allItems'
       this.select(row.product.sku)
       this.index=indices[0]
@@ -158,7 +182,7 @@ export class PartsPanel {
     if(fromList)this.list.scrollTop=placeScroll
   }
   move(delta:number){
-    if(!delta&&!this.examples&&samples(this.sku)){
+    if(!delta&&!this.examples&&this.samples(this.sku)){
       this.showExamples(true,'inspect')
       return
     }
@@ -170,7 +194,7 @@ export class PartsPanel {
   }
   private showExamples(enabled:boolean,frame:'overview'|'inspect'='overview',index=0){
     if(!this.measured)return
-    this.examples=enabled?sampleMap(this.measured):undefined
+    this.examples=enabled&&this.samples(this.sku)?sampleMap(this.measured):undefined
     this.index=index;this.page=0;this.locationQuery=''
     this.locator.group=undefined;this.locator.area=''
     this.locator.frame(frame)
@@ -193,7 +217,7 @@ export class PartsPanel {
     const row=this.current
     if(!row)return
     if(!code){this.act({do:'showAll'});return}
-    const zone=squares(row.locations).get(code)
+    const zone=this.grid.squares(row.locations).get(code)
     if(!zone?.length)return
     this.locator.area=code
     this.locator.group=zone
@@ -216,9 +240,12 @@ export class PartsPanel {
     if(d.sku)this.choose(d.sku)
     if(d.gridCell)this.chooseArea(d.gridCell)
     if(d.related){
-      this.select(d.related,this.item)
+      const target=d.site?this.bill.rows.get(d.related)?.locations.find(t=>t.key===d.site):this.item
+      if(!target)return
+      this.select(d.related,target)
+      if(d.site)this.locator.marks='one'
       this.paint(this.container!,this.lang)
-      this.locator.frame('above')
+      this.locator.frame(d.site&&target.sku===d.related?'inspect':'above')
     }
     if(d.filterParts){
       this.filter=d.filterParts as Filter;this.rows(true)
@@ -231,7 +258,7 @@ export class PartsPanel {
       }
     }
     if(d.frame){
-      if(d.frame==='inspect'&&!this.examples&&samples(this.sku)){this.showExamples(true,'inspect');return}
+      if(d.frame==='inspect'&&!this.examples&&this.samples(this.sku)){this.showExamples(true,'inspect');return}
       if(d.frame==='overview'){this.locationQuery='';this.page=Math.floor(this.index/perPage)}
       this.locator.frame(d.frame as 'overview'|'inspect'|'above'|'solo')
       this.rows(true)
@@ -246,7 +273,19 @@ export class PartsPanel {
     if(d.countPack)this.setOwned(Number(d.countPack),true)
     switch(d.do){
       case 'byArea':this.browse();break
-      case 'nearby':if(this.item)this.browse(square(this.item),areaLayer(this.item));break
+      case 'template':if(this.item)templates(this.lang,templateAt(this.item.key,this.rail.selected));break
+      case 'bents':if(this.item)bents(this.lang,this.item.key,site=>this.act({related:'bent',site}));break
+      case 'linden':this.file(lindenCSV(this.lang),'N-02-Trestles-'+codeOf(this.lang)+'.csv');break
+      case 'patterns':if(this.item)patterns(this.lang,this.item.key,key=>{
+        const i=this.current?.locations.findIndex(t=>t.key===key)
+        if(i!==undefined&&i>=0){this.locator.marks='one';this.visit(i,'above')}
+      });break
+      case 'beds':this.file(bedCSV(this.lang),'N-02-Roadbeds-'+codeOf(this.lang)+'.csv');break
+      case 'stockCut':if(this.measured&&longStock.has(this.sku))this.file(stockCSV(this.measured,this.lang),'N-02-'+this.sku+'-'+codeOf(this.lang)+'.csv');break
+      case 'cuts':this.file(cutCSV(this.lang),'N-02-Atlas-2500-'+codeOf(this.lang)+'.csv');break
+      case 'risers':this.file(riserCSV(this.lang),'N-02-Risers-'+codeOf(this.lang)+'.csv');break
+      case 'piers':this.file(pierCSV(this.lang),'N-02-Piers-'+codeOf(this.lang)+'.csv');break
+      case 'nearby':if(this.item)this.browse(this.grid.square(this.item),areaLayer(this.item));break
       case 'examples':this.showExamples(!this.examples);break
       case 'clearParts':this.select('');this.cat='';this.query='';this.filter='allItems';this.paint(this.container!,this.lang);break
       case 'backParts':this.choose(this.sku);break
@@ -264,7 +303,7 @@ export class PartsPanel {
       }
       case 'placements':if(this.measured)this.file(placementCSV(this.measured,this.lang,this.rail.layout.table),'N-'+this.rail.layout.id+'-'+this.sku.replace(/[^a-z0-9-]/gi,'_')+'-locations-'+codeOf(this.lang)+'.csv');break
       case 'orderSheet':{
-        this.review.open(this.rail.layout,this.bill.total,this.cupboard,pictures,this.lang,
+        this.review.open(this.rail.layout,this.bill.total,this.cupboard,this.pictures,this.lang,
           rows=>this.download(this.lang,true,rows),sku=>{
             this.query='';this.cat='';this.filter='allItems'
             this.select(sku);this.paint(this.container!,this.lang);this.locator.frame('overview')
@@ -306,7 +345,7 @@ export class PartsPanel {
     this.saveStock()
   }
   private saveStock(){
-    try{localStorage.setItem(storageKey,this.cupboard.serialize());this.saved=true}catch{this.saved=false}
+    try{localStorage.setItem(this.storageKey,this.cupboard.serialize());this.saved=true}catch{this.saved=false}
     this.indicators()
   }
   paint(el:HTMLElement,l:Lang){
@@ -397,7 +436,7 @@ export class PartsPanel {
       const q=siteKey(this.query)
       const base=this.bill.total.filter(({product:p,locations})=>
         (!this.cat||this.cat===p.cat)&&(!q||matchesProduct(p,q)||p.maker.toLowerCase().concat(' ',idOf(p)).includes(q)||
-        /[-@]/.test(q)&&locations.some(it=>it.key.toLowerCase()===q)))
+        (this.assemblies||/[-@]/.test(q))&&locations.some(it=>it.key.toLowerCase()===q)))
       const groups={allItems:base,onlyBuy:base.filter(r=>this.cupboard.remaining(r)>0),
         onlyOwned:base.filter(r=>this.cupboard.hasStock(r))}
       this.matches=groups[this.filter]
@@ -412,18 +451,19 @@ export class PartsPanel {
           const p=row.product,amount=readable(row.used,p.unit,l),n=this.cupboard.remaining(row)
           const stock=this.filter==='onlyOwned'?this.cupboard.plan(row):undefined
           markup+=`<article class="partRow"><button class="rowButton" aria-expanded="false" data-sku="${p.sku}">
-            <img src="${pictures[p.sku]}" alt="" loading="lazy" decoding="async">
+            <img src="${this.pictures[p.sku]}" alt="" loading="lazy" decoding="async">
             <span><b>${esc(tr(p.title,l))}</b><small>${esc(p.maker)} ${esc(idOf(p))}</small>
               <small>${t('usedShort')} ${amount.quantity} ${amount.unit} · ${row.locations.length} ${counter(l,'positions',row.locations.length)}</small>
               ${stock?`<small class="ownedQty">${t('inventory')} ${stock.owned} ${counter(l,'packages',stock.owned)}${stock.loose?' + '+fmt(stock.loose)+' '+tr(units[p.unit],l):''}</small>`:''}</span>
-            <strong class="${n?'':'ready'}">${!p.pack?t('existing'):n?`<small>${t('qtyLabel')}</small>${n} ${counter(l,'packages',n)}`:t('readyCount')}</strong>${icon('next',14)}
+            <strong class="${n?'':'ready'}">${!p.pack?t(p.availability==='handmade'?'handmade':'existing'):n?`<small>${t('qtyLabel')}</small>${n} ${counter(l,'packages',n)}`:t('readyCount')}</strong>${icon('next',14)}
           </button></article>`
         }
       }
-      list.innerHTML=markup?`<p class="tip">${t('paper' in this.rig?'selectionHelp':'partsSearchHint')}</p>${markup}`:
+      const hint=t('paper' in this.rig?'selectionHelp':'partsSearchHint')
+      list.innerHTML=markup?`<p class="tip">${this.grid.step===381?hint.replace('A-024','A-02'):hint}</p>${markup}`:
         `<p class="tip">${t(this.filter==='onlyOwned'&&!q?'inventoryTip':'noneFound')}</p><button class="resetList" data-do="clearParts">${t('clearSearch')}</button>`
       list.insertAdjacentHTML('afterbegin',`<button class="byArea" data-do="byArea" aria-haspopup="dialog">${icon('overhead',18)}
-        <b>${t('areaTitle')}</b><small>50 × 50 cm</small>${icon('next',15)}</button>`)
+        <b>${t('areaTitle')}</b><small>${this.grid.step===381?'381 × 381 mm':'50 × 50 cm'}</small>${icon('next',15)}</button>`)
       if(this.filter==='onlyOwned'){
         const n=stocked(this.rail.layout,this.cupboard).length
         list.insertAdjacentHTML('afterbegin',`<section class="stockTools">
@@ -450,7 +490,7 @@ export class PartsPanel {
     if(!row)return
     const {owned:n,loose,buy:toBuy,spare,fields}=this.cupboard.plan(row)
     const unit=tr(units[row.product.unit],this.lang)
-    set('[data-remaining]',String(toBuy))
+    set('[data-remaining]',row.product.pack?String(toBuy):'')
     set('[data-buy-unit]',counter(this.lang,'packages',toBuy))
     set('[data-stock-note]',t(this.saved?fields.length?'looseNote':'personalNote':'localOnly'))
     set('[data-loose-total]',loose?fmt(loose)+' '+unit:t('noLoose'))
@@ -473,20 +513,44 @@ export class PartsPanel {
       return `<strong title="${text.exact}">${text.quantity} <small>${text.unit}</small></strong>`
     }
     const origin=esc(p.maker)+' '+esc(idOf(p))
-    const display=t(['land','power','trains'].includes(p.cat)||['wire','shed','greenhouse','23-001','T1345','24-410'].includes(p.sku)?'useSite':'modelDemo')
+    const display=t(['land','power','trains'].includes(p.cat)||['wire','shed','greenhouse','23-001','T1345','24-410','5190648','81203','MBT08','122'].includes(p.sku)?'useSite':'modelDemo')
     const cells=`<div class="counts"><div>${t('used')}${cell(row.used)}</div>
       <div>${t('per')}${p.pack?cell(p.pack):'<strong>–</strong>'}</div>
-      <div>${t('packCount')}<strong>${p.pack?row.packs:t('existing')}</strong></div>
+      <div>${t('packCount')}<strong>${p.pack?row.packs:t(p.availability==='handmade'?'handmade':'existing')}</strong></div>
       <div>${t(this.tab==='buyTab'?'plannedSpare':'spare')}${p.pack?cell(row.spare):'<strong>–</strong>'}</div></div>`
     const tabs=`<div class="partSwitch">${(['siteTab','buyTab','infoTab'] as const).map(k=>
       `<button data-site-tab="${k}" aria-pressed="${this.tab===k}">${t(k==='siteTab'&&this.examples?'samplesTab':k)} ${k==='siteTab'?n:k==='buyTab'?'<span data-remaining></span>':''}</button>`).join('')}</div>`
     const hero=`<div class="productHead"><button data-part-photo="${p.sku}" title="${t('photoZoom')}" aria-label="${t('photoZoom')}">
-        <img src="${pictures[p.sku]}" alt="${esc(tr(p.title,l))}">${icon('magnify',16)}</button><div>
-        <small>${origin}</small><h3>${esc(tr(p.title,l))}</h3><p>${esc(tr(uses[p.sku],l))}</p></div></div>`
+        <img src="${this.pictures[p.sku]}" alt="${esc(tr(p.title,l))}">${icon('magnify',16)}</button><div>
+        <small>${origin}</small><h3>${esc(tr(p.title,l))}</h3><p>${esc(tr(p.intro??uses[p.sku]??p.note,l))}</p></div></div>`
     const about=`<button class="productPrint" data-part-photo="${p.sku}" title="${t('photoZoom')}">
-      <img src="${pictures[p.sku]}" alt="${esc(tr(p.title,l))}"><small>${display}</small></button>
+      <img src="${this.pictures[p.sku]}" alt="${esc(tr(p.title,l))}"><small>${display}</small></button>
       <p class="tip">${t('compareNote')}</p>`
-    return `<section class="partDetail">${hero}${cells}${tabs}
+    const cut=this.rail.layout.id==='02'&&byCut.get(part.key),frame=byFrame.get(part.key)
+    const printable=this.rail.layout.id==='02'&&(cut||frame||/^(?:(?:Portal|Bore)-\d+|[JW]-[ABCD]-\d+)$/.test(part.key))
+    const bridge=bridgesByKey.get(part.key),bed=byBed.get(part.key)
+    const trestle=timberBySite.get(part.key),bent=bentByKey.get(part.key)
+    const wood=trestle?`<div class="cutRow">
+      <button data-do="bents" aria-haspopup="dialog">${icon('print',16)}${tr(lumber.drawing,l)}</button>
+      <button data-do="linden" title="${tr(lumber.saw,l)}">${icon('export',15)}${tr(lumber.table,l)} · CSV</button>
+      ${bent?templateButton(l):''}<span>${bent?bent.site+' · ↓ '+bent.depth.toFixed(2)+' mm':trestle.id+' · '+trestle.plan.span.id}</span></div>`:''
+    const schedule=bed?`<div class="cutRow">
+      <button data-do="patterns" aria-haspopup="dialog">${icon('print',16)}${tr(headings.sheets,l)}</button>
+      <button data-do="beds" title="${tr(headings.bedNote,l)}">${icon('export',15)}${tr(headings.beds,l)} · CSV</button>
+      ${templateButton(l)}<span>${bed.id} · ${bed.width} × ${bed.height} mm</span></div>`:bridge?`<div class="cutRow">
+      <button data-do="piers" title="${tr(headings.postNote,l)}">${icon('export',15)}${tr(headings.piers,l)} · CSV</button>
+      ${templateButton(l)}<span>${bridge.key==='S3'?'S3 + S4':bridge.key} · ${bridge.span.id}</span></div>`:frame?`<div class="cutRow">
+      <button data-do="risers" title="${tr(headings.test,l)}">${icon('export',15)}${tr(headings.frames,l)} · CSV</button>
+      ${templateButton(l)}<span>${frame.id} · ${tr(headings.post,l)} ${frame.post.toFixed(1)} mm</span></div>`:cut&&p.sku==='2500'?`<div class="cutRow">
+      <button data-do="cuts" title="${tr(headings.note,l)}">${icon('export',15)}${tr(headings.plan,l)} · CSV</button>
+      ${templateButton(l)}<span>${cut.id} · #${cut.stick} · ${cut.blank} mm</span></div>`:
+      printable?`<div class="cutRow">${templateButton(l)}<span>${part.key}</span></div>`:''
+    const cutsOfStock=this.rail.layout.id==='02'&&longStock.has(p.sku)?divideStock(row):null
+    const selection=cutsOfStock?.sticks.find(s=>s.picks.some(q=>q.item===part))
+    const allocation=selection?`<div class="cutRow">
+      <button data-do="stockCut" title="${tr(stockLabels.remark,l)}">${icon('export',15)}${tr(stockLabels.pattern,l)} · CSV</button>
+      <span>#${selection.stock} · ${tr(stockLabels.remaining,l)} ${fmt(selection.left)} mm</span></div>`:''
+    return `<section class="partDetail">${hero}${cells}${schedule}${wood}${allocation}${tabs}
       ${this.tab==='siteTab'?this.location(row,part):this.tab==='infoTab'?about+this.specs(row,part):this.purchase(row,part)}
       </section>`
   }
@@ -514,10 +578,33 @@ export class PartsPanel {
       <button data-count-pack="1" aria-label="${t('stockIncrease')}">${icon('plus',16)}</button></div></div>
       <div><small>${t('need')}</small><b><strong data-remaining></strong> <span data-buy-unit></span></b></div></div>
       ${this.looseFields(row)}
-      <p class="tip" data-stock-note></p>`:`<p class="tip">${t('existsNote')}</p>`)+`<div class="partFiles">
+      <p class="tip" data-stock-note></p>`:`<p class="tip">${t(row.product.availability==='handmade'?'handmadeNote':'existsNote')}</p>`)+`<div class="partFiles">
         <button data-do="card">${icon('camera',16)}${t('partCard')}</button>
-        <button data-do="placements">${icon('export',15)}${t(samples(this.sku)?'areaFile':'filePositions')}</button>
+        <button data-do="placements">${icon('export',15)}${t(this.samples(this.sku)?'areaFile':'filePositions')}</button>
       </div><p class="cardError" hidden>${t('photoError')}</p>`+this.specs(row,part,true)
+  }
+  private components(part:Installation){
+    if(!this.assemblies)return ''
+    const l=this.lang
+    const link=(sku:string,target:Installation)=>{
+      const row=this.bill.rows.get(sku)
+      if(!row?.used||!row.locations.includes(target))return ''
+      const p=row.product,{qty}=charge(p,target)
+      if(!qty)return ''
+      const amount=readable(qty,p.unit,l)
+      const ref=target!==part?target.key:p.pack?p.maker+' '+idOf(p):''
+      return `<button data-related="${esc(sku)}" data-site="${esc(target.key)}">
+        <img alt="" src="${this.pictures[sku]}"><span>${esc(tr(p.title,l))}${ref?'<small>'+esc(ref)+'</small>':''}</span>
+        <b title="${esc(amount.exact)}">${amount.quantity} ${amount.unit}</b>${icon('next',13)}</button>`
+    }
+    const sites=this.assemblies.get(part.key)?.map(t=>link(t.sku,t)).filter(Boolean)??[]
+    const group=sites.join('')
+    const supplies=[part.sku,...(part.materials??[]).map(q=>q.sku)].filter(k=>k!==this.sku).map(k=>link(k,part)).join('')
+    if(!group&&!supplies)return ''
+    const block=(label:string,rows:string,open:boolean)=>rows?
+      `<details class="assembly" ${open?'open':''}><summary>${esc(label)}</summary>${rows}</details>`:''
+    return block(tr(['一起安裝的配件','Matching parts at this site'],l)+' · '+sites.length,group,sites.length<=6)
+      +block(tr(['這裡的用料，已計入總量','Materials here, included in totals'],l),supplies,this.tab!=='siteTab'||!group)
   }
   private specs(row:Row,part:Item,buy=false){
     const {product:p}=row,t=this.t,l=this.lang
@@ -525,14 +612,14 @@ export class PartsPanel {
     const link=(key:Key,url:string)=>url?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${t(key)} ${icon('link',13)}</a>`:''
     const more=part.materials?.map(m=>this.bill.rows.get(m.sku)!.product).filter(x=>x.sku!==p.sku)??[]
     if(p.sku!==part.sku)more.unshift(this.bill.rows.get(part.sku)!.product)
-    const supply=`<div class="supplyInfo">${heading('supply',tr(regions[p.region],l)+' · '+p.checked+'<br>'+tr(availability[p.availability],l))}
+    const supply=`<div class="supplyInfo">${heading('supply',tr(regions[p.region],l)+(p.checked?' · '+p.checked:'')+'<br>'+tr(availability[p.availability],l))}
       ${p.estimated?`<strong class="estimate">${t('estimated')}</strong>`:''}
       <div class="links">${link('source',p.source)} ${link('retail',p.outlet)}</div></div>`
-    return `${buy?supply:''}<div class="jp" lang="ja">${esc(p.ja)}</div>
+    return `${buy?supply:''}${p.availability==='handmade'?'':`<div class="jp" lang="${p.region==='JP'?'ja':p.region==='DE'?'de':'en'}">${esc(p.ja)}</div>`}
       ${heading('details',esc(p.size))}${heading('per',esc(tr(p.contents,l)))}
       ${row.details.length?heading('packDetails',row.details.map(it=>esc(tr(it.name,l))+' '+fmt(it.used)+' / '+fmt(it.spare)).join('<br>')+'<p>'+t('differentKit')+'</p>'):''}
       ${tr(p.note,l)?heading('materials',esc(tr(p.note,l))):''}${buy?'':supply}
-      ${more.length?`<div class="also">${t('material')} ${more.map(a=>`<button data-related="${a.sku}">${esc(tr(a.title,l))}</button>`).join('')}</div>`:''}
+      ${this.assemblies?this.components(part):more.length?`<div class="also">${t('material')} ${more.map(a=>`<button data-related="${a.sku}">${esc(tr(a.title,l))}</button>`).join('')}</div>`:''}
       ${part.moving&&!('paper' in this.rig)?`<button class="dark swap" data-do="collection">${icon('collection',17)}${t('collection')} · ${t('swap')}</button>`:''}
       ${p.pack?`<p class="tip">${t('supplyCheck')}</p>`:''}`
   }
@@ -541,13 +628,13 @@ export class PartsPanel {
     const group=this.locator.group
     const count=group?.length??n,ordinal=(group?.indexOf(this.index)??this.index)+1
     const alloc=charge(p,this.examples?this.measured!.locations[0]:part),surface=this.bill.rows.get(part.sku)!.product
-    const cells=n>5?[...squares(row.locations)].sort(([a],[b])=>a.localeCompare(b)):[]
+    const cells=n>5?[...this.grid.squares(row.locations)].sort(([a],[b])=>a.localeCompare(b)):[]
     const grid=cells.length>1?`<select id="areaChoice" title="${t('gridPick')}" aria-label="${t('gridPick')}">
       <option value="">${t('anySquare')}</option>${cells.map(([code,items])=>
         `<option value="${code}" ${this.locator.area===code?'selected':''}>${code} · ${items.length}</option>`).join('')}</select>`:''
     const value=readable(alloc.qty,p.unit,l)
     const amount=alloc.qty?value.quantity+' '+value.unit:t('coveredShort')
-    const examples=samples(p.sku)
+    const examples=this.samples(p.sku)
     return `${examples?`<button class="sampleLink" data-do="examples" aria-pressed="${!!part.example}">
       ${icon(part.example?'overhead':'locate',17)}${t(part.example?'toArea':'examples')}${part.example?'':' · '+examples.length}${icon('next',14)}</button>`:''}
       <div class="where">
@@ -572,11 +659,12 @@ export class PartsPanel {
       ${part.size[0]>=4000?`<p class="placeNote">${t(part.example?'exampleHint':'notVisible')}</p>`:''}
       ${part.note?`<p class="placeNote">${esc(tr(part.note,l))}</p>`:''}
       </div>
+      ${this.components(part)}
       <div class="locationSheet">
         <div class="siteHeader"><h3>${t(this.locator.group?'clusterList':part.example?'examples':'fullList')}</h3>
           <b id="spotCount"></b>${this.locator.group?`<button data-do="showAll">${t('firstPlace')}</button>`:''}</div>
         ${n>5?`<div class="spotFilters">${grid}<label class="spotSearch">${icon('search',15)}<input type="search" id="spotQuery" placeholder="${t('locationLabel')}" aria-label="${t('locationLabel')}" value="${esc(this.locationQuery)}"></label></div>`:''}
-        <div class="locations"></div><p class="tip">${t('tableSize')}</p>
+        <div class="locations"></div><p class="tip">${t(this.grid.step===381?'alpineSize':'tableSize')}</p>
       </div>`
   }
   private places(){
@@ -586,7 +674,7 @@ export class PartsPanel {
     const indices=this.locator.group??row.locations.map((_,i)=>i)
     const found=this.locationIds=indices.filter(i=>{
       const p=row.locations[i]
-      return p&&(!q||[p.key,zone(p,0),zone(p,1),zone(p,l),square(p),...(p.note??[]),p.note?tr(p.note,l):'',
+      return p&&(!q||[p.key,this.grid.zone(p,0),this.grid.zone(p,1),this.grid.zone(p,l),this.grid.square(p),...(p.note??[]),p.note?tr(p.note,l):'',
         ...(charge(row.product,p).variant?.title??[]),tr(charge(row.product,p).variant?.title??['',''],l)].some(text=>foldCode(text).includes(q)))
     })
     const pages=Math.ceil(found.length/perPage)
@@ -597,7 +685,7 @@ export class PartsPanel {
       const part=row.locations[i],{qty,variant}=charge(row.product,part)
       const label=readable(qty,row.product.unit,l)
       return `<button data-location="${i}" aria-pressed="${i===this.index}">
-        <i>${square(part)}</i><span><b>${esc(zone(part,l))}</b><small>${esc(part.key)}${variant?' · '+esc(tr(variant.title,l)):''}</small></span>
+        <i>${this.grid.square(part)}</i><span><b>${esc(this.grid.zone(part,l))}</b><small>${esc(part.key)}${variant?' · '+esc(tr(variant.title,l)):''}</small></span>
         <small>${this.examples?t('sampleLabel'):qty?label.quantity+' '+label.unit:t('coveredShort')}</small>${icon('next',13)}</button>`
     }).join('')||`<p class="tip">${t('noSite')}</p>`)+(pages>1?`<div class="pageNav">
       <button data-sheet-page="${this.page-1}" aria-label="${t('pageBack')}" ${!this.page?'disabled':''}>${icon('prev',16)}</button>
@@ -620,11 +708,11 @@ export class PartsPanel {
     at('#fromLeft',(part.pos[0]+w/2).toFixed(1)+' mm')
     at('#fromBack',(part.pos[2]+d/2).toFixed(1)+' mm')
     at('#spatial','X Y Z   '+part.pos.map(q=>q.toFixed(1)).join(' · ')+' mm')
-    at('#address',square(part)+' · '+zone(part,this.lang))
+    at('#address',this.grid.square(part)+' · '+this.grid.zone(part,this.lang))
     if(!force){
       for(const b of this.container.querySelectorAll<HTMLElement>('[data-location]')){
         const p=row.locations[Number(b.dataset.location)]
-        if(p?.moving){const el=b.querySelector('i')!;if(el.textContent!==square(p))el.textContent=square(p)}
+        if(p?.moving){const el=b.querySelector('i')!;if(el.textContent!==this.grid.square(p))el.textContent=this.grid.square(p)}
       }
     }
   }

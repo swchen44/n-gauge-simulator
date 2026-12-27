@@ -2,11 +2,14 @@
 // an orthographic photograph and the *same* installed parts (including shared
 // materials). No prices or guessed replacement packaging are introduced.
 import {openBrowser} from './browser.mjs'
-import {writeFile} from 'node:fs/promises'
+import {mkdir,writeFile} from 'node:fs/promises'
 import assert from 'node:assert/strict'
 const r=await openBrowser(1440,900),p=r.page
+const alpine=process.argv.includes('--alpine'),id=alpine?'02':'01'
+const dir=alpine?'.work/room02':'.work'
+await mkdir(dir,{recursive:true})
 try{
-  await r.go('view=top&freeze&quality=high&time=daytime')
+  await r.go('room='+id+'&view=top&freeze&quality=high&time=daytime')
   const data=await p.evaluate(()=>{
     const {stage:s,rail,bill}=game,c=s.camera
     const [w,,d]=rail.layout.table
@@ -20,6 +23,14 @@ try{
     s.focus=4000;s.aperture=0;s.temporal=false;s.blurring=0
     s.frame(rail.time)
     const photo=s.renderer.domElement.toDataURL('image/webp',.86)
+    let service
+    if(rail.layout.id==='02'){
+      // The same vertical projection is used for covered tracks and
+      // removable scenery. The paper view needs no GL context at all.
+      s.serviceView(true)
+      s.frame(rail.time)
+      service=s.renderer.domElement.toDataURL('image/webp',.78)
+    }
     s.serviceView(false,true)
     s.frame(rail.time)
     const bench=s.renderer.domElement.toDataURL('image/webp',.9)
@@ -36,16 +47,18 @@ try{
       }
       return a
     })
-    return {photo,bench,items,bill:bill.csv(1),error:s.renderer.getContext().getError()}
+    return {photo,bench,service,items,bill:bill.csv(1),error:s.renderer.getContext().getError()}
   })
   assert.equal(data.error,0);assert.equal(r.errors.length,0)
   assert(data.photo.startsWith('data:image/webp,')||data.photo.startsWith('data:image/webp;base64,'))
-  const path=process.argv[2]||'src/rooms/01/plan.generated.json'
+  const path=process.argv.slice(2).find(s=>!s.startsWith('--'))||'src/rooms/'+id+'/plan.generated.json'
   assert(data.bench.startsWith('data:image/webp;base64,')&&data.bench!==data.photo)
-  const json=JSON.stringify({photo:data.photo,bench:data.bench,items:JSON.stringify(data.items)})
+  if(alpine)assert(data.service.startsWith('data:image/webp;base64,')&&data.service!==data.photo)
+  const json=JSON.stringify({photo:data.photo,bench:data.bench,service:data.service,items:JSON.stringify(data.items)})
   await writeFile(path,json+'\n')
-  await writeFile('.work/tabletop-default.csv',data.bill)
-  await writeFile('.work/tabletop.webp',Buffer.from(data.photo.split(',')[1],'base64'))
-  await writeFile('.work/bench.webp',Buffer.from(data.bench.split(',')[1],'base64'))
+  await writeFile(dir+'/tabletop-default.csv',data.bill)
+  await writeFile(dir+'/tabletop.webp',Buffer.from(data.photo.split(',')[1],'base64'))
+  await writeFile(dir+'/bench.webp',Buffer.from(data.bench.split(',')[1],'base64'))
+  if(alpine)await writeFile(dir+'/service.webp',Buffer.from(data.service.split(',')[1],'base64'))
   console.log('Launch catalogue',data.items.length,Buffer.byteLength(json),'bytes',data.photo.length)
 }finally{await r.browser.close()}

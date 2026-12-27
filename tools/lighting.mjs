@@ -1,11 +1,12 @@
 import { openBrowser, measure, save, frames } from './browser.mjs'
 import { mkdir } from 'node:fs/promises'
-const output=process.argv[2]||'docs/evidence/lighting'
+const alpine=process.argv.includes('--alpine')
+const output=process.argv.slice(2).find(a=>!a.startsWith('--'))|| (alpine?'.work/alpine-lighting':'docs/evidence/lighting')
 await mkdir(output,{recursive:true})
 const run=await openBrowser(), p=run.page, report={}
 try {
   for(const light of ['a','b']){
-    await run.go('freeze&view=station&shade='+light+'&clean')
+    await run.go('freeze&view=station&shade='+light+'&clean&quality=high&room='+(alpine?'02':'01'))
     report.environment=await run.info()
     await frames(p,18)
     await p.screenshot({path:output+'/station-'+light+'.png'})

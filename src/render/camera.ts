@@ -3,11 +3,12 @@ import { clamp,lerp,mod,offset,PI,smooth,type V3 } from '../core/geometry.ts'
 import { cab,cars,bodyPoint,isInside,sample,windowAt,type Railway,type Car,type Train } from '../core/operation.ts'
 import type { Stage } from './stage.ts'
 import type { Item } from './workshop.ts'
-import type { Shot, Stock, ViewSeat } from '../core/types.ts'
-import { Passenger,fieldAtWindow,heading,pitchLimit,seatDip,type CabinSpace } from '../core/passenger.ts'
+import type { Shot, Stock, ViewSeat,SeatFraming } from '../core/types.ts'
+import { Passenger,fieldAtWindow,heading,pitchLimit,seatDip,saloonNear,type CabinSpace } from '../core/passenger.ts'
 import { inspectPose } from './survey.ts'
 import { belowDeck } from '../core/locations.ts'
 import { Studio,depthKey } from '../core/studio.ts'
+import { follow } from '../core/chase.ts'
 
 type Vec=T.Vector3
 const V=(a:V3)=>new T.Vector3(...a)
@@ -21,6 +22,15 @@ export class CameraRig {
   mode:CameraMode='orbit'
   view=''
   side=1
+  private seated=false
+  get desk(){
+    const t=this.rail.active
+    if(!t)return
+    const forward=t.dir===t.orientation
+    const car=t.stock.vehicles?.at(forward?0:-1)
+    return car?.direction===(forward?1:-1)?car.desk:undefined
+  }
+  get atDesk(){return this.mode==='cab'&&this.seated&&!!this.desk}
   speed=1
   activeShot?:Shot
   transition?:Transition
@@ -43,12 +53,13 @@ export class CameraRig {
   }
   get lensName(){return depthKey(this.view)}
   illuminate(instant=false,dt=0){
-    const key=this.studio.light()
+    const key=this.studio.light(this.rail.layout.light)
     this.targetNight=this.overrideLight??key.night
     const s=this.stage,step=dt*1.34
     s.night=instant?this.night:clamp(this.night,s.night-step,s.night+step)
     const lamp=this.studio.lights==='autoLamp'?s.night:key.glow
     s.illuminate(key,lamp,instant,dt)
+    if(this.rail.layout.id==='02')s.clock(this.studio.minute)
     const depth=this.studio.depth(this.lensName)
     s.focusOverride=depth.focus
     s.blurring=depth.strength/100
@@ -70,21 +81,23 @@ export class CameraRig {
   gate?:{x:number,y:number,w:number,h:number}
   private atMap?:{x:number,y:number,z:number,w:number,d:number,item?:Item}
   private previous?:()=>void
+  readonly signal:AbortSignal
   constructor(stage:Stage,rail:Railway,poses:(id:string)=>Car[]|undefined,slot:(id:string,i:number)=>number,
-    roomFor:(model:Stock,seat:ViewSeat)=>CabinSpace) {
+    roomFor:(model:Stock,seat:ViewSeat)=>CabinSpace,signal:AbortSignal) {
+    this.signal=signal
     this.roomFor=roomFor
     this.stage=stage;this.rail=rail;this.pose=poses;this.slot=slot
     const canvas=stage.renderer.domElement
-    canvas.addEventListener('contextmenu',e=>e.preventDefault())
-    canvas.addEventListener('pointerdown',e=>this.down(e))
-    canvas.addEventListener('pointermove',e=>this.move(e))
-    canvas.addEventListener('pointerup',e=>this.up(e))
-    canvas.addEventListener('pointercancel',e=>{this.contacts.delete(e.pointerId);this.start=undefined})
+    canvas.addEventListener('contextmenu',e=>e.preventDefault(),{signal})
+    canvas.addEventListener('pointerdown',e=>this.down(e),{signal})
+    canvas.addEventListener('pointermove',e=>this.move(e),{signal})
+    canvas.addEventListener('pointerup',e=>this.up(e),{signal})
+    canvas.addEventListener('pointercancel',e=>{this.contacts.delete(e.pointerId);this.start=undefined},{signal})
     canvas.addEventListener('wheel',e=>{
       e.preventDefault();this.zoom(Math.exp(clamp(e.deltaY*(e.deltaMode?12:1)*.00141,-.69,.69)))
-    },{passive:false})
-    window.addEventListener('blur',()=>this.cancelMotion())
-    document.addEventListener('visibilitychange',()=>{if(document.hidden)this.cancelMotion()})
+    },{passive:false,signal})
+    window.addEventListener('blur',()=>this.cancelMotion(),{signal})
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)this.cancelMotion()},{signal})
     window.addEventListener('keydown',e=>{
       if(e.ctrlKey||e.altKey||e.metaKey||e.target instanceof HTMLInputElement||e.target instanceof HTMLSelectElement)return
       if(document.querySelector('dialog[open]'))return
@@ -92,8 +105,8 @@ export class CameraRig {
       if(this.mode==='window'&&['PageUp','PageDown','Equal','Minus','NumpadAdd','NumpadSubtract'].includes(e.code)){
         this.keys.add(e.code);e.preventDefault()
       }
-    })
-    window.addEventListener('keyup',e=>this.keys.delete(e.code))
+    },{signal})
+    window.addEventListener('keyup',e=>this.keys.delete(e.code),{signal})
   }
   cancelMotion(){
     this.keys.clear();this.contacts.clear();this.start=undefined
@@ -131,26 +144,27 @@ export class CameraRig {
       return q.z>0&&q.z<1&&Math.abs(q.x)<.86&&Math.abs(q.y)<.82
     })
   }
-  survey(gate:NonNullable<CameraRig['gate']>){
-    if(!this.previous){
-      const s=this.stage,shot=this.activeShot,mode=this.mode,view=this.view,side=this.side,track=this.tracked,below=s.below
-      const selected=this.rail.selected
-      const state={look:this.look,tilt:this.tilt,followZoom:this.followZoom,followAngle:this.followAngle,followHeight:this.followHeight,
-        passenger:this.passenger&&{...this.passenger,eye:this.passenger.eye.clone()}}
-      const prior:Shot=this.transition?.to??{id:view,name:['',''],eye:s.camera.position.toArray(),target:s.aim.toArray(),
-        fov:this.fov,focus:s.focus,aperture:s.aperture,cutaway:!s.sceneryLids.visible}
-      this.previous=()=>{
-        this.view=view;this.activeShot=shot;this.mode=mode;this.side=side;this.tracked=track
-        Object.assign(this,state)
-        this.transition=undefined
-        s.serviceView(!!prior.cutaway,below)
-        if(this.rail.trains.has(selected))this.rail.selected=selected
-        if(mode==='orbit')this.frame(prior,true)
-        else if(this.rail.active){this.track();this.project()}
-        else this.preset('station',true)
-        this.change?.()
-      }
+  bookmark(){
+    const s=this.stage,shot=this.activeShot,mode=this.mode,view=this.view,side=this.side,track=this.tracked,below=s.below
+    const selected=this.rail.selected
+    const state={look:this.look,tilt:this.tilt,followZoom:this.followZoom,followAngle:this.followAngle,followHeight:this.followHeight,seated:this.seated,
+      passenger:this.passenger&&{...this.passenger,eye:this.passenger.eye.clone()}}
+    const prior:Shot=this.transition?.to??{id:view,name:['',''],eye:s.camera.position.toArray(),target:s.aim.toArray(),
+      fov:this.fov,focus:s.focus,aperture:s.aperture,cutaway:!s.sceneryLids.visible}
+    return ()=>{
+      this.view=view;this.activeShot=shot;this.mode=mode;this.side=side;this.tracked=track
+      Object.assign(this,state)
+      this.transition=undefined
+      s.serviceView(!!prior.cutaway,below)
+      if(this.rail.trains.has(selected))this.rail.selected=selected
+      if(mode==='orbit')this.frame(prior,true)
+      else if(this.rail.active){this.track();this.project()}
+      else this.preset('station',true)
+      this.change?.()
     }
+  }
+  survey(gate:NonNullable<CameraRig['gate']>){
+    this.previous??=this.bookmark()
     this.gate=gate
   }
   endSurvey(restore:boolean){
@@ -197,16 +211,19 @@ export class CameraRig {
     if(!state)return
     const p=state.pose,figure=item.size[1]<12
     const z=(item.pos[2]-p.z)*Math.cos(p.a)-(item.pos[0]-p.x)*Math.sin(p.a)
-    const side=figure?-Math.sign(z)||1:1
+    // On a mountainside the selected coach is best viewed from the
+    // valley. Keep that side for the entire inspection, including curves.
+    const side=figure?-Math.sign(z)||1:t.route.tunnelFollow&&Math.cos(p.a)>0?-1:1
     this.ride('follow',side)
     const covered=isInside(t,state.s)
-    this.tracked={item,car,train:t,figure,angle:figure?.346:.44,height:covered?1.41:figure?.051:.28}
+    this.tracked={item,car,train:t,figure,angle:figure?.346:.44,height:covered&&!t.route.tunnelFollow?1.41:figure?.051:.28}
     this.stage.serviceView(covered)
     this.track()
     this.project()
   }
-  ride(mode:MovingView,side?:number){
+  ride(mode:MovingView,side?:number,desk=false){
     if(!this.rail.active)return false
+    this.seated=desk&&mode==='cab'&&!!this.desk
     this.atMap=undefined
     this.tracked=undefined
     this.stage.serviceView(false)
@@ -218,6 +235,15 @@ export class CameraRig {
     this.cancelMotion()
     this.track();this.project();this.change?.()
     return true
+  }
+  frameSeat({lateral,turn,tilt,zoom}:SeatFraming){
+    const view=this.rider
+    if(!view)return
+    view.z=Math.sign(view.z)*clamp(lateral,0,view.room.halfWidth)
+    this.look=-this.side*turn
+    this.tilt=tilt
+    this.followZoom=zoom*Math.max(1,fieldAtWindow(1.7)/fieldAtWindow(this.stage.camera.aspect))
+    this.track();this.project()
   }
   centreAisle(){
     const view=this.rider
@@ -252,7 +278,8 @@ export class CameraRig {
   }
   private bank(car:Car){
     const v=Math.sin(car.roll),a=car.pose.a
-    this.stage.camera.up.set(-Math.sin(a)*v,Math.cos(car.roll),Math.cos(a)*v)
+    const pitch=car.pose.incline??0,h=Math.cos(car.roll),x=-h*Math.sin(pitch)
+    this.stage.camera.up.set(Math.cos(a)*x-Math.sin(a)*v,h*Math.cos(pitch),Math.sin(a)*x+Math.cos(a)*v)
   }
   private track(){
     const t=this.rail.active
@@ -269,10 +296,32 @@ export class CameraRig {
       const [x,y,z]=item.pos
       const anchor={x,y:y+(figure?6.63:13.08),z,a:consist[car].pose.a}
       aim.set(anchor.x,anchor.y,anchor.z)
-      const h=r*Math.cos(height)
-      eye.set(...offset(anchor,h*Math.sin(angle),r*Math.sin(height),-this.side*h*Math.cos(angle)))
+      let pitch=height
+      if(t.route.tunnelFollow&&s.obstacle){
+        const cut=isInside(t,consist[car].s)
+        s.serviceView(cut)
+        if(cut)pitch=Math.max(pitch,.62)
+        else if(!s.isolate){
+          for(let d=figure?12:19;d<=r;d+=6){
+            const [x,y,z]=offset(anchor,d*Math.sin(angle),0,-this.side*d*Math.cos(angle))
+            pitch=Math.max(pitch,Math.min(1.31,Math.atan2(s.obstacle(x,z)-y+2.1,d)))
+          }
+        }
+      }
+      const h=r*Math.cos(pitch)
+      eye.set(...offset(anchor,h*Math.sin(angle),r*Math.sin(pitch),-this.side*h*Math.cos(angle)))
       this.fov=figure?26:32
       s.focus=r;s.aperture=clamp(r*.00356,.094,1.1)
+    }else if(this.atDesk){
+      // Body-fixed observer, like the passenger seats. Keeping the heading
+      // relative to the windscreen is important as the bogies enter a bend.
+      this.bank(lead)
+      const [x,y,z]=this.desk!
+      eye.set(...bodyPoint(lead,x,y,z))
+      const pitch=this.tilt-.167,d=end*68*Math.cos(pitch)
+      aim.set(...bodyPoint(lead,x+d*Math.cos(this.look),y+68*Math.sin(pitch),z+d*Math.sin(this.look)))
+      this.fov=clamp(62*this.followZoom,32,89)
+      s.focus=38;s.aperture=.012
     }else if(this.mode==='cab'){
       // Buffer-level camera, clear of the moulded front and lamps in both
       // directions. The first truck and the look-ahead point share the path.
@@ -281,7 +330,7 @@ export class CameraRig {
       const look=sample(t,lead.s+(half+67)*t.dir)
       const dx=look.x-eye.x,dz=look.z-eye.z
       const a=Math.atan2(dz,dx)+this.look
-      aim.set(eye.x+Math.cos(a)*73,eye.y-8.36+this.tilt*62,eye.z+Math.sin(a)*73)
+      aim.set(eye.x+Math.cos(a)*73,eye.y-8.36+this.tilt*62+(look.y-p.y)*73/(half+67),eye.z+Math.sin(a)*73)
       this.fov=clamp(55*this.followZoom,34,84);s.focus=94;s.aperture=.136
     }else if(this.mode==='window'){
       const w=windowAt(t),q=consist[w.car]
@@ -303,15 +352,28 @@ export class CameraRig {
       const seat=mod(q.s+x*t.orientation,t.route.path.length)
       s.uniform.uDarkBore.value=t.onSpur?0:t.route.tunnel.reduce((v,[a,b])=>
         Math.max(v,smooth(-8,20,Math.min(seat-a,b-seat))),0)
+      if(t.route.tunnelFollow&&this.studio.lights!=='offLamp'&&s.uniform.uDarkBore.value>0){
+        // The illuminated underground platform breaks the reflected strip
+        // in the window. Fade across the canopy instead of switching at a sign.
+        const stop=t.route.stop
+        s.uniform.uDarkBore.value*=1-.84*smooth(-42,18,stop.length*.5-Math.abs(seat-stop.s))
+      }
       eye.set(...bodyPoint(q,x,y,z))
       const yaw=heading(this.side,this.look),pitch=seatDip+this.tilt
       const distance=68*Math.cos(pitch)*end
       aim.set(...bodyPoint(q,x+Math.cos(yaw)*distance,y+68*Math.sin(pitch),z+Math.sin(yaw)*distance))
       this.fov=clamp(fieldAtWindow(s.camera.aspect)*this.followZoom,14,100)
-      s.focus=56;s.aperture=.069
+      const saloon=!!t.stock.vehicles?.[w.car]?.saloon
+      s.focus=saloon?35:56;s.aperture=saloon?.031:.069
     }else{
       const r=clamp(255*this.followZoom,97,960)
       const a=this.followAngle
+      if(t.route.tunnelFollow){
+        const shot=follow(t,lead,end,this.side,r,a,this.followHeight,s.obstacle)
+        aim.set(...shot.aim);eye.set(...shot.eye)
+        this.fov=shot.fov;s.aperture=shot.aperture;s.focus=shot.focus
+        return
+      }
       aim.set(...offset(p,(half-38)*end,11))
       const dx=Math.sin(a)*r*Math.cos(this.followHeight),dz=Math.cos(a)*r*Math.cos(this.followHeight)
       eye.set(...offset(p,(half-38+dx)*end,11+r*Math.sin(this.followHeight),-end*this.side*dz))
@@ -353,7 +415,7 @@ export class CameraRig {
           this.tilt=clamp(this.tilt+dy*turn,-pitchLimit-seatDip,pitchLimit-seatDip)
         }
       }else if(this.mode==='cab'){
-        this.look=clamp(this.look+dx*.004,-.85,.85)
+        this.look=this.atDesk?this.look+dx*.004:clamp(this.look+dx*.004,-.85,.85)
         this.tilt=clamp(this.tilt+dy*.0035,-.41,.45)
       }else if(e.shiftKey||e.ctrlKey||e.buttons!==1)this.pan(dx,dy)
       else this.orbit(dx,dy)
@@ -421,7 +483,8 @@ export class CameraRig {
     // Give the frame more breathing room on a phone without changing the
     // optical centre or the model scale. Close cameras retain a tiny near clip.
     let fov=this.fov
-    const f=this.view==='all'?1.713:this.view==='top'?1.566:this.view==='power'?1.857:1.19
+    const authored=this.activeShot?.id===this.view?this.activeShot.frameAspect:undefined
+    const f=authored??(this.view==='all'?1.713:this.view==='top'?1.566:this.view==='power'?1.857:1.19)
     if(this.gate){
       const {x,y,w,h}=this.gate
       const dx=(s.width-w)/2-x,dy=(s.height-h)/2-y
@@ -431,8 +494,17 @@ export class CameraRig {
     }else if(this.mode==='orbit' && c.aspect<f){
       fov=clamp(360/PI*Math.atan(Math.tan(fov*PI/360)*f/c.aspect),fov,f>1.5?138:104)
     }
-    s.uniform.uInside.value=this.mode==='window'?1:0
-    const near=this.mode==='cab'?1.18:this.mode==='window'?.22:clamp(r*.009,.22,69)
+    // Inside a cab, look through the windscreen without reusing the
+    // last seated passenger's reflection plane on a different car.
+    if(this.mode!=='window')s.cabin.slot=0
+    s.uniform.uInside.value=this.mode==='window'||this.atDesk?1:0
+    const rider=this.passenger
+    let near=this.atDesk?.153:this.mode==='cab'?1.18:this.mode==='window'?.22:clamp(r*.009,.22,69)
+    if(this.atDesk||this.mode==='window'&&rider?.train.stock.vehicles?.[rider.eye.seat.car]?.saloon){
+      const v=c.view
+      const limit=v?.enabled?saloonNear(fov,c.aspect,v.offsetX/v.fullWidth,v.offsetY/v.fullHeight):saloonNear(fov,c.aspect)
+      near=Math.min(near,limit)
+    }
     if(c.near!==near||c.fov!==fov){
       c.fov=fov;c.near=near;c.updateProjectionMatrix()
     }
@@ -445,6 +517,12 @@ export class CameraRig {
     if(this.mode!=='orbit')this.track()
     if(this.atMap?.item?.moving){
       const area=this.atMap,item=area.item!,target=V(item.pos)
+      const train=this.rail.trains.get(item.key.split('-')[0])
+      if(train?.route.tunnelFollow){
+        const car=Number(item.key.split('-').at(-1))
+        const state=(this.pose(train.route.id)??cars(train))[car]
+        s.serviceView(isInside(train,state?.s))
+      }
       const delta=target.clone().sub(new T.Vector3(area.x,area.y,area.z))
       area.x=target.x;area.y=target.y;area.z=target.z
       if(this.transition){

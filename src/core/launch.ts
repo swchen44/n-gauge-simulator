@@ -11,13 +11,24 @@ export function entryFor(room:Layout,key:string|null){
 // frame. This leaves the room definition unchanged for ordinary launches.
 export function launch(room:Layout,params:URLSearchParams){
   const requested=entryFor(room,params.get('ride'))
-  const view=params.get('view')??(requested?'window':room.shots[0].id)
+  const trip=requested?undefined:room.journeys?.find(q=>q.id===params.get('journey'))
+  const shot=params.get('view')
+  const view=shot==='desk'?'cab':shot??trip?.view??(requested?'window':room.shots[0].id)
   const initial=room.traffic[0],s=room.circuits.find(c=>c.id===initial.circuit)!
   const m=room.stock.find(q=>q.id===requested?.stock)
   const seat=Number(params.get('car'))-1
+  // When boarding an exhibit already running in the alpine room keep its
+  // route, direction and neighbours. A link must not duplicate that train.
+  const running=room.id==='02'&&requested?room.traffic.find(q=>q.stock===requested.stock):undefined
   const page=m&&m.minRadius<=s.path.minR?requested:undefined
-  let layout=room
-  if(m&&page){
+  let traffic=room.traffic
+  if(trip?.starts){
+    traffic=room.traffic.map(q=>{
+      const start=trip.starts!.find(s=>s.circuit===q.circuit)
+      return start?{...q,...start}:q
+    })
+  }
+  if(m&&page&&!running){
     const i=Number.isInteger(seat)&&canBoard(m,seat)?seat:canBoard(m,page.car)?page.car:m.window.car
     // At the window, start opposite the same platform sign for all cars.
     // From the outside, put each nose where the opening express would be.
@@ -27,14 +38,48 @@ export function launch(room:Layout,params:URLSearchParams){
       const ahead=m.lengths.slice(0,i).reduce((a,b)=>a+b,0)
       center+=initial.dir*(ahead+m.lengths[i]*.5)
     }
-    layout={...room,traffic:[{...initial,stock:m.id,center},...room.traffic.slice(1)]}
+    traffic=[{...initial,stock:m.id,center},...room.traffic.slice(1)]
   }
-  const rail=new Railway(layout),t=rail.active
+  const rail=new Railway(room,traffic)
+  if(trip){
+    rail.selected=trip.line
+    // Some journeys open on the approach, inside the distance normally
+    // reserved for leaving the previous stop. Arm the platform brake now.
+    for(const q of trip.starts??[])if(q.speed>0)rail.trains.get(q.circuit)!.departed=false
+    // Keep the chosen line at walking pace for a window tour. The same
+    // automatic station braking still applies and the throttle is live.
+    if(trip.cruise&&rail.active)rail.active.requested=Math.min(rail.active.requested,trip.cruise)
+  }
+  if(running)rail.selected=running.circuit
+  const t=rail.active
   if(t){
     if(page||Number.isInteger(seat)&&seat>=0)
       chooseCoach(t,Number.isInteger(seat)&&canBoard(t.stock,seat)?seat:page?.car??t.stock.window.car,page?.id)
     const kmh=Number(params.get('speed'))
     if(params.has('speed')&&Number.isFinite(kmh)&&kmh>=0)rail.throttle(kmh)
   }
-  return {rail,view}
+  return {rail,view,side:trip?.side,seatView:trip?.seat,desk:shot==='desk'||!shot&&!!trip?.desk}
+}
+
+// A journey is a playable second timetable on the same physical layout.
+// The original trains and control states remain parked in memory, without
+// retaining meshes, canvases, a second WebGL context or event handlers.
+function trafficOf({trains,points,crossings,selected,paused,time}:Railway){
+  return {trains,points,crossings,selected,paused,time}
+}
+const returns=new WeakMap<Railway,{id:string,base:ReturnType<typeof trafficOf>}>()
+export const currentJourney=(r:Railway)=>returns.get(r)?.id
+export function startJourney(r:Railway,id:string){
+  if(!r.layout.journeys?.some(q=>q.id===id))return
+  const {rail,...frame}=launch(r.layout,new URLSearchParams({journey:id}))
+  returns.set(r,{id,base:returns.get(r)?.base??trafficOf(r)})
+  Object.assign(r,trafficOf(rail))
+  return frame
+}
+export function returnFromJourney(r:Railway){
+  const trip=returns.get(r)
+  if(!trip)return false
+  Object.assign(r,trip.base)
+  returns.delete(r)
+  return true
 }

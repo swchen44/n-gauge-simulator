@@ -5,7 +5,8 @@ import { clamp } from '../core/geometry.ts'
 import { type Railway } from '../core/operation.ts'
 import { icon,wheel } from './marks.ts'
 import { messages,failures,type Key } from './text.ts'
-import { plan } from './plan.ts'
+import { plan,updateElevation } from './plan.ts'
+import { templateButton } from './templates.ts'
 
 export const dirKey=(dir:number)=>dir>0?'forwards':'backwards'
 export const badge=(c:Circuit)=>`<i class="badge" style="--route:${c.color}">${c.id}</i>`
@@ -126,7 +127,11 @@ export class ControlDesk {
   }
   routing(panel:HTMLElement){
     const t=this.t,l=this.lang,r=this.rail
+    const profile=r.layout.circuits.some(c=>c.path.pieces[0].profile)
     panel.innerHTML=`<canvas id="diagram" aria-label="${t('map')}" role="img"></canvas>
+      ${profile?`<div id="elevation"><header><b></b>${t('railHeight')}<output aria-live="off"></output></header>
+        <figure></figure><footer><span>${t('tunnelKey')}</span><span>${t('bridgeKey')}</span><span>${t('platformKey')}</span></footer></div>`:''}
+      ${r.layout.id==='02'?templateButton(l):''}
       <div id="lines">${r.layout.circuits.map(c=>`<section class="route" data-path="${c.id}">
        <button data-train="${c.id}">${badge(c)}<b>${tr(c.name,l)}</b><small></small></button>
        <div class="lineInfo"><span>${tr(c.stop.title,l)} · ${c.stop.length} mm</span><span>R${c.path.minR}</span></div>
@@ -138,6 +143,8 @@ export class ControlDesk {
   traffic(panel:HTMLElement) {
     const r=this.rail,t=this.t
     plan(panel.querySelector('#diagram')!,r)
+    const chart=panel.querySelector<HTMLElement>('#elevation')
+    if(chart)updateElevation(chart,r)
     for(const c of r.layout.circuits){
       const line=panel.querySelector<HTMLElement>(`[data-path="${c.id}"]`)!
       const tr=r.trains.get(c.id)

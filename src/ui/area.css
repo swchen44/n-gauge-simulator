@@ -34,14 +34,14 @@
 .areaField picture{display:block;overflow:hidden}
 .areaField.magnified{overflow:hidden}
 .areaField.magnified picture{left:25%;width:50%;overflow:visible}
-.areaField.magnified img{width:1000%;height:500%;max-width:none}
+.areaField.magnified img{width:calc(100% * var(--columns));height:calc(100% * var(--rows));max-width:none}
 .areaField [data-wide]{
   border-radius:0;align-items:end;justify-content:start;color:var(--cream);padding:0 0 9px;
   background:linear-gradient(90deg,#0b272bbf 25%,#ebce88 25% calc(25% + 1px),transparent calc(25% + 1px) calc(75% - 1px),#ebce88 calc(75% - 1px) 75%,#0b272bbf 75%)
 }
 .areaField [data-wide] span{font-size:12px;width:25%;padding:3px;line-height:1.4;text-shadow:0 1px 4px #0d2d24}
 .areaField [data-wide] b{display:block;font-size:17px;color:var(--brass)}
-.areaField div{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr))}
+.areaField div{display:grid;grid-template-columns:repeat(var(--columns),minmax(0,1fr));grid-template-rows:repeat(var(--rows),minmax(0,1fr))}
 .areaField button{border-radius:0;padding:0;border-right:1px solid #fff9dd87;border-bottom:1px solid #fff9dd87}
 .areaField button b,.areaField button i{font:600 12px/1.19 var(--font);padding:2px 4px;background:#0b2926ba;color:#fffdea;border-radius:4px}
 .areaField [data-cell]:not([aria-pressed=true],:hover,:focus-visible) b,.areaField [data-cell]:is([aria-pressed=true],:hover,:focus-visible) i{display:none}

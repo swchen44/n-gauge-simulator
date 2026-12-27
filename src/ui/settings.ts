@@ -162,7 +162,7 @@ export class SettingsPanel {
       <div class="settingBlock"><b>${t('fpsCap')}</b>
       <div class="settingStrip caps">${[0,24,30,60].map(v=>`<button data-cap="${v}">${v?v+' fps':t('presetCap')}</button>`).join('')}</div>
       <p class="assist">${t('frameHint')}</p></div>
-      <div class="settingBlock"><a class="flatGuide" target="_blank" rel="noopener" href="?guide&amp;lang=${codeOf(this.lang)}">${icon('parts',16)} ${t('paper')} ${icon('link',14)}</a>
+      <div class="settingBlock"><a class="flatGuide" target="_blank" rel="noopener" href="?guide&amp;room=${this.rig.rail.layout.id}&amp;lang=${codeOf(this.lang)}">${icon('parts',16)} ${t('paper')} ${icon('link',14)}</a>
       <p class="assist">${t('fixedGuide')}</p></div>`
   }
   private depth(){

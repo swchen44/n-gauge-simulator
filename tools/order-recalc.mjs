@@ -3,9 +3,9 @@ import {createRequire} from 'node:module'
 import {readFile,writeFile} from 'node:fs/promises'
 import {strict as assert} from 'node:assert'
 const {HyperFormula}=createRequire(import.meta.url)('hyperformula')
-const root='.work/order/'
+const root=(process.argv[2]||'.work/order')+'/'
 const read=async file=>JSON.parse(await readFile(root+file+'.json','utf8'))
-const {examples,entries}=await read('origin')
+const {examples,entries,packs=562,id}=await read('origin')
 const reports=[]
 for(const lang of ['zh-TW','en']){
   const {sheets,report}=await read(lang)
@@ -16,7 +16,7 @@ for(const lang of ['zh-TW','en']){
   const near=(value,result,tag)=>assert(typeof value==='number'&&Math.abs(value-result)<1e-5,tag+' '+JSON.stringify({value,result}))
   report.recalculation={engine:'HyperFormula '+HyperFormula.version,tests:[]}
   const records=report.recalculation.tests
-  near(cell(0,'C',6),562,'Packs, newly opened')
+  near(cell(0,'C',6),packs,'Packs, newly opened')
   for(const [variant,rows] of examples.entries()){
     f.batch(()=>{
       let k=7
@@ -28,7 +28,7 @@ for(const lang of ['zh-TW','en']){
         else if(p.loose)set(1,'H',r,counts.loose||null)
         set(1,'K',r,null);set(1,'M',r,null)
       }
-      assert.equal(k,29)
+      assert.equal(k,7+entries.reduce((sum,p)=>sum+p.details.length,0))
       set(0,'G',6,null)
     })
     let k=7
@@ -77,7 +77,13 @@ for(const lang of ['zh-TW','en']){
     near(cell(0,'E',6),0,'Missing after all quotes')
     const errors=Object.values(f.getAllSheetsValues()).flat(2).filter(v=>v&&typeof v==='object'&&v.type)
     assert.deepEqual(errors,[])
-    records.push({variant,positions,balance,straight:rows[0].buy,longArmKit:rows[13].buy,rampKit:rows[25].buy})
+    const buy=sku=>rows[entries.findIndex(p=>p.sku===sku)].buy
+    if(id==='02'&&variant===1){
+      assert.equal(buy('2500'),1)
+      assert.equal(buy('6006'),4)
+    }
+    records.push({variant,positions,balance,...(id==='02'?{flex:buy('2500'),lights:buy('6006'),livestock:buy('36722')}:
+      {straight:rows[0].buy,longArmKit:rows[13].buy,rampKit:rows[25].buy})})
   }
   report.recalculation.errors=[]
   console.log(lang,'Passed',records.length,'independent recalculations',records.map(x=>x.balance))

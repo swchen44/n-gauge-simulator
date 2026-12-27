@@ -8,6 +8,16 @@
 
 The root `index.html` is the development shell. Start the dev process and visit [127.0.0.1 on port 5180](http://127.0.0.1:5180/). The renderer requires WebGL 2. A failed context or `?guide` opens the 2D parts browser. The ordinary build bundles all runtime code and data. Only explicit links to suppliers and sources need an internet connection.
 
+## 第二間模型室 · Room 02
+
+[Falkental](FALKENTAL.md) covers the Swiss room, measurements, history, rendering studies and reproduction commands. Open `/?room=02` on the development server. `/?room=02&guide&space` opens the shared floor planner without WebGL.
+
+- [Entry and lifecycle](../src/main.ts) parks each railway in the current tab on room change. Keep one renderer active. Tear down the previous input handlers, clocks and audio voices before starting the next scene.
+- [Room definition](../src/rooms/02/room.ts), [circuits](../src/rooms/02/tracks.ts), [journeys](../src/rooms/02/journeys.ts) and [entry parameters](../src/core/launch.ts) own initial positions and camera selection. Use `path.at(s)` for height, pitch and position. Distances along the plan and lengths of installed rail serve different purposes.
+- [Assemblies](../src/rooms/02/assemblies.ts) link sites to components. Bridge plans, stock cuts, templates, markers and the rendered locations must agree. Rebuild the affected generated inputs and check a bidirectional part lookup after changing geometry.
+- [Languages](../src/i18n/alps.json) adds the eight translations for the Chinese and English text pairs in the room. The main game supports all ten languages. The illustrated guide, worksheets and cutting lists are bilingual.
+- [Room sizing](../src/core/space.ts) uses the whole rectangular blank. [Floor plan](../src/ui/floor.ts) also traces the cut edge. Preserve this distinction in the exported PNG.
+
 ## 資料流 · Where to make a change
 
 | Work | Start here | Contract |
@@ -56,7 +66,7 @@ Settings, favourites and inventory are local to the browser and origin. An offli
 
 - **Source.** Start a branch from `main`. Run `npm run check`, `npm test` and `npm run build`. [Verification](TESTING.md) describes the optional browser tests.
 - **Single file.** The public entry is `dist/index.html`. Keep the Three.js and QR code notices embedded. Keep all private design references, OAuth credentials and local export files out of the build.
-- **Pages.** `npm run pages` stages a fresh site under `.work/pages` from the game and public travel pack. On a clean clone, `npm run pages -- --published-pack` reads the last public pack for the optional reader and supporting files. It works for code-only changes. Rebuild the pack when its content changes. Inspect the result before publishing only that directory to the root of `gh-pages`. No push to `main` changes production.
+- **Pages.** Both rooms ship together. After `npm run build`, use `npm run pages -- --published-pack .work/site` for a code-only release on a clean clone. It downloads the published Minasegawa kit, lap video and Falkental kit. The player in both ZIP files comes from the current build. Rebuild changed photos, plans, films and workbooks locally and use `npm run alpine:pages -- .work/site` for a full release. See the [rebuild steps](FALKENTAL.md). Both commands require a fresh output directory. Start `node tools/preview.mjs .work/site` for local checks. Inspect the staged tree and publish only that directory at the root of `gh-pages`. Pushing source to `main` leaves the site unchanged.
 - **Release extras.** [Player guide](../PLAYER.md) lists optional PDF, workbook, photography and video prerequisites. The reference library, past developer studies, test recordings and generated binary downloads are separate from the source checkout.
 ### PlayDrop
 
@@ -71,7 +81,7 @@ npm run test:playdrop
 npm run listing:playdrop -- --stills
 ```
 
-The listing command uses Chrome to photograph the room directly. The last command is a local preview that omits the trailer. For a full release, record the 96-second lap as `docs/minasegawa.mp4` with its audio, install FFmpeg and run `npm run listing:playdrop` without `--stills`. See [the player guide](../PLAYER.md) for filming. Check [the catalogue](../release/playdrop.json), the image sizes, spelling, release notes and version. The title and slug both stay `n-gauge-simulator`. The platform lists nine languages. Russian is selectable inside the player.
+The listing command uses Chrome to photograph both rooms directly. The last command is a local preview that omits the trailer. For a full release, supply the 96-second lap at `docs/minasegawa.mp4` and the 122-second mountain film at `docs/falkental/falkental.mp4`, both with audio. Install FFmpeg and run `npm run listing:playdrop` without `--stills`. Check both hero crops, all seven game captures and the combined trailer. See [the player guide](../PLAYER.md) for filming. Check [the catalogue](../release/playdrop.json), the image sizes, spelling, release notes and version. The title and slug both stay `n-gauge-simulator`. The platform lists nine languages. Russian is selectable inside the player.
 
 Use the owner's [PlayDrop MCP connection](https://www.playdrop.ai/create/learn/mcp-publishing) only for an authorised release.
 

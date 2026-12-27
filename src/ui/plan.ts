@@ -1,9 +1,11 @@
 import * as T from 'three'
-import { clamp,offset,type V3,type Path,type Pose } from '../core/geometry.ts'
+import { clamp,mod,offset,type V3,type Path,type Pose } from '../core/geometry.ts'
 import { cab,cars,lengthOf,sample,type Railway,type Result } from '../core/operation.ts'
 import type { Stock, Circuit, Installation } from '../core/types.ts'
 import type { CameraRig } from '../render/camera.ts'
 import { cableLines } from './cables.ts'
+import { gridStep } from '../core/locations.ts'
+import { byCut } from '../rooms/02/schedule.ts'
 
 type G=CanvasRenderingContext2D
 function disc(g:G,x:number,y:number,r:number,c:string){
@@ -56,10 +58,23 @@ export function plan(canvas:HTMLCanvasElement,rail:Railway,locations?:Installati
     for(const p of vertices)g.lineTo(p.x,p.z)
     g.stroke()
   }
-  g.fillStyle='#e4e2cd';g.fillRect(-w*.5,-d*.5,w,d)
-  for(const r of rail.layout.circuits) {
+  const rim=rail.layout.outline
+  if(rim){
+    g.fillStyle='#f6f2e5';g.fillRect(-width/u/2,-height/u/2,width/u,height/u)
+    g.beginPath()
+    for(const [x,z] of rim)g.lineTo(x,z)
+    g.closePath()
+    g.fillStyle='#e4e2cd';g.fill()
+    g.strokeStyle='#a6ab92';g.lineWidth=1/u;g.stroke()
+  }else{
+    g.fillStyle='#e4e2cd';g.fillRect(-w*.5,-d*.5,w,d)
+  }
+  const routes=rim?[...rail.layout.circuits].sort((a,b)=>+(a.id===rail.selected)-+(b.id===rail.selected)):rail.layout.circuits
+  for(const r of routes) {
     const color=locations?'#a8ac9e':r.color
-    line(r.path,color,locations?1:1.62)
+    const selected=!locations&&rim&&r.id===rail.selected
+    if(selected)line(r.path,'#fffdf2',4.2)
+    line(r.path,color,locations?1:selected?2.36:1.62)
     if(r.siding){
       const on=rail.points.get(r.id)
       line(r.siding.path,on?color:'#89928a',on?2.2:1.2)
@@ -74,26 +89,46 @@ export function plan(canvas:HTMLCanvasElement,rail:Railway,locations?:Installati
       for(let s=a;s<=b;s+=9){
         const p=r.path.at(s);g.lineTo(p.x,p.z)
       }
-      g.lineWidth=2/u;g.strokeStyle='#e4e2cd';g.setLineDash([3/u,3/u]);g.stroke();g.setLineDash([])
+      g.lineWidth=(selected?2.64:2)/u;g.strokeStyle='#e4e2cd';g.setLineDash([3/u,3/u]);g.stroke();g.setLineDash([])
     }
     const p=r.path.at(r.stop.s)
     g.save();g.translate(p.x,p.z);g.rotate(p.a)
-    g.fillStyle='#758379';g.fillRect(-r.stop.length/2,-27,r.stop.length,53);g.restore()
+    g.fillStyle=rim?'#f9f6ef':'#758379';g.fillRect(-r.stop.length/2,-21,r.stop.length,42)
+    if(rim){g.strokeStyle=r.color;g.lineWidth=1/u;g.strokeRect(-r.stop.length/2,-21,r.stop.length,42)}
+    g.restore()
   }
   if(locations){
     g.beginPath();g.strokeStyle='#86836d59';g.lineWidth=.75/u
-    for(let i=0;i<=w;i+=500){g.moveTo(i-w/2,-d/2);g.lineTo(i-w/2,d/2)}
-    for(let i=0;i<=d;i+=500){g.moveTo(-w/2,i-d/2);g.lineTo(w/2,i-d/2)}
+    const step=gridStep(w)
+    for(let i=0;i<=w;i+=step){g.moveTo(i-w/2,-d/2);g.lineTo(i-w/2,d/2)}
+    for(let i=0;i<=d;i+=step){g.moveTo(-w/2,i-d/2);g.lineTo(w/2,i-d/2)}
     g.stroke()
     if(marks==='off')return
     const it=locations[index]
     if(it)cableLines(g,rail.layout,marks==='all'?locations:[],it,([x,,z])=>[x,z],.59/u)
+    const cut=rim&&it?.sku==='2500'&&byCut.get(it.key)
+    if(cut){
+      const path=rail.route(cut.line).path
+      g.beginPath()
+      for(let j=0;j<=64;j++){
+        const p=path.at(cut.start+cut.span*j/64)
+        g.lineTo(p.x,p.z)
+      }
+      g.strokeStyle='#183d36';g.lineWidth=4/u;g.stroke()
+      g.strokeStyle='#ffc960';g.lineWidth=2/u;g.stroke()
+    }
     if(marks==='all')for(const it of locations)disc(g,it.pos[0],it.pos[2],locations.length>122?1.4/u:2.8/u,'#d85b2e')
     if(it){
       const [x,,z]=it.pos
       disc(g,x,z,6/u,'#143f33');disc(g,x,z,3.6/u,'#fff6dd');disc(g,x,z,2.1/u,'#c44415')
     }
   }else{
+    for(const c of routes)for(const {s,dir,side} of c.signals??[]){
+      const [x,,z]=offset(c.path.at(s),0,0,side*28)
+      const go=rail.aspect(c,s,dir)==='green'
+      disc(g,x,z,3.05/u,'#fffcec')
+      disc(g,x,z,2.13/u,go?'#168558':'#cb4327')
+    }
     for(const x of rail.crossings)disc(g,x.x,x.z,3.5/u,x.alarm?'#f3462a':'#678a52')
     for(const t of rail.trains.values()){
       const color=t.route.color,dir=t.dir
@@ -109,8 +144,103 @@ export function plan(canvas:HTMLCanvasElement,rail:Railway,locations?:Installati
   }
 }
 
+// Distance along the rail disambiguates adjacent turns even when the
+// same spot on the paper diagram is traversed at several heights.
+const profiles=new WeakMap<Path,{low:number,high:number,svg:string}>()
+export function elevationProfile(c:Circuit){
+  const {path:p}=c,stored=profiles.get(p)
+  if(stored)return stored
+  const heights=Array.from({length:321},(_,i)=>p.at(i*p.length/320).y)
+  const low=Math.min(...heights),high=Math.max(...heights)
+  const y=(z:number)=>high-low>0.01?46-36*(z-low)/(high-low):31
+  const x=(s:number)=>320*s/p.length
+  const points=heights.map((z,i)=>i+','+y(z).toFixed(2)).join(' ')
+  const rect=(a:number,b:number,color:string)=>`<rect x="${x(a)}" width="${x(b-a)}" height="53" fill="${color}"/>`
+  const svg=`<svg width="100%" height="55" viewBox="-5 0 330 54" preserveAspectRatio="none" aria-hidden="true">
+    <polygon points="0,53 ${points} 320,53" fill="${c.color}" opacity=".12"/>
+    <polyline points="${points}" stroke="${c.color}" stroke-width="2" fill="none"/>
+    ${c.tunnel.map(([a,b])=>rect(a,b,'#264c3b20')).join('')}
+    ${p.pieces.map(q=>q.deck?`<rect x="${x(q.s+q.deck[0])}" y="50" width="${x(q.deck[1]-q.deck[0])}" height="3" fill="#aa7d3a"/>`:'').join('')}
+    <path d="M${x(c.stop.s-c.stop.length/2)} ${y(p.at(c.stop.s).y)}h${x(c.stop.length)}" stroke="#37483d" stroke-width="5"/>
+    <circle class="profileNose" r="4.1" fill="${c.color}" stroke="white" stroke-width="1.6"/></svg>`
+  const profile={low,high,svg}
+  profiles.set(p,profile)
+  return profile
+}
+export function updateElevation(node:HTMLElement,rail:Railway){
+  const train=rail.active
+  if(!train){node.hidden=true;return}
+  const {dir,route:c}=train,{path:p}=c
+  const at=mod(train.s+dir*lengthOf(train.stock)*.5,p.length)
+  const {y,incline}=p.at(at)
+  const grade=100*dir*Math.tan(incline??0)
+  const {low,high,svg}=elevationProfile(c)
+  node.hidden=false
+  if(node.dataset.line!==c.id){
+    node.querySelector('figure')!.innerHTML=svg
+    node.querySelector('b')!.textContent=c.id
+    node.querySelector('b')!.style.backgroundColor=c.color
+    node.dataset.line=c.id
+  }
+  const dot=node.querySelector('.profileNose')!
+  dot.setAttribute('cx',String(320*at/p.length))
+  dot.setAttribute('cy',String(high-low>.01?46-36*(y-low)/(high-low):31))
+  const value=`${y.toFixed(1)} mm   ${Math.abs(grade)<.05?'→':grade>0?'↗':'↘'} ${Math.abs(grade).toFixed(1)}%`
+  const readout=node.querySelector('output')!
+  if(readout.textContent!==value)readout.textContent=value
+}
+
 export type Target={route:Circuit,s:number,through:boolean,error:Result}
 type Pt=[number,number]
+type RailProjection=(p:V3)=>Pt|undefined
+type RailNode={pos:V3,s:number,covered:boolean}
+const samples=new WeakMap<Circuit,RailNode[]>()
+// A horizontal picking plane cannot distinguish different turns of a
+// spiral. Find a bracket in the same projection as the drag overlay and
+// refine the distance on the actual curved, graded alignment.
+export function projectRail(route:Circuit,project:RailProjection,x:number,y:number,open:boolean,g?:G){
+  const p=route.path
+  let nodes=samples.get(route)
+  if(!nodes){
+    nodes=[]
+    for(const piece of p.pieces){
+      const n=Math.ceil(piece.length/12)
+      for(let j=0;j<n;j++){
+        const s=piece.s+j*piece.length/n,pt=p.at(s)
+        const covered=route.tunnel.some(([a,b])=>s>=a&&s<b)
+        nodes.push({s,pos:[pt.x,pt.y,pt.z],covered})
+      }
+    }
+    nodes.push({...nodes[0],s:p.length})
+    samples.set(route,nodes)
+  }
+  let a=0,b=0,best=Infinity
+  let prev:Pt|undefined
+  g?.beginPath()
+  for(let i=0;i<nodes.length;i++){
+    const u=nodes[i],pt=project(u.pos)
+    if(pt&&prev&&(open||!nodes[i-1].covered)){
+      const dx=pt[0]-prev[0],dy=pt[1]-prev[1]
+      const t=clamp(((x-prev[0])*dx+(y-prev[1])*dy)/(dx*dx+dy*dy||1))
+      const d=(prev[0]+t*dx-x)**2+(prev[1]+t*dy-y)**2
+      if(d<best){best=d;a=nodes[i-1].s;b=u.s}
+      g?.lineTo(...pt)
+    }else if(pt)g?.moveTo(...pt)
+    prev=pt
+  }
+  if(best===Infinity)return
+  const error=(s:number)=>{
+    const u=p.at(s),pt=project([u.x,u.y,u.z])
+    return pt?Math.hypot(x-pt[0],y-pt[1]):Infinity
+  }
+  for(let i=0;i<14;i++){
+    const j=(2*a+b)/3,k=(a+2*b)/3
+    if(error(j)<error(k))b=k
+    else a=j
+  }
+  const s=(a+b)/2
+  return {s,d:error(s)}
+}
 /** Project a pointer onto each circuit's railhead, then test the nearest
  * analytic centreline in screen space. Only main tracks accept a fresh set. */
 export class DragView {
@@ -128,9 +258,7 @@ export class DragView {
     const r=this.rig.rail,c=this.rig.stage.camera,w=innerWidth,h=innerHeight
     const g=setSize(this.canvas,w,h)
     this.x=x;this.y=y
-    const ray=new T.Raycaster()
-    ray.setFromCamera(new T.Vector2(x/w*2-1,1-y/h*2),c)
-    const p=new T.Vector3(),point=new T.Vector3()
+    const point=new T.Vector3()
     function project(v:V3):Pt|undefined{
       point.set(...v).project(c)
       if(point.z>1||point.z< -1)return
@@ -139,29 +267,14 @@ export class DragView {
     this.preview=undefined
     let nearest=43
     for(const route of r.layout.circuits) {
-      const plane=new T.Plane(new T.Vector3(0,1,0),-route.path.start.y)
-      if(!ray.ray.intersectPlane(plane,p))continue
-      const {s,d}=route.path.project(p.x,p.z)
-      const q=route.path.at(s),screen=project([q.x,q.y,q.z])
+      const hit=projectRail(route,project,x,y,!r.layout.outline||!this.rig.stage.sceneryLids.visible,g)
       const occupied=r.trains.has(route.id)
-      if(screen && d<180){
-        const distance=Math.hypot(x-screen[0],y-screen[1])
-        if(distance<nearest){
-          nearest=distance
-          const through=lengthOf(this.stock)+12>route.stop.length
-          const error=r.check(route.id,this.stock.id,false,through,s)
-          this.preview={route,s,through,error}
-        }
-      }
-      if(!cache.has(route.path))cache.set(route.path,route.path.samples(20))
-      g.beginPath()
-      let active=false
-      for(const t of cache.get(route.path)!){
-        const pt=project([t.x,t.y+.3,t.z])
-        if(!pt){active=false;continue}
-        if(!active)g.moveTo(...pt)
-        else g.lineTo(...pt)
-        active=true
+      if(hit&&hit.d<nearest){
+        const {s}=hit
+        nearest=hit.d
+        const through=lengthOf(this.stock)+12>route.stop.length
+        const error=r.check(route.id,this.stock.id,false,through,s)
+        this.preview={route,s,through,error}
       }
       g.lineWidth=5;g.strokeStyle=occupied?'#ad392295':'#50ffbfcf';g.setLineDash(occupied?[9,8]:[]);g.stroke()
     }

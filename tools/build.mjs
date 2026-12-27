@@ -10,10 +10,19 @@ const target=output?resolve(output):join(home,hosted?'.work/playdrop':'dist')
 const read=p=>readFile(join(home,p),'utf8')
 const [start,style,license,bundle,hostCSS]=await Promise.all([
   read('index.html'),styles(),read('node_modules/three/LICENSE'),
-  build({absWorkingDir:home,entryPoints:['src/main.ts'],bundle:true,format:'iife',write:false,
+  build({absWorkingDir:home,entryPoints:['src/main.ts'],bundle:true,format:'iife',write:false,metafile:true,
     target:'es2022',minify:true,legalComments:'inline',charset:'utf8',define:{__PLAYDROP__:String(hosted)}}),
   hosted?read('src/platform/playdrop.css'):''
 ])
+// A mix of ordinary and typed JSON imports can put an entire photo album
+// into a single HTML file twice. Check module identity in both editions.
+const pictures=new Set()
+for(const path of Object.keys(Object.values(bundle.metafile.outputs)[0].inputs)){
+  const asset=path.match(/^(.+\.generated\.json)(?: with .+)?$/)?.[1]
+  if(!asset)continue
+  if(pictures.has(asset))throw Error('Duplicate embedded data: '+asset)
+  pictures.add(asset)
+}
 // Callback replacements leave all dollar sequences in the JavaScript intact.
 // Keep the QR library's MIT notice with the portable inline script.
 const notices=license.replace(/^(Copyright [^\n]+)$/m,'$1\nCopyright © 2009 Kazuhiko Arase (QR Code Generator for JavaScript)')

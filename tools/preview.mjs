@@ -2,9 +2,11 @@
 import {createServer} from 'node:http'
 import {createReadStream} from 'node:fs'
 import {stat,realpath} from 'node:fs/promises'
-import {resolve,relative,sep,extname} from 'node:path'
+import {resolve,relative,sep,extname,isAbsolute} from 'node:path'
 import {fileURLToPath} from 'node:url'
-const home=await realpath(fileURLToPath(new URL('../',import.meta.url)))
+const staged=!!process.argv[2]
+const home=await realpath(staged?resolve(process.argv[2]):fileURLToPath(new URL('../',import.meta.url)))
+const entry=staged?'/':'/docs/index.html'
 const port=Number(process.env.PORT)||5181
 const content={
   '.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8',
@@ -19,15 +21,18 @@ createServer(async(req,res)=>{
   try{
     if(req.method!=='GET'&&req.method!=='HEAD')throw Error()
     const u=new URL(req.url,'http://127.0.0.1:'+port)
-    if(u.pathname==='/'||u.pathname==='/docs'||u.pathname==='/docs/'){
+    if(!staged&&(u.pathname==='/'||u.pathname==='/docs'||u.pathname==='/docs/')){
       res.writeHead(302,{Location:'/docs/index.html'+u.search});res.end();return
     }
     if(u.pathname==='/favicon.ico'){res.writeHead(204);res.end();return}
-    const name=await realpath(resolve(home,decodeURIComponent(u.pathname.slice(1))))
-    const rel=relative(home,name).split(sep).join('/')
+    const suffix=u.pathname.endsWith('/')?'index.html':''
+    const name=await realpath(resolve(home,decodeURIComponent(u.pathname.slice(1))+suffix))
+    const path=relative(home,name)
+    if(isAbsolute(path)||path.split(sep).some(p=>p.startsWith('.')||p.includes(':')))throw Error()
+    const rel=path.split(sep).join('/')
     const type=content[extname(name).toLowerCase()]
     const code=/^(src|test|tools)\/.*\.(ts|mjs)$/.test(rel)
-    if(!type||!(/^(docs|reference)\//.test(rel)||code||rel==='dist/index.html'||rel==='README.md'))throw Error()
+    if(!type||!(staged||/^(docs|reference)\//.test(rel)||code||rel==='dist/index.html'||rel==='README.md'))throw Error()
     const info=await stat(name)
     if(!info.isFile())throw Error()
     const range=req.headers.range
@@ -53,4 +58,4 @@ createServer(async(req,res)=>{
       stream.on('error',()=>res.destroy()).pipe(res)
     }
   }catch{res.writeHead(404);res.end()}
-}).listen(port,'127.0.0.1',()=>console.log('Minasegawa · http://127.0.0.1:'+port+'/docs/index.html'))
+}).listen(port,'127.0.0.1',()=>console.log('N Gauge · http://127.0.0.1:'+port+entry))

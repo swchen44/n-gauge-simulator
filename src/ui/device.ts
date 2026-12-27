@@ -18,7 +18,9 @@ export function portrait(){
 export class Landscape {
   private gate=document.createElement('dialog')
   private sound:RoomSound
-  constructor(sound:RoomSound){
+  station:string
+  constructor(sound:RoomSound,station:string){
+    this.station=station
     this.sound=sound
     this.gate.id='rotate'
     this.gate.setAttribute('aria-labelledby','rotateTitle')
@@ -42,7 +44,7 @@ export class Landscape {
     document.documentElement.lang=codeOf(l)
     const name=tr(['請橫放裝置','Rotate to landscape'],l)
     const help=tr(['將手機或平板轉成橫向。使用分割畫面時，請先加寬視窗。','Turn your phone or tablet sideways. If you’re using Split View, widen this window.'],l)
-    this.gate.innerHTML=`<div>${crest}<small>水瀬川駅　·　N 01</small>
+    this.gate.innerHTML=`<div>${crest}<small>${this.station}</small>
       <svg class="rotateGlyph" width="162" height="141" viewBox="0 0 162 141" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <g opacity=".4" stroke-dasharray="4 7"><rect x="49" y="12" width="58" height="112" rx="10"/></g>
         <rect x="20" y="62" width="122" height="63" rx="11" fill="#123932"/>

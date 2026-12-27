@@ -46,3 +46,17 @@ Thumbs.db
 !/docs/photos/
 /docs/photos/*
 !/docs/photos/station.png
+!/docs/FALKENTAL.md
+!/docs/falkental/
+/docs/falkental/*
+!/docs/falkental/index.html
+!/docs/falkental/guide.css
+!/docs/falkental/guide.js
+!/docs/falkental/film.js
+!/docs/falkental/fleet.js
+!/docs/falkental/*.csv
+!/docs/falkental/*.svg
+!/docs/falkental/*.json
+!/docs/falkental/images/
+/docs/falkental/images/*
+!/docs/falkental/images/*.webp

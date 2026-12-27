@@ -1,12 +1,18 @@
-# 水瀨川開發計畫 · Roadmap
+# 模型鐵道開發計畫 · Roadmap
 
 [進入模型室 · Play](https://swchen44.github.io/n-gauge-simulator/)　·　[PlayDrop](https://www.playdrop.ai/@swchen/n-gauge-simulator)　·　[圖面與用料 · Plans](https://swchen44.github.io/n-gauge-simulator/Album.html#plans)　·　[參與開發 · Contribute](https://github.com/swchen44/n-gauge-simulator/blob/main/CONTRIBUTING.md)
 
-## 目前版本 · Room 01
+## 水瀨川 · Room 01
 
 三條環線、兩支側線及 53 篇車史已可遊玩。在 [383 系第 1 車](https://swchen44.github.io/n-gauge-simulator/?ride=383&car=1&aisle)沿走道往前看，或到 [F4 商店街](https://swchen44.github.io/n-gauge-simulator/?area=F4)反查桌面用料。時鐘可固定，也可選擇 1、60、120、240、360 倍。預設每一分鐘走過一小時。
 
 The simulator includes a multilingual train album, a 2D fallback, 3D cab and carriage views, stock import and export, room lighting and per-view focus controls. The initial 5 × 2.5 m layout is a digital proposal. Physical stock and clearances need confirmation before ordering.
+
+## 鷹谷 · Room 02
+
+[進入瑞士山線](https://swchen44.github.io/n-gauge-simulator/?room=02)或[搭冰河特快](https://swchen44.github.io/n-gauge-simulator/?room=02&journey=ascent)。四條環線跨越三層地形，從木棧橋上山，經岩廊、瀑布和鐘堡。可在「家中試擺」輸入房間尺寸，從配件圖鑑找到支架、橋材、切割圖與包裝數。[山線導覽](https://swchen44.github.io/n-gauge-simulator/falkental/)附有月台試擺、影片與圖面。也可下載[鷹谷隨行包](https://swchen44.github.io/n-gauge-simulator/falkental-02.zip)離線遊玩。
+
+[Falkental](https://swchen44.github.io/n-gauge-simulator/?room=02&lang=en) adds [17 playable journeys](https://swchen44.github.io/n-gauge-simulator/falkental/?lang=en#trips), a [floor planner for both tables](https://swchen44.github.io/n-gauge-simulator/?room=02&guide&space&lang=en) and a cutting list for scratch-built structures. Next checks include iOS hardware, physical trials of the steepest curve and the approaches to the timber trestle, and supplier confirmation.
 
 ## 建議下一步 · Proposed work
 

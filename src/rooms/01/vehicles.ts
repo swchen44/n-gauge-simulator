@@ -8,8 +8,8 @@ const front:(s:number)=>V3=s=>[0,PI/2*s,0]
 
 // A rounded plan section defined by station, length, width and corner radius.
 // Paint, glazing and bumpers share the perimeter, including at the corners.
-type Ring=[y:number,x:number,width:number,depth:number,radius:number]
-function loft(g:Shop,a:Ring,b:Ring,c:number,m:number,lid=false){
+export type Ring=[y:number,x:number,width:number,depth:number,radius:number]
+export function loft(g:Shop,a:Ring,b:Ring,c:number,m:number,lid=false){
   function rim([y,x,w,d,r]:Ring){
     const pts:V3[]=[],norms:V3[]=[]
     for(let i=0;i<4;i++){
@@ -31,7 +31,7 @@ function loft(g:Shop,a:Ring,b:Ring,c:number,m:number,lid=false){
   }
   if(lid)g.face(q.pts,c,m)
 }
-function wheels(g:Shop,x:number,side:number,r:number,depth:number,large:boolean){
+export function wheels(g:Shop,x:number,side:number,r:number,depth:number,large:boolean){
   const z=side*(depth/2+.11)
   g.at([x,r,z],side<0?PI:0,()=>{
     const disc=(d:number,amount:number,v:number,c:number,m:number)=>g.shape('turning',0,0,v,d,amount,d,c,m,[PI/2,0,0])
@@ -156,7 +156,8 @@ function bus(g:Shop,c:number){
   }
 }
 
-function saloon(g:Shop,c:number,taxi:boolean,number:string){
+type Plate=(g:Shop,x:number,y:number,side:number,digits:string)=>void
+function saloon(g:Shop,c:number,taxi:boolean,number:string,plate?:Plate){
   const d=11.64
   const bottom:Ring=[1.4,0,30.36,11.29,1.02],sill:Ring=[2.86,0,31,d,.85],belt:Ring=[5.46,0,30.94,d,.89]
   const hood:Ring=[6.25,0,30.59,11.21,.94],base:Ring=[6.29,-1.13,18.92,11.21,.63],top:Ring=[9.28,-1.28,12.27,9.73,.81]
@@ -193,7 +194,8 @@ function saloon(g:Shop,c:number,taxi:boolean,number:string){
       for(const j of [-.62,.62])g.box(15.98*s,4.74,q*(3.77+j),.17,1.31,1.16,s>0?0xc8d0ce:red,M.lampLens)
       g.box(15.73*s,3.52,q*4.56,.24,.45,1.32,0xe59342,M.glow)
     }
-    g.sign(15.92*s,2.66,0,2.69,1.28,number,{size:28,bg:taxi?'#244337':'#e8ebdf',ink:taxi?'#eaf0d4':'#2a453c'},front(s))
+    if(plate)plate(g,15.92*s,2.62,s,number)
+    else g.sign(15.92*s,2.66,0,2.69,1.28,number,{size:28,bg:taxi?'#244337':'#e8ebdf',ink:taxi?'#eaf0d4':'#2a453c'},front(s))
   }
   for(let i=0;i<6;i++)g.box(15.81,3.94+i*.31,0,.17,.112,4.71,chrome,M.steel)
   g.box(15.87,4.75,0,.23,1.77,.26,chrome,metal)
@@ -205,13 +207,13 @@ function saloon(g:Shop,c:number,taxi:boolean,number:string){
   }
 }
 
-export function car(g:Shop,p:V3,yaw:number,col:number,taxi=false,coach=false){
+export function car(g:Shop,p:V3,yaw:number,col:number,taxi=false,coach=false,plate?:Plate){
   const w=coach?70:31,d=coach?16.27:11.64
   const r=rng(Math.round(p[0]*32+p[2]))
   const digits=()=>String(Math.floor(r(10,100)))
   g.kit(taxi?'23-655A':coach?'bus':'23-500',p,[w,coach?21.8:taxi?11.55:10.01,d],()=>{
     g.shadow(0,.11,0,w*1.28,d*1.51,.88)
     if(coach)bus(g,col)
-    else saloon(g,col,taxi,digits()+'-'+digits())
+    else saloon(g,col,taxi,digits()+'-'+digits(),plate)
   },yaw)
 }

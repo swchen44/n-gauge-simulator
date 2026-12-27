@@ -86,7 +86,7 @@ export class ShoppingList {
       update()
     }
     const renderPrint=()=>{
-      paper.innerHTML=`<header>${esc(tr(layout.title,l))}　·　N 01　·　1 : ${layout.scale}</header>
+      paper.innerHTML=`<header>${esc(tr(layout.title,l))}　·　N ${layout.id}　·　1 : ${layout.scale}</header>
         <h1>${t('cart')}　${summary(scope)}</h1>
         <p>${t('balance')}　·　${t('supplyCheck')}</p>
         <table><thead><tr>${(['paperCheck','orderCode','per','need','supply'] as Key[]).map(k=>`<th>${t(k)}</th>`).join('')}</tr></thead>

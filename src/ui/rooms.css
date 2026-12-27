@@ -1,0 +1,207 @@
+#arrival{position:fixed;inset:0;display:grid;place-items:center;z-index:30;background:#0e2b26;color:var(--cream)}
+#arrival figure{margin:0;width:min(82vw,122vh,580px);padding:6px;border:1px solid #f6cf8266;border-radius:8px;background:var(--pine);
+  box-shadow:0 17px 47px #020a0840;overflow:hidden}
+#arrival img{display:block;object-fit:cover;border-radius:4px;width:100%;height:clamp(80px,49vh,284px)}
+#arrival figcaption,#arrival footer{display:flex;gap:13px;align-items:center;padding:15px 15px 10px}
+#arrival figcaption svg{color:var(--brass);width:47px;height:47px}
+#arrival small{font-size:13px;color:var(--brass);letter-spacing:.04em}
+#arrival strong{font:600 clamp(18px,4vh,29px)/1.16 Georgia,"Source Han Serif TC","Yu Mincho",serif;display:block;margin-top:4px}
+#arrival footer{font-size:12px;padding-top:10px;color:#f6eeda}
+#arrival i{background:#ecca8933;position:relative;flex:1;border-radius:4px;height:4px;overflow:hidden}
+#arrival i::before{content:"";position:absolute;inset:0;background:var(--brass);transform:scaleX(var(--complete,0));transform-origin:left;transition:transform .22s linear}
+#arrival i::after{content:"";position:absolute;inset:0 75% 0 0;background:linear-gradient(90deg,transparent,#fff4cb96,transparent);animation:incoming 1.7s ease-in-out infinite}
+@keyframes incoming{from{transform:translateX(-100%)}to{transform:translateX(400%)}}
+@media(prefers-reduced-motion:reduce){#arrival i::after{display:none}#arrival i::before{transition:none}}
+@media(max-height:440px){
+  #arrival figcaption,#arrival footer{padding:6px 8px;gap:9px}
+  #arrival figcaption svg{width:34px;height:34px}
+  #arrival small{font-size:11px}
+}
+#toolbar .roomBrand{padding:2px;gap:1px;min-height:0}
+.roomBrand button{color:var(--cream);text-align:left;min-height:40px;gap:9px;padding:5px 9px}
+.roomBrand button:hover{background-color:#406256}
+.roomBrand [data-do=rooms]{color:var(--brass);gap:4px;align-self:stretch;position:relative}
+.roomBrand [data-do=rooms]::before{content:"";position:absolute;left:-1px;top:20%;bottom:20%;width:1px;background:#e8c57666}
+.roomBrand i{border:0;padding:0;margin:0;font-size:21px}
+#toolbar .roomBrand [data-do=rooms] svg:first-child{display:none}
+#toolbar .roomBrand [data-do=rooms] svg:last-child{width:14px;height:14px}
+.roomSwitch{font-weight:500;padding:6px}
+.deskSeat{margin-top:6px;white-space:normal}
+.deskSeat[aria-pressed=true]{background:var(--pine);color:var(--cream)}
+#rooms{padding:0;width:min(748px,calc(100% - var(--left,18px) - var(--right,18px) - 12px));max-height:calc(100% - 24px);
+  background:var(--paper);color:var(--ink);border:none;border-radius:15px;box-shadow:0 12px 65px #00171085}
+#rooms::backdrop{background:#061d19a3}
+#rooms header{display:flex;align-items:center;gap:12px;padding:10px 16px 10px 25px;border-bottom:1px solid var(--rule)}
+#rooms h2{font:600 20px var(--font);margin:0;flex:1}
+#rooms header button{height:39px;width:39px}
+#rooms section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:19px;gap:17px}
+#rooms [data-visit]{position:relative;text-align:left;display:flex;align-items:flex-start;justify-content:flex-start;flex-direction:column;gap:4px;padding:0 16px 16px;
+  font-size:14px;font-weight:400;border-radius:9px;overflow:hidden;border:1px solid #c5c3b2;background:#fffef7}
+#rooms [data-visit]:hover{border-color:var(--gold);box-shadow:0 0 0 2px #c5933b55}
+#rooms [aria-current=true]{border-color:#345d4c}
+#rooms img{width:calc(100% + 32px);margin:0 -16px 9px;object-fit:cover;height:clamp(70px,31vh,168px)}
+#rooms .roomNo{position:absolute;top:12px;left:12px;background:var(--plaque);color:var(--brass);font:24px/1 Georgia,serif;padding:7px 10px;border:1px solid #fce4af99;border-radius:5px}
+#rooms strong{font:600 21px/1.2 Georgia,"Source Han Serif TC","Yu Mincho","PMingLiU",serif;letter-spacing:.01em;margin:3px 0}
+#rooms .roomSize{font-size:13px;color:var(--muted);padding:1px 0 10px;font-variant-numeric:tabular-nums}
+#rooms .visitLabel{display:flex;align-items:center;justify-content:center;gap:5px;padding:9px;width:100%;margin-top:auto;color:var(--cream);background:var(--pine);border-radius:6px;font-weight:600}
+#rooms [aria-current=true] .visitLabel{color:var(--muted);background:#eae9dd}
+@media(max-width:1270px){
+  .roomBrand button{gap:5px;padding:2px 6px}
+  .roomBrand b{max-width:195px;overflow:hidden;text-overflow:ellipsis}
+}
+@media(max-width:1110px){
+  .roomBrand [data-do=home] span{display:none}
+  .roomBrand i{display:block}
+}
+@media(max-width:930px),(max-height:550px){
+  #toolbar .roomBrand [data-do=home],.roomBrand [data-do=rooms]::before{display:none}
+  #toolbar .roomBrand [data-do=rooms] svg:first-child{display:block;width:23px;height:23px}
+  #toolbar .roomBrand [data-do=rooms]{gap:3px;padding:1px 6px}
+  #toolbar .roomBrand [data-do=rooms] i{display:block;font-size:18px}
+}
+@media(max-width:670px){
+  #toolbar .roomBrand [data-do=rooms] i{display:none}
+  #toolbar .roomBrand [data-do=rooms]{padding-inline:3px}
+}
+@media(max-width:600px){
+  #toolbar .roomBrand [data-do=rooms] svg:last-child{display:none}
+  #toolbar .roomBrand [data-do=rooms]{width:35px}
+}
+@media(max-width:567px){
+  #toolbar #roomClock{display:none}
+}
+@media(max-height:480px),(max-width:735px){
+  #rooms header{gap:8px;padding:3px 7px 3px 13px}
+  #rooms header svg{width:20px}
+  #rooms h2{font-size:16px}
+  #rooms section{gap:10px;padding:9px}
+  #rooms [data-visit]{font-size:12px;padding:0 10px 9px;gap:2px}
+  #rooms .roomNo{top:6px;left:6px;font-size:18px;padding:5px 7px}
+  #rooms img{width:calc(100% + 20px);margin:0 -10px 5px;height:clamp(51px,calc(100vh - 228px),115px)}
+  #rooms strong{font-size:16px;margin:1px 0}
+  #rooms .roomSize{font-size:11px;padding:0 0 6px}
+  #rooms .visitLabel{padding:6px}
+}
+@media(max-height:350px){#rooms .roomPlace{display:none}}
+
+#elevation{background:#f1eedf;padding:8px 9px 7px;margin-bottom:6px;border:1px solid var(--rule);border-radius:7px}
+#elevation header,#elevation footer{display:flex;align-items:center;gap:6px;font-size:12px;flex-wrap:wrap}
+#elevation b{color:white;min-width:20px;text-align:center;line-height:20px;border-radius:4px}
+#elevation output{font-size:13px;font-weight:650;margin-left:auto;white-space:pre}
+#elevation figure{margin:6px 0 0}
+#elevation footer{gap:7px 14px;color:var(--muted);font-size:11px}
+#elevation span{display:flex;align-items:center;gap:4px}
+#elevation span:before{content:"";width:12px;height:8px;background:#d1d8cb}
+#elevation span:nth-child(2):before{background:#aa7d3a;height:3px}
+#elevation span:nth-child(3):before{background:#37483d;height:5px}
+@media(max-height:550px){#elevation figure svg{height:38px}#elevation{padding:5px}}
+.cutRow{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:3px 7px;margin:7px 0;font-size:12px}
+.cutRow button{background:var(--pine);color:var(--cream);padding:7px 9px}
+.cutRow span{font-weight:600;color:#714320}
+
+.tripTools{display:flex;flex-wrap:wrap;gap:6px 8px}
+.tripTools .keepsake{width:auto;flex:1 1 max-content;min-height:37px}
+.tripTools .trips{font-weight:650;color:var(--cream);background:var(--pine)}
+.tripTools .trips:hover{background:#28574a}
+.tripTools small{padding:1px 6px;background:#ffe7ab22;color:var(--brass);border-radius:9px}
+.tripTools .tripHome{color:#7b4017;border-color:#af8652}
+#excursions{padding:0;width:min(1024px,calc(100% - var(--left,16px) - var(--right,16px) - 8px));overflow:hidden;
+  max-height:calc(100% - 22px);background:var(--paper);color:var(--ink);border:none;border-radius:14px;box-shadow:0 12px 62px #00171087}
+#excursions[open]{display:flex;flex-direction:column}
+#excursions::backdrop{background:#041810a6}
+#excursions header{display:flex;align-items:center;gap:12px;padding:9px 14px 8px 21px;border-bottom:1px solid var(--rule)}
+#excursions h2{flex:1;margin:0;font-size:20px;font-weight:650}
+#excursions header button{min-height:39px;padding:6px;min-width:39px}
+#excursions .tripHome{background:var(--pine);color:var(--cream);font-size:14px;gap:8px;padding:6px 13px}
+#excursions>p{margin:0;padding:12px 20px 5px;line-height:1.35;font-size:14px;color:var(--muted)}
+#excursions section{display:grid;align-content:start;grid-auto-rows:max-content;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;padding:11px 18px 18px;overflow:auto;overscroll-behavior:contain;touch-action:pan-y}
+#excursions section button{height:auto;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;gap:2px;
+  position:relative;background:#fffef7;overflow:hidden;padding:0 11px 9px;border:1px solid #c7c4b7;border-radius:7px;text-align:left;
+  min-width:0;line-height:1.33;touch-action:pan-y;white-space:normal}
+#excursions section button:hover,#excursions section button:focus-visible{border-color:var(--gold);box-shadow:0 0 0 2px #c5933b88}
+#excursions section [aria-current=true]{box-shadow:0 0 0 2px var(--pine)}
+#excursions img{flex:none;width:calc(100% + 22px);object-fit:cover;margin:0 -11px 5px;aspect-ratio:344/187;
+  height:clamp(92px,calc((100vh - 360px)/3),128px)}
+#excursions section span{position:absolute;top:7px;left:8px;color:#fff9e8;min-width:24px;text-align:center;
+  font:600 17px/24px Georgia,serif;text-shadow:0 1px 4px #18120987;background:var(--signal);border:1px solid #fff5cfcc;border-radius:5px}
+#excursions section strong{font-size:15px;font-weight:650}
+#excursions section small{font-size:12px;font-weight:400;color:var(--muted)}
+@media(max-width:920px){#excursions section{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-height:550px),(max-width:730px){
+  #excursions{max-height:calc(100% - 10px)}
+  #excursions header{padding:3px 8px 3px 12px;gap:7px}
+  #excursions header>svg{width:20px}
+  #excursions header h2{font-size:16px}
+  #excursions header button{font-size:12px;min-height:33px}
+  #excursions .tripHome{font-size:12px;padding:3px 8px}
+  #excursions>p{padding:5px 12px 2px;font-size:12px}
+  #excursions section{gap:8px;padding:6px 11px 12px}
+  #excursions section strong{font-size:13px;flex-shrink:0}
+  #excursions section small{font-size:11px}
+  #excursions section span{font-size:14px;line-height:19px;min-width:20px;top:5px;left:5px}
+  #excursions img{margin-bottom:2px;height:clamp(64px,calc((100vh - 217px)/2),118px)}
+}
+@media(max-width:645px){#excursions section{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Measured floor plan. The drawing keeps its aspect and its drag surface
+   even when a small landscape screen needs to scroll the form. */
+#rooms header [data-space]{width:auto;background:var(--pine);color:var(--cream);font-size:14px;padding:7px 13px}
+#space{width:min(1100px,calc(100% - var(--left,12px) - var(--right,12px) - 12px));max-width:none;
+  height:min(710px,calc(100% - var(--top,12px) - var(--bottom,12px) - 16px));max-height:calc(100% - 12px);
+  padding:0;background:var(--paper);color:var(--ink);border:none;border-radius:14px;overflow:hidden;box-shadow:0 12px 65px #00171085}
+#space::backdrop{background:#071d1bd1}
+#space[open]{display:flex;flex-direction:column}
+#space header,#space h2,#space .spaceTools{display:flex;align-items:center;gap:9px}
+#space header{padding:10px 14px 10px 21px;border-bottom:1px solid var(--rule)}
+#space h2{flex:1;font-size:19px;font-weight:600;line-height:1.2}
+#space select{font-size:15px;max-width:48%;padding:7px 8px;border:1px solid var(--rule);border-radius:6px;color:var(--ink);background:#fffdf6}
+#space [data-dismiss]{width:40px;height:40px;color:var(--ink)}
+#space main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) min(36%,343px)}
+#space section{display:flex;min-width:0;min-height:0;flex-direction:column}
+#space .spaceDrawing{flex:1;min-height:0;position:relative;background:#ebe9de}
+#space canvas{width:100%;height:100%;display:block;position:absolute;inset:0;cursor:grab;touch-action:none;outline-offset:-3px}
+#space canvas:active{cursor:grabbing}
+#space .spaceTools{justify-content:center;gap:8px;padding:11px 8px;border-top:1px solid var(--rule)}
+#space .spaceTools button,#space [data-restore]{border:1px solid #bdbda9;min-height:40px}
+#space [data-export]{background:var(--pine);color:var(--cream);border-color:transparent}
+#space [data-export]:hover,#rooms [data-space]:hover{background:#34695c}
+#space aside{padding:19px;overflow:auto;overscroll-behavior:contain;border-left:1px solid var(--rule);background:#fffcf2}
+#space .spaceReadout{background:#e4eddf;color:var(--pine);padding:12px 14px;border-radius:9px;line-height:1.3}
+#space .spaceReadout[data-warn=short]{background:#f6e7ce;color:#784718}
+#space .spaceReadout[data-warn=error]{color:#9b3319;background:#fbe5da}
+#space .spaceReadout>*{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px;justify-content:space-between}
+#space .spaceReadout strong{font-weight:600;font-size:16px}
+#space .spaceReadout strong b{font-size:21px}
+#space .spaceReadout small{font-size:13px;margin-top:5px}
+#space .spaceForm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;margin:20px 0}
+#space label{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:5px;font-weight:600}
+#space label::after{position:absolute;content:'mm';font:12px/1 var(--font);right:10px;bottom:15px;color:var(--muted);pointer-events:none}
+#space input{width:100%;border:1px solid #b9bcab;background:white;appearance:textfield;font-size:16px;border-radius:6px;height:42px;
+  padding:0 31px 0 9px;font-variant-numeric:tabular-nums}
+#space input::-webkit-inner-spin-button,#space input::-webkit-outer-spin-button{-webkit-appearance:none}
+#space p{font-size:14px;color:var(--muted);line-height:1.55;border-top:1px solid var(--rule);padding:15px 0}
+#space [data-restore]{width:100%}
+@media(max-height:560px),(max-width:810px){
+  #space{border-radius:10px;height:calc(100% - 14px);width:calc(100% - var(--left,8px) - var(--right,8px) - 6px)}
+  #space header{gap:5px;padding:3px 6px 3px 11px}
+  #space h2,#space select{font-size:14px}
+  #space select{max-width:46%;padding:5px 4px}
+  #space main{grid-template-columns:minmax(0,1fr) clamp(209px,38%,312px)}
+  #space aside{padding:9px}
+  #space .spaceReadout{font-size:12px;padding:7px 9px}
+  #space .spaceReadout strong{font-size:13px}
+  #space .spaceReadout strong b{font-size:16px}
+  #space .spaceReadout small{font-size:11px;margin-top:3px}
+  #space .spaceForm{margin:9px 0;gap:7px 10px}
+  #space .spaceTools{gap:6px;padding:5px}
+  #space .spaceTools button{padding:4px 7px;gap:4px;min-height:36px;font-size:12px}
+  #space label{font-size:12px;gap:2px}
+  #space p{padding:8px 0;font-size:12px}
+  #space input{height:35px;padding-left:5px;padding-right:26px}
+  #space label::after{right:5px;bottom:12px;font-size:11px}
+}
+@media(max-width:710px){
+  #space .spaceTools svg,#space h2 svg{display:none}
+  #rooms header [data-space]{font-size:12px;max-width:46%;padding:5px 9px}
+  #space .spaceTools button{padding:3px 4px;min-width:0;overflow-wrap:anywhere}
+}

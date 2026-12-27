@@ -18,7 +18,21 @@ try{
   p.on('requestfailed',r=>{if(!r.failure()?.errorText.includes('ABORTED'))result.blocked.push(r.url())})
   const response=await p.goto(root.href)
   assert.equal(response.status(),200)
-  assert.ok((await response.body()).equals(await readFile(local)),'Deployed HTML differs from built player')
+  // Chrome can evict a multi-room, single-file player from its inspector
+  // cache before navigation finishes. Request the same URL outside that
+  // cache if its body has been discarded. Keep the browser run independent.
+  const served=await response.body().catch(async error=>{
+    if(!error.message.includes('evicted from inspector cache'))throw error
+    const copy=await p.request.get(response.url())
+    assert.equal(copy.status(),200)
+    for(const header of ['etag','last-modified']){
+      const value=response.headers()[header]
+      if(value)assert.equal(copy.headers()[header],value)
+    }
+    result.readback='HTTP'
+    return copy.body()
+  })
+  assert.ok(served.equals(await readFile(local)),'Deployed HTML differs from built player')
   await p.waitForFunction(()=>window.game?.ready&&game.rail.time>1.3)
   result.player=await p.evaluate(()=>[game.rail.active.stock.id,game.studio.speed,game.stage.renderer.getContext().getError(),game.rail.time])
   assert.deepEqual(result.player.slice(0,3),['383',60,0])

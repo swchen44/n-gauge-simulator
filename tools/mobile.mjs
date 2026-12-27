@@ -8,12 +8,14 @@ import {createHash} from 'node:crypto'
 import {servePhone} from './phone.mjs'
 import {frames,save} from './browser.mjs'
 import {Bill} from '../src/core/bill.ts'
-import {room} from '../src/rooms/01/room.ts'
 import {opening} from '../src/core/opening.ts'
-import {languages} from '../src/i18n/index.ts'
-import plan from '../src/rooms/01/plan.generated.json' with {type:'json'}
+import {languages,languageOf,tr} from '../src/i18n/index.ts'
+import {gestures,alpineParts,alpineRooms} from './alpine-touch.mjs'
 
-const dir=process.argv[2]||'.work/landscape',subset=process.argv.slice(3)
+const dir=process.argv[2]||'.work/landscape',subset=process.argv.slice(3).filter(k=>k!=='--alpine')
+const alpine=process.argv.includes('--alpine'),which=alpine?'02':'01'
+const {room}=await import('../src/rooms/'+which+'/room.ts')
+const {default:plan}=await import('../src/rooms/'+which+'/plan.generated.json',{with:{type:'json'}})
 await mkdir(dir,{recursive:true})
 const gamePage=process.env.URL||'dist/index.html'
 const sha256=createHash('sha256').update(await readFile(gamePage)).digest('hex')
@@ -26,7 +28,7 @@ async function trial(kind,w,h,dpr,disable=false){
     headless:true,channel:process.env.BROWSER||'chrome',args:[disable?'--disable-webgl':'--enable-gpu']})
   const portrait={width:h,height:w},wide={width:w,height:h}
   const p=await browser.newPage({viewport:portrait,deviceScaleFactor:dpr,isMobile:true,hasTouch:true})
-  const record={id,w,h,dpr,sha256,version:browser.version(),checks:[],errors:[],warnings:[]}
+  const record={id,w,h,dpr,sha256,room:which,version:browser.version(),checks:[],errors:[],warnings:[]}
   results.push(record)
   p.on('pageerror',e=>record.errors.push(e.message))
   p.on('console',m=>{
@@ -48,17 +50,36 @@ async function trial(kind,w,h,dpr,disable=false){
     if(disable){
       await p.goto(qr)
       assert.equal(await p.locator('#link').getAttribute('href'),origin)
+      if(alpine){
+        // This link replaces the document. Wait on the new QR page before
+        // running any frame-based checks in its execution context.
+        await p.locator('nav [href="?room=02"]').tap()
+        await p.waitForURL(url=>url.searchParams.get('room')==='02')
+        await p.waitForSelector('nav [href="?room=02"][aria-current=true]')
+        assert.equal(await p.locator('#link').getAttribute('href'),origin+'?room=02')
+        assert.equal(await p.locator('#guideLink').getAttribute('href'),origin+'?guide&room=02')
+      }
       await p.locator('#gameCode svg').screenshot({path:join(dir,'phone-qr.png')})
       await snapshot(p,'qr-local')
       await tap('summary')
       await p.locator('#guideCode svg').screenshot({path:join(dir,'guide-qr.png')})
-      await save(join(dir,'qr.json'),{origin})
+      await save(join(dir,'qr.json'),{origin,game:await p.locator('#link').getAttribute('href'),guide:await p.locator('#guideLink').getAttribute('href')})
     }
-    await p.goto(origin+'?time=17:30&flow=60&lang='+(w>900?'en':'zh-TW'))
+    await p.goto(origin+'?room='+which+'&time=17:30&flow=60&lang='+(w>900?'en':'zh-TW'))
     await p.waitForSelector('#rotate[open]')
     assert(await p.evaluate(()=>!window.game&&!window.guide))
     await snap('rotate')
     await p.setViewportSize(wide)
+    if(alpine&&!disable&&w===844){
+      await p.waitForSelector('#arrival [role=progressbar]')
+      assert.equal(await p.locator('#layout').getAttribute('aria-label'),tr(room.title,0)+' 1:'+room.scale)
+      await p.setViewportSize(portrait)
+      await p.waitForSelector('#rotate[open]')
+      await p.waitForTimeout(420)
+      assert.equal(await p.evaluate(()=>!!window.game?.ready),false)
+      await p.setViewportSize(wide)
+      check('rotation during assembly')
+    }
     await p.waitForFunction(()=>window.game?.ready||window.guide?.bill,null,{timeout:90000})
     const meta=record.meta=await p.evaluate(()=>({
       view:[innerWidth,innerHeight],touch:navigator.maxTouchPoints,coarse:matchMedia('(pointer:coarse)').matches,ua:navigator.userAgent,
@@ -69,6 +90,7 @@ async function trial(kind,w,h,dpr,disable=false){
     if(disable){
       assert.equal(meta.mode,'2d')
       assert(await p.evaluate(()=>guide.failed))
+      assert((await p.locator('#layout').getAttribute('aria-label')).startsWith(tr(room.title,0)))
       const bill=new Bill(room.products,opening(plan.items))
       assert.equal(await p.evaluate(()=>guide.bill.csv(1)),bill.csv(1))
       await snap('fallback')
@@ -95,6 +117,7 @@ async function trial(kind,w,h,dpr,disable=false){
       await tap('[data-side="1"]')
       assert.equal(await p.evaluate(()=>game.camera.side),1)
       await snap('right')
+      if(alpine&&!wk)await gestures({p,w,h,record,tap,check,snap})
       const rider=()=>p.evaluate(()=>[game.camera.rider.x,game.camera.rider.z,game.stage.camera.fov])
       const atWindow=await rider()
       await tap('[data-walk=toggle]')
@@ -111,6 +134,7 @@ async function trial(kind,w,h,dpr,disable=false){
       for(const [code] of languages){
         await p.selectOption('#roomLanguage',code)
         await frames(p,2)
+        assert.equal(await p.locator('#layout').getAttribute('aria-label'),tr(room.title,languageOf(code))+' 1:'+room.scale)
         const result=await p.evaluate(()=>{
           const controls=[...document.querySelectorAll('#seatBar button,#carSelect')]
           const blocked=controls.filter(b=>{
@@ -151,6 +175,12 @@ async function trial(kind,w,h,dpr,disable=false){
       await tap('#toolbar [data-do=parts]')
       check('lights, pause, seats, active clock and rotation')
     }
+    if(alpine){
+      await alpineParts({p,w,disable,tap,steady,check,snap,record})
+      // The paper guide navigates on a room change, resetting its counter.
+      if(disable)record.priorTouches=await p.evaluate(()=>window.sampleTouches)
+      await alpineRooms({p,w,disable,tap,steady,check,snap,record})
+    }else{
     await tap('[data-do=byArea]')
     assert.equal(await p.locator('[data-area-sku]').count(),29)
     await tap('[data-layer=bench]')
@@ -243,6 +273,7 @@ async function trial(kind,w,h,dpr,disable=false){
     })
     assert.deepEqual(sample,{n:1,shot:[-2329,-7.3,-446],ledger:1})
     check('Three surface examples, one charged area')
+    }
     if(!disable){
       await tap('[data-do=settings]')
       await tap('[data-room-tab=display]')
@@ -265,7 +296,7 @@ async function trial(kind,w,h,dpr,disable=false){
       assert.equal(record.end.error,0);assert(!record.end.lost)
       check('quality, cap and metering')
     }
-    record.touchEvents=await p.evaluate(()=>window.sampleTouches)
+    record.touchEvents=(record.priorTouches||0)+await p.evaluate(()=>window.sampleTouches)
     assert(record.touchEvents>=8)
     assert.deepEqual(record.errors,[])
     record.ok=true
@@ -279,6 +310,6 @@ try{
   for(const engine of ['chrome','webkit']){
     if(subset.length&&!subset.includes(engine))continue
     await trial(engine,844,390,3)
-    await trial(engine,1024,768,2)
+    await trial(engine,alpine?1180:1024,alpine?820:768,2)
   }
 }finally{close()}

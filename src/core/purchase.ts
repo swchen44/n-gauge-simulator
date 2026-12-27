@@ -62,7 +62,7 @@ export class Cupboard {
     })
     const buy=fields.length?Math.max(...fields.map(v=>v.buy)):Math.max(0,row.packs-owned)
     const loose=fields.reduce((s,f)=>s+f.loose,0)
-    const spare=Math.max(0,(buy+owned)*p.pack+loose-row.used)
+    const spare=Math.max(0,(buy+owned)*p.pack+loose-row.used-(p.allowance??0))
     return {owned,loose,fields,buy,spare}
   }
   remaining(row:Row){return this.plan(row).buy}
@@ -97,12 +97,13 @@ export class Cupboard {
 export function readable(value:number,unit:Product['unit'],lang:Lang){
   const large=value>=1000&&(unit==='ml'||unit==='g')
   const label=counted(units[unit],lang,value)
-  const measure=large?unit==='ml'?'L':'kg':label
-  const amount=large?value/1000:value
+  const small=value>0&&((unit==='m²'&&value<.001)||(unit==='m'&&value<.1))
+  const measure=small?unit==='m²'?'mm²':'mm':large?unit==='ml'?'L':'kg':label
+  const amount=small?value*(unit==='m²'?1e6:1000):large?value/1000:value
   const digits=amount<1?3:amount<100?4:5
   const result=Number(amount.toPrecision(digits))
   const prefix=Math.abs(result-amount)>1e-8?'≈':''
-  return {quantity:prefix+String(result),unit:measure,exact:fmt(value)+' '+label}
+  return {quantity:prefix+String(result),unit:measure,exact:(small?+value.toPrecision(9):fmt(value))+' '+label}
 }
 
 export function charge(p:Product,part:Installation){
@@ -127,7 +128,7 @@ export function placementCSV(row:Row,l:Lang,table:[number,number,number]){
   ].map(pair=>tr(pair,l))
   return csv([header,...row.locations.map(part=>{
     const [x,y,z]=part.pos,alloc=charge(p,part)
-    return [idOf(p),tr(p.title,l),part.key,square(part,w,d),zone(part,l),fmt(alloc.qty),
+    return [idOf(p),tr(p.title,l),part.key,square(part,w,d),zone(part,l,w),fmt(alloc.qty),
       tr(units[p.unit],l),optional(alloc.variant?.title,l)??'',part.sku,fmt(x+w/2),fmt(z+d/2),fmt(x),fmt(y),fmt(z),
       fmt(((part.yaw*180/Math.PI)%360+360)%360),Number(!!part.underCover),Number(!!part.moving),optional(part.note,l)??'',p.source]
   })])

@@ -20,7 +20,15 @@ export function testClearance(){
         return pos
       }
       const features={}
-      if(path.loop){
+      if(path.loop&&c.tunnelFollow){
+        for(const [i,[a,b]] of c.tunnel.entries()){
+          features['entrance'+(i+1)]={lo:a-60,hi:a+36,margin:{}}
+          features['bore'+(i+1)]={lo:a+36,hi:b-36,margin:{}}
+          features['exit'+(i+1)]={lo:b-36,hi:b+60,margin:{}}
+        }
+        for(const piece of path.pieces)if(piece.deck)
+          features[piece.name]={lo:piece.s+piece.deck[0],hi:piece.s+piece.deck[1],margin:{}}
+      }else if(path.loop){
         const bridge=path.pieces.find(p=>p.name==='truss'||p.name==='girder1')
         const [entrance,exit]=c.tunnel[0]
         const half=bridge.name==='truss'?bridge.length/2:bridge.length
@@ -42,7 +50,7 @@ export function testClearance(){
       for(let i=0;i<total;i++){
         const q=at(ds*(i+.5))
         const spans=Object.values(features).filter(f=>ds*i<f.hi&&ds*(i+1)>f.lo)
-        const segment={x:q.x,y:q.y,z:q.z,a:Math.cos(q.a),b:Math.sin(q.a),s:ds*(i+.5),h:ds/2+.05,route,spans,
+        const segment={x:q.x,y:q.y,z:q.z,a:Math.cos(q.a),b:Math.sin(q.a),grade:Math.tan(q.incline??0),s:ds*(i+.5),h:ds/2+.05,route,spans,
           bands:[[.35,5.85,0,0],[5.85,24.87,0,0],[24.87,27.85,0,0],[27.85,34.08,0,0]]}
         slices.push(segment)
         const k=key(cell(q.x),cell(q.z))
@@ -77,7 +85,7 @@ export function testClearance(){
           let a,b
           for(let i=0;i<4;i++){
             a=at(cc-half);b=at(cc+half)
-            half+=(m.pivot-Math.hypot(a.x-b.x,a.z-b.z))*.51
+            half+=(m.pivot-Math.hypot(a.x-b.x,a.z-b.z,a.y-b.y))*.51
           }
           const x=(a.x+b.x)*.5,z=(a.z+b.z)*.5,theta=Math.atan2(b.z-a.z,b.x-a.x),o=at(cc)
           data.centerThrow=Math.max(data.centerThrow,Math.hypot(x-o.x,z-o.z))
@@ -105,10 +113,13 @@ export function testClearance(){
             const cz=side-dx*sa/ca
             for(let k=0;k<4;k++){
               const [hl,hw]=bounds[k]
-              if(Math.abs(dx)>hl*ca+hw*Math.abs(sa)+q.h+.52)continue
+              // Upper fittings lean longitudinally by up to 0.93 mm
+              // on the 2.7% ramps. Include the extra projected length.
+              const pitch=c.tunnelFollow?slices[0].bands[k][1]*Math.abs((b.y-a.y)/m.pivot):0
+              if(Math.abs(dx)>hl*ca+hw*Math.abs(sa)+q.h+.52+pitch)continue
               // Intersect the strip with the end planes of the body. The
               // ±0.53 mm length allowance encloses the samples in between.
-              const end=hl+.53+q.h*ca
+              const end=hl+.53+q.h*ca+pitch
               let low=cz-hw/ca,high=cz+hw/ca
               if(Math.abs(sa)>.00001){
                 const side1=side+(dx*ca-end)/sa,side2=side+(dx*ca+end)/sa
@@ -150,14 +161,15 @@ export function testClearance(){
     }
     return out
   }
+  const ceiling=Math.max(...paths.map(({slices})=>Math.max(...slices.map(q=>q.y))))+34.2
   function near(x0,y0,z0,x1,y1,z1,fn){
-    if(y1<.35||y0>110.09||(y0>34.09&&y1<76.34))return
+    if(y1<.28||y0>ceiling)return
     for(let ix=cell(x0-23);ix<=cell(x1+23);ix++)for(let iz=cell(z0-23);iz<=cell(z1+23);iz++){
       const cells=zones.get(key(ix,iz))
       if(!cells)continue
       for(let i=0;i<cells.length;i++){
         const q=cells[i]
-        if(q.x<x0-22||q.x>x1+22||q.z<z0-22||q.z>z1+22||q.y+34.09<y0||q.y+.35>y1)continue
+        if(q.x<x0-22||q.x>x1+22||q.z<z0-22||q.z>z1+22||q.y+34.2<y0||q.y+.28>y1)continue
         if(fn(q))return true
       }
     }
@@ -168,7 +180,7 @@ export function testClearance(){
   function checkEdges(pts,id,mode){
     if(mode===24||mode===32)return
     const item=stage.catalog.items[id-1]
-    if(['shell','timber','22-018BK','22-082','24-840BK'].includes(item?.sku))return
+    if(['shell','case-415','alpenbild','timber','22-018BK','22-082','24-840BK'].includes(item?.sku))return
     for(const p of pts){
       const excess=Math.max(Math.abs(p[0])-width/2,Math.abs(p[2])-depth/2)
       if(excess<.001)continue
@@ -180,7 +192,7 @@ export function testClearance(){
     if([24,32].includes(mode))return
     const [a,b,c]=pts
     const y0=Math.min(a[1],b[1],c[1]),y1=Math.max(a[1],b[1],c[1])
-    if(y1<.35||y0>110.09||(y0>34.09&&y1<76.34))return
+    if(y1<.28||y0>ceiling)return
     const x0=Math.min(a[0],b[0],c[0]),x1=Math.max(a[0],b[0],c[0]),z0=Math.min(a[2],b[2],c[2]),z1=Math.max(a[2],b[2],c[2])
     report.triangles++
     const item=stage.catalog.items[id-1]
@@ -189,12 +201,12 @@ export function testClearance(){
       if(Math.max(t0,t1,t2)<-q.h||Math.min(t0,t1,t2)>q.h)return
       const u0=(a[2]-q.z)*q.a-(a[0]-q.x)*q.b,u1=(b[2]-q.z)*q.a-(b[0]-q.x)*q.b,u2=(c[2]-q.z)*q.a-(c[0]-q.x)*q.b
       if(Math.max(u0,u1,u2)<-20||Math.min(u0,u1,u2)>20)return
-      let local=[[t0,a[1]-q.y,u0],[t1,b[1]-q.y,u1],[t2,c[1]-q.y,u2]]
+      let local=[[t0,a[1]-q.y-q.grade*t0,u0],[t1,b[1]-q.y-q.grade*t1,u1],[t2,c[1]-q.y-q.grade*t2,u2]]
       local=clip(clip(local,0,1,-q.h),0,-1,q.h)
       if(!local.length)return
       for(let k=0;k<4;k++){
         const [low,high,left,right]=q.bands[k]
-        if(y1<low+q.y||y0>high+q.y)continue
+        if(y1<low+q.y-Math.abs(q.grade)*q.h||y0>high+q.y+Math.abs(q.grade)*q.h)continue
         const span=clip(clip(local,1,1,low),1,-1,high)
         if(!span.length)continue
         const min=Math.min(...span.map(p=>p[2])),max=Math.max(...span.map(p=>p[2]))
@@ -226,10 +238,16 @@ export function testClearance(){
     for(let k=0;k<instances;k++){
       if(mesh.isInstancedMesh){
         const id=tag.getX(k)
-        if(stage.catalog.items[id-1]?.moving||[24,32].includes(look.getW(k)))continue
         mesh.getMatrixAt(k,transform)
         transform.premultiply(mesh.matrixWorld)
         const e=transform.elements
+        // Check *all* dimensions, including decorations far from the rails.
+        // In a variadic material call an RGB value in the depth slot can
+        // otherwise paint a thin stripe through the entire room.
+        if(e.some(v=>!Number.isFinite(v)||Math.abs(v)>12_000)){
+          throw Error('Invalid mesh dimension at '+stage.catalog.items[id-1]?.key+' '+e.join(', '))
+        }
+        if(stage.catalog.items[id-1]?.moving||[24,32].includes(look.getW(k)))continue
         const u=.58*(Math.abs(e[0])+Math.abs(e[4])+Math.abs(e[8]))
         const v=.58*(Math.abs(e[1])+Math.abs(e[5])+Math.abs(e[9]))
         const w=.58*(Math.abs(e[2])+Math.abs(e[6])+Math.abs(e[10]))

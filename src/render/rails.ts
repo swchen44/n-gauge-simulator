@@ -11,20 +11,28 @@ const bridgeColor=0xc43e26
 const black=0x302e28
 
 function sweep(g:Shop,p:Piece,u:number,v:number,w:number,h:number,c:number,m:number,end=p.length,start=0) {
-  const n=Math.max(1,Math.ceil((end-start)/(p.radius?6.3:250)))
+  const n=Math.max(1,Math.ceil((end-start)/(p.radius?6.3:p.profile?16:250)))
   for(let i=0;i<n;i++){
     const t=start+(end-start)*i/n,f=start+(end-start)*(i+1)/n
     const a=onPiece(p,t),b=onPiece(p,f)
     // Store longitudinal distance plus rail-head offset or web height in mm.
     const coord=(x:number,y:number)=>m===M.rust?y:m===M.rail?Math.sign(x)*(Math.abs(x)-4.775):x
-    const l=coord(u,v),r=coord(u+w,v+h)
+    let l=coord(u,v),r=coord(u+w,v+h),s0=p.s+t,s1=p.s+f
+    if(m===M.crushed){
+      // Encode sleeper phase and actual shoulder distance. The normal map
+      // needs both for contact shadows, even on a steep, curved section.
+      const n=Math.ceil(p.length/4.62),k=Math.round(p.s/4.62)
+      s0=k+n*t/p.length;s1=k+n*f/p.length
+      const edge=(z:number)=>Math.sign(z)*(Math.min(8.62,Math.abs(z))+1.446*Math.max(0,Math.abs(z)-8.62))
+      l=edge(l);r=edge(r)
+    }
     g.face([offset(a,0,v,u),offset(b,0,v,u),offset(b,0,v+h,u+w),offset(a,0,v+h,u+w)],c,m,
-      [[p.s+t,l],[p.s+f,l],[p.s+f,r],[p.s+t,r]])
+      [[s0,l],[s1,l],[s1,r],[s0,r]])
   }
 }
-function rail(g:Shop,p:Piece,d:number,start=0,end=p.length) {
+function rail(g:Shop,p:Piece,d:number,start=0,end=p.length,first=true,last=true) {
   // 9.00 mm clear inside the heads, 0.55 mm head and 2.03 mm code 80 rail.
-  const stop=end-.041,begin=start+.041
+  const stop=end-(last?.041:0),begin=start+(first?.041:0)
   sweep(g,p,d-.197,0,.394,0,0xbeb8a6,M.rail,stop,begin)
   for(const q of sides){
     sweep(g,p,d+q*.197,0,q*.078,-.067,0xeee8d9,M.rail,stop,begin)
@@ -33,6 +41,7 @@ function rail(g:Shop,p:Piece,d:number,start=0,end=p.length) {
     sweep(g,p,d+q*.135,-.605,0,-1.11,rust,M.rust,stop,begin)
     sweep(g,p,d+q*.135,-1.715,.45*q,-.178,0x7b5946,M.rust,stop,begin)
     sweep(g,p,d+q*.585,-1.893,0,-.137,0x493a30,M.rust,stop,begin)
+    if(q<0?!first:!last)continue
     const join=onPiece(p,q<0?begin:stop)
     g.along(join,()=>{
       g.box(0,-.199,d,.003,.393,.55,0x65584a,M.rust)
@@ -239,6 +248,48 @@ function truss(g:Shop) {
   }
   for(const s of sides)g.sign(s*(4*pitch+1.05),h-.188,0,10.74,2.28,'水 瀬 川 橋 梁',
     {bg:'#343b36',ink:'#faf5dd'},[0,s*PI/2,0])
+}
+// Continuous flex rail. A bridge has its own cells and supports. Its ties
+// are lengthened and exposed, with check rails inside the running rails.
+export function flexBed(g:Shop,p:Piece,part:Item,first=true,last=true) {
+  const deck=p.deck,rand=rng(744+Math.floor(p.s*2.52))
+  g.use(part,()=>{
+    const ballast=(start:number,end:number)=>{
+      if(end-start<.2)return
+      const strip=(z:number,y:number,dz:number,dy:number,c:number)=>
+        sweep(g,p,z,y,dz,dy,c,M.crushed,end,start)
+      strip(-8.62,-2.49,17.24,0,0x8a837a)
+      strip(-13.4,-7.43,26.8,0,0x524335)
+      for(const k of sides){
+        strip(k*8.62,-2.49,k*.72,-.26,0x908b82)
+        strip(k*9.34,-2.75,k*3.41,-4.24,0x87827b)
+        strip(k*12.75,-6.99,k*.65,-.44,0x756e60)
+      }
+    }
+    if(deck){
+      ballast(0,deck[0])
+      ballast(deck[1],p.length)
+    }else ballast(0,p.length)
+    for(const k of sides){
+      rail(g,p,4.775*k,0,p.length,first,last)
+      if(deck)for(const [y,w,h,c] of [[-1.2,.65,1,0x5a3b27],[-.49,.81,.21,0x87705b]]){
+        const z=k*2.96-w*.5
+        sweep(g,p,z,y,w,0,c,M.rust,deck[1],deck[0])
+        for(const q of [z,z+w])sweep(g,p,q,y,0,-h,c,M.rust,deck[1],deck[0])
+      }
+    }
+    const n=Math.ceil(p.length/4.62)
+    for(let i=0;i<n;i++){
+      const t=(i+.5)*p.length/n,a=onPiece(p,t)
+      const gap=deck&&t>=deck[0]&&t<=deck[1]
+      const rot=a.incline?[0,-a.a,a.incline] as [number,number,number]:a.a
+      g.box(...offset(a,0,gap?-3.13:-2.82),1.74,gap?2.1:1.48,gap?19.4:16.8,
+        tint(gap?0x3e322a:0x312f2b,rand(.81,1.21)),M.stainedTie,rot)
+      for(const k of sides){
+        g.shape('flexSeat',...offset(a,0,-2.08,k*4.775),1,1,1,0x72503c,M.fastening,rot)
+      }
+    }
+  })
 }
 export type Update=(r:Railway,dt:number)=>void
 export function buildTrack(stage:Stage,g:Shop,rail:Railway,updates:Update[]) {

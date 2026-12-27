@@ -51,12 +51,16 @@ export function bodyAt(t:Train, s:number, length:number,base=t.stock.pivot): Car
   for(let i=0;i<4;i++){
     front=sample(t,s+half*sign)
     rear=sample(t,s-half*sign)
-    const err=base-Math.hypot(front.x-rear.x,front.z-rear.z)
+    const err=base-Math.hypot(front.x-rear.x,front.z-rear.z,front.y-rear.y)
     if(Math.abs(err)<1e-6)break
     half+=err*.51
   }
-  const pose={x:(front.x+rear.x)*.5,y:front.y,z:(front.z+rear.z)*.5,a:Math.atan2(front.z-rear.z,front.x-rear.x)}
-  if(sign<0){front.a+=Math.PI;rear.a+=Math.PI}
+  const pose:Pose={x:(front.x+rear.x)*.5,y:(front.y+rear.y)*.5,z:(front.z+rear.z)*.5,a:Math.atan2(front.z-rear.z,front.x-rear.x)}
+  if(front.y!==rear.y)pose.incline=Math.atan2(front.y-rear.y,Math.hypot(front.x-rear.x,front.z-rear.z))
+  if(sign<0)for(const end of [front,rear]){
+    end.a+=Math.PI
+    if(end.incline)end.incline*=-1
+  }
   // A passive model linkage responds to the difference in truck yaw.
   // It works at walking speed and stays banked when stopped on a curve.
   const tilt=t.stock.tilt,limit=(tilt?.maxDegrees??0)*deg
@@ -89,7 +93,7 @@ export function cars(t:Train) {
       // for the chord between pins, allowing the drawbar itself to swing.
       for(let i=0;i<7;i++){
         const tip=carPin(c,1)
-        const e=2*pinInset-Math.hypot(tip[0]-joint[0],tip[2]-joint[2])
+        const e=2*pinInset-Math.hypot(tip[0]-joint[0],tip[2]-joint[2],tip[1]-joint[1])
         if(Math.abs(e)<.0001)break
         s-=t.orientation*e
         c=bodyAt(t,s,length,base)
@@ -118,9 +122,9 @@ export class Railway {
   crossings:Crossing[]=[]
   time=0
   paused=false
-  constructor(layout:Layout) {
+  constructor(layout:Layout,traffic=layout.traffic) {
     this.layout=layout
-    this.selected=layout.traffic[0].circuit
+    this.selected=traffic[0].circuit
     for(const c of layout.circuits)if(c.siding)this.points.set(c.id,false)
     for(const c of layout.circuits)for(const s of c.crossings){
       const {x,z}=c.path.at(s)
@@ -131,7 +135,7 @@ export class Railway {
       }
       joint.tracks.push({route:c,s})
     }
-    for(const q of layout.traffic){
+    for(const q of traffic){
       const tr=this.make(q.circuit,q.stock,q.dir)
       tr.s=q.center;tr.auto=true;tr.v=Math.min(q.speed,tr.stock.limit??120)
       tr.requested=Math.min(tr.route.speed,tr.stock.limit??120);tr.hold=q.hold
@@ -168,7 +172,7 @@ export class Railway {
     const existing=this.trains.get(id), tr=this.make(id,model,dir)
     if(swap && existing){tr.s=existing.s;tr.onSpur=existing.onSpur}
     if(!swap && s!==undefined)tr.s=mod(s,tr.route.path.length)
-    else if(through && !swap)tr.s=tr.route.path.named('feed2').s
+    else if(through && !swap)tr.s=tr.route.path.pieces.find(p=>p.name==='feed2')?.s??tr.route.stop.s
     this.selected=id;this.trains.set(id,tr)
     this.updateCrossings(0,tr)
   }

@@ -1,3 +1,5 @@
+import {furnishing,joineryLighting} from './woodwork.ts'
+
 export const vertex = /* glsl */`
 uniform float uHeight,uSolo;
 attribute vec4 iLook;
@@ -24,6 +26,12 @@ void main(){
   vY=vec4(normalize(basis[1]),length(basis[1]));
   vZ=vec4(normalize(basis[2]),length(basis[2]));
   vTag=iTag;vLook=vec4(iLook.rgb/255.,iLook.w);vUv=uv;vLocal=position;
+  if(iLook.w==97.) {
+    // Baked brushwork on a moulded figure. The two bytes store paint
+    // value and a warm glaze. Use the regular matte finish in the cabin.
+    vLook.rgb*=uv.x*1.25*vec3(1.,1.-uv.y*.37,1.-uv.y*.29);
+    vLook.a=1.;
+  }
   vPos=world.xyz;
   if(iLook.w==42. && projectionMatrix[3][3]==0.){
     // Preserve the fractional coverage of stretched wire down to one pixel.
@@ -55,7 +63,7 @@ export const shadow = varyings+/* glsl */`
 void main(){
   if(vPos.y>uSection)discard;
   int m=int(vLook.w+.5);
-  if(m==24||m==5||m==34||m==32||m==21||m==36)discard;
+  if(m==24||m==5||m==34||m==32||m==21||m==94||m==36||m==84||m==95)discard;
   if(mask(m).a<.395)discard;
   gl_FragColor=vec4(1.);
 }
@@ -65,7 +73,7 @@ uniform float uInside,uMeasure;
 void main(){
   if(vPos.y>uSection)discard;
   int m=int(vLook.w+.5);
-  if(m==24||m==32)discard;
+  if(m==24||m==32||m==21&&vUv.x< -2.&&vUv.x> -2.3)discard;
   if(uInside>.5&&(m==5||m==36)&&length(vPos-cameraPosition)<22.)discard;
   if(mask(m).a<.395)discard;
   float i=uMeasure>.5?floor(max(.0,-(viewMatrix*vec4(vPos,1.)).z)*256.+.5):floor(vTag.x+.5);
@@ -73,12 +81,26 @@ void main(){
 }
 `
 const trackOcclusion=/* glsl */`
+uniform sampler2D tBores;
+uniform vec2 uBoreScale;
+float underground(vec3 p){
+  if(uBoreScale.x<=0.||p.y< -18.||p.y>371.)return 0.;
+  vec2 uv=p.xz*uBoreScale+.5;
+  if(any(lessThanEqual(uv,vec2(.002)))||any(greaterThanEqual(uv,vec2(.998))))return 0.;
+  uv.y*=.5;
+  vec4 depths=texture2D(tBores,uv);
+  if(dot(depths,vec4(1.))<.001)return 0.;
+  vec4 dy=vec4(p.y)-510.*texture2D(tBores,uv+vec2(0.,.5));
+  vec4 slab=min(dy+16.,55.-dy);
+  vec4 t=depths*smoothstep(vec4(0.),vec4(10.),slab);
+  return max(max(t.r,t.g),max(t.b,t.a));
+}
 // An analytic soft contact approximation. The sleepers, fastenings and rail
 // webs receive occlusion from the underside even when it is off camera.
 // The planes at the wheelsets and at the sill have different penumbrae.
 float trackAO(vec3 p){
   float ao=1.;
-  for(int i=0;i<36;i++){
+  for(int i=0;i<48;i++){
     if(i>=uCars)break;
     vec4 vehicle=uUnder[2*i];
     vec3 v=p-vehicle.xyz;
@@ -95,7 +117,7 @@ float trackAO(vec3 p){
 `
 export const fragment = varyings+/* glsl */`
 precision highp sampler2DShadow;
-uniform sampler2D tNoise,tAtlas,tRiver,tFlock;
+uniform sampler2D tNoise,tAtlas,tRiver,tFlock,tStone,tGravel;
 uniform mat4 uReflectedVP,uGlassVP;
 uniform sampler2D tCabin;
 uniform vec4 uGlassPlane;
@@ -109,11 +131,14 @@ uniform vec3 uSunColor,uSky,uRoomLight,uCeiling;
 uniform float uUnlit;
 uniform float uLamp,uBudget,uStatic;
 uniform float uSelected,uTime,uNight,uDetail,uRange,uGlobal,uFill,uDirect,uInside,uExposure,uSolo;
+uniform vec4 uDials;
 uniform vec4 uBounds;
+uniform vec4 uLampGrid;
+uniform sampler2D tLampGrid;
 uniform vec4 uLights[24];
 uniform int uCount,uCars;
-uniform vec4 uUnder[72];
-uniform vec4 uCabin[10],uTrainLights[6];
+uniform vec4 uUnder[96];
+uniform vec4 uCabin[13],uTrainLights[8];
 uniform int uBeams;
 ${trackOcclusion}
 uniform int uSurroundings;
@@ -232,11 +257,17 @@ vec3 mapped(vec3 x){
 }
 void main(){
   int m=int(vLook.a+.5);
+  bool curtained=m==75,woodSeat=m==76;
+  int textile=((m>=81&&m<=86&&m!=84)||m==98)?m:0;
+  if(curtained)m=6;
+  if(woodSeat)m=2;
+  if(textile>0)m=38;
   if(vPos.y>uSection)discard;
   if(uGlassIndex<-.5&&(m==5||m==36||dot(uGlassPlane,vec4(vPos,1.))>-.67))discard;
-  if(uMirrorPlane.y>.5&&(m==21||vPos.y<uMirrorPlane.x-.049))discard;
+  if(uMirrorPlane.y>.5&&(m==21||m==94||vPos.y<uMirrorPlane.x-.049))discard;
   vec3 base=vLook.rgb;
   float alpha=1.;
+  if(m==95){alpha=min(.999,texture2D(tAtlas,vUv).r);m=40;}
   vec3 V=normalize(cameraPosition-vPos);
   vec3 N=normalize(vN);
   if(vTag.y<-.5 && uDetail>.5 && uBudget<1.5){
@@ -244,7 +275,7 @@ void main(){
     // pixel size to keep distant steel edges from flashing in motion.
     vec3 scale=vec3(vX.w,vY.w,vZ.w);
     vec3 inset=(.5-abs(vLocal))*scale;
-    float w=min(m==60?2.85:m==9||m==10||m==64||m==66?.27:m==0||m==2||m==25||m==40?.19:.087,min(scale.x,min(scale.y,scale.z))*.32);
+    float w=min(m==60||m==88||m==100?2.85:m==87?1.15:m==9||m==10||m==64||m==66?.27:m==0||m==2||m==25||m==40?.19:.087,min(scale.x,min(scale.y,scale.z))*.32);
     float pixels=max(.001,max(length(dFdx(vPos)),length(dFdy(vPos))));
     float r=max(.003,w+pixels*.33);
     vec3 edge=max(vec3(0.),1.-inset/r);
@@ -265,6 +296,12 @@ void main(){
     gl_FragColor=vec4(base,pow(max(1.-length(v),0.),3.)*uLamp*.9);return;
   }
   vec2 coord=coords(vPos,N);
+  // Keep the grain and weave locked to the moving car, including curves.
+  if(woodSeat||textile>0){
+    vec3 local=vLocal*vec3(vX.w,vY.w,vZ.w);
+    vec3 axis=abs(vec3(dot(N,vX.xyz),dot(N,vY.xyz),dot(N,vZ.xyz)));
+    coord=axis.y>max(axis.x,axis.z)?local.xz:(axis.x>axis.z?local.yz:local.xy);
+  }
   vec4 grains=texture2D(tNoise,coord/34.);
   vec4 patches=texture2D(tNoise,coord/182.);
   float fine=grains.r-.5, noise=grains.g-.5,cloud=patches.g-.5;
@@ -272,11 +309,17 @@ void main(){
   float viewcos=abs(dot(V,N));
   float fres=pow(sat(1.-viewcos),4.);
   float day=1.-uNight;
-  int carIndex=clamp(int(abs(vTag.y)-.5),0,39);
-  float lamp=carIndex>0?uNight:uLamp;
+  int carIndex=clamp(int(abs(vTag.y)-.5),0,51);
+  float cover=underground(vPos);
+  float dark=max(uNight,cover);
+  float buildings=max(uLamp,cover*(1.-uUnlit));
+  float lamp=carIndex>0?dark:buildings;
   float cabin=uCabin[carIndex/4][carIndex%4];
   bool leafy=m==17||m==18||m==16;
-  if(leafy){
+  // One surface per fragment. Flat dispatch keeps first-use compilation on
+  // ANGLE substantially shorter than the deeply nested conditional chain.
+  switch(m){
+  case 16: case 17: case 18: {
     // Follow the local axes of the branch so the curving edge never
     // becomes a bright flat card. Two sub-grain scales suggest chopped foam.
     vec2 local=m==17 && vUv.x<0.?coord:(vUv-.5)*vec2(vX.w,vY.w);
@@ -295,47 +338,155 @@ void main(){
       base=mix(base,vec3(.233,.288,.184),.125);
     }
     spec=.007;
-  }else if(m==19 || m==20 || m==33){
+  }break;
+  case 19: case 20: case 33: {
     base*=texture2D(tAtlas,vUv).rgb;
     if(abs(vTag.y)<1.5 && m!=33)base*=.993+.053*noise+.116*cloud+.071*fine;
     emit=m==19?0.:(m==20?.87:1.64)*lamp;
     spec=.012;
-  }else if(m==3||m==4||m==29||m==31){
+  }break;
+  case 3: case 4: case 29: case 31: {
     bool mirror=m==3||m==29;
     spec=mirror?.45:.11;
     sharp=m==3?95.:m==31?45.:63.;
     refl=m==29?.15+fres*.36:mirror?.57+fres*.26:.135+fres*.15;
     base*=1.+(.028*fine+.058*noise)*(m==29?.24:1.);
-  }else if(m==42){
+  }break;
+  case 42: {
     alpha=min(vTag.y*2.28,1.);spec=.56;sharp=37.;refl=.61;
     float grey=smoothstep(.07,.47,abs(vY.y));
     base=mix(base*1.27+vec3(.051,.072,.089),base,grey);
-  }else if(m==43){
+  }break;
+  case 43: {
     // A narrow, buffed running strip over the tarnished edge of code 80 rail.
     spec=.83;sharp=138.;refl=.36+fres*.32;
     base*=.96+.042*fine+.068*noise+.14*cloud;
     base*=.74+.40*abs(N.y);
-  }else if(m==44||m==46){
+  }break;
+  case 44: case 46: case 79: {
     float patina=smoothstep(.09,.38,cloud+noise*.56);
     base*=1.+.15*fine+.23*noise+.23*cloud;
     base+=patina*vec3(.105,.044,.018);
     spec=m==44?.018:.062;sharp=44.;refl=m==44?.016:.063;
-  }else if(m==45){
+    if(m==79)base*=vUv.y;
+  }break;
+  case 78: {
+    vec3 unit=vLocal*vec3(vX.w,vY.w,vZ.w);
+    vec2 st=vec2(unit.x+.64*unit.y,unit.z);
+    float wash=1.-smoothstep(.46,3.1,abs(abs(st.y)-4.775)+.21*cloud);
+    float run=texture2D(tNoise,st*vec2(.048,.004)+vTag.x*.021).g-.5;
+    vec2 grain=texture2D(tNoise,vec2(st.x*1.49+.039*run,st.y*.038)+vTag.x*.079).rg-.5;
+    float split=smoothstep(.22,.43,grain.y)*(1.-smoothstep(.0,3.7,(.5-abs(vLocal.z))*vZ.w));
+    base+=vec3(.119,.051,.017)*wash*(.69+.73*cloud+.65*noise);
+    base*=.95+fine*.09+noise*.14+cloud*.16+grain.y*.43+run*.31-split*.42;
+    spec=.034;sharp=54.;refl=.023;
+    N=normalize(N+vX.xyz*(grain.x*.367+split*.26));
+  }break;
+  case 45: {
     vec2 cut=vec2(vLocal.x*vX.w,vLocal.z*vZ.w);
     float streaks=texture2D(tNoise,vec2(cut.x*.78,cut.y*.025)+.026*noise).r;
     base*=1.+.27*fine+.12*noise+.14*cloud+.32*(streaks-.5);
     spec=.045;sharp=63.;refl=.031;
-  }else if(m==37||m==40){
+  }break;
+  case 37: case 40: {
     spec=m==37?.44:.16;sharp=m==37?138.:55.;
     refl=(m==37?.104:.07)+fres*.36;
     base*=1.+.018*fine+.021*noise;
-  }else if(m==38||m==39){
+  }break;
+  case 38: case 39: {
     spec=.012;
     base*=.73+.034*noise;
-    if(m==38)emit=uNight*1.75;
-  }else if(m==41){
+    if(textile==81){
+      // Overlapping broad panels and very fine wool. A fractional warp
+      // and weft pattern fades to its mean when the seat is far away.
+      vec2 q=vec2(vLocal.z,vLocal.y*.81-vLocal.x*.19);
+      vec2 seam=abs(q-vec2(.144,-.158));
+      vec2 panel=smoothstep(vec2(.0),vec2(.013)+fwidth(q),seam);
+      vec3 plaid=base*(q.y<-.158?.68:1.08);
+      if(q.x>.144)plaid=mix(plaid,q.y<-.158?vec3(.242,.233,.205):vec3(.587,.521,.416),.74);
+      vec2 thread=coord*vec2(266.,296.);
+      vec2 weave=sin(thread)*(1.-smoothstep(vec2(.42),vec2(3.12),fwidth(thread)));
+      base=plaid*(1.+.083*(weave.x+weave.y)+.076*fine+.061*noise);
+      base*=.82+.18*min(panel.x,panel.y);
+      base*=1.-.42*smoothstep(.391,.507,abs(q.x));
+      spec=.04;
+    }else if(textile==82){
+      vec2 q=vec2(vLocal.z*1.272,vLocal.y);
+      float seam=abs(q.x);
+      vec3 leather=base;
+      float band=max(fwidth(q.y)*.54,.002);
+      base=mix(vec3(.754,.063,.111),vec3(.846,.836,.798),smoothstep(-.174-band,-.174+band,q.y))*(.971+.051*fine);
+      base*=.93+.07*smoothstep(.006,.022,abs(seam-.443));
+      // Tiny embroidered star on the folded crimson edge.
+      vec2 star=(q-vec2(-.327,-.294))*vec2(1.,.69);
+      float d=length(star);
+      float ray=cos(8.*atan(star.y,star.x));
+      float petals=.038+.021*ray;
+      float a=max(fwidth(d),.005);
+      base=mix(base,vec3(.974,.878,.747),(1.-smoothstep(petals-a,petals+a,d))*(1.-smoothstep(.03,.17,a)));
+      float edge=max(fwidth(q.x)*.6,.002);
+      base=mix(base,leather,smoothstep(.476-edge,.476+edge,seam));
+    }else if(textile==83){
+      vec2 st=coord/vec2(.42,.414);
+      vec2 width=fwidth(st);
+      vec2 check=abs(fract(st)-.5);
+      vec2 stripe=(1.-smoothstep(vec2(.021),vec2(.059)+width*.47,check))*vec2(.077)/(.077+width*.47);
+      base*=1.+.122*fine+.061*cloud+.039*noise;
+      base+=vec3(.49,.387,.303)*stripe.y+vec3(.237,.398,.445)*stripe.x;
+      base*=1.-smoothstep(1.62,5.16,abs(coord.y))*.43;
+    }else if(textile==85){
+      // The regional unit has Jacquard checks in a dark bolster. Keep
+      // them vertical on the back and flat on the seat cushion.
+      vec2 grid=vec2(coord.y,coord.x)/vec2(.365,.283);
+      vec2 px=fwidth(grid);
+      vec2 edge=abs(fract(grid+.5)-.5);
+      vec2 stripe=(1.-smoothstep(vec2(.017),vec2(.08)+px*.52,edge))*.094/(.094+px*.52);
+      vec3 thread=base+vec3(.183,.452,.632)*stripe.x+vec3(.59,.632,.674)*stripe.y;
+      float side=smoothstep(.367,.476,abs(vLocal.z));
+      base=mix(thread,base*.637,side)*(.952+.121*noise+.097*fine);
+      spec=.03;
+    }else if(textile==86){
+      // The older upholstered car uses a piped corduroy seat.
+      float u=coord.y*52.;
+      float nap=cos(u)*(1.-smoothstep(.71,3.11,fwidth(u)));
+      float seam=abs(abs(vLocal.z)-.413);
+      base*=.953+.072*nap+.13*fine+.083*noise;
+      base*=.548+.452*smoothstep(.0,.014+min(.073,fwidth(seam)),seam);
+      base+=vec3(.129,.05,.012)*fres;
+      spec=.026;
+    }else if(textile==98){
+      // Red and gold moquette on the paired seats of the yellow car.
+      float u=vLocal.z*17.;
+      float width=max(.001,fwidth(u));
+      float weave=(1.-smoothstep(.071,.29,abs(fract(u)-.5)));
+      float fade=1.-smoothstep(.1,1.34,width);
+      float thread=1.-smoothstep(.022,.059+width*.42,abs(fract(u+.36)-.5));
+      base*=.971-.275*(weave-.146)*fade+.169*noise+.124*fine;
+      base+=vec3(.469,.294,.141)*thread*fade*.08/(.08+width*.34);
+      spec=.026;
+    }
+    if(m==38)emit=dark*1.75;
+  }break;
+  case 41: {
     spec=.86;refl=.35+fres*.51;sharp=217.;
-  }else if(m==5||m==6||m==34||m==36){
+  }break;
+  case 74: {
+    // Both hands are printed on the dial under its pivot and raised hours.
+    // The cylinder is turned about X, so its local -Z points to twelve.
+    vec2 p=vec2(vLocal.x,-vLocal.z);
+    float h=length(p-uDials.xy*clamp(dot(p,uDials.xy),-.057,.26))-.034;
+    float mnt=length(p-uDials.zw*clamp(dot(p,uDials.zw),-.08,.378))-.022;
+    float edge=min(.056,max(.002,.47*length(fwidth(p))));
+    float paper=smoothstep(-edge,edge,min(h,mnt));
+    base=mix(vec3(.113,.107,.094),base,paper);
+    spec=.142;refl=.039;sharp=95.;emit=.41*lamp*paper;
+  }break;
+  case 84: {
+    alpha=.063+.43*fres;
+    refl=.435+fres*.419;
+    spec=.86;sharp=127.;
+  }break;
+  case 5: case 6: case 34: case 36: {
     spec=.43;sharp=110.;
     refl=m==6?.25+fres*.31:.37+fres*.44;
     if(m!=6)alpha=m==34?.27+fres*.2:.49+fres*.33;
@@ -348,14 +499,25 @@ void main(){
         N=normalize(N+vX.xyz*(vLocal.x*.032)+vY.xyz*(vLocal.y*.044));
       }
     }
-    if(m==6)emit=lamp*(.24+.45*base.r);
+    if(m==6){
+      // A translucent curtain is bright only in occupied rooms. Keep
+      // the dark recesses and individual panes visible at night.
+      float warm=curtained?smoothstep(.35,.68,base.r):0.;
+      emit=lamp*(.24+.45*base.r+1.61*warm);
+    }
     if((m==5||m==36) && uInside>.5 && length(vPos-cameraPosition)<22.){
       refl=.042;spec=.023;alpha=.113+fres*.059;
     }
-  }else if(m==7||m==8){
+  }break;
+  case 7: case 8: {
     emit=(m==7?1.7:.9)*lamp+(m==7?.8:.09)*(carIndex>0?1.:max(day*(1.-uUnlit),lamp));
     spec=.07;
-  }else if(m==28||m==60){
+  }break;
+  case 96: {
+    emit=2.3*lamp;
+    spec=.27;sharp=70.;refl=.12;
+  }break;
+  case 28: case 60: {
     // Workshop millimetres. Grain runs along each plank, with a thin,
     // rubbed clear coat. Quieter than the texture on a miniature shop.
     vec2 st=coord;
@@ -372,7 +534,8 @@ void main(){
     base+=vec3(.061,.006,-.021)*(fibre.r-.5);
     spec=m==28?.073:.128;sharp=m==28?34.:68.;
     if(m==60)refl=.018+.107*fres;
-  }else if(m==61||m==63){
+  }break;
+  case 61: case 63: {
     float plaster=texture2D(tNoise,coord/1715.).g;
     float roller=texture2D(tNoise,coord/vec2(273.,1574.)).r;
     base*=.985+.049*(plaster-.5)+.032*(roller-.5)+.019*fine;
@@ -382,15 +545,30 @@ void main(){
       emit=.54*day+.031;
     }
     spec=.005;
-  }else if(m==62){
+  }break;
+  case 62: {
     emit=1.63*day+.008;
     spec=.003;
-  }else if(m==2){
+  }break;
+  case 2: {
     vec2 st=coord*vec2(.006,.145);
     float stripe=texture2D(tNoise,st+cloud*.015).g;
     base*=1.+.19*(stripe-.5)+.043*fine+.086*cloud;
     spec=.024;
-  }else if(m==56){
+  }break;
+  case 99: {
+    // Dry brush weathering on the lengthwise grain of the cut stock.
+    // Filtering fades individual fibres on the far side of the room.
+    vec2 st=vUv*vec2(.021,.228);
+    vec3 streak=texture2D(tNoise,st+vec2(.023,.017)*cloud).rgb;
+    float fibres=texture2D(tNoise,st*vec2(1.67,3.22)).g;
+    float edge=smoothstep(.39,.81,streak.b*.57+fibres*.43);
+    float damp=.81+.19*smoothstep(-101.,-76.,vPos.y);
+    base*=damp*(.941+.307*(streak.g-.5)+.194*(fibres-.5)+.193*edge+.12*cloud);
+    base=mix(base,vec3(.393,.365,.304),.176*streak.r);
+    spec=.018;
+  }break;
+  case 56: {
     // Wash on the long plaster wall behind the walkway. Pigment and
     // sponge marks are fixed on the exhibition room, not on the screen.
     vec2 surface=vPos.xy;
@@ -404,7 +582,8 @@ void main(){
     base=mix(base,paint,band);
     emit=band*(.39*day+.008*level);
     spec=.005;
-  }else if(m==66){
+  }break;
+  case 66: {
     // The concrete lip sheds water down the face through the joints in
     // its precast blocks. Steam and brake dust settle on the bottom row.
     float h=vPos.y-(vPos.y>60.?76.:0.);
@@ -419,7 +598,71 @@ void main(){
     base*=1.017-.135*low-.144*lip+.148*cloud+.176*fine+.135*noise-wash;
     base+=vec3(.019,.012,-.038)*low+vec3(.029,.033,.039)*sat(-chalk*2.-.34);
     spec=.01+wash*.029;
-  }else if(m==64){
+  }break;
+  case 69: case 71: {
+    // Fish-scale clay roofing and the smaller cobbles in the village.
+    vec2 uv=vLocal.xz*vec2(vX.w,vZ.w);
+    vec2 st=m==69?uv:uv+.072*noise+.056*fine;
+    vec2 size=m==69?vec2(1.69,1.33):vec2(1.37,.986);
+    float pixel=clamp(.65*length(fwidth(vPos)),.011,1.);
+    st/=size;
+    float row=floor(st.y);
+    st.x+=mod(row,2.)*.5;
+    vec2 id=floor(st);
+    vec2 a=fract(st)-.5;
+    if(m==69)a.y+=.113*a.x*a.x;
+    float rim=min(.5-abs(a.x),.5-abs(a.y));
+    float aa=1.-smoothstep(.071,.69,pixel);
+    float cut=(1.-smoothstep(.025-pixel,.061+pixel,rim))*aa;
+    float fleck=texture2D(tNoise,(id+.5)*.0411).r-.5;
+    base*=.963+noise*.19+.212*cloud+.159*fine+.27*fleck+aa*a.y*.132-cut*.312;
+    N=normalize(N+vX.xyz*a.x*.24*aa+vZ.xyz*(a.y*.18+cut*.14));
+    spec=m==69?.067:.024;sharp=52.;
+  }break;
+  case 70: {
+    float y=vPos.y*.764;
+    vec2 uv=vec2(coord.x*.041,vPos.y*.32);
+    float stripe=texture2D(tNoise,uv+.012*cloud).r;
+    float px=min(.5,fwidth(y));
+    float edge=abs(fract(y)-.5);
+    float bond=(1.-smoothstep(.019-px,.086+px,edge))*(1.-smoothstep(.12,.67,px));
+    float logTone=texture2D(tNoise,vec2(uv.x*.41,floor(y)*.081)).g;
+    base*=.925+.39*(stripe-.5)+.178*fine+.166*cloud+.58*(logTone-.48)-.344*bond;
+    spec=.039;
+  }break;
+  case 72: {
+    float verdigris=smoothstep(.054,.471,noise*.92+cloud+.21*fine);
+    base=mix(base,vec3(.31,.51,.428),.41*verdigris);
+    base*=.94+.22*noise+.19*cloud+.13*fine;
+    spec=.236;sharp=47.;refl=.075+.10*fres;
+  }break;
+  case 67: {
+    // Sawn courses with a staggered bond. Coordinates are in model mm
+    // so adjacent faces of a pier share bed joints, even on a taper.
+    vec2 st=vec2(abs(N.x)>abs(N.z)?vPos.z:vPos.x,vPos.y);
+    st+=noise*.17+cloud*.26+fine*.09;
+    float row=floor(st.y/2.34);
+    float block=5.34+1.7*(texture2D(tNoise,vec2(row*.089,.73)).g-.44);
+    vec2 unit=vec2(block,2.34);
+    st.x+=mod(row,2.)*2.72+sin(row*7.1)*.69;
+    vec2 cell=floor(st/unit);
+    vec2 local=fract(st/unit)-.5;
+    vec2 edge=unit*(.5-abs(local));
+    float border=min(edge.x,edge.y);
+    float pixel=clamp(.68*length(fwidth(vPos)),.025,1.4);
+    float seam=1.-smoothstep(.04-pixel,.148+pixel,border);
+    float bevel=smoothstep(.036,.165,border)*(1.-smoothstep(.15,.34,border));
+    vec4 blockTone=texture2D(tNoise,(cell+.5)/37.);
+    float face=1.+.47*(blockTone.g-.5)+.36*(blockTone.r-.5)+.16*cloud+.21*noise+.22*fine;
+    float run=texture2D(tNoise,vec2(st.x*.032,vPos.y*.006)).g;
+    float moss=smoothstep(.27,.62,.73*cloud+noise*.54+run*.38);
+    float relief=(1.-smoothstep(.055,1.15,pixel));
+    base*=face*(.969+.31*(run-.48))*(1.-seam*.39*relief+bevel*local.y*.45*relief);
+    base=mix(base,vec3(.194,.208,.112),moss*.61);
+    N=normalize(N+vec3(fine*.28,noise*.24+relief*bevel*local.y*.49,fine*.21));
+    spec=.014;
+  }break;
+  case 64: {
     // Abraded stone at a tunnel mouth. Narrow downward wash marks survive
     // the wider noise on individual blocks. Fade them on the capstones.
     vec2 surface=vPos.xy;
@@ -433,7 +676,8 @@ void main(){
     base*=1.+.158*noise+.163*cloud+.154*fine-.39*seep-.159*topWet-.118*baseWet;
     base=mix(base,vec3(.162,.187,.091)*(.89+.35*noise),stain*.66);
     spec=.013;
-  }else if(m==65){
+  }break;
+  case 65: {
     // The low vaulted roof and its drainage stains continue all the way
     // through the hidden sections. Concrete pour joints, not brick courses.
     float join=abs(mod(vPos.z+11.3,21.7)-10.85);
@@ -442,11 +686,13 @@ void main(){
     float wet=texture2D(tNoise,vPos.zy/vec2(20.,85.)).g;
     base*=.935+.24*noise+.22*fine+.31*cloud-.29*mark-.217*wet;
     spec=.015+wet*.027;
-  }else if(m==59){
+  }break;
+  case 59: {
     base*=.69+.42*clamp(vUv.y,.03,1.)+.138*noise+.158*cloud+.09*fine;
     N=normalize(vec3(.89*N.x,abs(N.y)+.33,.26*N.z));
     spec=.018;sharp=13.;
-  }else if(m==58){
+  }break;
+  case 58: {
     vec2 panelXY=vPos.xy;
     vec2 repeatUnit=vec2(15.2,12.667);
     vec2 centre=mod(panelXY+vec2(344.,7.3),repeatUnit)-repeatUnit*.5;
@@ -462,16 +708,51 @@ void main(){
     base*=1.+.14*cloud+.101*noise+.157*fine+.11*(line-.54)-.146*streak-.21*wet*wear-holes;
     base+=vec3(-.012,.005,-.067)*wet*wear;
     spec=.01;
-  }else if(m==57){
+  }break;
+  case 57: {
     vec4 sand=texture2D(tNoise,coord/19.1+.045*cloud);
     float scuff=texture2D(tNoise,coord/75.).g-.5;
     base*=.797+.428*(sand.b-.49)+.24*noise+.159*fine+.143*cloud+.18*scuff;
     base+=vec3(.038,.012,-.031)*(sand.a-.471);
     spec=.018;sharp=27.;
-  }else if(m==54){
-    base*=.89+.21*cloud+.26*fine;
+  }break;
+  case 54: case 80: {
+    if(m==80)N=normalize(N+vec3(0.,.59,0.));
+    base*=(m==54?.89:.945)+.21*cloud+.26*fine;
     spec=.027;sharp=47.;
-  }else if(m==12||m==53||m==26){
+  }break;
+  case 77: {
+    // Fine mineral chips, worn sleeper hollows and brake dust beside each
+    // foot. Tangents follow the rolled shoulder and the vertical profile.
+    vec2 st=vUv*vec2(4.62,1.);
+    vec2 tx=dFdx(st),ty=dFdy(st);
+    vec3 dx=dFdx(vPos),dy=dFdy(vPos);
+    float det=sign(tx.x*ty.y-tx.y*ty.x);
+    vec3 T=normalize(dx*ty.y-dy*tx.y)*det;
+    vec3 B=normalize(dy*tx.x-dx*ty.x)*det;
+    vec2 drift=texture2D(tNoise,vPos.xz/57.).rg-.5;
+    vec4 grain=texture2D(tGravel,(st+drift*.067)/16.17,-.18);
+    vec4 fineGrit=texture2D(tGravel,mat2(.845,.534,-.534,.845)*st/8.43);
+    grain=mix(grain,fineGrit,.183+.26*sat(.547+cloud+drift.x*.62));
+    float grit=grain.b-.5;
+    float s=abs(vUv.y);
+    float lateral=abs(s-4.77);
+    float dust=1.-smoothstep(.74,3.76,lateral+drift.x*.51);
+    float sep=abs(fract(vUv.x)-.5)*4.62;
+    float contact=(1.-smoothstep(.83,1.53,sep))*(1.-smoothstep(8.28,9.04,s));
+    float close=1.-smoothstep(.3,1.29,max(length(tx),length(ty)));
+    contact*=close;
+    float streak=.5+drift.y*.73+noise*.19;
+    base*=.9+grit*1.13+fine*.143+cloud*.19+drift.y*.096;
+    base+=vec3(.059,.017,-.038)*(grain.a-.5)+vec3(.042,.013,-.01)*noise;
+    base*=1.-.25*dust-.14*(1.-smoothstep(.72,2.94,s+noise*.29));
+    base+=vec3(.094,.005,-.061)*(dust*streak);
+    base*=1.-contact*.45;
+    vec2 normal=(grain.rg-.5)*1.73*close;
+    N=normalize(N+normal.x*T+normal.y*B);
+    spec=.022;sharp=19.;
+  }break;
+  case 12: case 53: case 26: {
     bool ballast=m!=26;
     vec2 xy=m==53?vUv:coord;
     vec2 uv=xy*(ballast?.0376:.0131)+.013*texture2D(tNoise,coord/11.9).gg;
@@ -493,7 +774,8 @@ void main(){
       }
     }
     spec=.017;sharp=57.;
-  }else if(m==13||m==22||m==30){
+  }break;
+  case 13: case 22: case 30: case 73: {
     vec2 p=vPos.xz+vPos.y*vec2(.22,-.47);
     vec2 st=mat2(.761,.649,-.649,.761)*p;
     vec4 pile=texture2D(tFlock,p/42.+cloud*.051)-vec4(.476,.5,.5,.5);
@@ -517,7 +799,8 @@ void main(){
     vec2 tuft=.86*pile.yz+.53*felt.zy;
     N=normalize(N+vec3(tuft.x,small*.23,tuft.y));
     spec=.006;
-  }else if(m==14||m==15||m==55){
+  }break;
+  case 14: case 15: case 55: {
     // Mica flakes in a light plaster wash. Project the splits in space
     // across consecutive castings but vignette individual stone faces.
     vec3 mineral=texture2D(tNoise,coord/10.76+.024*cloud).rgb-.5;
@@ -544,7 +827,8 @@ void main(){
     base*=1.-wet*.356;
     N=normalize(N+vec3(mineral.b+.18*noise,.53*fine,drift.x-.164*noise)*.409);
     spec=.012+wet*.092;sharp=64.;
-  }else if(m==47){
+  }break;
+  case 47: {
     // Tile laps and rolled edges are local to the roof plane. The normal
     // variation fades continuously from macro photography to a room view.
     vec2 pitch=vUv/vec2(1.826,1.57);
@@ -563,25 +847,56 @@ void main(){
     base*=.999+.155*cloud+.072*fine+.043*noise+fade*(.094*tile+.056*barrel-.24*lip+.091*p.y);
     N=normalize(N+fade*(T*groove+B*(.087-.428*lip)));
     spec=.099;sharp=95.;refl=.061+fres*.098;
-  }else if(m==48){
+  }break;
+  case 48: {
     spec=.012;
     base*=1.+.131*fine+.105*noise+.206*cloud;
-  }else if(m==49){
+  }break;
+  case 49: {
     base*=1.+.175*fine+.127*noise+.191*cloud;
     spec=.007;
-  }else if(m==51){
+  }break;
+  case 51: {
     float depth=sat((length(vLocal)-.27)*3.72);
     vec3 blotch=texture2D(tNoise,coord/13.07).rgb-.5;
     base=mix(base*.69,base*1.23+vec3(.049),depth);
     base*=.973+.38*blotch.x+.173*blotch.y+.31*blotch.z;
     spec=.041;sharp=51.;
-  }else if(m==52){
+  }break;
+  case 52: {
     base*=1.+.19*fine+.29*noise+.27*cloud;
     spec=.027;sharp=61.;
-  }else if(m==50){
+  }break;
+  case 50: {
     spec=.045;
     emit=.56*lamp;refl=.13;
-  }else if(m==9||m==10||m==1||m==11||m==27){
+  }break;
+  case 92: {
+    // Granite pavers, staggered in half-laps. Filter the joint before
+    // scaling it down so the lines stay still during a passing shot.
+    vec2 p=coord/vec2(5.94,3.91);
+    p.x+=.5*mod(floor(p.y),2.);
+    vec2 dist=(.5-abs(fract(p)-.5))*vec2(5.94,3.91);
+    float px=max(.002,length(fwidth(coord)));
+    float seam=min(dist.x,dist.y);
+    float line=(1.-smoothstep(.009,.057+.51*px,seam))*.108/(.108+px);
+    float fleck=texture2D(tNoise,coord/7.14).r-.5;
+    float value=fract(dot(floor(p),vec2(.3282,.4348)));
+    float fade=1.-smoothstep(.19,1.8,px);
+    base*=.965+.096*noise+.151*cloud+.113*fine-.39*line+fade*(.063*value+.139*fleck);
+    spec=.014;sharp=36.;
+  }break;
+  case 93: {
+    // Moulded warning strip along the platform edge.
+    float mm=vLocal.z*vZ.w;
+    float fade=1.-smoothstep(.025,.239,length(fwidth(vPos)));
+    float dent=sin(mm*23.);
+    float h=cos(mm*23.);
+    base*=.96+.12*noise+.05*cloud+(.12*h+.06*dent)*fade;
+    N=normalize(N+.19*vZ.xyz*fade*dent);
+    spec=.05;sharp=36.;
+  }break;
+  case 9: case 10: case 1: case 11: case 27: {
     base*=1.+(noise*.076+cloud*.135+fine*.117)*(m==1?.61:1.);
     if(m==11||m==27){
       float fade=1.-smoothstep(.15,.92,length(fwidth(coord)));
@@ -590,21 +905,42 @@ void main(){
       base*=1.+fade*(crest*.09-.17*ridge);
       spec=.04;
     }else spec=.011;
-  }else if(m==21){
-    vec2 st=vPos.xz;
+  }break;
+  case 94:
+  case 21: {
+    // The steep, combed gel of a waterfall has longer, more vertical
+    // striations than the surface tension ripples on the pools below.
+    bool cascade=m==94,brook=m==21&&abs(vUv.x)>2.;
+    vec2 st=cascade?vec2((vPos.x-.078*vPos.y)*1.78,.147*(vPos.z-vPos.y)):vPos.xz;
+    if(brook){
+      // Comb the gloss gel along the fall of each bed. The large bend
+      // runs diagonally across the table before it meets the lower pool.
+      vec2 ridge=vPos.x< -600.?
+        vec2(dot(st,vec2(.6561,.7547)),dot(st,vec2(-.7547,.6561))):
+        vec2(st.x+385.*smoothstep(81.,420.,st.y)-18.*sin(.019*(st.y-40.)),st.y);
+      st=mix(st,ridge,vec2(.87,.71))*vec2(.932,.53)+vec2(cloud,noise)*1.17;
+    }
     vec2 bend=vec2(texture2D(tNoise,st/131.).g,texture2D(tNoise,st.yx/79.).g)-.5;
     vec2 t=st+vec2(bend.x*4.,bend.y*2.);
     vec2 wf=vec2(texture2D(tNoise,t/vec2(11.,7.)).g,texture2D(tNoise,t.yx/vec2(9.,23.)).g)-.5;
     vec4 surface=texture2D(tNoise,t/vec2(133.,76.)+.0035*wf);
     vec4 surf2=texture2D(tNoise,t.yx/vec2(23.,42.)+.006*bend);
-    float wet=vUv.x;
+    float wet=cascade||brook?abs(vUv.x)-2.:vUv.x;
+    // The clear river is transparent. Taper the fringe of the aerated
+    // overlay to zero before its submerged skirt can show through.
+    float spray=brook&&vUv.x<0.?smoothstep(.182,.794,wet):1.;
+    if(spray<.019)discard;
     vec2 wave=wf*.31+vec2(surface.b-.5,surf2.b-.5)*.38+vec2(surf2.g-.5,surface.g-.5)*.14;
     vec3 n=normalize(vec3(wave.x*(.18+.83*wet),1.,wave.y*(.21+.88*wet)));
+    if(cascade||brook){
+      vec3 plane=normalize(vN)*sign(dot(V,vN));
+      n=normalize(plane*(cascade?.89:.96)+n*.24+vec3(wave.x,.046*wave.y,wave.y)*(cascade?.65:.19+.47*wet));
+    }
     float light=visibility(vPos,n,sat(dot(n,uSun)));
     vec3 ray=reflect(-V,n);
     vec3 studio=roomReflection(vPos,ray,.036);
     vec3 above=studio;
-    if(uMirrorPlane.z>0.&&vPos.y<0.){
+    if(uMirrorPlane.z>0.&&vPos.y<0.&&(!brook||abs(vPos.y-uMirrorPlane.x)<.245)){
       float lambda=clamp(21.+.13*length(cameraPosition-vPos),25.,108.);
       vec4 projected=uReflectedVP*vec4(vPos+vec3(n.x,0.,n.z)*lambda,1.);
       vec2 uv=projected.xy/projected.w*.5+.5;
@@ -616,30 +952,83 @@ void main(){
     float ang=pow(sat(1.-dot(V,n)),4.);
     float foam=vUv.y*(.65*surf2.b+.43*surface.b+.48*wf.x+.26*noise+.18*fine+.29);
     float froth=smoothstep(.639,1.24,foam)*.796;
+    if(cascade){
+      float rib=texture2D(tNoise,st/vec2(11.,39.)+.008*bend).g;
+      froth=smoothstep(.41,1.39,.69*foam+.49*rib+.23*wf.x);
+      ang*=.63;
+    }
     vec3 tint=base*base*(.49+.65*light+.17*noise+.41*cloud)*(.09+day*.95);
     vec3 color=mix(tint,above,.185+.694*ang);
+    if(cascade||brook){
+      color=mix(tint,above,.074+.34*ang);
+    }
     float rim=pow(sat(dot(ray,uSun)),69.);
     float streak=pow(sat(1.-abs(dot(ray,vec3(.01,.32,.38))-.359)),144.);
     float glints=smoothstep(1.183,1.595,1.29*length(wave)+surface.b+.37*surf2.b+.19*fine+.27*wet+.28*cloud);
-    color+=vec3(.86,.935,1.)*(.26*rim+streak*.22+glints*(.28+wet*.71))*(.026+day*.95)*(.34+.66*light);
-    color=mix(color,vec3(.78,.91,.91)*(.42+.64*light)*(.09+day*.94),froth);
+    if(brook){
+      float plane=1.-smoothstep(.21,.37,wet);
+      float lace=smoothstep(.398,.817,.73*surface.b+.37*surf2.b+.12*fine+.28*abs(wf.y));
+      glints*=.216+.39*lace;
+      froth*=.41+.67*lace;
+      color=mix(tint,above,.079+.17*plane+.486*ang);
+      color+=vec3(.176,.229,.232)*smoothstep(.65,.994,dot(ray,uSun))*(.56+.57*lace)*(.17+.84*day)*light;
+    }
+    color+=vec3(.86,.935,1.)*(.26*rim+streak*.22+glints*(.28+wet*.71)*(cascade?.32:1.))*(.026+day*.95)*(.34+.66*light);
+    color=mix(color,(cascade?vec3(.94,.97,.95):vec3(.78,.91,.91))*(.42+.64*light)*(.09+day*.94),froth);
     color*=uRoomLight*mix(uSky,uSunColor,.24);
     if(uSelected>.5){
       int id=int(vTag.x+.5);
       float mark=texelFetch(tSelected,ivec2(id%256,id/256),0).r;
-      if(mark>.1)color+=mark*vec3(.49,.207,.021);
+      if(mark>.1)color+=mark*(uSelected>1.5?.03+.59*ang:1.)*vec3(.49,.207,.021);
     }
-    gl_FragColor=vec4(mapped(color*uExposure),sat(.398+.584*ang+froth*.73+.56*glints));
+    gl_FragColor=vec4(mapped(color*uExposure),spray*sat((cascade||brook?.52:.398)+.584*ang+froth*.73+.56*glints));
     return;
-  }else if(m==23){
+  }
+  case 23: {
     spec=.002;base*=.88;
-  }else if(m==25){
+  }break;
+  case 25: {
     base*=.924+.06*noise;spec=.024;emit=lamp*1.54;
-  }else{
+  }break;
+  case 87: case 88: case 89: case 90: case 91: case 100: {
+    ${furnishing}
+  }break;
+  default:{
     spec=.055;sharp=42.;refl=.055+fres*.10;
+  }break;
+  }
+  if(m==68||m==73){
+    // Project the same inclined bed along the whole escarpment. Blend the
+    // side and front relief, including normal directions at a buttress.
+    vec3 nor=normalize(vN)*sign(dot(V,vN));
+    float y=vPos.y+.166*vPos.x-.094*vPos.z+3.2*sin(.019*vPos.x+.033*vPos.z);
+    vec2 st=vec2(vPos.x+.217*vPos.z,y)/vec2(188.,136.);
+    vec4 fx=texture2D(tStone,st)-.5;
+    vec4 fz=texture2D(tStone,vec2(vPos.z-.22*vPos.x,y)/vec2(206.,151.))-.5;
+    float t=smoothstep(.19,.89,abs(nor.x));
+    vec4 bed=mix(fx,fz,t);
+    vec4 small=texture2D(tStone,vec2(vPos.x-vPos.z*.736,y)*.024+bed.a*.008)-.5;
+    float tone=.969+1.03*bed.b+.47*small.b+.218*cloud+.122*noise+.198*fine;
+    float moss=smoothstep(.175,.534,cloud+.54*noise+.39*bed.a+.19*nor.y-.64*bed.b);
+    vec3 stone=m==68?base:vec3(1.,.974,.945)*(vUv.y/127.5);
+    stone*=tone;
+    stone+=vec3(.114,.047,-.053)*(bed.a+.36*cloud);
+    stone=mix(stone,vec3(.223,.259,.127)*(.87+bed.b+.33*small.b),.69*moss);
+    vec3 slope=vec3((1.-t)*fx.r,bed.g,t*fz.r)*1.58+vec3(small.r,small.g,-small.r)*.424;
+    slope+=vec3(.11*fine,.139*noise,.123*fine);
+    vec3 normal=normalize(nor+slope-nor*dot(slope,nor));
+    float cover=sat(.19*noise+.28*cloud+.134*fine+.39*small.b-.24*bed.b+.5)-.5;
+    float rock=m==68?1.:1.-smoothstep(.625,.83,vUv.x*.008+cover*.26);
+    base=mix(base,stone,rock);
+    N=normalize(mix(N,normal,rock));
+    spec=mix(spec,.012,rock);
+    refl=0.;
   }
   float sunDot=sat(dot(N,uSun));
   float vis=visibility(vPos,N,sunDot);
+  // Contact at the feet is evaluated at full scale in joineryLighting.
+  // Reduce the hard edge from the layout's directional shadow map here.
+  if(m==87)vis=.34+.19*vis;
   if(uSolo>.5)vis=.72+.28*vis;
   float occ=m==23?.63:m==39?.53:1.;
   float hemi=sat(N.y*.5+.5);
@@ -654,16 +1043,23 @@ void main(){
   // An independently dimmable ceiling fixture lights the bench even when
   // the window and the town are dark. Keep shop lights on their own circuit.
   light+=uCeiling*(.28+.87*hemi)*(.82+.18*vis)*occ;
-  if(uLamp>.001||uNight>.001){
+  light*=1.-cover*mix(.82,.34,uNight);
+  if(buildings>.001||dark>.001){
+    bool spatial=uLampGrid.y>.5;
+    vec2 tile=floor((vPos.xz+uBounds.xy)*uLampGrid.x);
+    bool beyond=spatial && (any(lessThan(tile,vec2(0.)))||any(greaterThanEqual(tile,uLampGrid.zw)));
+    ivec2 origin=ivec2(tile.x*uLampGrid.y,tile.y);
     for(int i=0;i<24;i++){
-      if(i>=uCount)break;
-      vec3 L=uLights[i].xyz-vPos;
+      if(i>=uCount||beyond)break;
+      vec4 bulb=spatial?texelFetch(tLampGrid,origin+ivec2(i,0),0):uLights[i];
+      if(bulb.w==0.)break;
+      vec3 L=bulb.xyz-vPos;
       float d2=dot(L,L);
-      float fall=sat(1.-d2/square(uLights[i].w));
-      vec3 tint=uLights[i].w>0.?vec3(1.25,.72,.31):vec3(.73,.91,1.05);
-      light+=uLamp*tint*(.23+sat(dot(normalize(L),N)))*fall*fall;
+      float fall=sat(1.-d2/square(bulb.w));
+      vec3 tint=bulb.w>0.?vec3(1.25,.72,.31):vec3(.73,.91,1.05);
+      light+=buildings*tint*(.23+sat(dot(normalize(L),N)))*fall*fall;
     }
-    for(int i=0;i<3;i++){
+    for(int i=0;i<4;i++){
       if(i>=uBeams)break;
       vec4 origin=uTrainLights[i*2];
       vec3 d=vPos-origin.xyz;
@@ -671,10 +1067,10 @@ void main(){
       if(z<0.||z>168.)continue;
       vec3 lateral=d-uTrainLights[i*2+1].xyz*z;
       float spot=1.-smoothstep(.18,1.,dot(lateral,lateral)/square(8.+z*.288));
-      light+=uNight*origin.w*spot*vec3(1.84,1.53,1.08)*square(1.-z/168.)*(.35+.65*sat(dot(-normalize(d),N)));
+      light+=dark*origin.w*spot*vec3(1.84,1.53,1.08)*square(1.-z/168.)*(.35+.65*sat(dot(-normalize(d),N)));
     }
   }
-  if(m==28){
+  if(m==28||m==87){
     // Integrate a wider rectangular occluder for the shadow below the
     // bench. Preserve the sharp contact dots at the adjustable feet.
     vec2 edge=abs(vPos.xz)-uBounds.xy;
@@ -695,6 +1091,7 @@ void main(){
     light*=wash;
     light+=day*vec3(.164,.168,.182)*sconce*(1.-corner)*uRoomLight*uSky;
   }
+  ${joineryLighting}
   vec3 diffuse=base*base;
   vec3 color=diffuse*light;
   vec3 R=reflect(-V,N);
@@ -718,34 +1115,38 @@ void main(){
     float weight=m==40?.18:m==36?1.14:.46;
     color+=rail*weight*(strip*1.13+rim*.57)*vec3(.96,.985,1.)*(.24+.76*vis)*(.1+.9*day)*uRoomLight;
   }
-  if(carIndex>0&&m==1)emit=uNight*1.18;
-  if(carIndex>0 && (m==1||m==8||m==6||m==20||m==25||m==38||m==50)){
-    if(m==1 || m==25 || m==38){
+  if(carIndex>0&&m==1)emit=dark*1.18;
+  if(woodSeat)emit=dark*1.53;
+  if(carIndex>0 && (m==1||m==8||m==6||m==20||m==25||m==38||m==50||woodSeat)){
+    if(m==1 || m==25 || m==38 || woodSeat){
       // A seat receives the stippled light of the strip above it. From
       // inside, allow the eye to adapt without clipping the white covers.
       float indoor=uInside*(1.-smoothstep(13.,28.,length(vPos-cameraPosition)));
       emit*=mix(.67+.51*hemi,.061+.236*hemi,indoor);
-      color*=1.-indoor*uNight*.38;
+      color*=1.-indoor*dark*.38;
     }
-    emit=cabin*(emit+day*(m==8?.31:.13));
-    if(m==8||m==50||m==38||m==25)diffuse*=vec3(1.06,.98,.8);
+    emit=cabin*(emit+(1.-dark)*(m==8?.31:.13));
+    if(m==8||m==50||m==38||m==25||woodSeat)diffuse*=vec3(1.06,.98,.8);
     if(cabin<.5 && (m==8||m==50))color*=.46;
   }
-  color+=diffuse*emit*((m==56||m==62||m==63)?uRoomLight*mix(uSky,uSunColor,.54):vec3(1.));
+  color+=diffuse*emit*((m==56||m==62||m==63||m==91)?uRoomLight*mix(uSky,uSunColor,.54):vec3(1.));
   if(m==6)color+=cabin*lamp*base*vec3(.48,.23,.071);
   if(m==8)color+=vec3(.16,.07,.015)*lamp*cabin;
   float accent=0.;
-  bool rails=(m>=43&&m<=46)||m==12||m==53||m==54;
+  bool rails=(m>=43&&m<=46)||m==12||m==53||m==54||(m>=77&&m<=80);
   if(uSelected>.5){
     int instance=int(vTag.x+.5);
     accent=texelFetch(tSelected,ivec2(instance%256,instance/256),0).r;
-    if(accent>.1&&uStatic<.5)color+=accent*vec3(.48,.221,.018)*(.80+.20*cos(uTime*4.));
+    // A close view keeps the painted faces and wood grain visible. Carry
+    // the edge light into the cached pass using the same alpha encoding.
+    if(uSelected>1.5)accent*=.018+.67*fres;
+    if(accent>.005&&uStatic<.5)color+=accent*vec3(.48,.221,.018)*(.80+.20*cos(uTime*4.));
   }
   if(rails&&uStatic<.5)color*=trackAO(vPos);
   if(uStatic>.5)alpha=1.-(rails?.55:0.)-accent*.30;
   float distanceFade=smoothstep(800.,5200.,length(cameraPosition-vPos));
   color=mix(color,mix(vec3(.78,.83,.91),vec3(.09,.12,.20),uNight),distanceFade*.018);
-  if(alpha==1. && abs(vTag.y)>1.5)alpha=1.-(abs(vTag.y)-1.)/40.;
+  if(alpha==1. && abs(vTag.y)>1.5)alpha=1.-(abs(vTag.y)-1.)/52.;
   vec3 rgb=mapped(color*uExposure);
   if((m==5||m==36)&&uGlassIndex>.5&&abs(uGlassIndex-float(carIndex))<.5){
     vec4 q=uGlassVP*vec4(vPos,1.);
@@ -774,7 +1175,7 @@ export const recompose=/* glsl */`
 uniform sampler2D tStatic,tSurface;
 uniform mat4 inverseView;
 uniform int uCars,uBeams;
-uniform vec4 uUnder[72],uTrainLights[6];
+uniform vec4 uUnder[96],uTrainLights[8];
 uniform float uNight,uTime;
 varying vec2 st;
 ${trackOcclusion}
@@ -788,8 +1189,9 @@ void main(){
     float mark=((rails?.45:1.)-pixel.a)/.30;
     vec4 q=inverseView*vec4(st*2.-1.,depth*2.-1.,1.);
     vec3 p=q.xyz/q.w;
-    if(uNight>.001){
-      for(int i=0;i<3;i++){
+    float dark=max(uNight,underground(p));
+    if(dark>.001){
+      for(int i=0;i<4;i++){
         if(i>=uBeams)break;
         vec4 origin=uTrainLights[i*2];
         vec3 d=p-origin.xyz;
@@ -803,11 +1205,11 @@ void main(){
         // Adding energy in linear light keeps the beam on ballast visible.
         vec3 albedo=clamp(rgb/vec3(.31,.36,.49),vec3(.12),vec3(.81));
         float incidence=.37+.63*max(0.,-d.y/max(length(d),.001));
-        vec3 beam=uNight*origin.w*spot*vec3(1.84,1.53,1.08)*fall*fall*incidence;
+        vec3 beam=dark*origin.w*spot*vec3(1.84,1.53,1.08)*fall*fall*incidence;
         rgb=sqrt(rgb*rgb+albedo*albedo*beam);
       }
     }
-    if(mark>.1)rgb=sqrt(rgb*rgb+mark*vec3(.48,.221,.018)*(.80+.20*cos(uTime*4.)));
+    if(mark>.011)rgb=sqrt(rgb*rgb+mark*vec3(.48,.221,.018)*(.80+.20*cos(uTime*4.)));
     if(rails)rgb*=sqrt(trackAO(p));
   }
   gl_FragColor=vec4(rgb,1.);
@@ -815,7 +1217,7 @@ void main(){
 `
 export const combine=/* glsl */`
 uniform sampler2D history;
-uniform mat4 reproject[40];
+uniform mat4 reproject[52];
 uniform float mixHistory,sequence;
 uniform sampler2D colorTex,depthTex;
 uniform vec2 px;
@@ -854,7 +1256,7 @@ void main(){
   float rnd=hash(gl_FragCoord.xy+sequence);
   vec4 source=texture2D(colorTex,st);
   vec3 rgb=source.rgb;
-  int id=clamp(int((1.-source.a)*40.+.5),0,39);
+  int id=clamp(int((1.-source.a)*52.+.5),0,51);
   float ao=0.;
   if(detail>.5 && z<zMax*.999)ao=occlusion(st,z,rnd);
   // Reproject static geometry. A neighbourhood bound rejects silhouettes

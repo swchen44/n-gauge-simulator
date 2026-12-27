@@ -40,7 +40,9 @@ function build(kind:string,g:T.BufferGeometry):Detail|null {
     }
     return faces
   }
-  if(kind==='wadding'){
+  if(g.userData.lo){
+    level(.195,Array.from(g.userData.lo))
+  }else if(kind==='wadding'){
     // Ease the fold in each of the fibre tufts once it is subpixel.
     const flat=lists[0].slice(0,60)
     for(let j=61;j<pos.count;j+=5)flat.push(j,j+1,j+2,j+2,j+3,j)
@@ -93,6 +95,10 @@ function build(kind:string,g:T.BufferGeometry):Detail|null {
   }else if(kind==='bead'||kind==='boulder'){
     level(kind==='boulder'?4:.83,octahedron(pos.count))
     if(kind==='bead')level(6.8,[])
+  }else if(kind==='flexSeat'){
+    level(.29,g.userData.levels[0])
+    level(.79,g.userData.levels[1])
+    level(2.22,[])
   }else if(kind==='chip'){
     // Loose grit only. The continuous moulded track bed stays present.
     level(3.2,[])

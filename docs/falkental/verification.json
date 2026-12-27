@@ -1,0 +1,806 @@
+{
+  "scope": "Local offline HTML in a desktop browser. Touch and orientation profiles use desktop engines. Physical fit, iOS hardware and live hosting are unverified.",
+  "sha256": "26449a1288c5eaf70c7f5497d94605048fec5f991da166bd508d73f49dfe7f79",
+  "bytes": 18365043,
+  "suites": [
+    {
+      "room": "01",
+      "node": "v24.22.3",
+      "passed": [
+        "sweep.json",
+        "ground.json",
+        "plots.json",
+        "wire.json",
+        "final-lighting",
+        "final-motion",
+        "trails",
+        "final-detail",
+        "efficiency",
+        "atlas",
+        "areas",
+        "shopping",
+        "inventory",
+        "studio",
+        "clockcheck",
+        "paused",
+        "recovery",
+        "lights",
+        "cabin",
+        "tilt",
+        "service",
+        "sizes",
+        "touch",
+        "postcard",
+        "links",
+        "play",
+        "collection",
+        "walking",
+        "locales",
+        "left",
+        "right",
+        "drive"
+      ],
+      "mobile": [
+        {
+          "trial": "chrome-844-2d",
+          "version": "159.0.8154.113",
+          "w": 844,
+          "h": 390,
+          "dpr": 2,
+          "touchEvents": 36,
+          "checks": [
+            "no WebGL2, 2D bill, QR",
+            "square map, under table, zoom, locate, nearby",
+            "Local inventory export and identical import via file chooser",
+            "94 pins, grid, location, packs, loose stock, order sheet, card and wiring",
+            "Three surface examples, one charged area"
+          ]
+        },
+        {
+          "trial": "chrome-844",
+          "version": "159.0.8154.113",
+          "w": 844,
+          "h": 390,
+          "dpr": 3,
+          "touchEvents": 64,
+          "checks": [
+            "booted in landscape eco",
+            "10 languages, visible walk controls and stable viewpoint",
+            "touch walk, zoom and seat reset",
+            "lights, pause, seats, active clock and rotation",
+            "square map, under table, zoom, locate, nearby",
+            "Local inventory export and identical import via file chooser",
+            "94 pins, grid, location, packs, loose stock, order sheet, card and wiring",
+            "Three surface examples, one charged area",
+            "quality, cap and metering"
+          ]
+        },
+        {
+          "trial": "chrome-1024",
+          "version": "159.0.8154.113",
+          "w": 1024,
+          "h": 768,
+          "dpr": 2,
+          "touchEvents": 63,
+          "checks": [
+            "booted in landscape balanced",
+            "10 languages, visible walk controls and stable viewpoint",
+            "touch walk, zoom and seat reset",
+            "lights, pause, seats, active clock and rotation",
+            "square map, under table, zoom, locate, nearby",
+            "Local inventory export and identical import via file chooser",
+            "94 pins, grid, location, packs, loose stock, order sheet, card and wiring",
+            "Three surface examples, one charged area",
+            "quality, cap and metering"
+          ]
+        },
+        {
+          "trial": "webkit-844",
+          "version": "27.2",
+          "w": 844,
+          "h": 390,
+          "dpr": 3,
+          "touchEvents": 64,
+          "checks": [
+            "booted in landscape eco",
+            "10 languages, visible walk controls and stable viewpoint",
+            "touch walk, zoom and seat reset",
+            "lights, pause, seats, active clock and rotation",
+            "square map, under table, zoom, locate, nearby",
+            "Local inventory export and identical import via file chooser",
+            "94 pins, grid, location, packs, loose stock, order sheet, card and wiring",
+            "Three surface examples, one charged area",
+            "quality, cap and metering"
+          ]
+        },
+        {
+          "trial": "webkit-1024",
+          "version": "27.2",
+          "w": 1024,
+          "h": 768,
+          "dpr": 2,
+          "touchEvents": 63,
+          "checks": [
+            "booted in landscape balanced",
+            "10 languages, visible walk controls and stable viewpoint",
+            "touch walk, zoom and seat reset",
+            "lights, pause, seats, active clock and rotation",
+            "square map, under table, zoom, locate, nearby",
+            "Local inventory export and identical import via file chooser",
+            "94 pins, grid, location, packs, loose stock, order sheet, card and wiring",
+            "Three surface examples, one charged area",
+            "quality, cap and metering"
+          ]
+        }
+      ]
+    },
+    {
+      "room": "02",
+      "node": "v24.22.3",
+      "passed": [
+        "sweep.json",
+        "ground.json",
+        "camera.json",
+        "linings.json",
+        "cabin.json",
+        "wire.json",
+        "print",
+        "roster",
+        "lighting",
+        "motion",
+        "trails",
+        "sizes",
+        "recovery",
+        "efficiency",
+        "interactions",
+        "space",
+        "shadows",
+        "journeys",
+        "desk",
+        "driving"
+      ],
+      "mobile": [
+        {
+          "trial": "chrome-844-2d",
+          "version": "159.0.8154.113",
+          "w": 844,
+          "h": 390,
+          "dpr": 2,
+          "touchEvents": 31,
+          "checks": [
+            "no WebGL2, 2D bill, QR",
+            "348 insulators, marks, overhead view, service grid, template and zoom",
+            "full-size cut tile, stock, part card and shopping list",
+            "compare both model tables against one room, rotate and restore",
+            "round trip through both 2D guides without a 3D renderer"
+          ]
+        },
+        {
+          "trial": "chrome-844",
+          "version": "159.0.8154.113",
+          "w": 844,
+          "h": 390,
+          "dpr": 3,
+          "touchEvents": 88,
+          "checks": [
+            "rotation during assembly",
+            "booted in landscape eco",
+            "touch yaw over two revolutions, pinch both ways, slide and reset",
+            "10 languages, visible walk controls and stable viewpoint",
+            "touch walk, zoom and seat reset",
+            "lights, pause, seats, active clock and rotation",
+            "348 insulators, marks, overhead view, service grid, template and zoom",
+            "full-size cut tile, stock, part card and shopping list",
+            "start the panoramic carriage journey and restore paused trains",
+            "compare both model tables against one room, rotate and restore",
+            "switch rooms twice, preserve the renderer and parked train positions",
+            "quality, cap and metering"
+          ]
+        },
+        {
+          "trial": "chrome-1180",
+          "version": "159.0.8154.113",
+          "w": 1180,
+          "h": 820,
+          "dpr": 2,
+          "touchEvents": 87,
+          "checks": [
+            "booted in landscape balanced",
+            "touch yaw over two revolutions, pinch both ways, slide and reset",
+            "10 languages, visible walk controls and stable viewpoint",
+            "touch walk, zoom and seat reset",
+            "lights, pause, seats, active clock and rotation",
+            "348 insulators, marks, overhead view, service grid, template and zoom",
+            "full-size cut tile, stock, part card and shopping list",
+            "start the panoramic carriage journey and restore paused trains",
+            "compare both model tables against one room, rotate and restore",
+            "switch rooms twice, preserve the renderer and parked train positions",
+            "quality, cap and metering"
+          ]
+        },
+        {
+          "trial": "webkit-844",
+          "version": "27.2",
+          "w": 844,
+          "h": 390,
+          "dpr": 3,
+          "touchEvents": 74,
+          "checks": [
+            "rotation during assembly",
+            "booted in landscape eco",
+            "10 languages, visible walk controls and stable viewpoint",
+            "touch walk, zoom and seat reset",
+            "lights, pause, seats, active clock and rotation",
+            "348 insulators, marks, overhead view, service grid, template and zoom",
+            "full-size cut tile, stock, part card and shopping list",
+            "start the panoramic carriage journey and restore paused trains",
+            "compare both model tables against one room, rotate and restore",
+            "switch rooms twice, preserve the renderer and parked train positions",
+            "quality, cap and metering"
+          ]
+        },
+        {
+          "trial": "webkit-1180",
+          "version": "27.2",
+          "w": 1180,
+          "h": 820,
+          "dpr": 2,
+          "touchEvents": 73,
+          "checks": [
+            "booted in landscape balanced",
+            "10 languages, visible walk controls and stable viewpoint",
+            "touch walk, zoom and seat reset",
+            "lights, pause, seats, active clock and rotation",
+            "348 insulators, marks, overhead view, service grid, template and zoom",
+            "full-size cut tile, stock, part card and shopping list",
+            "start the panoramic carriage journey and restore paused trains",
+            "compare both model tables against one room, rotate and restore",
+            "switch rooms twice, preserve the renderer and parked train positions",
+            "quality, cap and metering"
+          ]
+        }
+      ]
+    }
+  ],
+  "environment": {
+    "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti (0x00002C05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "viewport": [
+      1440,
+      900
+    ],
+    "buffer": [
+      1440,
+      900
+    ]
+  },
+  "run": {
+    "zh-TW": {
+      "seconds": 162.052,
+      "frames": 9147,
+      "rate": 56.44,
+      "stations": [
+        {
+          "line": "A",
+          "stops": 2,
+          "laps": 1.572
+        },
+        {
+          "line": "B",
+          "stops": 3,
+          "laps": 3.325
+        },
+        {
+          "line": "C",
+          "stops": 1,
+          "laps": 1.456
+        },
+        {
+          "line": "D",
+          "stops": 3,
+          "laps": 2.579
+        }
+      ],
+      "meetings": 4,
+      "joints": 871,
+      "horns": 4,
+      "open": 9,
+      "close": 9,
+      "exhaust": 1913
+    },
+    "en": {
+      "seconds": 162.042,
+      "frames": 9026,
+      "rate": 55.7,
+      "stations": [
+        {
+          "line": "A",
+          "stops": 2,
+          "laps": 1.572
+        },
+        {
+          "line": "B",
+          "stops": 3,
+          "laps": 3.324
+        },
+        {
+          "line": "C",
+          "stops": 1,
+          "laps": 1.456
+        },
+        {
+          "line": "D",
+          "stops": 3,
+          "laps": 2.579
+        }
+      ],
+      "meetings": 4,
+      "joints": 871,
+      "horns": 4,
+      "open": 9,
+      "close": 9,
+      "exhaust": 1913
+    }
+  },
+  "interactions": [
+    {
+      "lang": "zh-TW",
+      "name": "parts"
+    },
+    {
+      "lang": "zh-TW",
+      "name": "assemblies"
+    },
+    {
+      "lang": "zh-TW",
+      "name": "drive"
+    },
+    {
+      "lang": "zh-TW",
+      "name": "cabin"
+    },
+    {
+      "lang": "zh-TW",
+      "name": "settings"
+    },
+    {
+      "lang": "en",
+      "name": "parts"
+    },
+    {
+      "lang": "en",
+      "name": "assemblies"
+    },
+    {
+      "lang": "en",
+      "name": "drive"
+    },
+    {
+      "lang": "en",
+      "name": "cabin"
+    },
+    {
+      "lang": "en",
+      "name": "settings"
+    }
+  ],
+  "arrival": [
+    {
+      "name": "01-withheld",
+      "label": "Minasegawa Valley 1:150",
+      "initial": 0,
+      "resumed": 0.38060000000000027
+    },
+    {
+      "name": "01-hidden",
+      "label": "日本山城・溪谷驛前 1:150",
+      "initial": 0,
+      "resumed": 0.366
+    },
+    {
+      "name": "02-withheld",
+      "label": "Falkental Alpine Railway 1:150",
+      "initial": 0,
+      "resumed": 0.36849999999999994
+    },
+    {
+      "name": "02-hidden",
+      "label": "鷹谷・鐘堡山線 1:150",
+      "initial": 0,
+      "resumed": 0.3666000000000003
+    }
+  ],
+  "interface": {
+    "languages": [
+      "zh-TW",
+      "en",
+      "ja",
+      "zh-CN",
+      "es",
+      "pt",
+      "fr",
+      "de",
+      "it",
+      "ru"
+    ],
+    "states": 1600,
+    "screens": 20,
+    "journeys": 17
+  },
+  "geometry": {
+    "sweep": {
+      "overhangs": 0,
+      "solid": 0,
+      "foliage": 0
+    },
+    "terrainTriangles": 1054788,
+    "cameraSamples": 215536,
+    "interior": 89790,
+    "liningTests": 119195,
+    "cabins": 14,
+    "cabinChecks": 37978,
+    "marginsMM": {
+      "A": {
+        "running gear": 0.56524,
+        "body": 1.05733,
+        "roof": 2.10648,
+        "collector": 6.59136
+      },
+      "B": {
+        "running gear": 0.87951,
+        "roof": 2.12445,
+        "collector": 6.13048,
+        "body": 0.7595
+      },
+      "C": {
+        "running gear": 1.07221,
+        "body": 0.7913,
+        "roof": 1.9391,
+        "collector": 6.93999
+      },
+      "D": {
+        "running gear": 0.70898,
+        "body": 1.22548,
+        "roof": 2.83088,
+        "collector": 6.36704
+      }
+    }
+  },
+  "instruments": {
+    "digital": 6,
+    "analog": 6,
+    "maxDialReadError": 1
+  },
+  "shadows": {
+    "comparisons": 11,
+    "validDepthSamples": [
+      4891203,
+      9437184
+    ],
+    "depthMismatches": 0,
+    "maxColourDelta": 2,
+    "timings": {
+      "direct": {
+        "fps": 45.86,
+        "frames": 210,
+        "p50ms": 17.9,
+        "p95ms": 35.7,
+        "over34ms": 49,
+        "calls": 3593,
+        "triangles": 19301753
+      },
+      "cached": {
+        "fps": 54.91,
+        "frames": 210,
+        "p50ms": 17.7,
+        "p95ms": 18.6,
+        "over34ms": 6,
+        "calls": 2580,
+        "triangles": 12896164
+      }
+    }
+  },
+  "motion": {
+    "spatialRMS": [
+      3.178,
+      3.365,
+      2.083
+    ],
+    "temporalRMS": [
+      1.271,
+      2.207,
+      1.025
+    ],
+    "spatialFPS": 56.61,
+    "temporalFPS": 56.56
+  },
+  "eco": {
+    "viewport": [
+      844,
+      390
+    ],
+    "bootstrapMS": {
+      "toInteractive": 586,
+      "toLoad": 601,
+      "toScene": 10248
+    },
+    "geometryBytes": 93694398,
+    "comparedViews": 42,
+    "changedPixels": 0
+  },
+  "catalogue": {
+    "pages": 124,
+    "parts": 113,
+    "checkboxes": 113,
+    "internal": 1099,
+    "codesMatched": 114,
+    "errors": [],
+    "bytes": 10094952
+  },
+  "tables": [
+    {
+      "language": "zh-TW",
+      "sites": 11370,
+      "products": 113,
+      "photos": 113,
+      "formulas": 359,
+      "ledgerMatches": 11370
+    },
+    {
+      "language": "en",
+      "sites": 11370,
+      "products": 113,
+      "photos": 113,
+      "formulas": 359,
+      "ledgerMatches": 11370
+    }
+  ],
+  "plates": [
+    {
+      "id": "terraces",
+      "view": "terraces",
+      "sec": 0,
+      "link": "room=02&view=terraces"
+    },
+    {
+      "id": "all",
+      "view": "all",
+      "sec": 0,
+      "link": "room=02&view=all"
+    },
+    {
+      "id": "aisle",
+      "view": "aisle",
+      "sec": 0,
+      "link": "room=02&view=aisle"
+    },
+    {
+      "id": "valley",
+      "view": "valley",
+      "sec": 0,
+      "link": "room=02&view=valley"
+    },
+    {
+      "id": "station",
+      "view": "station",
+      "sec": 0,
+      "link": "room=02&view=station"
+    },
+    {
+      "id": "platform",
+      "view": "platform",
+      "sec": 0,
+      "link": "room=02&view=platform"
+    },
+    {
+      "id": "porter",
+      "view": "porter",
+      "sec": 0,
+      "link": "room=02&view=porter"
+    },
+    {
+      "id": "street",
+      "view": "street",
+      "sec": 0,
+      "link": "room=02&view=street"
+    },
+    {
+      "id": "square",
+      "view": "square",
+      "sec": 0,
+      "link": "room=02&view=square"
+    },
+    {
+      "id": "cheese",
+      "view": "cheese",
+      "sec": 0,
+      "link": "room=02&view=cheese"
+    },
+    {
+      "id": "ibex",
+      "view": "ibex",
+      "sec": 0,
+      "link": "room=02&view=ibex"
+    },
+    {
+      "id": "castle",
+      "view": "castle",
+      "sec": 0,
+      "link": "room=02&view=castle"
+    },
+    {
+      "id": "wheel",
+      "view": "wheel",
+      "sec": 0,
+      "link": "room=02&view=wheel"
+    },
+    {
+      "id": "controls",
+      "view": "controls",
+      "sec": 0,
+      "link": "room=02&view=controls"
+    },
+    {
+      "id": "service",
+      "view": "service",
+      "sec": 0,
+      "link": "room=02&view=service"
+    },
+    {
+      "id": "top",
+      "view": "top",
+      "sec": 0,
+      "link": "room=02&view=top"
+    },
+    {
+      "id": "night",
+      "view": "night",
+      "sec": 0,
+      "link": "room=02&view=night&time=midnight"
+    },
+    {
+      "id": "ascent",
+      "view": "follow",
+      "sec": 4,
+      "link": "room=02&journey=ascent"
+    },
+    {
+      "id": "trestle",
+      "view": "timber",
+      "sec": 0,
+      "link": "room=02&journey=trestle"
+    },
+    {
+      "id": "waterfall",
+      "view": "window",
+      "sec": 0,
+      "link": "room=02&journey=waterfall"
+    },
+    {
+      "id": "viaduct",
+      "view": "arch",
+      "sec": 1.75,
+      "link": "room=02&journey=viaduct"
+    },
+    {
+      "id": "portal",
+      "view": "portal",
+      "sec": 2,
+      "link": "room=02&journey=portal"
+    },
+    {
+      "id": "tunnel",
+      "view": "cab",
+      "sec": 2.2,
+      "link": "room=02&journey=tunnel"
+    },
+    {
+      "id": "driver",
+      "view": "cab",
+      "sec": 0,
+      "link": "room=02&journey=driver"
+    },
+    {
+      "id": "allegra",
+      "view": "cab",
+      "sec": 0,
+      "link": "room=02&journey=allegra"
+    },
+    {
+      "id": "gallery",
+      "view": "gallery",
+      "sec": 5,
+      "link": "room=02&journey=gallery"
+    },
+    {
+      "id": "arcade",
+      "view": "arcade",
+      "sec": 3.25,
+      "link": "room=02&journey=arcade"
+    },
+    {
+      "id": "snowline",
+      "view": "window",
+      "sec": 5.4,
+      "link": "room=02&journey=snowline"
+    },
+    {
+      "id": "summit",
+      "view": "belvedere",
+      "sec": 5,
+      "link": "room=02&journey=summit"
+    },
+    {
+      "id": "bernina",
+      "view": "cab",
+      "sec": 4,
+      "link": "room=02&journey=bernina"
+    },
+    {
+      "id": "meeting",
+      "view": "station",
+      "sec": 4,
+      "link": "room=02&journey=meeting"
+    },
+    {
+      "id": "ravine",
+      "view": "ravine",
+      "sec": 1.75,
+      "link": "room=02&journey=ravine"
+    },
+    {
+      "id": "crocodile",
+      "view": "mill",
+      "sec": 0,
+      "link": "room=02&journey=crocodile"
+    },
+    {
+      "id": "heidi",
+      "view": "steam",
+      "sec": 5.15,
+      "link": "room=02&journey=heidi"
+    },
+    {
+      "id": "lamps",
+      "view": "station",
+      "sec": 4,
+      "link": "room=02&journey=meeting&view=station&time=twilight"
+    }
+  ],
+  "guide": {
+    "layouts": 14,
+    "links": 40,
+    "lookups": 4,
+    "chapters": 19,
+    "comparisons": 38,
+    "storyChecks": 12,
+    "chaptersPlayed": 38,
+    "seconds": 122,
+    "frames": 3660,
+    "sound": {
+      "joints": 685,
+      "bridgeFrames": 6215,
+      "steel": 1461,
+      "wood": 2760,
+      "stone": 1994,
+      "tunnelFrames": 1000,
+      "doorClose": 6,
+      "doorOpen": 5,
+      "bells": 0,
+      "horns": 6,
+      "exhaust": 369
+    },
+    "fileBytes": 34671589
+  },
+  "portable": {
+    "entry": "02",
+    "phone": "loopback",
+    "bytes": 18365043,
+    "zipBytes": 82717110,
+    "zipSHA256": "051c2f36ba2b4d694347d2ffb538fdff793388765a1e0c367c47193175c4d70e"
+  },
+  "localHostStub": {
+    "sizes": 260,
+    "restored": "180629 → Alte-Muehle"
+  }
+}

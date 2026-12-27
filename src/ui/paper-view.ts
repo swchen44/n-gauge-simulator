@@ -1,13 +1,19 @@
 import { OrthographicCamera,Vector3 } from 'three'
 import type { Railway } from '../core/operation.ts'
+import { onWall } from '../core/locations.ts'
 import type { Item } from '../render/workshop.ts'
 
 type Area={x:number,y:number,z:number,w:number,d:number,item?:Item,below?:boolean}
 
 export class PaperView {
   readonly paper=true
+  readonly signal=new AbortController().signal
   private photo=new Image()
   private bench=new Image()
+  private service=new Image()
+  private shelf=new Image()
+  private serviceSrc?:string
+  private shelfSrc?:Record<string,string>
   private benchSrc:string
   private canvas:HTMLCanvasElement
   private ctx:CanvasRenderingContext2D
@@ -21,13 +27,14 @@ export class PaperView {
     // All marks in the paper guide are the accessible HTML map buttons.
     highlight(){}
   }
-  constructor(canvas:HTMLCanvasElement,rail:Railway,src:string,bench:string){
+  constructor(canvas:HTMLCanvasElement,rail:Railway,src:string,bench:string,service?:string,shelf?:Record<string,string>){
     this.rail=rail
     this.canvas=canvas
     this.ctx=canvas.getContext('2d',{alpha:false})!
-    this.photo.onload=()=>this.redraw()
-    this.bench.onload=()=>this.redraw()
+    for(const sheet of [this.photo,this.bench,this.service,this.shelf])sheet.onload=()=>this.redraw()
     this.benchSrc=bench
+    this.serviceSrc=service
+    this.shelfSrc=shelf
     this.photo.src=src
     this.redraw()
   }
@@ -56,10 +63,19 @@ export class PaperView {
     camera.updateProjectionMatrix();camera.updateMatrixWorld()
     g.setTransform(c.width/width,0,0,c.height/height,0,0)
     g.fillStyle='#1d413a';g.fillRect(0,0,width,height)
+    const wall=this.area?.item
+    const print=wall&&onWall(wall)?this.shelfSrc?.[wall.sku]:undefined
+    if(print){
+      if(this.shelf.getAttribute('src')!==print)this.shelf.src=print
+      const scale=Math.min(gate.w/384,gate.h/240)*.94
+      if(this.shelf.naturalWidth)g.drawImage(this.shelf,midX-scale*192,midY-scale*120,scale*384,scale*240)
+      return
+    }
     const x=midX-(area.x+w/2)*u,y=midY-(area.z+d/2)*u
     g.fillStyle='#c49a63';g.fillRect(x-3,y-3,w*u+6,d*u+6)
-    const photo=this.area?.below?this.bench:this.photo
+    const photo=this.area?.below?this.bench:this.area?.item?.underCover&&this.serviceSrc?this.service:this.photo
     if(photo===this.bench&&!photo.getAttribute('src'))photo.src=this.benchSrc
+    if(photo===this.service&&!photo.getAttribute('src'))photo.src=this.serviceSrc!
     if(photo.naturalWidth)g.drawImage(photo,x,y,w*u,d*u)
   }
 }

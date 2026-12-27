@@ -2,7 +2,7 @@ import { codeOf,tr } from '../i18n/index.ts'
 import qrCode from 'qrcode-generator'
 import { availability,categories,idOf,regions,type Row,type Lang } from '../core/bill.ts'
 import type { Installation,Layout } from '../core/types.ts'
-import { square,zone,squares } from '../core/locations.ts'
+import { onWall,square,zone,squares,TableGrid } from '../core/locations.ts'
 import { readable,type Cupboard } from '../core/purchase.ts'
 import { uses } from '../rooms/01/uses.ts'
 import type { Example } from '../rooms/01/finishes.ts'
@@ -58,8 +58,14 @@ function drawing(g:Canvas,layout:Layout,locations:Installation[],item:Installati
   const xy=(p:Installation)=>[(p.pos[0]+w/2)*scale,(p.pos[2]+d/2)*scale]
   box(g,0,0,w*scale,d*scale,'#e9eadc')
   const [x,y]=xy(item)
-  const step=500*scale
-  box(g,Math.max(0,Math.min(9,Math.floor(x/step)))*step,Math.max(0,Math.min(4,Math.floor(y/step)))*step,step,step,'#f6d593')
+  const {cols,rows,step:mm}=new TableGrid(layout.table),step=mm*scale
+  const onTable=!onWall(item)
+  if(onTable)box(g,Math.max(0,Math.min(cols-1,Math.floor(x/step)))*step,Math.max(0,Math.min(rows-1,Math.floor(y/step)))*step,step,step,'#f6d593')
+  if(layout.outline){
+    g.beginPath()
+    for(const [x,z] of layout.outline)g.lineTo((x+w/2)*scale,(z+d/2)*scale)
+    g.closePath();g.strokeStyle=muted;g.lineWidth=2;g.stroke()
+  }
   for(const route of layout.circuits){
     for(const path of [route.path,route.siding?.path]){
       if(!path)continue
@@ -74,15 +80,20 @@ function drawing(g:Canvas,layout:Layout,locations:Installation[],item:Installati
     g.restore()
   }
   g.strokeStyle='#71867889';g.lineWidth=1.7
-  for(let i=0;i<=w/500;i++){
+  for(let i=0;i<=cols;i++){
     const x=i*step
-    if(i<w/500)words(g,x+step/2,-23,String.fromCharCode(65+i),22,muted,step,700,'center')
+    if(i<cols)words(g,x+step/2,-23,String.fromCharCode(65+i),22,muted,step,700,'center')
     g.beginPath();g.moveTo(x,0);g.lineTo(x,d*scale);g.stroke()
   }
-  for(let j=0;j<=d/500;j++){
+  for(let j=0;j<=rows;j++){
     const z=j*step
-    if(j<d/500)words(g,-25,z+step/2,String(j+1),22,muted,30,700,'center')
+    if(j<rows)words(g,-25,z+step/2,String(j+1),22,muted,30,700,'center')
     g.beginPath();g.moveTo(0,z);g.lineTo(w*scale,z);g.stroke()
+  }
+  if(!onTable){
+    box(g,x-item.size[0]*scale/2,-3,item.size[0]*scale,6,copper)
+    g.restore()
+    return
   }
   cableLines(g,layout,locations,item,([x,,z])=>[(x+w/2)*scale,(z+d/2)*scale],1.86)
   if(locations.length>140){
@@ -121,17 +132,18 @@ export async function partCard(layout:Layout,row:Row,index:number,photo:string,s
   box(g,0,118,1200,6,'#bd8a42')
   words(g,63,41,tr(layout.title,l),25,gold,720,600)
   words(g,63,83,t('partCard')+'   /   '+tr(categories[p.cat],l),33,cream,780,700)
-  words(g,1135,64,'N  01    ·    1 : '+layout.scale,32,gold,360,600,'right')
+  words(g,1135,64,'N  '+layout.id+'    ·    1 : '+layout.scale,32,gold,360,600,'right')
   g.drawImage(preview,64,156,381,238)
   words(g,485,182,p.maker+'   '+idOf(p),35,copper,647,700)
   words(g,485,244,tr(p.title,l),45,ink,647,700)
-  words(g,485,302,p.ja,26,muted,647,500)
+  const handmade=p.availability==='handmade'
+  words(g,485,302,handmade?p.size:p.ja,26,muted,647,500)
   lines(g,485,351,tr(p.contents,l),647,42,27)
   const value=readable(row.used,p.unit,l)
   const amounts=[
     [t('used'),value.quantity+' '+value.unit],[t('packCount'),p.pack?String(row.packs):'–'],
     [t(loose?'packLoose':'availablePacks'),p.pack?String(owned)+(loose?' + '+extra.quantity+' '+extra.unit:''):'–'],
-    [t('need'),p.pack?String(remaining)+' '+counter(l,'packages',remaining):t('existing')]
+    [t('need'),p.pack?String(remaining)+' '+counter(l,'packages',remaining):t(handmade?'handmade':'existing')]
   ]
   for(const [i,[label,n]] of amounts.entries()){
     const x=64+i*270
@@ -139,12 +151,13 @@ export async function partCard(layout:Layout,row:Row,index:number,photo:string,s
     words(g,x+22,463,label,23,i===3?gold:muted,225)
     words(g,x+22,507,n,37,i===3?cream:ink,222,700)
   }
-  lines(g,65,584,tr(uses[p.sku],l),1068,35,25)
+  lines(g,65,584,tr(p.intro??uses[p.sku]??p.note,l),1068,35,25)
   const label=(item as Example).example?t('examples'):places.length>140?t('areaCounts'):t('onPlan')
   words(g,64,641,label+'  ·  '+places.length+' '+counter(l,'positions',places.length),22,ink,610)
-  words(g,1136,641,'5 × 2.5 m    /    '+t('halfMetre'),22,muted,495,500,'right')
+  const [w,,d]=layout.table
+  words(g,1136,641,layout.id==='02'?w+' × '+d+' mm    /    381 mm':'5 × 2.5 m    /    '+t('halfMetre'),22,muted,495,500,'right')
   drawing(g,layout,places,item)
-  words(g,65,1254,square(item)+'    '+zone(item,l)+'    /    '+item.key,30,ink,1065,700)
+  words(g,65,1254,square(item,w,d)+'    '+zone(item,l,w)+'    /    '+item.key,30,ink,1065,700)
   const mm=(v:number)=>Number(v.toFixed(1))
   const [x,y,z]=item.pos
   words(g,65,1302,t('edgeLeft')+' '+mm(x+layout.table[0]/2)+' mm      '+t('edgeBack')+' '+mm(z+layout.table[2]/2)+' mm      Y '+mm(y)+' mm',25,muted,1064)
@@ -152,7 +165,8 @@ export async function partCard(layout:Layout,row:Row,index:number,photo:string,s
   words(g,65,1392,tr(regions[p.region],l)+'    '+p.checked,26,muted,560)
   words(g,65,1446,tr(availability[p.availability],l),29,ink,560,700)
   if(p.estimated)words(g,65,1496,t('estimated'),26,copper,560,700)
-  lines(g,65,1547,p.pack?t('supplyCheck'):t('existsNote'),562,53,23)
+  lines(g,65,1547,p.pack?t('supplyCheck'):t(handmade?'handmadeNote':'existsNote'),562,53,23)
+  if(handmade)lines(g,666,1392,tr(p.note,l),470,196,25)
   qr(g,666,1362,t('source'),p.source)
   qr(g,914,1362,t('retail'),p.outlet)
   box(g,0,1639,1200,59,pine)

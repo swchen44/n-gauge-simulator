@@ -2,7 +2,7 @@ import * as T from 'three'
 import {planDetail} from './detail.ts'
 import {Batch} from './batches.ts'
 import { type V3, type Pose, type Bilingual, pos } from '../core/geometry.ts'
-import type { Installation } from '../core/types.ts'
+import type { Installation,Shot } from '../core/types.ts'
 
 export const M={
   paint:0, plaster:1, wood:2, steel:3, zinc:4, glass:5, window:6, lamp:7, glow:8, asphalt:9,
@@ -10,7 +10,11 @@ export const M={
   sign:19, litSign:20, water:21, soil:22, dark:23, shadow:24, seat:25, sand:26, tile:27,
   room:28, polished:29, field:30, satin:31, sprite:32, neon:33, transparent:34, edge:35, windshield:36, lacquer:37, upholstery:38, interior:39, coach:40, lampLens:41, cable:42, rail:43, rust:44, tie:45, clip:46, kawara:47, paper:48, stucco:49, ledPanel:50, bloom:51, leafage:52, shoulder:53, grit:54, granite:55,
   emulsion:56, walk:57, shoring:58, crop:59, veneer:60, gallery:61, softbox:62, ricePaper:63, portal:64, bore:65,
-  platformWall:66
+  platformWall:66,ashlar:67,schist:68,shingle:69,timberWall:70,setts:71,copper:72,hillside:73,clock:74,
+  curtain:75,coachWood:76,crushed:77,stainedTie:78,fastening:79,shard:80,
+  tweed:81,headcloth:82,tartan:83,crystal:84,check:85,cord:86,
+  parquet:87,shutter:88,fascia:89,lining:90,diffuser:91,platform:92,tactile:93,fall:94,transfer:95,streetLight:96,
+  paintedResin:97,velvet:98,trestle:99,casework:100
 } as const
 export type Surface=number
 export type Rotation=V3|number|T.Quaternion
@@ -23,6 +27,9 @@ export function mix(c:number,d:number,s:number){
   return rgb((c>>16)*(1-s)+(d>>16)*s,((c>>8)&255)*(1-s)+((d>>8)&255)*s,(c&255)*(1-s)+(d&255)*s)
 }
 const base:Record<string,T.BufferGeometry>={
+  // A spacing of round indices and a square bezel would disagree at the
+  // lowest quality level. Only a handful of clock bodies use this die.
+  dial:new T.CylinderGeometry(.5,.5,1,40),
   turning:new T.CylinderGeometry(.5,.5,1,28),
   box:new T.BoxGeometry(),cyl:new T.CylinderGeometry(.5,.5,1,12),
   pipe:new T.CylinderGeometry(.5,.5,1,7),cone:new T.CylinderGeometry(.21,.5,1,8),
@@ -146,8 +153,14 @@ export function mould(name:string,profile:number[][],sides=10){
   base[name]=new T.LatheGeometry(profile.map(([r,y])=>new T.Vector2(r,y)),sides)
 }
 export type Label={
+  /** Printed underneath the clear coat on a moving vehicle. */
+  transfer?:boolean
   bg?:string, ink?:string, size?:number, font?:string, weight?:number, border?:string, vertical?:boolean,
   stripe?:string, padding?:number, secondary?:string
+  /** Custom illustrated label. Use a unique text identifier for each design. */
+  art?:(ctx:CanvasRenderingContext2D,w:number,h:number)=>void
+  /** One large wall print shares this atlas with the smaller signboards. */
+  print?:{image:HTMLImageElement,height:number,redraw:()=>void}
 }
 type Rect=[number,number,number,number]
 // Draw the station lettering and shop boards once. The bitmap is an original
@@ -158,7 +171,8 @@ export class Lettering {
   g:CanvasRenderingContext2D
   rects=new Map<string,Rect>()
   private labels:[string,number,Label][]=[]
-  x=3;y=3;row=0
+  private skyline=new Uint16Array(4098).fill(3)
+  y=3
   constructor(size=4096){
     this.canvas.width=this.canvas.height=size
     this.g=this.canvas.getContext('2d')!
@@ -172,27 +186,73 @@ export class Lettering {
     // Logical atlas slots stay at 4096 units, so existing UVs remain
     // identical on a quality switch. Rerasterise the lettering, not the town.
     const labels=this.labels
-    this.labels=[];this.rects.clear();this.x=3;this.y=3;this.row=0
+    this.reset()
     this.texture.dispose()
     this.canvas.width=this.canvas.height=size
     this.g.setTransform(size/4096,0,0,size/4096,0,0)
     for(const args of labels)this.request(...args)
     this.texture.needsUpdate=true
   }
+  private reset(){
+    this.labels=[];this.rects.clear();this.skyline.fill(3);this.y=3
+  }
+  clear(){
+    this.reset()
+    this.g.clearRect(0,0,4096,4096)
+    this.texture.needsUpdate=true
+  }
   request(text:string,ratio:number,style:Label):Rect {
     const key=JSON.stringify([text,ratio.toFixed(2),style])
     if(this.rects.has(key))return this.rects.get(key)!
-    this.labels.push([text,ratio,style])
     const ctx=this.g,scale=style.size??74
-    const h=Math.min(438,Math.max(24,Math.round(Math.min(scale*1.1/Math.min(ratio,1),580/ratio))))
+    const h=style.print?.height??Math.min(438,Math.max(24,Math.round(Math.min(scale*1.1/Math.min(ratio,1),580/ratio))))
     const w=Math.max(24,Math.round(h*ratio))
-    if(this.x+w>4090){this.x=3;this.y+=this.row+8;this.row=0}
-    if(this.y+h>4090)throw Error('Full lettering atlas '+key)
-    const x=this.x,y=this.y
-    this.x+=w+8;this.row=Math.max(this.row,h)
+    // Fit small car numbers around station posters without moving older
+    // UVs. Keep the lowest possible top, breaking ties on the left.
+    // A better position must skip the rightmost peak in this span.
+    let x=-1,y=4091-h
+    for(let start=3;start+w<=4090;){
+      let peak=start,top=0
+      for(let i=start+w+7;i>=start;i--){
+        if(this.skyline[i]<=top)continue
+        peak=i;top=this.skyline[i]
+        if(top>=y)break
+      }
+      if(top<y){x=start;y=top}
+      if(y===3)break
+      start=peak+1
+    }
+    if(x<0)throw Error('Full lettering atlas '+key)
+    this.skyline.fill(y+h+8,x,x+w+8)
+    this.y=Math.max(this.y,y+h)
+    this.labels.push([text,ratio,style])
     ctx.save()
     ctx.translate(x,y)
-    ctx.fillStyle=style.bg??'#f8f5e7';ctx.fillRect(-3,-3,w+6,h+6)
+    // A transfer stores coverage only so filtering the sheet cannot pull
+    // a square of background paint over the side of a coach.
+    ctx.fillStyle=style.transfer?'#000':style.bg??'#f8f5e7';ctx.fillRect(-3,-3,w+6,h+6)
+    if(style.print){
+      const {image}=style.print
+      if(image.complete&&image.naturalWidth)ctx.drawImage(image,0,0,w,h)
+    }else if(style.art){
+      ctx.beginPath();ctx.rect(0,0,w,h);ctx.clip()
+      style.art(ctx,w,h)
+    }else this.typeset(ctx,w,h,text,ratio,style.transfer?{...style,ink:'#fff'}:style)
+    ctx.restore()
+    const rect:Rect=[x/4096,y/4096,(x+w)/4096,(y+h)/4096]
+    this.rects.set(key,rect)
+    const p=style.print
+    if(p&&!p.image.complete)p.image.addEventListener('load',()=>{
+      // A pending decode may finish after a room or quality switch.
+      if(this.rects.get(key)!==rect)return
+      ctx.drawImage(p.image,x,y,w,h)
+      this.texture.needsUpdate=true
+      p.redraw()
+    },{once:true})
+    this.texture.needsUpdate=true
+    return rect
+  }
+  private typeset(ctx:CanvasRenderingContext2D,w:number,h:number,text:string,ratio:number,style:Label){
     if(style.border){
       ctx.lineWidth=Math.max(1,Math.min(w,h)*.04)
       ctx.strokeStyle=style.border;ctx.strokeRect(2,2,w-4,h-4)
@@ -215,17 +275,16 @@ export class Lettering {
       ctx.font='bold '+Math.round(h*.21)+'px Arial, sans-serif'
       ctx.fillText(style.secondary,w/2,h*(style.stripe?.905:.795),w*.88)
     }
-    ctx.restore()
-    const rect:Rect=[x/4096,y/4096,(x+w)/4096,(y+h)/4096]
-    this.rects.set(key,rect)
-    this.texture.needsUpdate=true
-    return rect
   }
 }
-export type Item=Installation & { id:number,code:number, moving?:boolean }
+export type Item=Installation & { id:number,code:number, moving?:boolean, inspection?:Shot }
 export class Catalog {
   items:Item[]=[]
   private available:number[]=[]
+  clear(){
+    this.items=[];this.available=[];this.codes.clear()
+    this.letters.clear()
+  }
   release(item:Item){
     if(!item.moving||item.qty===0)return
     item.qty=0
@@ -243,7 +302,8 @@ export class Catalog {
   }
 }
 export type Paints={detail:{enabled:boolean,budget:number},solid:T.ShaderMaterial,glass:T.ShaderMaterial,wire:T.ShaderMaterial}
-const alpha=(m:number)=>m===M.cable || m===M.windshield || m===M.glass || m===M.shadow || m===M.transparent || m===M.sprite || m===M.water
+const writesDepth=(m:number)=>m===M.cable||m===M.fall
+const alpha=(m:number)=>writesDepth(m) || m===M.transfer || m===M.windshield || m===M.glass || m===M.shadow || m===M.transparent || m===M.sprite || m===M.water || m===M.crystal
 export class Shop {
   catalog:Catalog
   source:Item
@@ -268,7 +328,7 @@ export class Shop {
   }
   private group(kind:string,m:number,x:number,z:number) {
     const a=alpha(m)
-    const k=kind+(m===M.cable?'w':a?'a':'o')+(this.cellSize?Math.floor(x/this.cellSize)+'/'+Math.floor(z/this.cellSize):'')
+    const k=kind+(writesDepth(m)?'w':a?'a':'o')+(this.cellSize?Math.floor(x/this.cellSize)+'/'+Math.floor(z/this.cellSize):'')
     let cell=this.cells.get(k)
     if(!cell){
       cell=new Batch(kind,a)
@@ -285,7 +345,7 @@ export class Shop {
     this.frame=new T.Matrix4().multiplyMatrices(mat,this.trs(...p,1,1,1,rotation))
     fn();this.frame=mat
   }
-  along(p:Pose,fn:()=>void) {this.at(pos(p),p.a,fn)}
+  along(p:Pose,fn:()=>void) {this.at(pos(p),p.incline?[0,-p.a,p.incline]:p.a,fn)}
   scale(x:number,y:number,z:number,draw:()=>void){
     const saved=this.frame
     this.frame=saved.clone().scale(new T.Vector3(x,y,z));draw()
@@ -304,6 +364,10 @@ export class Shop {
     return this.local.compose(this.p.set(x,y,z),this.q,this.sc.set(w,h,d))
   }
   shape(k:string,x:number,y:number,z:number,w:number,h:number,d:number,c:number,m=0,rot:Rotation=0) {
+    // Fail at assembly time, including the tabletop and photo exports.
+    // Optional paint arguments can hide a missing dimension from tsc.
+    if(!(Math.max(Math.abs(w),Math.abs(h),Math.abs(d))<=12_000))
+      throw Error(`Invalid ${k} dimensions ${w} × ${h} × ${d} mm on ${this.source.key}`)
     const e=this.transform.multiplyMatrices(this.frame,this.trs(x,y,z,w,h,d,rot)).elements
     const cell=this.group(k,m,e[12],e[14])
     cell.instance(e,c,m,this.source.id,this.motion+1)
@@ -330,9 +394,10 @@ export class Shop {
   }
   sign(x:number,y:number,z:number,w:number,h:number,text:string,style:Label={},rot:Rotation=0,glow=0){
     const [u,v,r,b]=this.catalog.letters.request(text,w/h,style)
+    const ink=style.transfer&&style.ink?parseInt(style.ink.slice(1),16):white
     this.at([x,y,z],rot,()=>{
       this.face([[-w/2,-h/2,0],[w/2,-h/2,0],[w/2,h/2,0],[-w/2,h/2,0]],
-        white,glow===2?M.neon:glow?M.litSign:M.sign,[[u,b],[r,b],[r,v],[u,v]])
+        ink,glow===2?M.neon:glow?M.litSign:style.transfer?M.transfer:M.sign,[[u,b],[r,b],[r,v],[u,v]])
     })
   }
   face(points:V3[],color:number|number[],mode:number,uv?:number[][],normals?:V3[]) {
@@ -356,7 +421,7 @@ export class Shop {
     for(const [key,cell] of this.cells){
       // Release this tile's assembly arrays as soon as its buffers exist.
       this.cells.delete(key)
-      const mat=cell.material===M.cable?this.materials.wire:cell.transparent?this.materials.glass:this.materials.solid
+      const mat=writesDepth(cell.material)?this.materials.wire:cell.transparent?this.materials.glass:this.materials.solid
       const geo=new T.BufferGeometry()
       let mesh:T.Mesh
       // All tags are integers, including the signed motion slot. Fall back
@@ -376,7 +441,9 @@ export class Shop {
       }
       // Layer 0 is always complete for full rendering, photographs and picks.
       // Layer 1 is static opaque geometry, layer 2 is the live pass.
-      mesh.layers.enable(this.cellSize&&!cell.transparent?1:2)
+      // Moving clock hands share a set of small turned dials. In Economy
+      // this keeps a minute tick from invalidating all static scenery.
+      mesh.layers.enable(this.cellSize&&!cell.transparent&&cell.kind!=='dial'?1:2)
       mesh.name=cell.kind
       if(cell.transparent)mesh.renderOrder=mat===this.materials.wire?3:2
       this.target.add(mesh)

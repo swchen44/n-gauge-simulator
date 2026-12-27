@@ -1,4 +1,4 @@
-import type { Stage } from '../../render/stage.ts'
+import type { Assembly,Stage } from '../../render/stage.ts'
 import { Shop } from '../../render/workshop.ts'
 import type { Railway } from '../../core/operation.ts'
 import { buildStation } from './station.ts'
@@ -19,9 +19,9 @@ import {median,front,town,upper,highX,highZ,elevation} from './tracks.ts'
 import { Fleet } from './rolling.ts'
 import { buildTrack, type Update } from '../../render/rails.ts'
 export { room } from './room.ts'
-export { default as photographs } from './album.generated.json'
+export { default as photographs } from './album.generated.json' with {type:'json'}
 
-export function furnish(stage:Stage, rail:Railway) {
+export async function furnish(stage:Stage, rail:Railway, progress:Assembly) {
   const shop=new Shop(stage.catalog,stage.materials,stage.fixed)
   const fleet=new Fleet(stage)
   const updates:Update[]=[]
@@ -29,10 +29,13 @@ export function furnish(stage:Stage, rail:Railway) {
   const ground=new Ground()
   buildExhibit(stage,shop,rail.layout,updates)
   underTable(shop,rail.layout)
+  await progress(.14)
   buildGround(shop,ground)
+  await progress(.29)
   buildTrack(stage,shop,rail,updates)
   buildOverhead(shop,rail.layout.circuits)
   shop.finish()
+  await progress(.37)
   buildStation(stage,shop,nursery)
   // Projection mid-planes, in mm. Clip each strip on the near side of the
   // stock so a reflection contains the opposite platform or bridge steel.
@@ -44,12 +47,17 @@ export function furnish(stage:Stage, rail:Railway) {
   for(const s of [-1,1])stage.reflections.add([-highX+15.75*s,elevation+18,highZ],Math.PI/2*s,304,64,5,6)
   buildStreet(stage,shop,nursery)
   buildFarms(shop,nursery,ground)
+  await progress(.47)
   const caps=new Shop(stage.catalog,stage.materials,stage.sceneryLids)
   buildTunnels(shop,ground,nursery,caps)
   caps.finish()
+  await progress(.51)
   buildRiver(shop,ground,nursery,stage.resin)
+  await progress(.58)
   buildWoodland(shop,nursery,ground)
+  await progress(.65)
   buildVerges(shop,nursery,ground)
+  await progress(.8)
   buildPark(stage,shop,ground)
   buildSignals(stage,shop,nursery,rail,updates)
   shop.finish()

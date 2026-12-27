@@ -6,12 +6,15 @@ import {execFileSync} from 'node:child_process'
 import assert from 'node:assert/strict'
 import {marked} from 'marked'
 import {unzipSync,zipSync} from 'three/addons/libs/fflate.module.js'
+import {kit,packName,readGuide} from './alpine-pack.mjs'
 
 const prefix='Minasegawa-01/'
 const site='https://swchen44.github.io/n-gauge-simulator/'
 const repo='https://github.com/swchen44/n-gauge-simulator'
 const args=process.argv.slice(2)
 const reuse=args.includes('--published-pack')
+const local=args.includes('--local-pack')
+assert(!(reuse&&local),'Choose one source for the Room 01 album')
 const zipName='minasegawa-01.zip',film='minasegawa.mp4'
 const output=resolve(args.find(a=>!a.startsWith('--'))||'.work/pages')
 await mkdir(output,{recursive:true})
@@ -29,7 +32,7 @@ const tree=unzipSync(bytes)
 const key=prefix+'index.html'
 assert.ok(tree[key]&&tree[prefix+'Album.html']&&tree[prefix+'Guide.html'],'Missing travel pack entries')
 const current=Buffer.from(tree[key]).equals(game)
-if(!reuse)assert.ok(current,'Rebuild the travel pack for this player with npm run pack')
+if(!reuse&&!local)assert.ok(current,'Rebuild the travel pack for this player with npm run pack')
 const publicFiles=new Map()
 for(const [full,buf] of Object.entries(tree)){
   assert.ok(full.startsWith(prefix))
@@ -50,7 +53,8 @@ const updatedArchive=()=>zipSync(Object.fromEntries(Object.entries(tree).map(([f
 publicFiles.set(zipName,current?bytes:updatedArchive())
 publicFiles.set('.nojekyll','')
 publicFiles.set('robots.txt','User-agent: *\nAllow: /\n')
-const docLinks='<a href="https://www.playdrop.ai/@swchen/n-gauge-simulator">PlayDrop ↗</a><a href="plan/">開發計畫 · Roadmap</a><a href="'+repo+'">GitHub ↗</a>'
+const alpineLink='<a href="falkental/">鷹谷 · Falkental 02</a>'
+const docLinks=alpineLink+'<a href="https://www.playdrop.ai/@swchen/n-gauge-simulator">PlayDrop ↗</a><a href="plan/">開發計畫 · Roadmap</a><a href="'+repo+'">GitHub ↗</a>'
 const filmLink='<a href="journey.html">行車實錄 · Watch</a>'
 const packLink='<a href="'+zipName+'">隨行包 · ZIP</a>'
 for(const file of ['Album.html','Guide.html','catalogue.html','engineering.html']){
@@ -91,7 +95,7 @@ publicFiles.set('plan/index.html',`<!doctype html>
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>水瀨川開發計畫 · n-gauge-simulator</title>
+<title>模型鐵道開發計畫 · n-gauge-simulator</title>
 <link rel="stylesheet" href="../book.css">
 <style>
 header .wrap{gap:12px;flex-wrap:wrap;justify-content:space-between;padding-block:12px}
@@ -121,14 +125,24 @@ header .wrap{gap:12px;flex-wrap:wrap;justify-content:space-between;padding-block
 }
 </style>
 </head>
-<body><header><div class="wrap"><a class="brand" href="../Album.html">水瀨川 <span>MINASEGAWA / 01</span></a>
+<body><header><div class="wrap"><a class="brand" href="../">模型鐵道 <span>N-GAUGE SIMULATOR</span></a>
 <a class="cta" href="../">開始運轉 · Play ↗</a></div></header>
 <main class="paper">
 <a href="../?ride=383&amp;car=1&amp;aisle"><img class="rail" src="../photos/farewell.webp" alt="383 系駛過水瀨川站月台"></a>
 ${plan}
-<footer><a href="../journey.html">行車實錄 · Watch</a><a href="../Guide.html">操作 · Guide</a><a href="../${zipName}">ZIP ↓</a><a href="${repo}">GitHub ↗</a></footer></main>
+<footer>${alpineLink.replace('href="','href="../')}<a href="../journey.html">行車實錄 · Watch</a><a href="../Guide.html">操作 · Guide</a><a href="../${zipName}">ZIP ↓</a><a href="${repo}">GitHub ↗</a></footer></main>
 </body></html>
 `)
+{
+  const guide=await readGuide(reuse?await published(packName):undefined)
+  const zip=await kit(guide)
+  publicFiles.set(packName,zip)
+  for(const [name,bytes] of guide){
+    const file=name==='falkental/index.html'?bytes.toString('utf8')
+      .replace('<!-- distribution -->','<a href="../'+packName+'" download>鷹谷隨行包 · ZIP ↓</a><a href="../Album.html">水瀨川 · Minasegawa 01</a>'):bytes
+    publicFiles.set(name,file)
+  }
+}
 for(const [name,content] of publicFiles){
   const path=join(output,name)
   await mkdir(dirname(path),{recursive:true})

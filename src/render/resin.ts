@@ -12,6 +12,11 @@ export class Resin {
   private transform=new T.Matrix4()
   enabled=true
   limit=1056
+  clear(){
+    this.strips.length=0
+    this.uniforms.uMirrorPlane.value.set(0,0,0)
+    this.uniforms.tRiver.value=null
+  }
   quality(limit:number){
     this.limit=limit;this.enabled=!!limit
     if(!limit){this.uniforms.tRiver.value=null;this.target.setSize(2,2)}

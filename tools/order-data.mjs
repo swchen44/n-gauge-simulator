@@ -6,37 +6,42 @@ import {Bill,availability,categories,idOf,regions,units} from '../src/core/bill.
 import {charge,Cupboard} from '../src/core/purchase.ts'
 import {areaLayer} from '../src/core/area.ts'
 import {square,zone} from '../src/core/locations.ts'
-import {room} from '../src/rooms/01/room.ts'
 import {opening} from '../src/core/opening.ts'
-import plan from '../src/rooms/01/plan.generated.json' with {type:'json'}
 
+const alpine=process.argv.includes('--alpine'),id=alpine?'02':'01'
+const {room}=await import(`../src/rooms/${id}/room.ts`)
+const {default:plan}=await import(`../src/rooms/${id}/plan.generated.json`,{with:{type:'json'}})
+const [width,,depth]=room.table
 const bill=new Bill(room.products,opening(plan.items))
 const table=bill.total
 const entries=[],sites=[]
 for(const [i,row] of table.entries()){
   const p=row.product
-  entries.push({...p,code:idOf(p),category:categories[p.cat],market:regions[p.region],supply:availability[p.availability],
+  entries.push({...p,code:idOf(p)==='—'?'':idOf(p),category:categories[p.cat],market:regions[p.region],supply:availability[p.availability],
     measure:units[p.unit],used:row.used,spare:row.spare,details:row.details,packs:row.packs,places:row.locations.length})
   for(const part of row.locations){
     const layer=part.moving?'rolling':areaLayer(part)
     const {qty,variant}=charge(p,part)
-    sites.push({product:i,layer,grid:layer==='rolling'||layer==='shared'?'':square(part),key:part.key,qty,
-      pos:part.pos,place:[zone(part,0),zone(part,1)],variant:variant?.title,yaw:((part.yaw*180/Math.PI)%360+360)%360})
+    sites.push({product:i,layer,grid:layer==='rolling'||layer==='shared'?'':square(part,width,depth),key:part.key,qty,
+      pos:part.pos,place:[zone(part,0,width),zone(part,1,width)],variant:variant?.title,yaw:((part.yaw*180/Math.PI)%360+360)%360})
   }
 }
-assert.equal(sites.length,8004)
-assert.equal(entries.length,81)
+assert.equal(sites.length,bill.records.reduce((n,q)=>n+1+(q.materials?.length??0),0))
+assert.equal(entries.length,alpine?113:81)
+for(const l of [0,1])assert.equal(new Set(entries.map(p=>p.code||p.title[l])).size,entries.length)
 const examples=[]
 for(const n of [0,1,2,3,4,5]){
   const stock=new Cupboard()
   const sample=table.map((row,i)=>{
     const p=row.product
-    const owned=n===1?Number(p.sku==='20-000'):n===2?row.packs:n>=3&&p.pack?(i*7+n)%4:0
+    const owned=n===1?alpine?(p.sku==='2500'?36:Number(p.sku==='6006')):Number(p.sku==='20-000'):
+      n===2?row.packs:n>=3&&p.pack?(i*7+n)%4:0
     stock.set(p.sku,owned)
     const {fields}=stock.plan(row)
     for(const [j,f] of fields.entries()){
       const use=n>=3?((i+j*n)*13%Math.max(2,f.pack*3))+(['g','ml'].includes(p.unit)?0.213:0):
-        n!==1?0:p.sku==='20-000'?2:p.sku==='23-058-1'?j?2:3:p.sku==='23-135'&&!j?2:0
+        n!==1?0:p.sku==='20-000'?2:p.sku==='23-058-1'?j?2:3:p.sku==='23-135'&&!j?2:
+        p.sku==='36722'?j?1:5:p.sku==='6006'?4:0
       stock.setLoose(p,f.id,use)
     }
     const data=stock.plan(row)
@@ -45,8 +50,9 @@ for(const n of [0,1,2,3,4,5]){
   })
   examples.push(sample)
 }
-assert.equal(examples[0].reduce((s,r)=>s+r.buy,0),562)
-const dest=process.argv[2]||'.work/order'
+const packs=examples[0].reduce((s,r)=>s+r.buy,0)
+assert.equal(packs,alpine?463:562)
+const dest=process.argv.slice(2).find(a=>!a.startsWith('--'))||(alpine?'.work/alpine-order':'.work/order')
 await mkdir(dest,{recursive:true})
-await writeFile(dest+'/origin.json',JSON.stringify({entries,sites,examples}))
+await writeFile(dest+'/origin.json',JSON.stringify({id,width,depth,entries,sites,examples,packs}))
 console.log(entries.length,'products,',sites.length,'sites and',examples.length,'test inventories')

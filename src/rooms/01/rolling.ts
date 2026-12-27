@@ -13,7 +13,7 @@ import { Shop, M, tint, type Item } from '../../render/workshop.ts'
 import type { Stage } from '../../render/stage.ts'
 import { cars, carPin, bodyPoint, lengthOf, type Train, type Railway } from '../../core/operation.ts'
 import { PI, rng, pos, type V3, type Pose } from '../../core/geometry.ts'
-import type { Stock } from '../../core/types.ts'
+import type { Stock, Vehicle } from '../../core/types.ts'
 
 const bright=0xecece1,steel=0xb3b6b4,band=0x10121c,seal=0x313339,orange=0xf06a0e,
       glass=0x24405a, rubber=0x242325,grey=0x777b7b,aluminium=0xc7c8c9
@@ -113,7 +113,7 @@ function roof(g:Shop,x0:number,x1:number,local:boolean,pan:boolean){
     }
   }
 }
-type Rider={part:Item,car:number,at:V3,yaw:number}
+export type Rider={part:Item,car:number,at:V3,yaw:number}
 function cabin(g:Shop,x0:number,x1:number,local:boolean,i:number,m:Stock,riders:Rider[]) {
   const center=(x0+x1)/2,w=x1-x0
   g.box(center,9.1,0,w,2,18.17,0x615453,M.seat)
@@ -338,9 +338,15 @@ type Truck={group:T.Group,axles:T.Group[],radius:number}
 type Built={
   slot:number,body:T.Group,trucks:Truck[],head:T.Group,tail:T.Group,
   drive?:ReturnType<typeof valveGear>
+  instrument?:(t:Train)=>void
 }
-function pose(g:T.Group,p:Pose){g.position.set(...pos(p));g.rotation.y=-p.a}
-type MakeGroup=(fn:(g:Shop)=>void,parent?:T.Group)=>T.Group
+function pose(g:T.Group,p:Pose){g.position.set(...pos(p));g.rotation.set(0,-p.a,p.incline??0,'YZX')}
+export type MakeGroup=(fn:(g:Shop)=>void,parent?:T.Group)=>T.Group
+export type RollingWorkshop={
+  paint:(g:Shop,m:Stock,i:number,lamp:Fittings,riders:Rider[])=>boolean
+  drive?:(shell:string,group:MakeGroup,body:T.Group)=>Built['drive']
+  instrument?:(v:Vehicle,group:MakeGroup,body:T.Group)=>Built['instrument']
+}
 class Model {
   root=new T.Group()
   parts:Built[]=[]
@@ -349,7 +355,7 @@ class Model {
   riders:Rider[]=[]
   train:Train
   state
-  constructor(stage:Stage,t:Train){
+  constructor(stage:Stage,t:Train,workshop?:RollingWorkshop){
     this.train=t
     const m=t.stock,local=m.id==='313'
     this.state=cars(t)
@@ -372,18 +378,20 @@ class Model {
       }
       const lamp:Fittings={front:[],back:[]}
       group(g=>{
+        if(workshop?.paint(g,m,i,lamp,this.riders))return
         if(!v)carModel(g,m,i,this.riders)
         else if(finish(v))coach(g,v,i,last,lamp)
         else locomotive(g,v,lamp)
       },body)
       const wb=v?.wheelbase??m.wheelbase,axles=v?.axles??2
       const isSteam=v?.shell==='pacific',tender=v?.shell==='tender',tiny=v?.shell==='kiso'
-      const trucks=[1,-1].map((end:number)=>{
+      const customDrive=v&&workshop?.drive?.(v.shell,group,body)
+      const trucks=(customDrive?[]:[1,-1]).map((end:number)=>{
         const count=isSteam?(end===1?2:1):axles
         const base=isSteam?9.12:wb
         const radius=isSteam?2.46:tiny?2.55:v?.sku==='TT-03R'?2.8:v?.sku==='5711'||v?.sku==='5713'?2.85:2.93
         const truck=group(g=>{
-          if(count===2)g.scale(base/14.5,(tender||isSteam)?.86:1,tiny?.8:isSteam?.9:1,()=>bogie(g,14.5))
+          if(count===2)g.scale(base/14.5,(tender||isSteam)?.86:1,tiny?.8:isSteam?.9:v?.saloon||v?.shell==='ge644'?width/19.65:1,()=>bogie(g,14.5))
           else if(v?.shell!=='puff')g.scale(1,1,width<18?.84:1,()=>serviceTruck(g,base,count))
         })
         const wheels=(v?.shell==='puff'?[]:count===1?[0]:count===3?[-1,0,1]:sides).map(s=>{
@@ -401,13 +409,14 @@ class Model {
           if(last)g.at([0,0,0],PI,()=>bulbs(g,lamp.back,!forward))
         }
       },body)
-      const part:Built={slot,body,trucks,head:lamps(true),tail:lamps(false)}
+      const part:Built={slot,body,trucks,head:lamps(true),tail:lamps(false),drive:customDrive}
+      if(v)part.instrument=workshop?.instrument?.(v,group,body)
       if(isSteam||v?.shell==='puff')part.drive=valveGear(group,body,isSteam)
       this.parts.push(part)
       if(i>0)this.drawbars.push(group(g=>{
         g.box(0,4.01,0,13.2,1.42,1.35,0x3f4242,M.zinc)
         g.box(0,4.12,0,2.42,1.97,2.74,grey,M.zinc)
-        if(!v||v.seat&&m.vehicles?.[i-1].seat)g.box(0,13.74,0,4.21,tiny?9.54:12.34,6.34,rubber,M.dark)
+        if(!v||v.seat&&m.vehicles?.[i-1].seat&&v.shell!=='landau'&&v.shell!=='bernina')g.box(0,13.74,0,4.21,tiny?9.54:12.34,6.34,rubber,M.dark)
       }))
     }
     stage.moving.add(this.root)
@@ -439,26 +448,28 @@ class Model {
     this.state.forEach((c,i)=>{
       const p=this.parts[i],item=this.items[i]
       item.pos=pos(c.pose);item.yaw=c.pose.a
-      p.body.rotation.set(c.roll,-c.pose.a,0,'YXZ')
+      p.body.rotation.set(c.roll,-c.pose.a,c.pose.incline??0,'YZX')
       p.body.position.set(...bodyPoint(c))
       p.head.visible=t.headlights&&forward
       p.tail.visible=t.headlights&&!forward
       stage.uniform.uCabin.value[p.slot]=t.interior?1:0
       if(t.headlights && (forward?i===0:i===this.parts.length-1)){
         const car=t.stock.vehicles?.[i]
-        const tailOnly=!!car&&!forward&&['blue','chu','kiso','future','hopper'].includes(car.shell)
-        if(!tailOnly)stage.headlamp(bodyPoint(c,(c.length*.5-1.8)*(forward?1:-1),13.7),c.pose.a+(forward?0:PI))
+        const tailOnly=!!car&&!forward&&['blue','chu','kiso','future','hopper','panorama','landau','bernina','ew1'].includes(car.shell)
+        if(!tailOnly)stage.headlamp(bodyPoint(c,(c.length*.5-1.8)*(forward?1:-1),13.7),c.pose.a+(forward?0:PI),1,(c.pose.incline??0)*(forward?1:-1))
       }
       p.trucks.forEach((truck,j)=>{
         pose(truck.group,c.bogies[j])
         for(const axle of truck.axles)axle.rotation.z=-t.travelled*t.orientation/truck.radius
       })
       p.drive?.(t.travelled*t.orientation,c,t)
+      p.instrument?.(t)
       if(i>0){
         const u=carPin(this.state[i-1],-1),v=carPin(c,1)
         const bar=this.drawbars[i-1]
-        bar.position.set((u[0]+v[0])/2,u[1],(u[2]+v[2])/2)
-        bar.rotation.y=-Math.atan2(u[2]-v[2],u[0]-v[0])
+        bar.position.set((u[0]+v[0])/2,(u[1]+v[1])/2,(u[2]+v[2])/2)
+        bar.rotation.set(0,-Math.atan2(u[2]-v[2],u[0]-v[0]),
+          Math.atan2(u[1]-v[1],Math.hypot(u[2]-v[2],u[0]-v[0])),'YZX')
       }
     })
   }
@@ -466,11 +477,14 @@ class Model {
 export class Fleet {
   stage:Stage
   models=new Map<string,Model>()
-  constructor(stage:Stage){this.stage=stage}
+  workshop?:RollingWorkshop
+  constructor(stage:Stage,workshop?:RollingWorkshop){this.stage=stage;this.workshop=workshop}
   update(r:Railway) {
     let changed=false
     this.stage.uniform.uBeams.value=0
     for(const [id,m] of this.models){
+      const next=r.trains.get(id)
+      if(next?.stock===m.train.stock)m.train=next
       if(r.trains.get(id)!==m.train){
         changed=true;m.dispose(this.stage);this.models.delete(id)
       }
@@ -478,7 +492,7 @@ export class Fleet {
     for(const [id,t] of r.trains){
       if(!this.models.has(id)){
         changed=true
-        this.models.set(id,new Model(this.stage,t))
+        this.models.set(id,new Model(this.stage,t,this.workshop))
       }
       this.models.get(id)!.update(this.stage)
     }

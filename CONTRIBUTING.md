@@ -1,6 +1,6 @@
-# 一起開發水瀨川 · Contributing
+# 一起開發模型鐵道 · Contributing
 
-目前的可玩版本在 [GitHub Pages](https://swchen44.github.io/n-gauge-simulator/)。在 [Issues](https://github.com/swchen44/n-gauge-simulator/issues) 用中文或英文描述問題。先搜尋同一品號、車種或功能，已有討論時請在原串留下重現方式，說明你準備改動的範圍。
+可直接開啟[水瀨川](https://swchen44.github.io/n-gauge-simulator/)或[鷹谷](https://swchen44.github.io/n-gauge-simulator/?room=02)。回報問題時請附房間編號和進入場景的步驟。在 [Issues](https://github.com/swchen44/n-gauge-simulator/issues) 用中文或英文描述問題。先搜尋同一品號、車種或功能，已有討論時請在原串留下重現方式，說明你準備改動的範圍。
 
 ## 從小改動開始
 
@@ -34,4 +34,4 @@ Start with a failing test or an exact action sequence. Keep related source and g
 | Language | Locale and panel, short and long labels, sample CSV row and whether train or part selection survived |
 | Save format | Import a previous export, check quantity and units, then round-trip the new format |
 
-The simulator models a fictional layout. Separate documented specifications from estimates and conversions. Use links to credit reference sources. Submit assets you made or can redistribute, with provenance and applicable notices. Avoid posting private inventory, receipts, browser profiles or credentials in reports.
+The simulator models two fictional layouts. Separate documented specifications from estimates and conversions. Use links to credit reference sources. Submit assets you made or can redistribute, with provenance and applicable notices. Avoid posting private inventory, receipts, browser profiles or credentials in reports.

@@ -5,7 +5,8 @@ import {mkdir} from 'node:fs/promises'
 import {join} from 'node:path'
 import {strict as assert} from 'node:assert'
 
-const dir=process.argv[2]||'.work/recovery'
+const alpine=process.argv.includes('--alpine')
+const dir=process.argv.slice(2).find(a=>!a.startsWith('--'))||(alpine?'.work/alpine-recovery':'.work/recovery')
 await mkdir(dir,{recursive:true})
 const r=await openBrowser(1050,660),p=r.page,details={}
 const state=()=>p.evaluate(()=>({time:game.rail.time,clock:game.studio.minute,paused:game.rail.paused,view:game.camera.view,
@@ -43,7 +44,7 @@ async function recover(){
   return resumed
 }
 try{
-  await r.go('freeze&quality=eco&part=20-000&time=18:15')
+  await r.go('freeze&quality=eco&time=18:15&'+(alpine?'room=02&part=393':'part=20-000'))
   await p.waitForFunction(()=>!game.camera.transition)
   await frames(p,8)
   const before=await photo()
@@ -53,29 +54,31 @@ try{
   const after=await photo()
   assert.deepEqual({...details.paused,blocked:false},restored)
   assert.equal(before.length,after.length)
-  assert.equal(await p.evaluate(()=>game.ui.parts.locator.groups.flatMap(x=>x.members).length),94)
+  assert.equal(await p.evaluate(()=>game.ui.parts.locator.groups.flatMap(x=>x.members).length),alpine?348:94)
   const delta=before.map((v,i)=>Math.abs(v-after[i]))
   details.image={samples:before.length,meanDifference:delta.reduce((s,i)=>s+i,0)/delta.length,
     maxDifference:Math.max(...delta),range:Math.max(...after)-Math.min(...after)}
   assert(details.image.meanDifference<2&&details.image.range>80,JSON.stringify(details.image))
   await p.screenshot({path:join(dir,'restored.jpg')})
-  await r.go('ride=CT273&side=left&quality=balanced&flow=360&time=17:05')
+  await r.go('quality=balanced&flow=360&time=17:05&'+(alpine?'room=02&journey=snowline':'ride=CT273&side=left'))
   await p.waitForFunction(()=>game.rail.time>.65)
   details.running=await loss()
   details.resumed=await recover()
   assert.equal(details.running.view,'window')
   assert.equal(details.resumed.view,'window')
-  assert.equal(details.resumed.service,'CT273')
+  assert.equal(details.resumed.service,alpine?'GEX':'CT273')
   assert(details.resumed.time>details.running.time&&details.resumed.clock>details.running.clock)
   await p.screenshot({path:join(dir,'carriage.jpg')})
   await p.click('[data-do=parts]')
-  await p.click('[data-sku="20-010"]')
+  const pick=alpine?'180629':'20-010'
+  if(alpine)await p.fill('#find',pick)
+  await p.click('[data-sku="'+pick+'"]')
   await p.waitForFunction(()=>!game.camera.transition)
   await loss()
   await p.click('[data-retry=paper]')
   await p.waitForFunction(()=>window.guide?.parts.item)
   details.fallback=await p.evaluate(()=>[guide.parts.sku,guide.parts.current.used,!!window.game])
-  assert.equal(details.fallback[0],'20-010')
+  assert.equal(details.fallback[0],pick)
   assert.equal(details.fallback[2],false)
   await p.screenshot({path:join(dir,'fallback.jpg')})
   assert.deepEqual(r.errors,[])

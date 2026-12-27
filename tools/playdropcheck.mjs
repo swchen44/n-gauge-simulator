@@ -66,7 +66,35 @@ try{
   await emit('Resume')
   assert.ok(await p.evaluate(()=>game.rail.paused))
   record.pause={before,after,muted:true,manualPauseKept:true}
-  for(const [width,height] of [[1440,900],[1366,1024],[1280,800],[1180,820],[1024,768],[932,430],[844,390],[812,375],[768,374],[740,360],[667,375],[640,360],[568,320]]){
+  async function visit(id){
+    await p.locator('#toolbar [data-do=rooms]').click()
+    await p.locator('[data-visit="'+id+'"]').click()
+    await p.waitForFunction(id=>window.game?.ready&&game.rail.layout.id===id,id)
+    assert.equal(await p.evaluate(()=>fakeHost.readyCount),1)
+  }
+  const parked=await sample()
+  await p.evaluate(()=>{window.firstRenderer=game.stage.renderer})
+  for(const room of ['01','02']){
+    if(room==='02'){
+      await p.setViewportSize({width:1440,height:900})
+      await visit(room)
+      assert.deepEqual(await p.evaluate(()=>[game.rail.paused,game.rail.active.stock.id,game.stage.renderer===firstRenderer]),[true,'GEX',true])
+      await emit('AudioAllowedChange',true)
+      assert.equal(await gain(),.5)
+      await p.keyboard.press('p')
+      await p.waitForFunction(()=>game.rail.time>.3)
+      await emit('Pause')
+      const onSlope=await sample()
+      await p.waitForTimeout(500)
+      assert.deepEqual(await sample(),onSlope)
+      assert.equal(await gain(),0)
+      await emit('Resume')
+      await p.waitForFunction(t=>game.rail.time>t,onSlope[0])
+      assert.equal(await gain(),.5)
+      await p.keyboard.press('p')
+      record.alpine={onSlope,after:await sample(),readyOnce:true}
+    }
+    for(const [width,height] of [[1440,900],[1366,1024],[1280,800],[1180,820],[1024,768],[932,430],[844,390],[812,375],[768,374],[740,360],[667,375],[640,360],[568,320]]){
     await p.setViewportSize({width,height})
     for(const lang of ['zh-TW','en','zh-CN','es','fr','pt','it','de','ru','ja']){
       await p.selectOption('#roomLanguage',lang)
@@ -76,11 +104,17 @@ try{
         return {min:Math.round(Math.min(...b.map(r=>r.left))),max:Math.round(innerWidth-Math.max(...b.map(r=>r.right))),
           scroll:bar.scrollWidth-bar.clientWidth,lang:document.documentElement.lang}
       })
-      record.sizes.push({width,height,...r})
-      if(r.lang!==lang||r.min<64||r.max<96||r.scroll>2)record.errors.push({width,height,lang,...r})
+      record.sizes.push({room,width,height,...r})
+      if(r.lang!==lang||r.min<64||r.max<96||r.scroll>2)record.errors.push({room,width,height,lang,...r})
     }
-    await shot('width-'+width)
+    await shot(room+'-width-'+width)
+    }
   }
+  await p.setViewportSize({width:1280,height:800})
+  await visit('01')
+  assert.equal((await sample())[2],parked[2])
+  await visit('02')
+  assert.equal((await sample())[2],record.alpine.after[2])
   await emit('ReservedCornersChange',{topLeft:{width:0,height:0},topRight:{width:0,height:0}})
   assert.ok(await p.evaluate(()=>document.getElementById('toolbar').getBoundingClientRect().left<64))
   await p.setViewportSize({width:390,height:844})
@@ -88,6 +122,18 @@ try{
   await p.setViewportSize({width:844,height:390})
   await p.waitForSelector('#rotate[open]',{state:'hidden'})
   assert.equal(await p.evaluate(()=>fakeHost.readyCount),1)
+  // The hosted document still has the room 01 entrance URL. A context
+  // failure must nevertheless offer the current room's selected item.
+  await p.locator('#toolbar [data-do=parts]').click()
+  await p.fill('#find','180629')
+  await p.locator('[data-sku="180629"]').first().click()
+  await p.evaluate(()=>game.stage.renderer.getContext().getExtension('WEBGL_lose_context').loseContext())
+  await p.click('[data-retry=paper]')
+  await p.waitForFunction(()=>window.guide?.parts.item&&fakeHost.readyCount===1)
+  assert.deepEqual(await p.evaluate(()=>[guide.parts.sku,guide.parts.current.used,!!window.game]),['180629',1,false])
+  await p.locator('.assembly [data-site="Alte-Muehle"][data-related="mill"]').click()
+  assert.equal(await p.evaluate(()=>guide.parts.item.key),'Alte-Muehle')
+  record.alpine.recovered='180629 → Alte-Muehle'
   await p.goto(src+'?guide&lang=zh-Hans&part=20-000')
   await p.waitForFunction(()=>window.guide?.bill&&fakeHost.readyCount===1)
   assert.deepEqual(await p.evaluate(()=>[document.documentElement.lang,guide.parts.current.used]),['zh-CN',94])
