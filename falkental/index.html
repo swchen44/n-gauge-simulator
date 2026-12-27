@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#123933">
+<title>02　鷹谷・鐘堡山線　|　Falkental</title>
+<link rel="stylesheet" href="guide.css">
+<script src="film.js" defer></script>
+<script src="fleet.js" defer></script>
+<script src="guide.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="page head">
+    <a class="brand" href="#top">
+      <svg aria-hidden="true" width="51" height="42" viewBox="0 0 51 42" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 21 14 7l6 7L31 2l19 19M9 13l6-1 2 4 3-2 3 1 9-7 4 6 6-1M1 24h49M1 27h49M3 40v-8a4.5 4.5 0 0 1 9 0v8m3 0v-8a4.5 4.5 0 0 1 9 0v8m3 0v-8a4.5 4.5 0 0 1 9 0v8m3 0v-8a4.5 4.5 0 0 1 9 0v8"/></svg>
+      <span>FALKENTAL<small>N GAUGE　 /　02</small></span>
+    </a>
+    <nav><a href="#journeys" data-en="Journeys">山線之旅</a><a href="#fleet" data-en="Trains">列車試擺</a><a href="#plans" data-en="Plans">用料圖面</a><a href="#film" data-en="Film">行車實錄</a></nav>
+    <button id="lang" type="button" lang="en">English</button>
+  </div>
+</header>
+<main class="page" id="top">
+  <section class="arrival">
+    <a class="cover" href="../index.html?room=02" data-game>
+      <img src="images/terraces.webp" alt="鷹谷的三層山線" data-alt="The three levels of Falkental" fetchpriority="high">
+    </a>
+    <div class="fare">
+      <span class="eyebrow" data-en="MODEL RAILWAY　 /　02">模型室　 /　02</span>
+      <h1 data-en="Falkental">鷹谷</h1>
+      <div class="line-name" data-en="The castle line">鐘堡山線</div>
+      <p data-en="Look up from the trestle. A yellow railcar is climbing under the castle. Watch from the next arch, or board the express below.">從木棧橋往上看，一列黃電車正往山頂的小城堡爬。可以在拱橋旁等它，或坐進下一層的冰河特快。</p>
+      <a href="../index.html?room=02" class="go" data-game data-en="Play　→">進入模型室　→</a>
+      <a class="quiet" href="../index.html?room=02&amp;guide&amp;space" data-game data-en="Try it in my room　↗">家中試擺　↗</a>
+    </div>
+  </section>
+  <div class="spec">
+    <span><strong>3048 × 1524</strong> mm</span><span><strong>9</strong> mm <span data-en="track">軌距</span></span>
+    <span><strong>4</strong> <span data-en="circuits">條環線</span></span><span><strong>7</strong> <span data-en="bridges">座橋</span></span>
+    <span><strong>6</strong> <span data-en="tunnels">座隧道</span></span>
+  </div>
+
+  <section id="journeys">
+    <div class="title"><div><span class="eyebrow">01　/　FAHRPLAN</span><h2 data-en="Choose a journey">山線之旅</h2></div>
+    <p data-en="Pick one of 17 departures. Each opens a running train. Use the controls to slow down, sound the horn or move to a seat.">選一段上車。17 個起點都能接手駕駛，試著放慢速度、鳴笛，或換個靠窗的位置。</p></div>
+    <div class="tabs" id="routes" role="group" aria-label="路線 / Lines"></div>
+    <div id="trips" class="grid"></div>
+    <details class="manual"><summary data-en="Driving, seats, lighting and mobile controls">操控、車內走動、燈光與行動裝置</summary>
+      <div class="tips" id="controls"></div>
+    </details>
+  </section>
+
+  <section id="fleet">
+    <div class="title"><div><span class="eyebrow">02　/　FAHRZEUGE</span><h2 data-en="Will the whole train fit?">月台停得下嗎？</h2></div>
+      <p data-en="Measure your straight platform in millimetres. Compare five trains, then pick one to read its story or take a ride.">量一量家裡月台的直線長度，和這五組列車比一比。點選一列，讀車史、查品號，或進模型室試乘。</p>
+    </div>
+    <div class="measure">
+      <div>
+        <div id="platforms" class="tabs" role="group" aria-label="月台 / Platforms"></div>
+        <div class="mm">
+          <label for="length" data-en="Platform length">月台長度</label>
+          <input id="length" type="number" value="404" min="1" max="99999" step="0.1" inputmode="decimal" aria-describedby="length-help" autocomplete="off">
+          <span>mm</span><span id="length-help" aria-live="polite"></span>
+        </div>
+        <div id="lineup"></div>
+        <p class="caution" data-en="A stop in the game requires 12 mm beyond train length. Compare straight lengths only. Check couplers, braking, curves and turnout clearance with the real train.">遊戲要求月台比編組長 12 mm。這裡只比較直線長度，實車仍須確認車鉤、煞停距離、彎道外伸與轉轍器淨空。</p>
+        <a id="cut-cars" class="go" href="trains-zh-TW.pdf" data-en="A4　/　17 model-size cutouts　↓">A4　／　17 輛列車試擺紙樣　↓</a>
+      </div>
+      <article id="roster" aria-label="列車圖鑑 / Train album"></article>
+    </div>
+  </section>
+
+  <section id="tour">
+    <div class="title"><div><span class="eyebrow">03　/　ANSICHTEN</span><h2 data-en="Around the table">沿桌邊走一圈</h2></div>
+    <p data-en="Every picture comes from the running model. Enlarge a frame, or step into the same view and move the camera.">每張照片都從同一個模型室拍攝。點照片放大，或進入相同鏡位，自由轉動相機。</p></div>
+    <div class="spread">
+      <figure><button type="button" id="zoom"><img src="images/all.webp" loading="lazy" id="photo" alt="全景"></button>
+        <figcaption><div aria-live="polite"><small id="frame"></small><strong id="caption"></strong></div>
+          <a id="visit" class="go" href="../index.html?room=02&amp;view=all" data-en="Visit　→">到現場　→</a></figcaption>
+      </figure>
+      <div class="contact" id="contact"></div>
+    </div>
+  </section>
+
+  <section id="plans">
+    <div class="title"><div><span class="eyebrow">04　/　WERKSTATT</span><h2 data-en="From the table to a parts list">從模型找到配件</h2></div>
+    <p data-en="There are 113 lines in the opening list. Click a bridge, choose a position in the list and turn its map marker on or off. The same guide works without 3D.">開場清單有 113 項。點選橋梁，再從多個位置中選一處，開關俯瞰圖的標記。不開 3D 也能查配件。</p></div>
+    <div class="workbench">
+      <figure><button type="button" id="part-zoom"><img src="images/bridge-zh-TW.webp" id="part-photo" alt="在模型上選取鐵橋" data-alt="Clicking the steel arch on the layout" loading="lazy"></button></figure>
+      <div><h3 data-en="Find a piece">試著找一件配件</h3><div class="find" id="examples"></div>
+        <a class="go" href="../index.html?room=02&amp;guide" data-game data-en="Open parts guide　→">開啟配件圖鑑　→</a>
+      </div>
+    </div>
+    <div id="documents" class="grid"></div>
+    <details class="manual"><summary data-en="Cut lists, wiring and coordinates">裁切、配線與定位明細</summary><div class="download" id="ledger"></div></details>
+    <aside><strong data-en="Before ordering">購買前請確認</strong>
+      <span data-en="The proposed layout mixes retail, handmade and existing parts. Check supply and actual dimensions. Test the tightest curve, grade transition, tunnel clearance, electrical system and reach before cutting stock. Print templates at 100% and measure both 100 mm rulers.">這份數位試排混用市售、自製與既有材料。請核對供貨和實品尺寸，先試鋪小半徑彎、變坡與洞口，並確認供電及維修空間。紙樣請用 100% 列印，量過兩向 100 mm 標尺再動工。</span>
+    </aside>
+  </section>
+
+  <section id="film">
+    <div class="title"><div><span class="eyebrow">05　/　KINO</span><h2 data-en="On the line">行車實錄</h2></div>
+    <p data-en="Recorded in the browser with live sound. Choose a chapter to watch, then follow the arrow to drive it.">瀏覽器內錄製，收錄遊戲原聲。點章節直接看，按右側箭頭就能親自開車。</p></div>
+    <div class="theatre"><video playsinline controls preload="metadata" poster="images/viaduct.webp" src="falkental.mp4"></video>
+    <div id="chapters"></div></div>
+  </section>
+
+  <section id="making">
+    <div class="title"><div><span class="eyebrow">06　/　DETAILS</span><h2 data-en="At the workbench">手作筆記</h2></div>
+    <p data-en="Compare the first model with two later studies. Tap a frame for a closer look. All frames are our own renders.">把初版和後兩次細修放在一起看。點照片放大，這裡只展示模型室自己的實機畫面。</p></div>
+    <div id="studies"></div>
+    <div class="notes"><p data-en="Falkental is an imagined Swiss railway. A five-by-ten-foot home layout suggested the curved edge, three levels and wall display. The four circuits, town and castle were drawn for this room.">鷹谷是虛構的瑞士山城。弧形桌緣、三層山線和壁掛車架取材自一座 5 × 10 呎的家庭模型。四條環線、村落與鐘堡依這個房間重新設計。</p>
+    <p><a href="https://www.modeltrainbooks.org/complete-n-scale-train-layouts/">Model Train Books ↗</a>　<a href="https://www.wintrack.de/gallery.html">WinTrack ↗</a>　<a href="https://www.rhb.ch/de/aktuelles/blog/dampfloklegende-heidi/">RhB · Heidi ↗</a>　<a href="https://www.bemo-modellbahn.de/produkt/rhb-abe-4-4-30-nostalgietriebwagen/">BEMO · 30 ↗</a>　<a href="https://railnscale.com/2016/03/25/gepack/">RAILNSCALE · N3088 ↗</a></p></div>
+  </section>
+</main>
+<footer><div class="page">
+  <a href="#top">↑　FALKENTAL</a>
+  <a data-game href="../index.html?room=01" data-en="01  Minasegawa">01　水瀨川</a>
+  <a href="../falkental-02.zip" download>鷹谷隨行包 · ZIP ↓</a><a href="../Album.html">水瀨川 · Minasegawa 01</a>
+  <a data-game href="../index.html?room=02&amp;quality=eco&amp;dof=0" data-en="Economy mode　→">省電模式　→</a>
+</div></footer>
+<dialog id="proof"><button id="close" aria-label="關閉 / Close">×</button><img alt=""><div><button id="prev" aria-label="上張 / Previous">←</button><span></span><button id="next" aria-label="下張 / Next">→</button></div></dialog>
+</body>
+</html>
