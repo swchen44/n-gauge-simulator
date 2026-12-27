@@ -1,6 +1,8 @@
 # 一起開發模型鐵道 · Contributing
 
-可直接開啟[水瀨川](https://swchen44.github.io/n-gauge-simulator/)或[鷹谷](https://swchen44.github.io/n-gauge-simulator/?room=02)。回報問題時請附房間編號和進入場景的步驟。在 [Issues](https://github.com/swchen44/n-gauge-simulator/issues) 用中文或英文描述問題。先搜尋同一品號、車種或功能，已有討論時請在原串留下重現方式，說明你準備改動的範圍。
+從[照片選單](https://swchen44.github.io/n-gauge-simulator/)選房，或直接開啟[水瀨川](https://swchen44.github.io/n-gauge-simulator/?room=01)或[鷹谷](https://swchen44.github.io/n-gauge-simulator/?room=02)。測試選單時，選房後重新整理一般入口，確認再次顯示兩張照片。重新整理房間直達連結則會留在指定房間。
+
+回報問題時請附入口網址、房間編號和進入場景的步驟。在 [Issues](https://github.com/swchen44/n-gauge-simulator/issues) 用中文或英文描述問題。先搜尋同一品號、車種或功能，已有討論時請在原串留下重現方式，說明你準備改動的範圍。
 
 ## 從小改動開始
 
@@ -11,6 +13,8 @@
 5. 開 PR 至 `main`，在說明中連結議題並列出尚未實測的條件。讓另一位協作者能依說明重現。請勿附帳號、私鑰、含個資的匯出檔或未授權素材。
 
 ## A small, reviewable change
+
+Include the starting URL when reporting a problem. After choosing a room from the [photo menu](https://swchen44.github.io/n-gauge-simulator/), reloading should show both photos again. Reloading a direct link to [Minasegawa](https://swchen44.github.io/n-gauge-simulator/?room=01) or [Falkental](https://swchen44.github.io/n-gauge-simulator/?room=02) should reopen that room.
 
 Use a branch on your fork or on the shared repository if you have write access. Substitute your branch name and remote as needed.
 
