@@ -30,7 +30,7 @@ function scan(url){
   return qr.createSvgTag({cellSize:8,margin:32,scalable:true})
 }
 function landing(origin,local,alpine){
-  const game=alpine?origin+'?room=02':origin
+  const game=origin+(alpine?'?room=02':'?room=01')
   const guide=origin+'?guide'+(alpine?'&room=02':'')
   const link=guide.replace('&','&amp;')
   return `<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8">

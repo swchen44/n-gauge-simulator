@@ -49,7 +49,7 @@ async function trial(kind,w,h,dpr,disable=false){
   try{
     if(disable){
       await p.goto(qr)
-      assert.equal(await p.locator('#link').getAttribute('href'),origin)
+      assert.equal(await p.locator('#link').getAttribute('href'),origin+'?room=01')
       if(alpine){
         // This link replaces the document. Wait on the new QR page before
         // running any frame-based checks in its execution context.

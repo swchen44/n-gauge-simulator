@@ -1,5 +1,6 @@
 import {openBrowser,frames} from './browser.mjs'
 import {join} from 'node:path'
+import {pathToFileURL} from 'node:url'
 import assert from 'node:assert/strict'
 
 // Both title formats use the same live view of the Glacier Express.
@@ -15,7 +16,8 @@ export async function coverPhoto(path){
 
 // Render directly at listing size. The distribution keeps full device resolution.
 export async function listingPhotos(out,width=960){
-  const r=await openBrowser(width,width*9/16,process.env.URL||'dist/index.html'),p=r.page
+  const file=process.env.URL||'dist/index.html'
+  const r=await openBrowser(width,width*9/16,file),p=r.page
   async function shot(name){
     await frames(p,24)
     assert.equal(await p.evaluate(()=>game.stage.renderer.getContext().getError()),0)
@@ -23,6 +25,12 @@ export async function listingPhotos(out,width=960){
     console.log('Screenshot',name,width,img.length)
   }
   try{
+    const entrance=/^https?:/.test(file)?new URL(file):pathToFileURL(file)
+    entrance.searchParams.set('lang','en')
+    await p.goto(entrance.href)
+    await p.waitForSelector('#entrance')
+    await p.evaluate(()=>Promise.all([...document.images].map(img=>img.decode())))
+    await p.screenshot({path:join(out,'rooms.png')})
     await r.go('freeze&clean&quality=high&time=12:00')
     await shot('station')
     await r.go('freeze&lang=en&view=valley&quality=high&part=20-430')

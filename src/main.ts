@@ -1,13 +1,13 @@
 import { Interface } from './ui/app.ts'
-import { paperGuide } from './ui/guide.ts'
-import { prepareRoom,roomAddress,roomFit } from './ui/rooms.ts'
+import { ownsSite,paperGuide } from './ui/guide.ts'
+import { prepareRoom,roomAddress,roomFit,roomEntrance } from './ui/rooms.ts'
 import { messages,preference } from './ui/text.ts'
 import { tr } from './i18n/index.ts'
 import { Bill } from './core/bill.ts'
 import { RoomSound } from './core/sound.ts'
 import { CameraRig } from './render/camera.ts'
 import { type Assembly, Stage } from './render/stage.ts'
-import { entryFor,launch } from './core/launch.ts'
+import { destination,entryFor,launch } from './core/launch.ts'
 import type { Railway } from './core/operation.ts'
 import * as minase from './rooms/01/index.ts'
 import * as alpine from './rooms/02/index.ts'
@@ -19,16 +19,17 @@ import { platform } from './platform/playdrop.ts'
 
 const sound=new RoomSound()
 const params=new URLSearchParams(location.search)
-const initial=Number(params.get('room'))===2?alpine:minase
-const station=(layout:typeof initial)=>layout.room.postmark+'　·　N '+layout.room.id
+type RoomModule=typeof minase|typeof alpine
+const target=destination(params,[minase.room,alpine.room],ownsSite)
+const station=(room:RoomModule['room'])=>room.postmark+'　·　N '+room.id
 const trains=new Map<string,Railway>()
 const canvas=document.querySelector<HTMLCanvasElement>('#layout')!
 let root=document.querySelector<HTMLElement>('#ui')!
 const studio=Studio.read()
 studio.query(params)
 const plan=new PerformancePlan(studio.quality,studio.cap,device)
-const orientation=new Landscape(sound,station(initial))
-let activeRoom=initial.room.id
+const orientation=new Landscape(sound,target?station(target):'N Gauge Simulator')
+let activeRoom=target?.id
 
 function warning(part?:string){
   if(document.getElementById('warning'))return
@@ -44,8 +45,7 @@ function warning(part?:string){
     button.textContent=tr(messages[key],l)
     button.dataset.retry=key
     button.onclick=()=>{
-      const here=Number(new URLSearchParams(location.search).get('room'))===2?'02':'01'
-      const url=here===activeRoom?new URL(location.href):roomAddress(activeRoom)
+      const url=target?.id===activeRoom?new URL(location.href):roomAddress(activeRoom!)
       if(key==='paper')url.searchParams.set('guide','1')
       if(key==='ecoRetry')url.searchParams.set('quality','eco')
       if(part){
@@ -62,13 +62,13 @@ function warning(part?:string){
   msg.onkeydown=e=>e.stopPropagation()
   document.body.append(msg);msg.showModal()
 }
-function renderer(){
+function renderer(room:RoomModule['room']){
   try{
     const context=canvas.getContext('webgl2',{alpha:true,antialias:false,depth:true,stencil:false,
       powerPreference:plan.profile==='eco'?'low-power':'high-performance'})
     if(!context)return undefined
     plan.assess(context.getParameter(context.MAX_TEXTURE_SIZE))
-    return new Stage(canvas,initial.room,plan.profile)
+    return new Stage(canvas,room,plan.profile)
   }
   catch(e){console.warn('3D unavailable',e);return undefined}
 }
@@ -78,10 +78,22 @@ function start(){
   if(__PLAYDROP__&&orientation.blocked)platform!.ready()
   if(started||orientation.blocked)return
   started=true
+  if(target){openRoom(target.id);return}
+  // No WebGL context, room assembly or railway clock until selection.
+  canvas.inert=true
+  roomEntrance(preference(),openRoom)
+  if(__PLAYDROP__)platform!.ready()
+}
+function openRoom(id:string){
+  const initial=id===alpine.room.id?alpine:minase
+  activeRoom=initial.room.id
+  params.set('room',activeRoom)
+  orientation.station=station(initial.room)
+  canvas.inert=false
   const available=!params.has('guide')&&typeof WebGL2RenderingContext!=='undefined'
   if(!available){guide();return}
   prepareRoom(initial.room,preference(),progress=>{
-    const gl=renderer()
+    const gl=renderer(initial.room)
     if(!gl){guide();return}
     enter(initial,gl,params,progress).catch(failed)
   })
@@ -97,7 +109,7 @@ function guide(){
   if(__PLAYDROP__)requestAnimationFrame(()=>platform!.ready())
 }
 
-async function enter(place:typeof initial,stage:Stage,params:URLSearchParams,advance:Assembly){
+async function enter(place:RoomModule,stage:Stage,params:URLSearchParams,advance:Assembly){
   const {room,furnish,photographs}=place
   studio.useRoom(room.id)
   const session=new AbortController(),{signal}=session
@@ -179,14 +191,14 @@ async function enter(place:typeof initial,stage:Stage,params:URLSearchParams,adv
     const next=id===alpine.room.id?alpine:minase
     activeRoom=next.room.id
     const url=roomAddress(activeRoom)
-    if(!__PLAYDROP__)try{history.replaceState(history.state,'',url)}catch{/* Embedded file viewer. */}
+    if(target&&!__PLAYDROP__)try{history.replaceState(history.state,'',url)}catch{/* Embedded file viewer. */}
     const options=new URLSearchParams()
     if(rail.paused)options.set('freeze','')
     sound.leave()
     camera.cancelMotion()
     session.abort()
     root.inert=true
-    orientation.station=station(next)
+    orientation.station=station(next.room)
     prepareRoom(next.room,ui.lang,progress=>{
       const blank=document.createElement('div')
       blank.id='ui';root.replaceWith(blank);root=blank

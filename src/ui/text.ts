@@ -121,7 +121,9 @@ export type Key=keyof typeof messages
 export function counter(lang:Lang,key:'packages'|'positions'|'cartUnits',count:number){
   return counted(messages[key],lang,count)
 }
+let sessionLanguage:Lang|undefined
 export function preference():Lang {
+  if(sessionLanguage!==undefined)return sessionLanguage
   // File URLs need not share storage between the field book and the game.
   const requested=languageOf(new URLSearchParams(location.search).get('lang'))
   if(requested!==undefined)return requested
@@ -132,6 +134,7 @@ export function preference():Lang {
   try{return languageOf(localStorage.getItem('layout.language'))??0}catch{return 0}
 }
 export function setPreference(l:Lang){
+  sessionLanguage=l
   const lang=codeOf(l)
   document.documentElement.lang=lang
   try{localStorage.setItem('layout.language',lang)}catch{/* Private storage may be unavailable. */}

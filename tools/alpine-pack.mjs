@@ -3,7 +3,7 @@
 import {readFile,writeFile,readdir} from 'node:fs/promises'
 import {extname,resolve} from 'node:path'
 import {pathToFileURL} from 'node:url'
-import {build} from 'esbuild'
+import {portablePhone} from './portable-phone.mjs'
 import {zipSync,unzipSync} from 'three/addons/libs/fflate.module.js'
 import {strict as assert} from 'node:assert'
 
@@ -66,11 +66,7 @@ export async function kit(guide=undefined){
   const files=new Map(guide??await readGuide())
   files.set('index.html',await readFile('dist/index.html'))
   files.set('Falkental.html',Buffer.from(start))
-  const mit=await readFile('node_modules/three/LICENSE','utf8')
-  const notice=mit.replace(/^Copyright [^\n]+$/m,'Copyright © 2009 Kazuhiko Arase (QR Code Generator for JavaScript)')
-  const script=await build({entryPoints:['tools/phone.mjs'],bundle:true,platform:'node',format:'esm',write:false,charset:'utf8',
-    define:{__PORTABLE_GAME__:'true'},banner:{js:'/* '+notice+' */'}})
-  files.set('Phone.mjs',Buffer.from(script.outputFiles[0].contents))
+  files.set('Phone.mjs',await portablePhone())
   files.set('README.txt',Buffer.from('\uFEFF'+intro.replaceAll('\n','\r\n')))
   const stamp=new Date('2026-12-27T12:00:00')
   const bytes=Buffer.from(zipSync(Object.fromEntries([...files].map(([f,v])=>[prefix+f,[v,{

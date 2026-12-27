@@ -7,8 +7,14 @@ type Placed=[
   variant?:string|null,note?:Installation['note']
 ]
 
-// This snapshot is generated with the opening photograph. Decode it only in
-// the paper guide, so 3D visitors do not allocate a second copy of the layout.
+// Legacy links may give a placement code without the room number. Only
+// inspect the corresponding snapshot if a named site actually occurs in it.
+export function hasSite(data:string,key:string){
+  if(!data.includes(JSON.stringify(key)))return false
+  return (JSON.parse(data) as Placed[]).some(row=>row[1]===key)
+}
+
+// Materialise the placement records only in the paper guide.
 export function opening(data:string):Item[]{
   const rows:Placed[]=JSON.parse(data)
   return rows.map(([sku,key,x,y,z,w,h,d,yaw,qty,flags=0,materials,variant,note],i)=>({

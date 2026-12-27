@@ -3,13 +3,13 @@
     {
       "name": "n-gauge-simulator",
       "displayName": "n-gauge-simulator",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "file": "index.html",
       "authMode": "NONE",
       "subtitle": "Ride two N-scale mountain railways",
       "description": "Watch the Shinano glide into Minasegawa in Japan’s Kiso Valley. Switch to Falkental in the Swiss Alps and take the Glacier Express up a timber trestle. Walk down the aisle, look out on a waterfall or take the controls as the line enters a tunnel. Both layouts are fictional.\n\nFalkental has 17 starting scenes, 36 train formations and 59 illustrated stories. Try different horns and lights. Tap a bridge or a track section to find its locations, parts and pack counts. Test the table in your own floor plan. Check real dimensions and availability before buying.\n\nSolo play in ten languages. Use landscape on phones and tablets. The 3D room uses WebGL 2. The 2D parts guide also works without it.",
       "controls": "Drag to look around, scroll or pinch to zoom, and choose Window then 360° to walk. Use WASD to move, 0 to sit down, J for the horn and L or I for the lights.",
-      "releaseNotes": "Room 02 opens in Falkental. Take five Swiss trains across seven bridges and through six tunnels, follow 17 journeys and check how either table fits at home.",
+      "releaseNotes": "Choose Minasegawa or Falkental from two photos at startup. Ride five new Swiss trains, explore 17 journeys and check the fit of each table at home.",
       "sourceRepository": "https://github.com/swchen44/n-gauge-simulator",
       "emoji": "🚆",
       "color": "#143830",
@@ -47,6 +47,7 @@
         "screenshotsLandscape": [
           "listing/viaduct.png",
           "listing/station.png",
+          "listing/rooms.png",
           "listing/driver.png",
           "listing/terraces.png",
           "listing/aisle.png",
@@ -63,56 +64,56 @@
           "subtitle": "從木曾谷到瑞士山線，搭上 N 規列車",
           "description": "看信濃號滑進日本山城水瀨川，再切換到瑞士鷹谷，跟著冰河特快沿木棧橋爬坡。從窗邊看瀑布，沿走道往前走，或坐上駕駛台，看車頭鑽進隧道。兩間模型室都是虛構場景。\n\n鷹谷有 17 個出發點、36 組編組和 59 篇車史。試聽不同鳴笛，點亮車廂。點橋梁或軌道，查位置、配件和包裝數。輸入房間尺寸，先看看模型桌放不放得下。購買前請核對實物尺寸與供貨。\n\n單人遊玩，支援十種語言。手機和平板請橫放。3D 場景使用 WebGL 2，也可開啟 2D 配件圖鑑。",
           "controls": "拖曳轉頭，滾輪或雙指縮放。點「窗邊」再點 360° 走動，也能按 WASD 移動、0 回座、J 鳴笛、L 和 I 控制車燈。",
-          "releaseNotes": "新增第 02 間「鷹谷・鐘堡山線」，五組瑞士列車、七座橋、六座隧道和 17 段旅程。兩張模型桌都能在家中試擺。"
+          "releaseNotes": "開場先從兩張實景照片選擇水瀨川或鷹谷。新增瑞士山線、五組列車和 17 段旅程。可先試擺兩張模型桌，再決定要搭哪一班車。"
         },
         "zh-Hans": {
           "displayName": "n-gauge-simulator",
           "subtitle": "从木曾谷到瑞士山线，搭上 N 比例列车",
           "description": "看信浓号驶入日本山城水濑川，再切换到瑞士鹰谷，跟着冰川快车沿木栈桥爬坡。从车窗看瀑布，沿过道向前走，或坐上驾驶台，看车头钻进隧道。两间模型室都是虚构场景。\n\n鹰谷有 17 个出发点、36 组列车和 59 篇车辆故事。试听不同的鸣笛声，点亮车厢。点击桥梁或轨道，查看位置、配件和包装数量。输入房间尺寸，看看模型桌能否放得下。购买前请核实尺寸和库存。\n\n单人游戏，支持十种语言。手机和平板请横屏游玩。3D 场景使用 WebGL 2，也可以打开 2D 配件图鉴。",
           "controls": "拖动转头，滚轮或双指缩放。选车窗和 360° 进入过道，也可用 WASD 移动、0 回座、J 鸣笛、L 和 I 控制车灯。",
-          "releaseNotes": "新增第 02 间鹰谷山线，包含五组瑞士列车、七座桥、六座隧道和 17 段旅程。两张模型桌都能在房间平面图中试摆。"
+          "releaseNotes": "开场先从两张实景照片选择水濑川或鹰谷。新增瑞士山线、五组列车和 17 段旅程。可以先在家中试摆两张模型桌，再决定乘哪一班车。"
         },
         "ja": {
           "displayName": "n-gauge-simulator",
           "subtitle": "木曽谷とスイスの山を走る N ゲージ鉄道",
           "description": "特急しなのが水瀬川駅に到着。スイスのファルケンタールに切り替えると、氷河特急が木の橋を上っていきます。車窓から滝を眺めたり、通路を歩いたり、運転台からトンネルに入る瞬間を楽しんだり。二つのレイアウトはいずれも架空の風景です。\n\nファルケンタールには 17 の出発シーンと 36 編成、59 本の車両の物語があります。警笛を聴き比べ、室内灯を点けてみましょう。橋や線路を選ぶと部品の位置や必要なパック数がわかります。部屋の寸法を入力して模型台の配置も試せます。購入前に実寸と在庫をご確認ください。\n\n1 人用、10 言語対応。スマートフォンとタブレットは横向きでお楽しみください。3D には WebGL 2 を使用。2D の部品図鑑もあります。",
           "controls": "ドラッグで見回し、ホイールかピンチでズーム。窓辺で 360° を選び、方向ボタンか WASD で移動、0 で着席、J で警笛、L と I でライトを操作します。",
-          "releaseNotes": "第 2 室にスイスの山岳鉄道が登場。5 編成、7 つの橋、6 つのトンネルと 17 の出発シーンを追加しました。どちらの模型台も自宅の間取りで配置を試せます。"
+          "releaseNotes": "起動時に写真から二つの模型室を選べます。スイスの山岳鉄道に 5 編成と 17 の出発シーンを追加。どちらの模型台も自宅の間取りで配置を試せます。"
         },
         "es": {
           "displayName": "n-gauge-simulator",
           "subtitle": "De Kiso a los Alpes en escala N",
           "description": "El Shinano entra en Minasegawa, en el valle de Kiso. Cambia a Falkental, en los Alpes suizos, y sube por el puente de madera a bordo del Glacier Express. Mira la cascada por la ventanilla o entra en el túnel desde la cabina. Ambas maquetas son ficticias.\n\nFalkental ofrece 17 puntos de partida, 36 composiciones y 59 historias ilustradas. Prueba las bocinas y las luces. Selecciona una vía o un puente para ver las piezas, su ubicación y los paquetes necesarios. Comprueba si la mesa cabe en casa. Antes de comprar, confirma las medidas y la disponibilidad.\n\nPara un jugador, en diez idiomas. En móviles y tabletas, juega en horizontal. La vista 3D usa WebGL 2. También hay una guía de piezas en 2D.",
           "controls": "Arrastra para mirar y usa la rueda o dos dedos para acercarte. Elige una ventana y pulsa 360° para caminar con WASD, 0 para sentarte, J para la bocina y L o I para las luces.",
-          "releaseNotes": "La sala 02 abre en Falkental con cinco trenes suizos, siete puentes, seis túneles y 17 recorridos. Prueba las dos mesas en el plano de tu habitación."
+          "releaseNotes": "Elige Minasegawa o Falkental en el menú de fotos al iniciar. Descubre cinco trenes suizos y 17 recorridos. Prueba las dos mesas en el plano de tu habitación."
         },
         "pt-BR": {
           "displayName": "n-gauge-simulator",
           "subtitle": "Do vale do Kiso aos Alpes em escala N",
           "description": "O Shinano chega a Minasegawa, no vale do Kiso. Mude para Falkental, nos Alpes suíços, e suba pela ponte de madeira a bordo do Glacier Express. Veja a cachoeira pela janela ou acompanhe a entrada no túnel da cabine. As duas maquetes são fictícias.\n\nFalkental tem 17 pontos de partida, 36 composições e 59 histórias ilustradas. Teste as buzinas e as luzes. Toque em uma ponte ou via para ver as peças, os locais e as quantidades de pacotes. Veja se a mesa cabe em casa. Confira as medidas e o estoque antes da compra.\n\nUm jogador, dez idiomas. Jogue na horizontal em celulares e tablets. A cena 3D usa WebGL 2. Há também um guia 2D de peças.",
           "controls": "Arraste para olhar e use a roda do mouse ou dois dedos para ajustar o zoom. Na janela, toque em 360° para andar com WASD, 0 para sentar, J para buzinar e L ou I para as luzes.",
-          "releaseNotes": "A sala 02 traz Falkental com cinco trens suíços, sete pontes, seis túneis e 17 percursos. Experimente as duas mesas na planta do seu cômodo."
+          "releaseNotes": "Ao começar, escolha Minasegawa ou Falkental pelas fotos. Conheça cinco trens suíços e 17 percursos. Experimente as duas mesas na planta do seu cômodo."
         },
         "fr": {
           "displayName": "n-gauge-simulator",
           "subtitle": "Du val de Kiso aux Alpes en N",
           "description": "Le Shinano entre en gare de Minasegawa, dans la vallée de Kiso. Passez à Falkental, dans les Alpes suisses, et montez sur le viaduc en bois à bord du Glacier Express. Admirez la cascade par la fenêtre ou entrez dans le tunnel depuis la cabine. Les deux réseaux sont imaginaires.\n\nFalkental propose 17 points de départ, 36 rames et 59 récits illustrés. Essayez les avertisseurs et les feux. Sélectionnez un pont ou une voie pour voir les pièces, leur emplacement et le nombre de lots à prévoir. Essayez la table sur le plan de votre pièce. Vérifiez les dimensions et la disponibilité avant tout achat.\n\nJeu solo en dix langues. Sur mobile et tablette, jouez en mode paysage. La 3D utilise WebGL 2. Un guide des pièces en 2D est aussi disponible.",
           "controls": "Faites glisser pour regarder, pincez pour zoomer. Choisissez Fenêtre puis 360° pour marcher avec WASD, 0 pour vous asseoir, J pour le klaxon et L ou I pour les feux.",
-          "releaseNotes": "La salle 02 accueille Falkental avec cinq trains suisses, sept ponts, six tunnels et 17 parcours. Testez les deux tables sur le plan de votre pièce."
+          "releaseNotes": "Choisissez Minasegawa ou Falkental en photo au démarrage. Découvrez cinq trains suisses et 17 parcours. Testez les deux tables sur le plan de votre pièce."
         },
         "de": {
           "displayName": "n-gauge-simulator",
           "subtitle": "Mit der Spur N vom Kiso-Tal in die Alpen",
           "description": "Der Shinano fährt in Minasegawa im Kiso-Tal ein. Wechsle nach Falkental in den Schweizer Alpen und fahre mit dem Glacier Express über die Holzbrücke bergauf. Schau aus dem Fenster zum Wasserfall oder erlebe die Einfahrt in den Tunnel vom Führerstand aus. Beide Anlagen sind fiktiv.\n\nIn Falkental gibt es 17 Startpunkte, 36 Zuggarnituren und 59 bebilderte Geschichten. Probiere Hörner und Beleuchtung aus. Wähle eine Brücke oder ein Gleis, um Teile, Einbauorte und Packungszahlen zu sehen. Prüfe im Grundriss, ob der Tisch zu Hause Platz hat. Kläre Maße und Lieferbarkeit vor dem Kauf.\n\nFür eine Person in zehn Sprachen. Auf Mobilgeräten im Querformat spielen. Die 3D-Ansicht verwendet WebGL 2. Ein 2D-Teilekatalog ist ebenfalls verfügbar.",
           "controls": "Zum Umsehen ziehen, zum Zoomen das Mausrad oder zwei Finger benutzen. Am Fenster 360° wählen, mit WASD gehen, mit 0 hinsetzen, mit J das Horn und mit L oder I das Licht betätigen.",
-          "releaseNotes": "Raum 02 führt nach Falkental. Fünf Schweizer Züge, sieben Brücken, sechs Tunnel und 17 Fahrten erwarten dich. Probiere beide Tische im Grundriss aus."
+          "releaseNotes": "Wähle zum Start auf den Fotos zwischen Minasegawa und Falkental. Entdecke fünf Schweizer Züge und 17 Fahrten. Teste beide Tische im Grundriss deines Zimmers."
         },
         "it": {
           "displayName": "n-gauge-simulator",
           "subtitle": "Dalla valle del Kiso alle Alpi in scala N",
           "description": "Lo Shinano entra a Minasegawa, nella valle del Kiso. Passa a Falkental, nelle Alpi svizzere, e sali sul ponte di legno a bordo del Glacier Express. Guarda la cascata dal finestrino o entra in galleria dalla cabina di guida. Entrambi i plastici sono di fantasia.\n\nFalkental offre 17 punti di partenza, 36 convogli e 59 storie illustrate. Prova le trombe e le luci. Seleziona un ponte o un binario per vedere i componenti, le posizioni e le confezioni necessarie. Verifica se il tavolo entra nella stanza. Controlla misure e disponibilità prima dell’acquisto.\n\nUn giocatore, dieci lingue. Su smartphone e tablet gioca in orizzontale. La scena 3D usa WebGL 2. È disponibile anche un catalogo in 2D.",
           "controls": "Trascina per guardarti intorno e usa la rotellina o due dita per lo zoom. Dal finestrino seleziona 360° per camminare con WASD, 0 per sederti, J per la tromba e L o I per le luci.",
-          "releaseNotes": "Nella sala 02 arriva Falkental con cinque treni svizzeri, sette ponti, sei gallerie e 17 percorsi. Prova entrambi i tavoli sulla pianta della stanza."
+          "releaseNotes": "Al primo sguardo scegli tra le foto di Minasegawa e Falkental. Scopri cinque treni svizzeri e 17 percorsi. Prova entrambi i tavoli sulla pianta della stanza."
         }
       },
       "visibility": "PRIVATE"

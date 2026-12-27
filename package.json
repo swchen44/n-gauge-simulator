@@ -4,7 +4,7 @@
   "homepage": "https://swchen44.github.io/n-gauge-simulator/",
   "repository": "github:swchen44/n-gauge-simulator",
   "private": true,
-  "version": "1.1.0",
+  "version": "1.2.0",
   "type": "module",
   "scripts": {
     "dev": "node tools/dev.mjs",
@@ -19,6 +19,7 @@
     "report": "node tools/report.mjs && node tools/margins.mjs",
     "verify": "node tools/verify.mjs",
     "verify:alpine": "node tools/verify.mjs --alpine",
+    "test:entrance": "node tools/entrance.mjs",
     "test:arrival": "node tools/arrival.mjs",
     "alpine:photos": "node tools/tabletop.mjs --alpine && node tools/alpine-album.mjs && node tools/alpine-parts.mjs && node tools/room-covers.mjs && node tools/alpine-journeys.mjs .work/alpine-journeys --prints",
     "alpine:capture": "node tools/alpine-capture.mjs",

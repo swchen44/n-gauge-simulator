@@ -1,4 +1,6 @@
-import {tr,type Lang} from '../i18n/index.ts'
+import {codeOf,languages,tr,type Lang} from '../i18n/index.ts'
+import {setPreference} from './text.ts'
+import {bindLanguage} from './languages.ts'
 import type {Layout} from '../core/types.ts'
 import type {Assembly} from '../render/stage.ts'
 import {room as minase} from '../rooms/01/room.ts'
@@ -19,9 +21,88 @@ export function roomAddress(id:string){
   return url
 }
 const gallery=[
-  {place:minase,image:covers['01'],scene:['日本・溪谷車站與朱橋','Japan · Valley station and red bridge']},
-  {place:alpine,image:covers['02'],scene:['瑞士・螺旋山線與鐘堡','Switzerland · Mountain spirals and castle']}
+  {place:minase,image:covers['01'],photo:covers.entrance['01'],name:['水瀨川','Minasegawa'],scene:['日本・溪谷車站與朱橋','Japan · Valley station and red bridge']},
+  {place:alpine,image:covers['02'],photo:covers.entrance['02'],name:['鷹谷','Falkental'],scene:['瑞士・螺旋山線與鐘堡','Switzerland · Mountain spirals and castle']}
 ] as const
+
+// The entrance is independent of the renderer. Only the chosen room gets a
+// WebGL context. Its photographs and the plan dialog also work without one.
+export function roomEntrance(lang:Lang,choose:(id:string)=>void){
+  const main=document.createElement('main')
+  main.id='entrance'
+  main.setAttribute('aria-labelledby','entranceTitle')
+  const options=languages.map(([code,name])=>`<option lang="${code}" value="${code}">${name}</option>`).join('')
+  main.innerHTML=`<div class="booking">
+    <header>
+      <div class="maker">${crest}<span>N Gauge Simulator</span></div>
+      <label class="entryLanguage">${icon('language',18)}<span></span>${icon('expand',14)}
+        <select id="roomLanguage">${options}</select></label>
+    </header>
+    <h1 id="entranceTitle"></h1>
+    <section class="destinations">${gallery.map(({place:p,photo})=>`
+      <button type="button" data-visit="${p.id}">
+        <span class="roomPrint">
+          <img width="1246" height="784" src="${photo}" alt="" draggable="false">
+          <span class="numberPlate">${p.id}</span>
+        </span>
+        <span class="roomCaption">
+          <span class="roomCountry"><i aria-hidden="true"></i><span></span></span>
+          <strong></strong>
+          <span class="roomSpec">${p.table[0]} × ${p.table[2]} mm <i></i> 1∶${p.scale}</span>
+          <span class="depart" aria-hidden="true">
+            <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+          </span>
+        </span>
+      </button>`).join('')}</section>
+    <footer><button type="button" data-space aria-haspopup="dialog">${icon('locate',19)}<span></span></button></footer>
+  </div>`
+  const select=main.querySelector('select')!
+  const rooms=main.querySelectorAll<HTMLButtonElement>('[data-visit]')
+  const fit=main.querySelector<HTMLButtonElement>('[data-space]')!
+  function render(l:Lang){
+    lang=l
+    select.value=codeOf(l)
+    select.setAttribute('aria-label',tr(['語言','Language'],l))
+    main.querySelector('.entryLanguage span')!.textContent=languages[l][1]
+    document.documentElement.lang=codeOf(l)
+    const title=tr(['選擇模型室','Choose a room'],l)
+    document.title=title+' ｜ N Gauge Simulator'
+    main.querySelector('h1')!.textContent=title
+    fit.title=tr(spaceLabels.title,l)
+    fit.setAttribute('aria-label',fit.title)
+    fit.querySelector('span')!.textContent=fit.title
+    rooms.forEach((b,i)=>{
+      const {place,name,scene}=gallery[i]
+      b.querySelector('strong')!.textContent=tr(name,l)
+      b.querySelector('.roomCountry span')!.textContent=tr(scene,l)
+      b.setAttribute('aria-label',tr(['進入房間','Enter room'],l)+' '+place.id+' · '+tr(name,l)+' · '+tr(scene,l)+' · '+b.querySelector('.roomSpec')!.textContent)
+    })
+  }
+  render(lang)
+  bindLanguage(main,l=>{setPreference(l);render(l)})
+  fit.onclick=()=>roomFit(minase,lang)
+  function enter(i:number){
+    if(!main.isConnected||document.querySelector('dialog[open]'))return
+    document.removeEventListener('keydown',key)
+    main.remove()
+    choose(gallery[i].place.id)
+  }
+  rooms.forEach((b,i)=>{b.onclick=()=>enter(i)})
+  function key(e:KeyboardEvent){
+    if(e.target===select||e.altKey||e.ctrlKey||e.metaKey||e.isComposing||document.querySelector('dialog[open]'))return
+    if(e.key==='1'||e.key==='2'){
+      e.preventDefault()
+      enter(Number(e.key)-1)
+      return
+    }
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+      e.preventDefault()
+      rooms[e.key==='ArrowLeft'?0:1].focus()
+    }
+  }
+  document.addEventListener('keydown',key)
+  document.body.append(main)
+}
 
 export function labelRoom(room:Layout,l:Lang){
   const title=tr(room.title,l)

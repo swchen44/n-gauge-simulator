@@ -21,7 +21,7 @@ test('the local preview serves one document and the local QR page only',async()=
     const home=await fetch(qr)
     assert.equal(home.status,200)
     const body=await home.text()
-    assert(body.includes('href="'+origin+'"'))
+    assert(body.includes('href="'+origin+'?room=01"'))
     assert(body.includes('<svg')&&body.includes('This computer only'))
     const alpine=await (await fetch(qr+'?room=02')).text()
     assert(alpine.includes('href="'+origin+'?room=02"')&&alpine.includes('href="'+origin+'?guide&amp;room=02"'))

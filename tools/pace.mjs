@@ -35,7 +35,7 @@ async function test(name){
   data.cases.push({name,start,end,...numbers})
 }
 try{
-  data.load=await run.go()
+  data.load=await run.go('room=01')
   data.environment=await run.info()
   await test('station-ui')
   // Direct camera cuts exclude the transition. No cursor or panel movements during a sample.

@@ -8,6 +8,12 @@
 
 The root `index.html` is the development shell. Start the dev process and visit [127.0.0.1 on port 5180](http://127.0.0.1:5180/). The renderer requires WebGL 2. A failed context or `?guide` opens the 2D parts browser. The ordinary build bundles all runtime code and data. Only explicit links to suppliers and sources need an internet connection.
 
+## 選房入口 · Room selection
+
+[Entry routing](../src/core/launch.ts) resolves explicit room numbers, journeys, stock, album pages and parts. Shared Room 01 entries remain valid. The [photo menu](../src/ui/rooms.ts) handles ordinary opens without creating a WebGL context. Language and quality alone keep the menu visible. A selection stays in memory so refreshing a plain URL returns to the two photos. The [host](../src/platform/playdrop.ts) receives one ready signal for the menu or the directly requested scene.
+
+Run `node tools/room-covers.mjs` with the dev server on port 5180 to refresh the two switcher images and two larger entrance photographs. Inspect both aspect ratios and commit the generated JSON with the scene change.
+
 ## 第二間模型室 · Room 02
 
 [Falkental](FALKENTAL.md) covers the Swiss room, measurements, history, rendering studies and reproduction commands. Open `/?room=02` on the development server. `/?room=02&guide&space` opens the shared floor planner without WebGL.
@@ -81,7 +87,7 @@ npm run test:playdrop
 npm run listing:playdrop -- --stills
 ```
 
-The listing command uses Chrome to photograph both rooms directly. The last command is a local preview that omits the trailer. For a full release, supply the 96-second lap at `docs/minasegawa.mp4` and the 122-second mountain film at `docs/falkental/falkental.mp4`, both with audio. Install FFmpeg and run `npm run listing:playdrop` without `--stills`. Check both hero crops, all seven game captures and the combined trailer. See [the player guide](../PLAYER.md) for filming. Check [the catalogue](../release/playdrop.json), the image sizes, spelling, release notes and version. The title and slug both stay `n-gauge-simulator`. The platform lists nine languages. Russian is selectable inside the player.
+The listing command uses Chrome to photograph both rooms directly. The last command is a local preview that omits the trailer. For a full release, supply the 96-second lap at `docs/minasegawa.mp4` and the 122-second mountain film at `docs/falkental/falkental.mp4`, both with audio. Install FFmpeg and run `npm run listing:playdrop` without `--stills`. Check both hero crops, all eight game captures and the combined trailer. See [the player guide](../PLAYER.md) for filming. Check [the catalogue](../release/playdrop.json), the image sizes, spelling, release notes and version. The title and slug both stay `n-gauge-simulator`. The platform lists nine languages. Russian is selectable inside the player.
 
 Use the owner's [PlayDrop MCP connection](https://www.playdrop.ai/create/learn/mcp-publishing) only for an authorised release.
 

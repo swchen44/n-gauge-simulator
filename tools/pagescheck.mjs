@@ -12,18 +12,29 @@ const result={site:root.href,steps:[],errors:[],blocked:[]}
 try{
   const p=await browser.newPage({viewport:{width:1440,height:900}})
   p.setDefaultTimeout(65000)
+  p.setDefaultNavigationTimeout(180000)
   const shot=(file)=>p.screenshot({path:join(folder,file+'.jpg'),quality:90})
   p.on('response',r=>{if(r.status()>=400)result.errors.push([r.status(),r.url()])})
   p.on('pageerror',e=>result.errors.push(e.message))
   p.on('requestfailed',r=>{if(!r.failure()?.errorText.includes('ABORTED'))result.blocked.push(r.url())})
+  // The two-room HTML exceeds the default inspector cache. Keep the
+  // actual navigation response so slow connections need only one download.
+  const built=await readFile(local)
+  const network=await p.context().newCDPSession(p)
+  const limit=built.length*2
+  await network.send('Network.enable',{maxResourceBufferSize:limit,maxTotalBufferSize:limit*2})
+  const documents=new Map()
+  network.on('Network.responseReceived',r=>{
+    if(r.type==='Document')documents.set(r.response.url,r.requestId)
+  })
   const response=await p.goto(root.href)
   assert.equal(response.status(),200)
-  // Chrome can evict a multi-room, single-file player from its inspector
-  // cache before navigation finishes. Request the same URL outside that
-  // cache if its body has been discarded. Keep the browser run independent.
-  const served=await response.body().catch(async error=>{
+  const requestId=documents.get(response.url())
+  const retained=requestId&&await network.send('Network.getResponseBody',{requestId}).catch(()=>null)
+  await network.detach()
+  const served=retained?Buffer.from(retained.body,retained.base64Encoded?'base64':'utf8'):await response.body().catch(async error=>{
     if(!error.message.includes('evicted from inspector cache'))throw error
-    const copy=await p.request.get(response.url())
+    const copy=await p.request.get(response.url(),{timeout:180000})
     assert.equal(copy.status(),200)
     for(const header of ['etag','last-modified']){
       const value=response.headers()[header]
@@ -32,7 +43,14 @@ try{
     result.readback='HTTP'
     return copy.body()
   })
-  assert.ok(served.equals(await readFile(local)),'Deployed HTML differs from built player')
+  result.readback=retained?'Chrome':result.readback||'Playwright'
+  assert.ok(served.equals(built),'Deployed HTML differs from built player')
+  await p.waitForSelector('#entrance')
+  assert.equal(await p.locator('#entrance [data-visit]').count(),2)
+  assert.ok(await p.evaluate(()=>!window.game&&!window.guide))
+  await shot('rooms')
+  await p.locator('#entrance [data-visit="01"]').click()
+  result.steps.push('Choose Minasegawa from two photos')
   await p.waitForFunction(()=>window.game?.ready&&game.rail.time>1.3)
   result.player=await p.evaluate(()=>[game.rail.active.stock.id,game.studio.speed,game.stage.renderer.getContext().getError(),game.rail.time])
   assert.deepEqual(result.player.slice(0,3),['383',60,0])

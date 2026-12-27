@@ -2,9 +2,15 @@
 
 [進入模型室 · Play](https://swchen44.github.io/n-gauge-simulator/)　·　[PlayDrop](https://www.playdrop.ai/@swchen/n-gauge-simulator)　·　[圖面與用料 · Plans](https://swchen44.github.io/n-gauge-simulator/Album.html#plans)　·　[參與開發 · Contribute](https://github.com/swchen44/n-gauge-simulator/blob/main/CONTRIBUTING.md)
 
+## 選擇模型室 · Room selection
+
+從[一般入口](https://swchen44.github.io/n-gauge-simulator/)或 PlayDrop 開始，每次都能先看兩間模型室的照片。點照片選房，或打開「家中試擺」比較兩張桌子的大小。選好房間後才載入 3D 場景。
+
+Choose a photo at startup, or use the floor plan to try either table at home. Direct links to a room, journey, seat or part go straight to the requested scene.
+
 ## 水瀨川 · Room 01
 
-三條環線、兩支側線及 53 篇車史已可遊玩。在 [383 系第 1 車](https://swchen44.github.io/n-gauge-simulator/?ride=383&car=1&aisle)沿走道往前看，或到 [F4 商店街](https://swchen44.github.io/n-gauge-simulator/?area=F4)反查桌面用料。時鐘可固定，也可選擇 1、60、120、240、360 倍。預設每一分鐘走過一小時。
+[水瀨川](https://swchen44.github.io/n-gauge-simulator/?room=01)有三條環線、兩支側線及 53 篇車史。在 [383 系第 1 車](https://swchen44.github.io/n-gauge-simulator/?ride=383&car=1&aisle)沿走道往前看，或到 [F4 商店街](https://swchen44.github.io/n-gauge-simulator/?area=F4)反查桌面用料。時鐘可固定，也可選擇 1、60、120、240、360 倍。預設每一分鐘走過一小時。
 
 The simulator includes a multilingual train album, a 2D fallback, 3D cab and carriage views, stock import and export, room lighting and per-view focus controls. The initial 5 × 2.5 m layout is a digital proposal. Physical stock and clearances need confirmation before ordering.
 

@@ -4,7 +4,7 @@ import {zipSync,unzipSync,strToU8} from 'three/addons/libs/fflate.module.js'
 import {readFile,writeFile} from 'node:fs/promises'
 import {extname} from 'node:path'
 import assert from 'node:assert/strict'
-import {build} from 'esbuild'
+import {portablePhone} from './portable-phone.mjs'
 const from='docs/'
 const output='minasegawa-01.zip'
 const contents={}
@@ -12,11 +12,7 @@ const put=(name,buf)=>{contents[name]=typeof buf==='string'?strToU8(buf):new Uin
 const include=async name=>put(name,await readFile(from+name))
 const read=async name=>readFile(from+name,'utf8')
 put('index.html',await readFile('dist/index.html'))
-const mit=await readFile('node_modules/three/LICENSE','utf8')
-const notice=mit.replace(/^Copyright [^\n]+$/m,'Copyright © 2009 Kazuhiko Arase (QR Code Generator for JavaScript)')
-const helper=await build({entryPoints:['tools/phone.mjs'],bundle:true,platform:'node',format:'esm',write:false,
-  charset:'utf8',define:{__PORTABLE_GAME__:'true'},banner:{js:'/* '+notice+' */'}})
-put('Phone.mjs',helper.outputFiles[0].contents)
+put('Phone.mjs',await portablePhone())
 const files=['book.css','minasegawa-album.pdf','minasegawa-parts.pdf','layout-A3.pdf','track-plan.svg','access.svg',
   'parts-en.csv','parts-zh-TW.csv','estimate-zh-TW.xlsx','estimate-en.xlsx','cables.csv','placements.csv','products.csv','stock.csv','track-pieces.csv',
   'audit.json','evidence/sweep.json','evidence/margins.json','evidence/wire.json','photos/station.png']

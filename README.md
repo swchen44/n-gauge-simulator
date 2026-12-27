@@ -1,10 +1,16 @@
 # n-gauge-simulator
 
-**[水瀨川 · Play 01](https://swchen44.github.io/n-gauge-simulator/)　·　[鷹谷 · Play 02](https://swchen44.github.io/n-gauge-simulator/?room=02)　·　[PlayDrop](https://www.playdrop.ai/@swchen/n-gauge-simulator)　·　[走進 383 系 · Board](https://swchen44.github.io/n-gauge-simulator/?ride=383&car=1&aisle)　·　[配件圖鑑 · Parts](https://swchen44.github.io/n-gauge-simulator/?area=F4)　·　[開發計畫 · Roadmap](https://swchen44.github.io/n-gauge-simulator/plan/)**
+**[選擇模型室 · Play](https://swchen44.github.io/n-gauge-simulator/)　·　[水瀨川 · 01](https://swchen44.github.io/n-gauge-simulator/?room=01)　·　[鷹谷 · 02](https://swchen44.github.io/n-gauge-simulator/?room=02)　·　[PlayDrop](https://www.playdrop.ai/@swchen/n-gauge-simulator)　·　[走進 383 系 · Board](https://swchen44.github.io/n-gauge-simulator/?ride=383&car=1&aisle)　·　[配件圖鑑 · Parts](https://swchen44.github.io/n-gauge-simulator/?area=F4)　·　[開發計畫 · Roadmap](https://swchen44.github.io/n-gauge-simulator/plan/)**
+
+[![水瀨川及鷹谷的選房畫面 · Choose a model railway](docs/photos/rooms.jpg)](https://swchen44.github.io/n-gauge-simulator/)
+
+每次開啟都可以從兩張照片選擇模型室，也可先點「家中試擺」比較模型桌與走道。鍵盤按 **1** 或 **2** 直接入室。在遊戲中點房號即可換房。指定列車、行程或配件的連結會直接進入對應場景。
+
+Choose **01** or **02** from the photos, or check either table in the floor planner before entering. You can also use the number keys. Direct links open the requested room or scene.
 
 ## 01　水瀨川 · Minasegawa
 
-[![水瀨川站的信濃號與普通車 · Two trains at Minasegawa](docs/photos/station.png)](https://swchen44.github.io/n-gauge-simulator/)
+[![水瀨川站的信濃號與普通車 · Two trains at Minasegawa](docs/photos/station.png)](https://swchen44.github.io/n-gauge-simulator/?room=01)
 
 在 5 × 2.5 公尺的 N 規模型桌上，駕駛信濃號穿過日本山城。從車窗看月台，沿走道走到司機室後方。想在家重現場景時，點選朱橋或街屋，就能找到零件品號、各個位置、用量與包裝數。本站是以木曾谷為背景的虛構場景。
 
@@ -24,7 +30,9 @@ Use landscape on phones and tablets. The 3D room needs WebGL 2. For an older dev
 
 ## 02　鷹谷・鐘堡山線 · Falkental
 
-跟著冰河特快沿木棧橋爬坡，坐在車窗旁看瀑布，或從 644 號駕駛台穿過岩廊。鷹谷模型桌為 3,048 × 1,524 mm，三層地形上有四條環線、六座隧道與七座橋。在遊戲左上角點房間名稱，選 **02**，也能直接從下方任一場景出發。
+跟著冰河特快沿木棧橋爬坡，坐在車窗旁看瀑布，或從 644 號駕駛台穿過岩廊。鷹谷模型桌為 3,048 × 1,524 mm，三層地形上有四條環線、六座隧道與七座橋。在 [PlayDrop](https://www.playdrop.ai/@swchen/n-gauge-simulator) 開始後，點 **02 鷹谷** 的照片，再點 **鏡位 → 山線之旅 → 陪 644 號司機過橋**。也能直接從下方任一場景出發。
+
+On PlayDrop, select the **02 Falkental** photo. Open **Views → Alpine journeys → Beside the driver of No. 644**. To ride the steam train, choose **Heidi pulls away**.
 
 [![鷹谷・鐘堡山線 · The Alpine room](docs/falkental/images/terraces.webp)](https://swchen44.github.io/n-gauge-simulator/?room=02)
 
@@ -51,7 +59,7 @@ npm ci
 npm run dev
 ```
 
-Open [Room 01](http://127.0.0.1:5180/) or [Room 02](http://127.0.0.1:5180/?room=02) on the local server. In a second terminal run
+Open the [room menu](http://127.0.0.1:5180/), [Room 01](http://127.0.0.1:5180/?room=01) or [Room 02](http://127.0.0.1:5180/?room=02) on the local server. In a second terminal run
 
 ```sh
 npm run check

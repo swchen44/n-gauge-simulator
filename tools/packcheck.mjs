@@ -39,6 +39,12 @@ try{
   await p.context().setOffline(true)
   p.on('request',req=>{if(/^https?:/.test(req.url()))info.external.push(req.url())})
   const root=pathToFileURL(base+sep).href
+  await p.goto(root+'index.html')
+  await p.waitForSelector('#entrance')
+  await p.locator('#entrance [data-visit="01"]').click()
+  await p.waitForFunction(()=>window.game?.ready)
+  info.entrance=await p.evaluate(()=>[game.rail.layout.id,game.rail.active.stock.id])
+  assert.deepEqual(info.entrance,['01','383'])
   await p.goto(root+'Guide.html')
   info.online=await p.evaluate(()=>navigator.onLine)
   assert.equal(info.online,false)

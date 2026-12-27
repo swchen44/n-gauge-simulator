@@ -7,6 +7,24 @@ export function entryFor(room:Layout,key:string|null){
     room.catalogue.find(e=>e.id===Number(key))
 }
 
+// Ordinary opens go to the photo menu. A shared link may omit the room
+// when its train, journey or part already identifies the layout.
+export function destination(params:URLSearchParams,rooms:readonly Layout[],ownsSite?:(room:Layout,key:string)=>boolean){
+  const explicit=rooms.find(r=>Number(r.id)===Number(params.get('room')))
+  if(explicit)return explicit
+  const stock=params.get('ride')||params.get('album')
+  const journey=params.get('journey'),view=params.get('view'),part=params.get('part')
+  const match=rooms.find(r=>stock&&entryFor(r,stock))??
+    rooms.find(r=>journey&&r.journeys?.some(j=>j.id===journey))??
+    rooms.find(r=>view&&r.shots.some(s=>s.id===view))??
+    rooms.find(r=>part&&r.products.some(p=>p.sku===part))??
+    rooms.find(r=>part&&ownsSite?.(r,part))
+  if(match)return match
+  const direct=['guide','space','part','area','album','ride','view','journey','settings',
+    'speed','car','aisle','side','freeze','clean','time','flow']
+  if(direct.some(key=>params.has(key)))return rooms[0]
+}
+
 // Build the first train from the requested album page before the first
 // frame. This leaves the room definition unchanged for ordinary launches.
 export function launch(room:Layout,params:URLSearchParams){

@@ -11,7 +11,11 @@ npm test
 npm run build
 ```
 
-The build is a single file at `dist/index.html`. Start with a new browser profile or a private window if testing defaults. Avoid clearing someone's saved stock. Record the commit, tested URL or build digest, browser, GPU, viewport, device pixel ratio, quality and reproduction steps.
+The build is a single file at `dist/index.html`. For the bilingual project cover, use the Traditional Chinese `home.jpg` from the Chrome entrance test as `docs/photos/rooms.jpg`. Start with a new browser profile or a private window if testing defaults. Avoid clearing someone's saved stock. Record the commit, tested URL or build digest, browser, GPU, viewport, device pixel ratio, quality and reproduction steps.
+
+## 開場選房 · Photo menu
+
+Run `npm run test:entrance` after building. Use `npm run test:entrance -- .work/entry-webkit --webkit` with the Playwright WebKit binary installed. Each run checks 220 combinations of viewport, language and reserved corners. It also tests two selections, reopening the same address, the floor plan, orientation and fallback with WebGL disabled. Confirm both photographs are visible before a room is assembled. Use `npm run test:playdrop` to verify that choosing a room does not signal readiness twice.
 
 ## 鷹谷 · Room 02
 
@@ -63,7 +67,7 @@ For the Alpine comparison, `npm run alpine:fleet` prepares the five formations a
 
 `npm run build:playdrop` writes the hosted HTML. Run `npm run test:playdrop` with Chrome to check the first frame, the simulated host's pause and audio policy, the 2D fallback, ten languages and reserved screen space. This local test substitutes a host. Verify the exact private version inside PlayDrop before release.
 
-上架後，請在沒有登入的瀏覽器開啟 [PlayDrop](https://www.playdrop.ai/@swchen/n-gauge-simulator)，分別測試桌機及橫放手機。按下 Play 後，應看到 383 系行駛，時鐘為 60 倍。切換車窗、打開 360°、試用平台的暫停、繼續和靜音。確認平台按鈕沒有遮住車次、設定或語言選單。
+上架後，請在沒有登入的瀏覽器開啟 [PlayDrop](https://www.playdrop.ai/@swchen/n-gauge-simulator)，分別測試桌機及橫放手機。按下 Play 後，應看到兩間模型室的照片。點 01 看 383 系，回到一般入口再點 02 看冰河特快。兩間時鐘預設皆為 60 倍。切換車窗、打開 360°、試用平台的暫停、繼續和靜音。確認平台按鈕沒有遮住車次、設定或語言選單。
 
 For a full offline release, generate the supporting media listed in [the player guide](../PLAYER.md). Run the following after building the game and the album.
 

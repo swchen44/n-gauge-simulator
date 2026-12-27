@@ -1,3 +1,148 @@
+/* The exhibition entrance stays usable before the renderer is created. */
+#entrance{
+  --vellum:#fff9e9;--metal:#edce94;--serif:Georgia,"Source Han Serif TC","Yu Mincho","PMingLiU",serif;
+  position:fixed;inset:0;z-index:12;isolation:isolate;color:var(--vellum);overflow:auto;
+  display:grid;place-items:center;padding:var(--top) var(--right) var(--bottom) var(--left);
+  background:radial-gradient(ellipse at 46% -15%,#315f52e0,transparent 64%),linear-gradient(142deg,#143c34,#102e2a 60%,#0b2422)
+}
+#entrance::before,#entrance::after{content:"";position:absolute;z-index:-1;pointer-events:none}
+#entrance::before{inset:0;background:
+  repeating-radial-gradient(ellipse at 0 0,transparent 0 8px,#fff2bf0a 8.5px 9px,transparent 10px 16px);
+  mask-image:linear-gradient(123deg,#000,transparent 30%,transparent 71%,#000)}
+#entrance::after{inset:11px;border:1px solid #eccc8b47;box-shadow:inset 0 0 0 4px #0a2f2912,inset 0 0 0 5px #eccc8b14}
+.booking{width:min(1220px,93%,155vh);display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto auto auto;
+  align-items:center;padding:clamp(9px,1.6vh,23px) 0;gap:0 clamp(12px,2vw,32px)}
+.booking header{grid-column:1/-1;grid-row:1;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;margin-left:max(0px,var(--host-left,0px) - var(--left));margin-right:max(0px,var(--host-right,0px) - var(--right))}
+.maker,.entryLanguage,.booking footer button,.roomCountry,.roomSpec,.booking footer{display:flex;align-items:center}
+.maker{gap:13px;font:500 clamp(20px,2.4vw,32px)/1 var(--serif);letter-spacing:-.025em;white-space:nowrap}
+.maker svg{color:var(--metal);width:clamp(37px,4vw,50px);height:auto}
+.maker circle[fill]{fill:#ed9461}
+.entryLanguage,.booking footer button{border:1px solid #f3d99f68;min-height:42px;border-radius:6px;
+  font-size:15px;gap:9px;font-weight:500;background:#0d2f2b66;padding:9px 15px;cursor:pointer}
+.entryLanguage{position:relative}
+.entryLanguage :is(svg){color:var(--metal)}
+.entryLanguage select{opacity:0;position:absolute;inset:0;width:100%;height:100%;cursor:pointer;font-size:16px}
+.entryLanguage option{background:#fffdf5;color:var(--ink)}
+.entryLanguage:hover,.booking footer button:hover{background:#41675a88;border-color:var(--metal)}
+.entryLanguage:focus-within,#entrance button:focus-visible{outline:3px solid var(--metal);outline-offset:4px}
+#entranceTitle{grid-column:1/-1;grid-row:2;display:flex;align-items:center;justify-content:center;
+  font:600 clamp(31px,5.4vh,58px)/1.2 var(--serif);text-align:center;letter-spacing:.01em;
+  gap:clamp(16px,2.2vw,34px);margin:clamp(18px,4vh,54px) 0 clamp(22px,4vh,47px)}
+#entranceTitle:lang(zh),#entranceTitle:lang(ja){letter-spacing:.12em;text-indent:.12em}
+#entranceTitle::before,#entranceTitle::after{content:"";width:min(11vw,130px);height:12px;
+  background:radial-gradient(circle at calc(100% - 6px) 50%,var(--metal) 0 2px,transparent 2.3px 4px,var(--metal) 4.3px 5px,transparent 5.3px),
+    linear-gradient(to right,transparent,#edce9499) left center/calc(100% - 11px) 1px no-repeat}
+#entranceTitle::after{transform:scaleX(-1)}
+.destinations{grid-column:1/-1;grid-row:3;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(15px,2.3vw,36px)}
+#entrance [data-visit]{
+  --pad:clamp(16px,2vw,34px);display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;
+  gap:0;position:relative;text-align:left;overflow:hidden;border-radius:11px;padding:0;min-width:0;
+  background:var(--vellum);color:var(--ink);box-shadow:0 14px 40px #041b1866,0 2px 3px #061a1866;
+  transition:transform .23s,box-shadow .23s
+}
+.roomPrint{isolation:isolate;display:block;position:relative;height:clamp(144px,min(41vh,28vw),393px);overflow:hidden}
+.roomPrint::after{content:"";position:absolute;inset:0;border:1px solid #ffedc859;border-bottom:3px solid #bb944d;
+  border-radius:11px 11px 0 0;background:linear-gradient(145deg,#0c241f38,transparent 38%);pointer-events:none}
+.roomPrint img{width:100%;height:100%;object-fit:cover;object-position:50% 52%;display:block;transition:transform .54s ease-out}
+[data-visit="02"] .roomPrint img{object-position:50% 9%}
+.entryLanguage svg:last-of-type{transform:rotate(180deg)}
+.numberPlate{position:absolute;top:var(--pad);left:var(--pad);color:var(--metal);background:#10352feb;
+  border-radius:5px;border:1px solid var(--metal);box-shadow:0 2px 8px #08171455;
+  font:500 clamp(25px,2.6vw,39px)/1 var(--serif);padding:.19em .31em .24em;letter-spacing:.015em}
+.roomCaption{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;flex:1 0 auto;
+  padding:clamp(15px,2.6vh,28px) var(--pad) clamp(17px,2.8vh,32px);gap:clamp(6px,1vh,10px) 10px}
+.roomCountry,.roomCaption strong,.roomSpec{grid-column:1}
+.roomCountry{gap:9px;font:600 clamp(12px,1.15vw,16px)/1.3 var(--font);color:#72532e}
+.roomCountry i{display:inline-block;flex:none;width:1.45em;height:1em;box-shadow:0 0 0 1px #382c1c29;border-radius:1px;
+  background:radial-gradient(circle,#c82135 0 .29em,transparent .32em),#fff}
+[data-visit="02"] .roomCountry i{width:1em;background:linear-gradient(white,white) center/.18em .62em no-repeat,
+  linear-gradient(white,white) center/.62em .18em no-repeat,#d62d32}
+.roomCaption strong{font:600 clamp(28px,3.1vw,47px)/1.14 var(--serif);letter-spacing:-.025em}
+.roomCaption strong:lang(zh),.roomCaption strong:lang(ja){letter-spacing:.065em}
+.roomSpec{gap:.8em;font-size:clamp(13px,1.05vw,16px);font-weight:500;color:#456058;letter-spacing:.035em;white-space:nowrap}
+.roomSpec i{width:1px;height:1em;background:#b1b29b}
+.depart{grid-area:1/2/4/3;background:var(--pine);color:var(--vellum);border-radius:50%;
+  display:grid;place-items:center;width:clamp(44px,4.3vw,61px);aspect-ratio:1;transition:background-color .18s}
+.depart svg{transition:transform .18s}
+@media(hover:hover){
+  #entrance [data-visit]:hover{transform:translateY(-4px);box-shadow:0 0 0 2px var(--metal),0 17px 46px #0617148a}
+  #entrance [data-visit]:hover .roomPrint img{transform:scale(1.045)}
+  #entrance [data-visit]:hover .depart{background:#205e4d}
+  #entrance [data-visit]:hover .depart svg{transform:translateX(2px)}
+}
+.booking footer{grid-column:1/-1;grid-row:4;justify-content:center;margin-top:clamp(21px,4.3vh,46px)}
+.booking footer button{gap:10px;padding:11px 24px}
+.booking footer button svg{color:var(--metal)}
+@media(max-height:690px),(max-width:840px){
+  #entrance::after{display:none}
+  .booking{width:min(97%,178vh);padding:0}
+  .maker{font-size:21px;gap:8px}
+  .maker svg{width:37px}
+  .entryLanguage,.booking footer button{font-size:14px;min-height:38px;padding:6px 11px;gap:7px}
+  #entranceTitle{margin:2.4vh 0 3vh;font-size:clamp(25px,5.4vh,35px)}
+  #entrance [data-visit]{--pad:16px}
+  .roomCaption{padding-block:15px;gap:6px 8px}
+  .roomCaption strong{font-size:clamp(24px,3.4vw,33px)}
+  .roomSpec{font-size:12px}
+  .roomCountry{font-size:13px}
+  .depart{width:38px}.depart svg{width:21px}
+  .booking footer{margin-top:3vh}
+}
+@media(max-height:535px){
+  #entrance{padding-top:max(4px,env(safe-area-inset-top,0px));padding-bottom:max(7px,env(safe-area-inset-bottom,0px))}
+  .booking{width:min(98%,212vh);column-gap:10px}
+  .booking header{display:contents}
+  .maker{grid-area:1/1;justify-self:start;font-size:clamp(15px,2.5vw,23px);margin-left:max(0px,var(--host-left,0px) - var(--left))}
+  .maker svg{width:clamp(27px,4vw,36px)}
+  .entryLanguage{grid-area:1/2;margin-right:max(0px,var(--host-right,0px) - var(--right))}
+  .booking footer{grid-area:1/1;justify-self:end;margin:0}
+  .booking footer button,.entryLanguage{min-height:36px;padding:5px 10px;font-size:13px}
+  #entranceTitle{font-size:clamp(21px,6.1vh,29px);margin:1.4vh 0 2.5vh}
+  .destinations{gap:14px}
+  #entrance [data-visit]{--pad:12px;border-radius:7px}
+  .roomPrint{height:clamp(92px,min(44vh,25vw),225px)}
+  .roomPrint::after{border-radius:7px 7px 0 0;border-bottom-width:2px}
+  .numberPlate{font-size:21px;top:9px;left:9px}
+  .roomCaption{padding-block:clamp(7px,2.8vh,15px);gap:4px 6px}
+  .roomCaption strong{font-size:clamp(21px,3.1vw,30px)}
+  .roomCountry,.roomSpec{font-size:12px;gap:6px}
+  .depart{width:33px}
+}
+@media(max-width:715px),(max-height:357px){
+  .booking{column-gap:7px;width:99%}
+  .maker{font-size:16px;gap:6px}
+  .entryLanguage,.booking footer button{padding:4px 8px;font-size:12px;gap:5px}
+  .booking footer button span{display:none}
+  .booking footer button{min-width:38px}
+  .destinations{gap:10px}
+  #entrance [data-visit]{--pad:10px}
+  .roomCountry,.roomSpec{font-size:11px;letter-spacing:0}
+  .roomCountry{grid-column:1/-1}
+  .roomCaption{padding-block:8px;gap:4px}
+  .roomCaption strong{font-size:20px}
+  .roomCaption strong:lang(ja){font-size:17px;letter-spacing:0}
+  .depart{grid-row:2/4;width:30px}
+  .depart svg{width:18px}
+  .roomPrint{height:min(42vh,27vw)}
+}
+@media(max-height:309px){
+  #entranceTitle{margin:1px 0 5px;font-size:18px}
+  .roomPrint{height:34vh}
+  .roomCaption{gap:2px;padding-block:6px}
+}
+@media(max-width:520px){
+  .maker span{display:none}
+  .entryLanguage svg:last-of-type{display:none}
+  .roomSpec{font-size:10px;gap:4px}
+  .roomCaption strong{font-size:18px}
+  .roomCaption strong:lang(ja){font-size:15px}
+  .roomCountry{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  #entrance [data-visit],.roomPrint img,.depart,.depart svg{transition:none}
+}
+
 #arrival{position:fixed;inset:0;display:grid;place-items:center;z-index:30;background:#0e2b26;color:var(--cream)}
 #arrival figure{margin:0;width:min(82vw,122vh,580px);padding:6px;border:1px solid #f6cf8266;border-radius:8px;background:var(--pine);
   box-shadow:0 17px 47px #020a0840;overflow:hidden}

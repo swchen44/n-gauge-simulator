@@ -4,6 +4,7 @@ import {mkdir,readFile,readdir,writeFile} from 'node:fs/promises'
 import {dirname,extname,join,resolve} from 'node:path'
 import {execFileSync} from 'node:child_process'
 import assert from 'node:assert/strict'
+import {portablePhone} from './portable-phone.mjs'
 import {marked} from 'marked'
 import {unzipSync,zipSync} from 'three/addons/libs/fflate.module.js'
 import {kit,packName,readGuide} from './alpine-pack.mjs'
@@ -31,7 +32,8 @@ const bytes=reuse?await published(zipName):await readFile('docs/'+zipName)
 const tree=unzipSync(bytes)
 const key=prefix+'index.html'
 assert.ok(tree[key]&&tree[prefix+'Album.html']&&tree[prefix+'Guide.html'],'Missing travel pack entries')
-const current=Buffer.from(tree[key]).equals(game)
+const phone=await portablePhone()
+const current=Buffer.from(tree[key]).equals(game)&&phone.equals(tree[prefix+'Phone.mjs'])
 if(!reuse&&!local)assert.ok(current,'Rebuild the travel pack for this player with npm run pack')
 const publicFiles=new Map()
 for(const [full,buf] of Object.entries(tree)){
@@ -44,6 +46,7 @@ for(const [full,buf] of Object.entries(tree)){
 }
 publicFiles.set('index.html',game)
 tree[key]=game
+tree[prefix+'Phone.mjs']=phone
 // Match the offline pack's per-file levels and timestamps when the
 // player changes. Two builds from the same archive must give the same ZIP.
 const updatedArchive=()=>zipSync(Object.fromEntries(Object.entries(tree).map(([file,b])=>[file,[b,{

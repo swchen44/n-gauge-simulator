@@ -1,5 +1,5 @@
-// Verify the illustrated guide on disk or on a local staged site. No public
-// links are followed. All destinations and embedded media stay in the build.
+// Verify the illustrated guide on disk, on loopback or on the game's Pages
+// deployment. All destinations and embedded media stay within the build.
 import {chromium} from 'playwright-core'
 import {mkdir,mkdtemp,readFile,stat,writeFile} from 'node:fs/promises'
 import {resolve,join,dirname} from 'node:path'
@@ -42,7 +42,8 @@ const play=portable||process.argv.includes('--play')
 const b=await chromium.launch({channel:process.env.BROWSER||'chrome',headless:true,args:[play?'--enable-gpu':'--disable-gpu']})
 const report={url:url.href,errors:[],external:[],layouts:[],trips:[],panels:[],links:0,chapters:[],fits:[],stories:[]}
 const p=await b.newPage({viewport:{width:1440,height:900}})
-p.setDefaultTimeout(published?90000:22000)
+p.setDefaultTimeout(published?180000:22000)
+if(portable)await p.context().setOffline(true)
 const shot=(name,fullPage=false)=>p.screenshot({path:join(out,name+'.jpg'),quality:91,fullPage})
 p.on('pageerror',e=>report.errors.push(e.message))
 p.on('response',r=>{if(r.status()>=400)report.errors.push([r.status(),r.url()])})
@@ -227,6 +228,12 @@ try{
     await shot('play-'+id)
   }
   if(portable){
+    await p.goto(pathToFileURL(join(folder,'index.html')).href)
+    await p.waitForSelector('#entrance')
+    await p.click('#entrance [data-visit="02"]')
+    await p.waitForFunction(()=>window.game?.ready)
+    report.entrance=await p.evaluate(()=>[game.rail.layout.id,game.rail.active.stock.id])
+    assert.deepEqual(report.entrance,['02','GEX'])
     await p.goto(pathToFileURL(join(folder,'Falkental.html')).href)
     await p.waitForFunction(()=>window.game?.ready&&game.rail.time>.2,null,{timeout:60000})
     assert.equal(new URL(p.url()).search,'?room=02')

@@ -1,7 +1,8 @@
 import { optional,tr } from '../i18n/index.ts'
 import { Bill,type Lang } from '../core/bill.ts'
 import { Railway } from '../core/operation.ts'
-import { opening } from '../core/opening.ts'
+import { hasSite,opening } from '../core/opening.ts'
+import type { Layout } from '../core/types.ts'
 import { room as minase } from '../rooms/01/room.ts'
 import { room as alpine } from '../rooms/02/room.ts'
 import minasePlan from '../rooms/01/plan.generated.json' with {type:'json'}
@@ -13,6 +14,10 @@ import { PaperView } from './paper-view.ts'
 import { messages,preference,setPreference,type Key } from './text.ts'
 import { crest,icon } from './marks.ts'
 import { languagePicker,bindLanguage } from './languages.ts'
+
+export function ownsSite(room:Layout,key:string){
+  return hasSite(room===alpine?alpinePlan.items:minasePlan.items,key)
+}
 
 export function paperGuide(root:HTMLElement,params:URLSearchParams,failed=false){
   const room=Number(params.get('room'))===2?alpine:minase
@@ -69,6 +74,7 @@ export function paperGuide(root:HTMLElement,params:URLSearchParams,failed=false)
     }
     if(d.play!==undefined){
       const u=new URL(location.href)
+      u.searchParams.set('room',room.id)
       u.searchParams.delete('guide');u.searchParams.set('quality','eco')
       u.searchParams.delete('space')
       u.searchParams.delete('area');u.searchParams.delete('layer')

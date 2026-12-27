@@ -4,13 +4,13 @@
 
 鷹谷是虛構的瑞士鐵道模型室。從主站往右看，山谷的兩條平線先鑽入雙洞口。抬頭一層是冰河特快的螺旋線，再往上才是黃電車的山頂站。四條線各自閉合，沒有在不同高度之間接駁的轉轍器。玩家能從同一張模型桌選車、乘車、找配件，再把尺寸與數量帶回自己的房間試排。
 
-[Falkental](https://swchen44.github.io/n-gauge-simulator/?room=02&lang=en) is the second model railway room. All four running lines, the overhead view, the passenger views and the parts guide refer to one layout. The two upper lines have their own gradients. A train stays on its chosen circuit. Room 01 remains the default at the root URL.
+[Falkental](https://swchen44.github.io/n-gauge-simulator/?room=02&lang=en) is the second model railway room. All four running lines, the overhead view, the passenger views and the parts guide refer to one layout. The two upper lines have their own gradients. A train stays on its chosen circuit. The root URL opens the two-room photo menu.
 
 ## 從這裡上車 · First visit
 
-[直接進入鷹谷](https://swchen44.github.io/n-gauge-simulator/?room=02)，也可以在 [PlayDrop](https://www.playdrop.ai/@swchen/n-gauge-simulator) 的遊戲左上角選 **02**。開啟[圖文導覽](https://swchen44.github.io/n-gauge-simulator/falkental/)可觀看影片、比較月台和下載圖面。使用[鷹谷隨行包](https://swchen44.github.io/n-gauge-simulator/falkental-02.zip)時，請先完整解壓縮，再開 `Falkental.html`。遊戲不需要帳號。資料來源與商品網址須另行連線。
+[直接進入鷹谷](https://swchen44.github.io/n-gauge-simulator/?room=02)，也可以在 [PlayDrop](https://www.playdrop.ai/@swchen/n-gauge-simulator) 的開場照片中選 **02**。開啟[圖文導覽](https://swchen44.github.io/n-gauge-simulator/falkental/)可觀看影片、比較月台和下載圖面。使用[鷹谷隨行包](https://swchen44.github.io/n-gauge-simulator/falkental-02.zip)時，請先完整解壓縮，再開 `Falkental.html`。遊戲不需要帳號。資料來源與商品網址須另行連線。
 
-In a source checkout use Node.js 24.22+ in the 24.x line and npm. Run `npm ci` on a clean checkout, then `npm run dev`. The links below open the public site. To test a scene locally, append its query string to `http://127.0.0.1:5180/`.
+In a source checkout use Node.js 24.22+ in the 24.x line and npm. Run `npm ci` on a clean checkout, then `npm run dev`. On PlayDrop, select the **02 Falkental** photo, then **Views → Alpine journeys**. The links below open the public site. To test a scene locally, append its query string to `http://127.0.0.1:5180/`.
 
 | 我想看 | Play this scene | 到了之後 |
 | --- | --- | --- |
@@ -24,7 +24,7 @@ In a source checkout use Node.js 24.22+ in the 24.x line and npm. Run `npm ci` o
 | [列車試擺](https://swchen44.github.io/n-gauge-simulator/falkental/#fleet) | [Compare train lengths](https://swchen44.github.io/n-gauge-simulator/falkental/?lang=en#fleet) | 在導覽中選擇月台。輸入月台長度，點列車看品號、車史與試乘入口。 |
 | [配件圖鑑](https://swchen44.github.io/n-gauge-simulator/?room=02&guide&part=BT-S5-07) | [Find a trestle bent](https://swchen44.github.io/n-gauge-simulator/?room=02&guide&part=BT-S5-07&lang=en) | 選另一個位置，切換全桌、俯瞰和標記，點開排架紙樣。 |
 
-開啟「山線之旅」選一個可操控的出發點。在遊戲內切換旅程時，按「回到我的列車」可取回原有編組和視角。若直接從網址進入某一旅程，該旅程就是開場。切換房間時，原房間的列車留在同一分頁裡。重載後會重新開場。庫存與設定存於瀏覽器，搬移檔案、換裝置或網址前請先匯出庫存。
+點「鏡位 → 山線之旅」，從 17 個出發點選一段旅程。選「陪 644 號司機過橋」到駕駛台，或選「海蒂號出發」看蒸汽機車駛離月台。在遊戲內切換旅程時，按「回到我的列車」可取回原有編組和視角。若直接從網址進入某一旅程，該旅程就是開場。切換房間時，原房間的列車留在同一分頁裡。重載後會重新開場。庫存與設定存於瀏覽器，搬移檔案、換裝置或網址前請先匯出庫存。
 
 | 操作 | Keyboard and touch |
 | --- | --- |
@@ -122,7 +122,7 @@ These comparisons show our renders at different stages, including reframed close
 
 ## 協作與重建 · Developer notes
 
-`npm run build` is sufficient to play. It produces one offline HTML file containing both rooms. Use `npm run preview` to serve the local [illustrated guide](http://127.0.0.1:5181/docs/falkental/index.html) and the compiled [player](http://127.0.0.1:5181/dist/index.html?room=02) on loopback. The source branch carries the game inputs, guide code, WebP plates and CSV/SVG files. PDFs, spreadsheets, film and ZIP files are generated separately. The first room remains the default. Local staging never publishes.
+`npm run build` is sufficient to play. It produces one offline HTML file containing both rooms. Use `npm run preview` to serve the local [illustrated guide](http://127.0.0.1:5181/docs/falkental/index.html) and the compiled [player](http://127.0.0.1:5181/dist/index.html?room=02) on loopback. The source branch carries the game inputs, guide code, WebP plates and CSV/SVG files. PDFs, spreadsheets, film and ZIP files are generated separately. The entrance menu appears each time the main file opens. Local staging never publishes.
 
 | Change | Source of truth | Check |
 | --- | --- | --- |
@@ -225,6 +225,8 @@ With both full suites, both mobile runs, the document and film checks, the guide
 
 ## 本機實測 · Local measurements
 
+1.2.0 的一般入口每次都會先選房。Chrome 和 WebKit 各檢查 220 組版面，涵蓋 11 種視窗、十種語言與兩種平台按鈕配置。觸控選房、重新整理、轉向、家中試擺與 2D 備援測試見[驗收清單](TESTING.md)。下方的完整場景數據對應 1.1.0 版。
+
 2026-12-27 在 Windows 的 Chrome 159、GeForce RTX 5070 Ti、ANGLE D3D11 上，以相同的 18,365,043 位元組離線 HTML 重跑兩間房。水瀨川通過 32 組驗證，鷹谷通過 20 組。另有 113 個 Node 測試。在新目錄依鎖定的套件版本重建，兩份離線版相同，兩份 PlayDrop 測試檔也相同。[檢驗資料](falkental/verification.json)記錄執行環境、視窗大小、各項檢查和檔案校驗值。
 
 在鷹谷讓四線同時運轉，以 1440 × 900 畫面完成兩次相同的行車測試。每次四線都跑過完整一圈，各記錄四次交會、九次開門和關門、四次鳴笛及 1,913 次蒸汽排氣。兩次都沒有行車檢查錯誤或 WebGL 錯誤。
@@ -242,4 +244,4 @@ With both full suites, both mobile runs, the document and film checks, the guide
 
 The two-minute, two-second film uses an evenly stepped 30 fps pass through the browser scene. The game generates its audio. The 3,660-frame recording and 35 full-HD plates are separate from the live performance measurements above. The guide has 19 chapter links, including all 17 journeys. Each chapter was checked in both languages. The portable kit includes the 1280 × 720 stereo edition. The local 1920 × 1080 master stays in `.work/falkental-qa/film/Falkental-1080p.mp4`.
 
-The desktop runs do not establish a sustained frame rate on an actual iPhone or iPad. The phone server check stays on loopback. Real Wi-Fi, device heat, battery use, real trains, physical wiring and a live host remain untested for Room 02.
+The desktop runs do not establish a sustained frame rate on an actual iPhone or iPad. The phone server check stays on loopback. These measurements cover local runs. Real Wi-Fi, device heat, battery use, real trains and physical wiring still require field tests.
