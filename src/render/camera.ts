@@ -9,10 +9,13 @@ import { inspectPose } from './survey.ts'
 import { belowDeck } from '../core/locations.ts'
 import { Studio,depthKey } from '../core/studio.ts'
 import { follow } from '../core/chase.ts'
+import {outsideRock,tablePitch,tableReach,tunnelExit} from './table-view.ts'
 
 type Vec=T.Vector3
 const V=(a:V3)=>new T.Vector3(...a)
 type Contact={x:number,y:number}
+const zoomKeys=['Equal','Minus','NumpadAdd','NumpadSubtract']
+const moveKeys=['KeyW','KeyA','KeyS','KeyD']
 type Transition={age:number,from:Vec,aim:Vec,focus:number,fov:number,aperture:number,to:Shot}
 export type MovingView='follow'|'cab'|'window'
 export type CameraMode='orbit'|MovingView
@@ -59,7 +62,13 @@ export class CameraRig {
     s.night=instant?this.night:clamp(this.night,s.night-step,s.night+step)
     const lamp=this.studio.lights==='autoLamp'?s.night:key.glow
     s.illuminate(key,lamp,instant,dt)
-    if(this.rail.layout.id==='02')s.clock(this.studio.minute)
+    if(this.rail.layout.id!=='01')s.clock(this.studio.minute)
+    if(this.rail.layout.id==='03'){
+      const {minute:m,dawn,set}=this.studio,d=m-dawn
+      const day=smooth(18,96,Math.min(d,set-m))
+      const gold=smooth(-67,-7,Math.min(d,set-m))*(1-day)
+      s.uniform.uDawn.value.set(clamp(d/37,-2,8),day,smooth(-48,-3,d)*(1-smooth(59,164,d)),gold)
+    }
     const depth=this.studio.depth(this.lensName)
     s.focusOverride=depth.focus
     s.blurring=depth.strength/100
@@ -81,6 +90,16 @@ export class CameraRig {
   gate?:{x:number,y:number,w:number,h:number}
   private atMap?:{x:number,y:number,z:number,w:number,d:number,item?:Item}
   private previous?:()=>void
+  private wheelGoal?:number
+  private free?:{aspect?:number,panorama:boolean,aperture:number,exit?:ReturnType<typeof tunnelExit>}
+  private inBore=false
+  private pulling=false
+  private pinch?:{x:number,y:number,gap:number,eye:Vec,aim:Vec}
+  // Alishan starts following automatically. The first manual table gesture
+  // takes over the last rendered pose, without another terrain or bore scan.
+  private get mountainTable(){
+    return this.rail.layout.id==='03'&&!this.gate&&(this.mode==='orbit'||this.mode==='follow'&&!this.tracked)
+  }
   readonly signal:AbortSignal
   constructor(stage:Stage,rail:Railway,poses:(id:string)=>Car[]|undefined,slot:(id:string,i:number)=>number,
     roomFor:(model:Stock,seat:ViewSeat)=>CabinSpace,signal:AbortSignal) {
@@ -92,24 +111,48 @@ export class CameraRig {
     canvas.addEventListener('pointerdown',e=>this.down(e),{signal})
     canvas.addEventListener('pointermove',e=>this.move(e),{signal})
     canvas.addEventListener('pointerup',e=>this.up(e),{signal})
-    canvas.addEventListener('pointercancel',e=>{this.contacts.delete(e.pointerId);this.start=undefined},{signal})
+    canvas.addEventListener('pointercancel',e=>{
+      this.contacts.delete(e.pointerId);this.start=this.pinch=undefined;this.pulling=false
+    },{signal})
     canvas.addEventListener('wheel',e=>{
-      e.preventDefault();this.zoom(Math.exp(clamp(e.deltaY*(e.deltaMode?12:1)*.00141,-.69,.69)))
+      e.preventDefault()
+      if(!e.deltaY)return
+      const factor=Math.exp(clamp(e.deltaY*(e.deltaMode?12:1)*.00141,-.69,.69))
+      if(this.mountainTable)this.roll(factor)
+      else this.zoom(factor)
     },{passive:false,signal})
     window.addEventListener('blur',()=>this.cancelMotion(),{signal})
     document.addEventListener('visibilitychange',()=>{if(document.hidden)this.cancelMotion()},{signal})
     window.addEventListener('keydown',e=>{
       if(e.ctrlKey||e.altKey||e.metaKey||e.target instanceof HTMLInputElement||e.target instanceof HTMLSelectElement)return
       if(document.querySelector('dialog[open]'))return
-      if(['KeyW','KeyA','KeyS','KeyD'].includes(e.code))this.keys.add(e.code)
-      if(this.mode==='window'&&['PageUp','PageDown','Equal','Minus','NumpadAdd','NumpadSubtract'].includes(e.code)){
+      if(this.mountainTable){
+        const turn=e.code.startsWith('Arrow')&&(e.shiftKey||this.keys.has(e.code))
+        if(turn||moveKeys.includes(e.code)||zoomKeys.includes(e.code)){
+          e.preventDefault()
+          if(!this.keys.has(e.code)){
+            if(zoomKeys.includes(e.code)){
+              this.wheelGoal=undefined
+              this.pulling=false
+            }
+            this.release()
+            this.keys.add(e.code)
+            this.tableKeys(1/60)
+          }
+          return
+        }
+      }
+      if(moveKeys.includes(e.code))this.keys.add(e.code)
+      if(this.mode==='window'&&(['PageUp','PageDown'].includes(e.code)||zoomKeys.includes(e.code))){
         this.keys.add(e.code);e.preventDefault()
       }
     },{signal})
     window.addEventListener('keyup',e=>this.keys.delete(e.code),{signal})
   }
   cancelMotion(){
-    this.keys.clear();this.contacts.clear();this.start=undefined
+    this.keys.clear();this.contacts.clear();this.start=this.pinch=undefined
+    this.wheelGoal=undefined
+    this.pulling=false
     this.walkInput={forward:0,right:0}
   }
   preset(id:string,instant=false,applyLight=false){
@@ -126,6 +169,7 @@ export class CameraRig {
   }
   private frame(shot:Shot,instant:boolean){
     const s=this.stage,eye=s.camera.position
+    if(this.mountainTable)this.cancelMotion()
     this.transition=undefined
     if(!instant){
       this.transition={age:0,from:eye.clone(),aim:s.aim.clone(),focus:s.focus,fov:this.fov,aperture:s.aperture,to:shot}
@@ -147,7 +191,7 @@ export class CameraRig {
   bookmark(){
     const s=this.stage,shot=this.activeShot,mode=this.mode,view=this.view,side=this.side,track=this.tracked,below=s.below
     const selected=this.rail.selected
-    const state={look:this.look,tilt:this.tilt,followZoom:this.followZoom,followAngle:this.followAngle,followHeight:this.followHeight,seated:this.seated,
+    const state={free:this.free,look:this.look,tilt:this.tilt,followZoom:this.followZoom,followAngle:this.followAngle,followHeight:this.followHeight,seated:this.seated,
       passenger:this.passenger&&{...this.passenger,eye:this.passenger.eye.clone()}}
     const prior:Shot=this.transition?.to??{id:view,name:['',''],eye:s.camera.position.toArray(),target:s.aim.toArray(),
       fov:this.fov,focus:s.focus,aperture:s.aperture,cutaway:!s.sceneryLids.visible}
@@ -228,6 +272,7 @@ export class CameraRig {
     this.tracked=undefined
     this.stage.serviceView(false)
     if(side)this.side=side
+    else if(mode==='follow'&&this.mode!==mode&&this.rail.active.route.chase)this.side=-this.rail.active.dir
     else if(this.mode===mode && mode!=='cab')this.side*=-1
     this.mode=mode;this.view=mode;this.activeShot=undefined;this.transition=undefined
     this.look=this.tilt=0;this.followZoom=1
@@ -271,6 +316,14 @@ export class CameraRig {
   }
   release(){
     const change=this.view!==''
+    if(change&&this.mountainTable){
+      const chase=this.mode==='follow',s=this.stage,[w,,d]=this.rail.layout.table
+      this.free={
+        aspect:this.activeShot?.frameAspect,aperture:s.aperture,
+        panorama:!!this.activeShot?.panorama||chase&&this.followZoom<1.89,
+        exit:chase&&this.inBore&&s.obstacle?tunnelExit(s.camera.position,s.aim,w,d,s.obstacle):undefined
+      }
+    }else if(change)this.free=undefined
     this.activeShot=this.transition=undefined
     this.atMap=this.tracked=undefined
     this.mode='orbit';this.view=''
@@ -370,6 +423,7 @@ export class CameraRig {
       const a=this.followAngle
       if(t.route.tunnelFollow){
         const shot=follow(t,lead,end,this.side,r,a,this.followHeight,s.obstacle)
+        this.inBore=shot.inside>.95
         aim.set(...shot.aim);eye.set(...shot.eye)
         this.fov=shot.fov;s.aperture=shot.aperture;s.focus=shot.focus
         return
@@ -386,6 +440,11 @@ export class CameraRig {
     canvas.focus({preventScroll:true})
     canvas.setPointerCapture(e.pointerId)
     this.contacts.set(e.pointerId,{x:e.clientX,y:e.clientY})
+    if(this.mountainTable&&this.contacts.size===2){
+      // Hold the current position as soon as the next gesture begins.
+      this.wheelGoal=undefined
+      this.pulling=false
+    }
     this.start=this.contacts.size===1?{id:e.pointerId,x:e.clientX,y:e.clientY,time:performance.now(),button:e.button}:undefined
   }
   private move(e:PointerEvent){
@@ -393,12 +452,33 @@ export class CameraRig {
     if(!p)return
     const dx=e.clientX-p.x,dy=e.clientY-p.y
     if(this.start&&Math.hypot(e.clientX-this.start.x,e.clientY-this.start.y)>5)this.start=undefined
+    if(this.mountainTable&&(!this.start||this.contacts.size===2)&&(dx||dy)){
+      // Scrolling while dragging should change both angle and distance.
+      // Only a direct pinch or a fresh gesture in the tunnel takes over zoom.
+      if(this.free?.exit){
+        this.wheelGoal=undefined
+        this.pulling=false
+      }
+      if(this.mode==='follow')this.release()
+    }
     if(this.contacts.size===2){
       const q=[...this.contacts.values()].find(q=>q!==p)!
       const old=Math.hypot(p.x-q.x,p.y-q.y),now=Math.hypot(e.clientX-q.x,e.clientY-q.y)
-      if(now>.1&&old>.1)this.zoom(old/now)
-      if(this.mode==='orbit')this.pan(dx*.5,dy*.5)
-      if(this.mode==='window')this.slide(dx*.5,dy*.5)
+      if(this.mountainTable){
+        // Browsers send each finger separately. Work from the original
+        // span and midpoint so a parallel drag never accumulates zoom.
+        const s=this.stage
+        const ref=this.pinch??={x:(p.x+q.x)/2,y:(p.y+q.y)/2,gap:old,
+          eye:s.camera.position.clone(),aim:s.aim.clone()}
+        s.camera.position.copy(ref.eye);s.aim.copy(ref.aim)
+        if(now>.1&&ref.gap>.1)this.zoom(ref.gap/now)
+        this.pulling=ref.gap-now>1
+        this.pan((e.clientX+q.x)/2-ref.x,(e.clientY+q.y)/2-ref.y)
+      }else{
+        if(now>.1&&old>.1)this.zoom(old/now)
+        if(this.mode==='orbit')this.pan(dx*.5,dy*.5)
+        if(this.mode==='window')this.slide(dx*.5,dy*.5)
+      }
     }else if(!this.start){
       if(this.mode==='follow'&&this.tracked){
         this.tracked.angle+=dx*.0065*this.side
@@ -428,7 +508,7 @@ export class CameraRig {
   }
   private up(e:PointerEvent){
     const click=this.start
-    this.start=undefined
+    this.start=this.pinch=undefined
     this.contacts.delete(e.pointerId)
     if(click?.id===e.pointerId&&click.button===0&&Math.hypot(e.clientX-click.x,e.clientY-click.y)<=6){
       if(this.meter?.(e.clientX,e.clientY))return
@@ -438,16 +518,19 @@ export class CameraRig {
   }
   orbit(dx:number,dy:number) {
     this.release()
+    if(this.free?.exit)this.free={...this.free,exit:undefined}
     const s=this.stage
     const q=s.camera.position.clone().sub(s.aim)
     const sph=new T.Spherical().setFromVector3(q)
     sph.theta-=dx*.005
-    sph.phi=clamp(sph.phi-dy*.004,.015,PI/2+.27)
+    const phi=sph.phi-dy*.004
+    sph.phi=this.mountainTable?tablePitch(phi,sph.radius,s.aim.y,this.floor):clamp(phi,.015,PI/2+.27)
     s.camera.position.setFromSpherical(sph).add(s.aim)
     this.limit()
   }
   pan(dx:number,dy:number) {
     this.release()
+    if(this.free?.exit&&this.contacts.size<2)this.free={...this.free,exit:undefined}
     const s=this.stage,c=s.camera
     const r=c.position.distanceTo(s.aim)
     const scale=2*r*Math.tan(c.fov*PI/360)/Math.max(1,s.height)
@@ -455,11 +538,59 @@ export class CameraRig {
     const prev=s.aim.clone()
     s.aim.add(shift)
     const [x,h,z]=this.rail.layout.table
-    s.aim.clamp(new T.Vector3(-x/2,-h,-z/2),new T.Vector3(x/2,550,z/2))
+    const margin=this.mountainTable?520:0
+    const low=this.mountainTable?Math.max(this.floor+16,this.floor+prev.y-c.position.y):-h
+    s.aim.clamp(new T.Vector3(-x/2-margin,low,-z/2-margin),new T.Vector3(x/2+margin,this.rail.layout.id==='03'?906+margin:550,z/2+margin))
     c.position.add(s.aim.clone().sub(prev))
     this.limit()
   }
+  private get floor(){return -this.rail.layout.table[1]+55}
+  private tableKeys(dt:number){
+    const key=(k:string)=>Number(this.keys.has(k))
+    const turn=key('ArrowRight')-key('ArrowLeft'),tilt=key('ArrowUp')-key('ArrowDown')
+    if(turn||tilt)this.orbit(turn*dt*286,tilt*dt*286)
+    const x=key('KeyA')-key('KeyD'),y=key('KeyW')-key('KeyS')
+    if(x||y)this.pan(x*dt*422,y*dt*422)
+    const zoom=key('Minus')+key('NumpadSubtract')-key('Equal')-key('NumpadAdd')
+    if(zoom)this.zoom(Math.exp(zoom*dt*1.78))
+  }
+  private range(current:number,factor:number){
+    const s=this.stage,[x,,z]=this.rail.layout.table
+    if(!this.mountainTable)return clamp(current*factor,16,7660)
+    const limit=factor>1?tableReach(s.camera,s.aim,x,z):7660
+    return clamp(current*factor,16,Math.max(limit,current))
+  }
+  private roll(factor:number){
+    this.release()
+    const s=this.stage,r=s.camera.position.distanceTo(s.aim)
+    // Accumulate notches, but reverse immediately when the wheel reverses.
+    const prior=this.wheelGoal??r
+    this.wheelGoal=this.range((prior-r)*(factor-1)<0?r:prior,factor)
+    this.pulling=factor>1
+  }
+  private dolly(radius:number){
+    const s=this.stage,eye=s.camera.position
+    const arm=eye.sub(s.aim).setLength(radius)
+    const exit=this.mountainTable?this.free?.exit:undefined
+    if(exit&&exit.to!==exit.from){
+      const angles=new T.Spherical().setFromVector3(arm)
+      angles.phi=lerp(exit.from,exit.to,smooth(exit.start+12,exit.range,radius))
+      arm.setFromSpherical(angles)
+    }else if(this.mountainTable&&arm.y+s.aim.y<this.floor){
+      const angles=new T.Spherical().setFromVector3(arm)
+      angles.phi=tablePitch(angles.phi,radius,s.aim.y,this.floor)
+      arm.setFromSpherical(angles)
+    }
+    eye.add(s.aim)
+    // Keep a clear panorama or a flat overhead shot clear on the first
+    // wheel tick. A close-up preset can still stop down at short range.
+    const aperture=this.mountainTable?this.free?.aperture:undefined
+    s.focus=radius
+    s.aperture=exit?clamp(radius*.0014,.14,1.2):Math.min(aperture??1.32,clamp(radius*.011,.24,1.32))
+    this.limit()
+  }
   zoom(f:number){
+    if(this.mountainTable&&this.mode==='follow')this.release()
     if(this.mode==='window'){
       const base=fieldAtWindow(this.stage.camera.aspect)
       this.followZoom=clamp(this.followZoom*f,14/base,100/base)
@@ -467,23 +598,24 @@ export class CameraRig {
     }
     if(this.mode!=='orbit'){this.followZoom=clamp(this.followZoom*f,.36,3.7);return}
     this.release()
-    const s=this.stage,eye=s.camera.position
-    const radius=clamp(eye.distanceTo(s.aim)*f,16,7660)
-    eye.sub(s.aim).setLength(radius).add(s.aim)
-    s.focus=radius;s.aperture=clamp(radius*.011,.24,1.32)
-    this.limit()
+    const s=this.stage
+    this.pulling=this.mountainTable&&f>1
+    this.dolly(this.range(s.camera.position.distanceTo(s.aim),f))
   }
   private limit(){
     const s=this.stage
-    s.camera.position.y=Math.max(-this.rail.layout.table[1]+55,s.camera.position.y)
+    s.camera.position.y=Math.max(this.floor,s.camera.position.y)
   }
-  project(){
+  project(walk=false){
     const s=this.stage,c=s.camera
     const r=c.position.distanceTo(s.aim)
+    const free=this.mountainTable&&!this.view?this.free:undefined
+    const landscape=this.activeShot?.panorama&&this.activeShot.id===this.view||free?.panorama&&r<490
+    s.panorama?.(walk||landscape||this.mode==='window'||this.mode==='cab'||this.mode==='follow'&&!this.tracked&&this.followZoom<1.89)
     // Give the frame more breathing room on a phone without changing the
     // optical centre or the model scale. Close cameras retain a tiny near clip.
     let fov=this.fov
-    const authored=this.activeShot?.id===this.view?this.activeShot.frameAspect:undefined
+    const authored=this.activeShot?.id===this.view?this.activeShot.frameAspect:free?.aspect
     const f=authored??(this.view==='all'?1.713:this.view==='top'?1.566:this.view==='power'?1.857:1.19)
     if(this.gate){
       const {x,y,w,h}=this.gate
@@ -500,13 +632,19 @@ export class CameraRig {
     s.uniform.uInside.value=this.mode==='window'||this.atDesk?1:0
     const rider=this.passenger
     let near=this.atDesk?.153:this.mode==='cab'?1.18:this.mode==='window'?.22:clamp(r*.009,.22,69)
+    if(this.mode==='follow'&&!this.tracked&&this.rail.active?.route.chase){
+      // Keep foliage immediately behind the camera out of the model
+      // lens while leaving the nose and the full leading coach intact.
+      near=Math.max(near,Math.min(.79*r-33,475))
+    }
     if(this.atDesk||this.mode==='window'&&rider?.train.stock.vehicles?.[rider.eye.seat.car]?.saloon){
       const v=c.view
       const limit=v?.enabled?saloonNear(fov,c.aspect,v.offsetX/v.fullWidth,v.offsetY/v.fullHeight):saloonNear(fov,c.aspect)
       near=Math.min(near,limit)
     }
-    if(c.near!==near||c.fov!==fov){
-      c.fov=fov;c.near=near;c.updateProjectionMatrix()
+    const far=this.rail.layout.id==='03'?Math.max(11000,r+7400):11000
+    if(c.near!==near||c.fov!==fov||c.far!==far){
+      c.fov=fov;c.near=near;c.far=far;c.updateProjectionMatrix()
     }
     if(this.mode==='orbit'||this.mode==='follow')c.up.set(0,1,0)
     c.lookAt(s.aim);c.updateMatrixWorld()
@@ -531,7 +669,31 @@ export class CameraRig {
         shot.target=target.toArray()
       }else{s.aim.add(delta);s.camera.position.add(delta)}
     }
-    if(this.mode!=='window'&&this.keys.size){
+    // Wait until a pinch or held key ends. A continuous gesture must
+    // stay under the player's control, even while passing through rock.
+    if(this.pulling&&!this.contacts.size&&!this.keys.size){
+      this.pulling=false
+      const exit=this.free?.exit
+      if(exit&&this.mountainTable&&s.obstacle){
+        const r=this.wheelGoal??s.camera.position.distanceTo(s.aim)
+        if(r>exit.start+13){
+          this.wheelGoal=exit.from===exit.to
+            ?outsideRock(s.camera.position,s.aim,r,s.obstacle)
+            :Math.max(r,exit.range)
+        }
+      }
+    }
+    if(this.mountainTable&&this.wheelGoal!==undefined){
+      const r=s.camera.position.distanceTo(s.aim),goal=this.wheelGoal
+      const left=Math.log(r/goal)*Math.exp(-dt*23)
+      if(Math.abs(left)<.0004){
+        this.wheelGoal=undefined
+        this.dolly(goal)
+        if(this.free?.exit&&goal>this.free.exit.start+13)this.free={...this.free,exit:undefined}
+      }else this.dolly(goal*Math.exp(left))
+    }
+    if(this.mountainTable&&this.keys.size)this.tableKeys(dt)
+    else if(this.mode!=='window'&&this.keys.size){
       const key=(k:string)=>Number(this.keys.has('Key'+k))
       this.pan((key('A')-key('D'))*dt*422,(key('W')-key('S'))*dt*422)
     }

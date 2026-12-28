@@ -1,3 +1,4 @@
+import { MountainGuide } from './ui/alishan.ts'
 import { Interface } from './ui/app.ts'
 import { ownsSite,paperGuide } from './ui/guide.ts'
 import { prepareRoom,roomAddress,roomFit,roomEntrance } from './ui/rooms.ts'
@@ -11,6 +12,7 @@ import { destination,entryFor,launch } from './core/launch.ts'
 import type { Railway } from './core/operation.ts'
 import * as minase from './rooms/01/index.ts'
 import * as alpine from './rooms/02/index.ts'
+import * as forest from './rooms/03/index.ts'
 import { cabinSpace } from './rooms/01/boarding.ts'
 import { Studio } from './core/studio.ts'
 import { PerformancePlan,ratioFor } from './core/quality.ts'
@@ -19,8 +21,10 @@ import { platform } from './platform/playdrop.ts'
 
 const sound=new RoomSound()
 const params=new URLSearchParams(location.search)
-type RoomModule=typeof minase|typeof alpine
-const target=destination(params,[minase.room,alpine.room],ownsSite)
+const rooms=[minase,alpine,forest]
+type RoomModule=typeof rooms[number]
+const chooseRoom=(id:string)=>rooms.find(p=>p.room.id===id)??minase
+const target=destination(params,rooms.map(p=>p.room),ownsSite)
 const station=(room:RoomModule['room'])=>room.postmark+'　·　N '+room.id
 const trains=new Map<string,Railway>()
 const canvas=document.querySelector<HTMLCanvasElement>('#layout')!
@@ -85,7 +89,7 @@ function start(){
   if(__PLAYDROP__)platform!.ready()
 }
 function openRoom(id:string){
-  const initial=id===alpine.room.id?alpine:minase
+  const initial=chooseRoom(id)
   activeRoom=initial.room.id
   params.set('room',activeRoom)
   orientation.station=station(initial.room)
@@ -141,15 +145,18 @@ async function enter(place:RoomModule,stage:Stage,params:URLSearchParams,advance
   }
   await progress(.07)
   const {fleet,updates,ground}=await furnish(stage,rail,progress)
-  await progress(.83)
+  await progress(.868)
   fleet.update(rail)
   const bill=new Bill(room.products,stage.catalog.items)
   const camera=new CameraRig(stage,rail,id=>fleet.models.get(id)?.state,
     (id,i)=>fleet.models.get(id)?.parts[i]?.slot??0,cabinSpace,signal)
   camera.studio=studio
-  if(room.id==='02')camera.side=-1
+  if(room.id!=='01')camera.side=-1
   camera.preset(view,true)
   // A night deep link can also specify a clock time or a running rate.
+  if(room.id==='03'&&view==='sunrise'&&(params.has('view')||params.has('clean'))&&!params.has('time')&&!params.has('flow')){
+    studio.minute=studio.dawn+10
+  }
   studio.query(params)
   if(rail.active&&(view==='window'||view==='follow'||view==='cab'))
     camera.ride(view,params.get('side')==='left'?-1:params.get('side')==='right'?1:side??camera.side,desk)
@@ -188,7 +195,7 @@ async function enter(place:RoomModule,stage:Stage,params:URLSearchParams,advance
   const ui=new Interface(root,camera,sound,bill,photographs,sync,params.has('clean'),plan,configure)
   ui.changeRoom=id=>{
     if(id===room.id||signal.aborted||lost)return
-    const next=id===alpine.room.id?alpine:minase
+    const next=chooseRoom(id)
     activeRoom=next.room.id
     const url=roomAddress(activeRoom)
     if(target&&!__PLAYDROP__)try{history.replaceState(history.state,'',url)}catch{/* Embedded file viewer. */}
@@ -206,6 +213,7 @@ async function enter(place:RoomModule,stage:Stage,params:URLSearchParams,advance
       enter(next,stage,options,progress).catch(failed)
     })
   }
+  const mountain=room.id==='03'?new MountainGuide(ui,params,!!saved):undefined
   if(params.has('aisle'))ui.startInAisle()
   interrupted=()=>{
     sound.update(rail,camera)
@@ -251,10 +259,12 @@ async function enter(place:RoomModule,stage:Stage,params:URLSearchParams,advance
     const dt=Math.min(.1,elapsed);last=now
     times.push(now);if(times.length>150)times.shift()
     studio.advance(elapsed,rail.paused)
-    rail.tick(dt);const changed=sync()
-    camera.update(dt)
+    rail.tick(dt*(mountain?.speed??1));const changed=sync()
+    mountain?.update(now)
+    if(mountain?.outing)mountain.outing.render(dt)
+    else camera.update(dt)
     updates.forEach(fn=>fn(rail,dt))
-    sound.update(rail,camera)
+    sound.update(rail,camera,mountain?.outing)
     ui.update(now,changed)
     const resting=stage.pausedFrame.held
     if(!stage.pausedFrame.present(stage,rail,now)){
@@ -270,7 +280,7 @@ async function enter(place:RoomModule,stage:Stage,params:URLSearchParams,advance
       if(__PLAYDROP__)platform!.ready()
     }else if(plan.sample(now))configure()
   }
-  Object.assign(window,{game:{ui,stage,rail,fleet,bill,sound,camera,ground,times,studio,plan,orientation,get ready(){return ready}}})
+  Object.assign(window,{game:{ui,stage,rail,fleet,bill,sound,camera,ground,times,studio,plan,orientation,mountain,get ready(){return ready}}})
   // Submit the opening still even if the host is withholding animation
   // callbacks. In a hidden tab the train stays at its initial position.
   animate(performance.now())

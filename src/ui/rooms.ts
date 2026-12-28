@@ -8,6 +8,8 @@ import {room as alpine} from '../rooms/02/room.ts'
 import {crest,icon} from './marks.ts'
 import type {Railway} from '../core/operation.ts'
 import {fitTable,spaceLabels} from './space.ts'
+import {room as forest} from '../rooms/03/room.ts'
+import alishan from '../rooms/03/cover.generated.json' with {type:'json'}
 import covers from './room-covers.generated.json' with {type:'json'}
 
 export const switchLabel=(l:Lang)=>tr(['切換房間','Switch rooms'],l)
@@ -15,14 +17,15 @@ export const switchLabel=(l:Lang)=>tr(['切換房間','Switch rooms'],l)
 // to the room in which it was selected. A host may disallow replaceState.
 export function roomAddress(id:string){
   const url=new URL(location.href)
-  for(const k of ['part','area','layer','sample','album','ride','journey','speed','car','view','side','aisle','settings','clean','space'])
+  for(const k of ['part','area','layer','sample','album','ride','journey','speed','car','view','side','aisle','settings','clean','space','stop','walk','direction','pace'])
     url.searchParams.delete(k)
   url.searchParams.set('room',id)
   return url
 }
 const gallery=[
   {place:minase,image:covers['01'],photo:covers.entrance['01'],name:['水瀨川','Minasegawa'],scene:['日本・溪谷車站與朱橋','Japan · Valley station and red bridge']},
-  {place:alpine,image:covers['02'],photo:covers.entrance['02'],name:['鷹谷','Falkental'],scene:['瑞士・螺旋山線與鐘堡','Switzerland · Mountain spirals and castle']}
+  {place:alpine,image:covers['02'],photo:covers.entrance['02'],name:['鷹谷','Falkental'],scene:['瑞士・螺旋山線與鐘堡','Switzerland · Mountain spirals and castle']},
+  {place:forest,image:alishan.card,photo:alishan.entry,name:['阿里山','Alishan'],scene:['台灣・森林鐵路與日出','Taiwan · Forest railway and sunrise']}
 ] as const
 
 // The entrance is independent of the renderer. Only the chosen room gets a
@@ -90,14 +93,16 @@ export function roomEntrance(lang:Lang,choose:(id:string)=>void){
   rooms.forEach((b,i)=>{b.onclick=()=>enter(i)})
   function key(e:KeyboardEvent){
     if(e.target===select||e.altKey||e.ctrlKey||e.metaKey||e.isComposing||document.querySelector('dialog[open]'))return
-    if(e.key==='1'||e.key==='2'){
+    if(/^[1-9]$/.test(e.key)&&Number(e.key)<=rooms.length){
       e.preventDefault()
       enter(Number(e.key)-1)
       return
     }
     if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
       e.preventDefault()
-      rooms[e.key==='ArrowLeft'?0:1].focus()
+      const i=Array.from(rooms).findIndex(b=>b===document.activeElement)
+      const next=i<0?(e.key==='ArrowLeft'?0:rooms.length-1):i+(e.key==='ArrowLeft'?-1:1)
+      rooms[(next+rooms.length)%rooms.length].focus()
     }
   }
   document.addEventListener('keydown',key)

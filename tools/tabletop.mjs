@@ -5,8 +5,8 @@ import {openBrowser} from './browser.mjs'
 import {mkdir,writeFile} from 'node:fs/promises'
 import assert from 'node:assert/strict'
 const r=await openBrowser(1440,900),p=r.page
-const alpine=process.argv.includes('--alpine'),id=alpine?'02':'01'
-const dir=alpine?'.work/room02':'.work'
+const id=process.argv.includes('--alishan')?'03':process.argv.includes('--alpine')?'02':'01'
+const serviceView=id!=='01',dir=serviceView?'.work/room'+id:'.work'
 await mkdir(dir,{recursive:true})
 try{
   await r.go('room='+id+'&view=top&freeze&quality=high&time=daytime')
@@ -24,7 +24,7 @@ try{
     s.frame(rail.time)
     const photo=s.renderer.domElement.toDataURL('image/webp',.86)
     let service
-    if(rail.layout.id==='02'){
+    if(rail.layout.id!=='01'){
       // The same vertical projection is used for covered tracks and
       // removable scenery. The paper view needs no GL context at all.
       s.serviceView(true)
@@ -53,12 +53,12 @@ try{
   assert(data.photo.startsWith('data:image/webp,')||data.photo.startsWith('data:image/webp;base64,'))
   const path=process.argv.slice(2).find(s=>!s.startsWith('--'))||'src/rooms/'+id+'/plan.generated.json'
   assert(data.bench.startsWith('data:image/webp;base64,')&&data.bench!==data.photo)
-  if(alpine)assert(data.service.startsWith('data:image/webp;base64,')&&data.service!==data.photo)
+  if(serviceView)assert(data.service.startsWith('data:image/webp;base64,')&&data.service!==data.photo)
   const json=JSON.stringify({photo:data.photo,bench:data.bench,service:data.service,items:JSON.stringify(data.items)})
   await writeFile(path,json+'\n')
   await writeFile(dir+'/tabletop-default.csv',data.bill)
   await writeFile(dir+'/tabletop.webp',Buffer.from(data.photo.split(',')[1],'base64'))
   await writeFile(dir+'/bench.webp',Buffer.from(data.bench.split(',')[1],'base64'))
-  if(alpine)await writeFile(dir+'/service.webp',Buffer.from(data.service.split(',')[1],'base64'))
+  if(serviceView)await writeFile(dir+'/service.webp',Buffer.from(data.service.split(',')[1],'base64'))
   console.log('Launch catalogue',data.items.length,Buffer.byteLength(json),'bytes',data.photo.length)
 }finally{await r.browser.close()}

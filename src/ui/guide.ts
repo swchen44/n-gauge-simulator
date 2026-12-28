@@ -5,6 +5,9 @@ import { hasSite,opening } from '../core/opening.ts'
 import type { Layout } from '../core/types.ts'
 import { room as minase } from '../rooms/01/room.ts'
 import { room as alpine } from '../rooms/02/room.ts'
+import {room as forest} from '../rooms/03/room.ts'
+import forestPlan from '../rooms/03/plan.generated.json' with {type:'json'}
+import forestPhotos from '../rooms/03/parts.generated.json' with {type:'json'}
 import minasePlan from '../rooms/01/plan.generated.json' with {type:'json'}
 import alpinePlan from '../rooms/02/plan.generated.json' with {type:'json'}
 import alpinePhotos from '../rooms/02/parts.generated.json'
@@ -16,12 +19,12 @@ import { crest,icon } from './marks.ts'
 import { languagePicker,bindLanguage } from './languages.ts'
 
 export function ownsSite(room:Layout,key:string){
-  return hasSite(room===alpine?alpinePlan.items:minasePlan.items,key)
+  return hasSite(room===forest?forestPlan.items:room===alpine?alpinePlan.items:minasePlan.items,key)
 }
 
 export function paperGuide(root:HTMLElement,params:URLSearchParams,failed=false){
-  const room=Number(params.get('room'))===2?alpine:minase
-  const layout=room===alpine?alpinePlan:minasePlan
+  const room=Number(params.get('room'))===3?forest:Number(params.get('room'))===2?alpine:minase
+  const layout=room===forest?forestPlan:room===alpine?alpinePlan:minasePlan
   // A canvas with a failed WebGL context cannot always be reused for 2D.
   const canvas=document.createElement('canvas')
   canvas.id='layout'
@@ -30,7 +33,7 @@ export function paperGuide(root:HTMLElement,params:URLSearchParams,failed=false)
   const t=(key:Key)=>tr(messages[key],l)
   const bill=new Bill(room.products,opening(layout.items))
   const rig=new PaperView(canvas,new Railway(room),layout.photo,layout.bench,
-    room===alpine?alpinePlan.service:undefined,room===alpine?alpinePhotos:undefined)
+    room===forest?forestPlan.service:room===alpine?alpinePlan.service:undefined,room===forest?forestPhotos:room===alpine?alpinePhotos:undefined)
   root.dataset.guide=''
   root.dataset.panel='parts'
   root.innerHTML=`<nav id="toolbar"></nav><div id="atlasLayer"></div>

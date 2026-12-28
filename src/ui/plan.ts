@@ -5,6 +5,10 @@ import type { Stock, Circuit, Installation } from '../core/types.ts'
 import type { CameraRig } from '../render/camera.ts'
 import { cableLines } from './cables.ts'
 import { gridStep } from '../core/locations.ts'
+import { alignTrain } from '../core/mountain.ts'
+import { byCut as forestCuts } from '../rooms/03/schedule.ts'
+import { yards } from '../rooms/03/alignment.ts'
+import { bridges,tails } from '../rooms/03/tracks.ts'
 import { byCut } from '../rooms/02/schedule.ts'
 
 type G=CanvasRenderingContext2D
@@ -75,6 +79,9 @@ export function plan(canvas:HTMLCanvasElement,rail:Railway,locations?:Installati
     const selected=!locations&&rim&&r.id===rail.selected
     if(selected)line(r.path,'#fffdf2',4.2)
     line(r.path,color,locations?1:selected?2.36:1.62)
+    if(r.stations){
+      for(const q of [...yards,...tails])line(q,locations?'#a8ac9e':'#7b8e81',locations?.91:1.23)
+    }
     if(r.siding){
       const on=rail.points.get(r.id)
       line(r.siding.path,on?color:'#89928a',on?2.2:1.2)
@@ -91,6 +98,21 @@ export function plan(canvas:HTMLCanvasElement,rail:Railway,locations?:Installati
       }
       g.lineWidth=(selected?2.64:2)/u;g.strokeStyle='#e4e2cd';g.setLineDash([3/u,3/u]);g.stroke();g.setLineDash([])
     }
+    if(r.stations){
+      for(const q of r.stations){
+        const {x,z}=r.path.at(q.s)
+        if(q.fold){
+          g.save();g.translate(x,z);g.rotate(Math.PI/4)
+          g.fillStyle='#815627';g.fillRect(-3.7/u,-3.7/u,7.4/u,7.4/u)
+          g.fillStyle='#ffdd88';g.fillRect(-2.35/u,-2.35/u,4.7/u,4.7/u)
+          g.restore()
+        }else{
+          disc(g,x,z,(q.dwell?3.46:2.36)/u,q.dwell?'#293e34':'#775443')
+          disc(g,x,z,(q.dwell?2.29:1.31)/u,'#faf8ef')
+        }
+      }
+      continue
+    }
     const p=r.path.at(r.stop.s)
     g.save();g.translate(p.x,p.z);g.rotate(p.a)
     g.fillStyle=rim?'#f9f6ef':'#758379';g.fillRect(-r.stop.length/2,-21,r.stop.length,42)
@@ -106,9 +128,10 @@ export function plan(canvas:HTMLCanvasElement,rail:Railway,locations?:Installati
     if(marks==='off')return
     const it=locations[index]
     if(it)cableLines(g,rail.layout,marks==='all'?locations:[],it,([x,,z])=>[x,z],.59/u)
-    const cut=rim&&it?.sku==='2500'&&byCut.get(it.key)
+    const piece=rail.layout.id==='03'&&it?.sku==='2500'&&forestCuts.get(it.key)
+    const cut=piece?{line:piece.line.id,start:piece.start,span:piece.end-piece.start}:rim&&it?.sku==='2500'&&byCut.get(it.key)
     if(cut){
-      const path=rail.route(cut.line).path
+      const path=piece?piece.line:rail.route(cut.line).path
       g.beginPath()
       for(let j=0;j<=64;j++){
         const p=path.at(cut.start+cut.span*j/64)
@@ -161,7 +184,8 @@ export function elevationProfile(c:Circuit){
     <polyline points="${points}" stroke="${c.color}" stroke-width="2" fill="none"/>
     ${c.tunnel.map(([a,b])=>rect(a,b,'#264c3b20')).join('')}
     ${p.pieces.map(q=>q.deck?`<rect x="${x(q.s+q.deck[0])}" y="50" width="${x(q.deck[1]-q.deck[0])}" height="3" fill="#aa7d3a"/>`:'').join('')}
-    <path d="M${x(c.stop.s-c.stop.length/2)} ${y(p.at(c.stop.s).y)}h${x(c.stop.length)}" stroke="#37483d" stroke-width="5"/>
+    ${c.stations?bridges.map(q=>`<rect x="${x(q.lo)}" y="50" width="${x(q.hi-q.lo)}" height="3" fill="#aa7d3a"/>`).join(''):''}
+    ${(c.stations??[c.stop]).map(q=>`<path d="M${x(q.s-q.length/2)} ${y(p.at(q.s).y)}h${x(q.length)}" stroke="${c.folds?.includes(q.s)?'#855324':'#37483d'}" stroke-width="${q.length>200?5:3}"/>`).join('')}
     <circle class="profileNose" r="4.1" fill="${c.color}" stroke="white" stroke-width="1.6"/></svg>`
   const profile={low,high,svg}
   profiles.set(p,profile)
@@ -171,8 +195,9 @@ export function updateElevation(node:HTMLElement,rail:Railway){
   const train=rail.active
   if(!train){node.hidden=true;return}
   const {dir,route:c}=train,{path:p}=c
-  const at=mod(train.s+dir*lengthOf(train.stock)*.5,p.length)
-  const {y,incline}=p.at(at)
+  const next=train.s+dir*lengthOf(train.stock)*.5
+  const at=p.loop?mod(next,p.length):clamp(next,0,p.length)
+  const {y,incline}=c.stations?sample(train,at):p.at(at)
   const grade=100*dir*Math.tan(incline??0)
   const {low,high,svg}=elevationProfile(c)
   node.hidden=false
@@ -211,7 +236,8 @@ export function projectRail(route:Circuit,project:RailProjection,x:number,y:numb
         nodes.push({s,pos:[pt.x,pt.y,pt.z],covered})
       }
     }
-    nodes.push({...nodes[0],s:p.length})
+    const end=p.at(p.length)
+    nodes.push({pos:[end.x,end.y,end.z],covered:false,s:p.length})
     samples.set(route,nodes)
   }
   let a=0,b=0,best=Infinity
@@ -267,7 +293,7 @@ export class DragView {
     this.preview=undefined
     let nearest=43
     for(const route of r.layout.circuits) {
-      const hit=projectRail(route,project,x,y,!r.layout.outline||!this.rig.stage.sceneryLids.visible,g)
+      const hit=projectRail(route,project,x,y,(!r.layout.outline&&!route.stations)||!this.rig.stage.sceneryLids.visible,g)
       const occupied=r.trains.has(route.id)
       if(hit&&hit.d<nearest){
         const {s}=hit
@@ -283,6 +309,7 @@ export class DragView {
     g.setLineDash([])
     const t=r.make(hit.route.id,this.stock.id,this.dir)
     t.s=hit.s
+    alignTrain(t)
     const list=cars(t)
     const shade=hit.error?'#ec643a':'#13886b'
     function box(vertices:V3[],opacity:number){

@@ -3,6 +3,7 @@ import {areaCSV,areaRows,layers,type AreaRow,type Layer} from '../core/area.ts'
 import {categories,idOf,type Lang,type Row} from '../core/bill.ts'
 import {charge,readable,type Cupboard} from '../core/purchase.ts'
 import plan from '../rooms/01/plan.generated.json' with {type:'json'}
+import forest from '../rooms/03/plan.generated.json' with {type:'json'}
 import alpine from '../rooms/02/plan.generated.json' with {type:'json'}
 import type {TableGrid} from '../core/locations.ts'
 import {icon} from './marks.ts'
@@ -20,7 +21,7 @@ export class AreaMap{
     if(document.getElementById('areaSheet'))return
     const {step,cols,rows:height}=sheet
     const columns='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.slice(0,cols)
-    const room=step===381?alpine:plan
+    const room=sheet.w===4000?forest:step===381?alpine:plan
     if(code&&code.length===2&&columns.includes(code[0].toUpperCase())&&+code[1]>0&&+code[1]<=height)this.code=code.toUpperCase()
     if(layer)this.layer=layers.find(k=>k===layer)??'deck'
     const t=(key:Key)=>tr(messages[key],l)

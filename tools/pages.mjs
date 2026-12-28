@@ -57,7 +57,8 @@ publicFiles.set(zipName,current?bytes:updatedArchive())
 publicFiles.set('.nojekyll','')
 publicFiles.set('robots.txt','User-agent: *\nAllow: /\n')
 const alpineLink='<a href="falkental/">鷹谷 · Falkental 02</a>'
-const docLinks=alpineLink+'<a href="https://www.playdrop.ai/@swchen/n-gauge-simulator">PlayDrop ↗</a><a href="plan/">開發計畫 · Roadmap</a><a href="'+repo+'">GitHub ↗</a>'
+const forestLink='<a href="?room=03">阿里山 · Alishan 03</a>'
+const docLinks=forestLink+alpineLink+'<a href="https://www.playdrop.ai/@swchen/n-gauge-simulator">PlayDrop ↗</a><a href="plan/">開發計畫 · Roadmap</a><a href="'+repo+'">GitHub ↗</a>'
 const filmLink='<a href="journey.html">行車實錄 · Watch</a>'
 const packLink='<a href="'+zipName+'">隨行包 · ZIP</a>'
 for(const file of ['Album.html','Guide.html','catalogue.html','engineering.html']){
@@ -133,7 +134,7 @@ header .wrap{gap:12px;flex-wrap:wrap;justify-content:space-between;padding-block
 <main class="paper">
 <a href="../?ride=383&amp;car=1&amp;aisle"><img class="rail" src="../photos/farewell.webp" alt="383 系駛過水瀨川站月台"></a>
 ${plan}
-<footer>${alpineLink.replace('href="','href="../')}<a href="../journey.html">行車實錄 · Watch</a><a href="../Guide.html">操作 · Guide</a><a href="../${zipName}">ZIP ↓</a><a href="${repo}">GitHub ↗</a></footer></main>
+<footer><a href="../?room=03">阿里山 · Alishan 03</a>${alpineLink.replace('href="','href="../')}<a href="../journey.html">行車實錄 · Watch</a><a href="../Guide.html">操作 · Guide</a><a href="../${zipName}">ZIP ↓</a><a href="${repo}">GitHub ↗</a></footer></main>
 </body></html>
 `)
 {
@@ -146,7 +147,36 @@ ${plan}
     publicFiles.set(name,file)
   }
 }
+// The Room 03 kit and the single files must come from the same build.
+const alishan=await readFile('dist/Alishan-03.zip')
+const extracts=[
+  ['Alishan-03.pdf','alishan-03.pdf'],
+  ['N-03-zh-TW.csv','alishan-parts.csv'],['N-03-Atlas-2500-zh-TW.csv','alishan-track.csv']
+]
+const guide=unzipSync(alishan)
+assert.ok(game.equals(guide['Alishan-03/index.html']),'Run npm run alishan:pack to refresh the player')
+assert.ok(phone.equals(guide['Alishan-03/Phone.mjs']),'Run npm run alishan:pack to refresh local sharing')
+for(const [name,path] of extracts){
+  const data=guide['Alishan-03/'+name]
+  assert.ok(data?.length,name)
+  publicFiles.set(path,data)
+}
+publicFiles.set('alishan-03.zip',alishan)
+const climb='alishan-03.mp4'
+if(reuse)publicFiles.set(climb,await published(climb))
+else{
+  // Retain the chapter markers and stereo track in the web copy.
+  const directory=resolve('.work/distribution')
+  await mkdir(directory,{recursive:true})
+  const target=join(directory,climb)
+  execFileSync('ffmpeg',['-nostdin','-loglevel','error','-y','-i','dist/Alishan-03.mp4',
+    '-map','0:v:0','-map','0:a:0','-map_chapters','0','-vf','scale=1280:-2:flags=lanczos',
+    '-c:v','libx264','-crf','20','-threads','6','-pix_fmt','yuv420p',
+    '-c:a','copy','-movflags','+faststart',target])
+  publicFiles.set(climb,await readFile(target))
+}
 for(const [name,content] of publicFiles){
+  assert.ok(content.length<100*1024*1024,'File too large for GitHub Pages: '+name)
   const path=join(output,name)
   await mkdir(dirname(path),{recursive:true})
   await writeFile(path,content)

@@ -4,9 +4,9 @@
 
 ## 選擇模型室 · Room selection
 
-從[一般入口](https://swchen44.github.io/n-gauge-simulator/)或 PlayDrop 開始，每次都能先看兩間模型室的照片。點照片選房，或打開「家中試擺」比較兩張桌子的大小。選好房間後才載入 3D 場景。
+從[一般入口](https://swchen44.github.io/n-gauge-simulator/)或 PlayDrop 開始，每次都能先看三間模型室的照片。點照片選房，或打開「家中試擺」比較三張模型桌的大小。選好房間後才載入 3D 場景。
 
-Choose a photo at startup, or use the floor plan to try either table at home. Direct links to a room, journey, seat or part go straight to the requested scene.
+Choose a photo at startup, or use the floor plan to compare all three tables at home. Direct links to a room, journey, seat or part go straight to the requested scene.
 
 ## 水瀨川 · Room 01
 
@@ -18,7 +18,15 @@ The simulator includes a multilingual train album, a 2D fallback, 3D cab and car
 
 [進入瑞士山線](https://swchen44.github.io/n-gauge-simulator/?room=02)或[搭冰河特快](https://swchen44.github.io/n-gauge-simulator/?room=02&journey=ascent)。四條環線跨越三層地形，從木棧橋上山，經岩廊、瀑布和鐘堡。可在「家中試擺」輸入房間尺寸，從配件圖鑑找到支架、橋材、切割圖與包裝數。[山線導覽](https://swchen44.github.io/n-gauge-simulator/falkental/)附有月台試擺、影片與圖面。也可下載[鷹谷隨行包](https://swchen44.github.io/n-gauge-simulator/falkental-02.zip)離線遊玩。
 
-[Falkental](https://swchen44.github.io/n-gauge-simulator/?room=02&lang=en) adds [17 playable journeys](https://swchen44.github.io/n-gauge-simulator/falkental/?lang=en#trips), a [floor planner for both tables](https://swchen44.github.io/n-gauge-simulator/?room=02&guide&space&lang=en) and a cutting list for scratch-built structures. Next checks include iOS hardware, physical trials of the steepest curve and the approaches to the timber trestle, and supplier confirmation.
+[Falkental](https://swchen44.github.io/n-gauge-simulator/?room=02&lang=en) adds [17 playable journeys](https://swchen44.github.io/n-gauge-simulator/falkental/?lang=en#trips), a [floor planner for all three tables](https://swchen44.github.io/n-gauge-simulator/?room=02&guide&space&lang=en) and a cutting list for scratch-built structures. Next checks include iOS hardware, physical trials of the steepest curve and the approaches to the timber trestle, and supplier confirmation.
+
+## 阿里山 · Room 03
+
+[從嘉義發車](https://swchen44.github.io/n-gauge-simulator/?room=03&lang=zh-TW)，沿途經過 20 個車站、14 座隧道和四處折返。可在[奮起湖坐到窗邊](https://swchen44.github.io/n-gauge-simulator/?room=03&stop=fenqihu&view=window&lang=zh-TW)，在[神木站走進巨木林](https://swchen44.github.io/n-gauge-simulator/?room=03&walk=grove&lang=zh-TW)，或到[祝山觀日坪看日出](https://swchen44.github.io/n-gauge-simulator/?room=03&journey=sunrise&lang=zh-TW)。遊戲將本線與祝山線相連，實際搭乘須在阿里山轉車。
+
+[Alishan Forest Railway](https://swchen44.github.io/n-gauge-simulator/?room=03&lang=en) climbs a 4 × 2 m model table. From track level, scroll back or press 5 for the [whole mountain](https://swchen44.github.io/n-gauge-simulator/?room=03&view=all&lang=en). Press 6 for a [top view](https://swchen44.github.io/n-gauge-simulator/?room=03&view=top&lang=en) or F to follow the train again. On a phone, open Views. See the [layout notes and sources](https://github.com/swchen44/n-gauge-simulator/blob/main/docs/ALISHAN.md).
+
+[兩分鐘行車實錄 · Film](https://swchen44.github.io/n-gauge-simulator/alishan-03.mp4) · [離線隨行包 · ZIP](https://swchen44.github.io/n-gauge-simulator/alishan-03.zip) · [路線圖 · PDF](https://swchen44.github.io/n-gauge-simulator/alishan-03.pdf) · [配件 · Parts](https://swchen44.github.io/n-gauge-simulator/alishan-parts.csv) · [裁切表 · Track cuts](https://swchen44.github.io/n-gauge-simulator/alishan-track.csv)
 
 ## 建議下一步 · Proposed work
 

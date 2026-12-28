@@ -1,12 +1,12 @@
 # n-gauge-simulator
 
-**[選擇模型室 · Play](https://swchen44.github.io/n-gauge-simulator/)　·　[水瀨川 · 01](https://swchen44.github.io/n-gauge-simulator/?room=01)　·　[鷹谷 · 02](https://swchen44.github.io/n-gauge-simulator/?room=02)　·　[PlayDrop](https://www.playdrop.ai/@swchen/n-gauge-simulator)　·　[走進 383 系 · Board](https://swchen44.github.io/n-gauge-simulator/?ride=383&car=1&aisle)　·　[配件圖鑑 · Parts](https://swchen44.github.io/n-gauge-simulator/?area=F4)　·　[開發計畫 · Roadmap](https://swchen44.github.io/n-gauge-simulator/plan/)**
+**[選擇模型室 · Play](https://swchen44.github.io/n-gauge-simulator/)　·　[水瀨川 · 01](https://swchen44.github.io/n-gauge-simulator/?room=01)　·　[鷹谷 · 02](https://swchen44.github.io/n-gauge-simulator/?room=02)　·　[阿里山 · 03](https://swchen44.github.io/n-gauge-simulator/?room=03)　·　[PlayDrop](https://www.playdrop.ai/@swchen/n-gauge-simulator)　·　[走進 383 系 · Board](https://swchen44.github.io/n-gauge-simulator/?ride=383&car=1&aisle)　·　[配件圖鑑 · Parts](https://swchen44.github.io/n-gauge-simulator/?area=F4)　·　[開發計畫 · Roadmap](https://swchen44.github.io/n-gauge-simulator/plan/)**
 
-[![水瀨川及鷹谷的選房畫面 · Choose a model railway](docs/photos/rooms.jpg)](https://swchen44.github.io/n-gauge-simulator/)
+[![水瀨川、鷹谷和阿里山的選房畫面 · Choose a model railway](docs/photos/rooms.jpg)](https://swchen44.github.io/n-gauge-simulator/)
 
-每次開啟都可以從兩張照片選擇模型室，也可先點「家中試擺」比較模型桌與走道。鍵盤按 **1** 或 **2** 直接入室。在遊戲中點房號即可換房。指定列車、行程或配件的連結會直接進入對應場景。
+1.3.0 新增 [03 阿里山森林鐵路](https://swchen44.github.io/n-gauge-simulator/?room=03&lang=zh-TW)。每次開啟一般入口都可從照片選房，按數字鍵也能入室。「家中試擺」可以先比較模型桌與走道。在遊戲中點房號換房。指定車站、列車、行程或配件的連結會直達場景。
 
-Choose **01** or **02** from the photos, or check either table in the floor planner before entering. You can also use the number keys. Direct links open the requested room or scene.
+Version 1.3.0 adds [Room 03, Alishan Forest Railway](https://swchen44.github.io/n-gauge-simulator/?room=03&lang=en). Pick a photo or use the number keys to enter a room. Try the floor planner to check dimensions and aisles. In the player, tap the room number to switch layouts.
 
 ## 01　水瀨川 · Minasegawa
 
@@ -40,13 +40,39 @@ On PlayDrop, select the **02 Falkental** photo. Open **Views → Alpine journeys
 | --- | --- |
 | [從木棧橋上山](https://swchen44.github.io/n-gauge-simulator/?room=02&journey=ascent) | [Drive the Glacier Express](https://swchen44.github.io/n-gauge-simulator/?room=02&journey=driver&lang=en) |
 | [窗邊看雪峰](https://swchen44.github.io/n-gauge-simulator/?room=02&journey=snowline) | [Meet Heidi at Falkental](https://swchen44.github.io/n-gauge-simulator/?room=02&journey=heidi&lang=en) |
-| [比較兩張桌子放不放得下](https://swchen44.github.io/n-gauge-simulator/?room=02&guide&space) | [Try either table at home](https://swchen44.github.io/n-gauge-simulator/?room=02&guide&space&lang=en) |
+| [比較三張模型桌的尺寸](https://swchen44.github.io/n-gauge-simulator/?room=02&guide&space) | [Try the tables at home](https://swchen44.github.io/n-gauge-simulator/?room=02&guide&space&lang=en) |
 | [用自家月台比較五組列車](https://swchen44.github.io/n-gauge-simulator/falkental/#fleet) | [Try five trains on your platform](https://swchen44.github.io/n-gauge-simulator/falkental/?lang=en#fleet) |
 | [找塔爾溪第 7 排架](https://swchen44.github.io/n-gauge-simulator/?room=02&guide&part=BT-S5-07) | [Find the timber and its pattern](https://swchen44.github.io/n-gauge-simulator/?room=02&guide&part=BT-S5-07&lang=en) |
 | [山線導覽、圖面與影片](https://swchen44.github.io/n-gauge-simulator/falkental/) | [Guide, plans and film](https://swchen44.github.io/n-gauge-simulator/falkental/?lang=en) |
-| [下載鷹谷隨行包](https://swchen44.github.io/n-gauge-simulator/falkental-02.zip) | [Offline pack with both rooms and the Alpine guide](https://swchen44.github.io/n-gauge-simulator/falkental-02.zip) |
+| [下載鷹谷隨行包](https://swchen44.github.io/n-gauge-simulator/falkental-02.zip) | [All three rooms and the Alpine guide](https://swchen44.github.io/n-gauge-simulator/falkental-02.zip) |
 
 The fictional Swiss room has 17 playable starts. Its album includes the original 53 stories and six more for five Swiss formations. See the [field guide and design notes](docs/FALKENTAL.md), [track drawing](docs/falkental/track-plan.svg), [parts](docs/falkental/parts-en.csv) and [purchase estimate](docs/falkental/shopping-en.csv). The 5 by 10 ft design still needs a physical trial.
+
+## 03　阿里山 · Alishan Forest Railway
+
+[![神木站旁的倒木、溪流和紅色列車 · Shenmu station in the simulator](docs/photos/alishan.jpg)](docs/ALISHAN.md)
+
+第三間房有一張 4 × 2 公尺的模型桌。搭紅色小火車從嘉義上山，經獨立山螺旋、奮起湖、四處折返，再從祝山月台走上觀日坪。也能在神木站下車，沿溪邊棧道走進紅檜林。[路線、實景參考和操作說明](docs/ALISHAN.md) 收錄站點資料和模型取捨。
+
+The model connects the main line and sunrise branch for a single, continuous climb. The four shortened formations run on 9 mm track. The real railway uses a 762 mm gauge. Press **5** for the whole mountain, **6** for overhead and **F** to follow the train. On a phone, tap **Views**.
+
+跟車時滾動滑鼠即可退後看全景。按 **5** 全山鳥瞰、**6** 正俯視、**F** 恢復跟車。手機點「鏡位」。
+
+| 目的地 | Explore Alishan |
+| --- | --- |
+| [嘉義發車](https://swchen44.github.io/n-gauge-simulator/?room=03&lang=zh-TW) | [Depart Chiayi](https://swchen44.github.io/n-gauge-simulator/?room=03&lang=en) |
+| [奮起湖車窗](https://swchen44.github.io/n-gauge-simulator/?room=03&stop=fenqihu&view=window&lang=zh-TW) | [Board at Fenqihu](https://swchen44.github.io/n-gauge-simulator/?room=03&stop=fenqihu&view=window&lang=en) |
+| [神木站巨木步道](https://swchen44.github.io/n-gauge-simulator/?room=03&walk=grove&lang=zh-TW) | [Cypress boardwalk](https://swchen44.github.io/n-gauge-simulator/?room=03&walk=grove&lang=en) |
+| [祝山日出](https://swchen44.github.io/n-gauge-simulator/?room=03&journey=sunrise&lang=zh-TW) | [Walk to sunrise](https://swchen44.github.io/n-gauge-simulator/?room=03&journey=sunrise&lang=en) |
+| [軌道與裁切表](https://swchen44.github.io/n-gauge-simulator/?room=03&guide&part=2500&lang=zh-TW) | [Track and cutting list](https://swchen44.github.io/n-gauge-simulator/?room=03&guide&part=2500&lang=en) |
+| [全山鳥瞰](https://swchen44.github.io/n-gauge-simulator/?room=03&view=all&lang=zh-TW) | [Overhead view](https://swchen44.github.io/n-gauge-simulator/?room=03&view=top&lang=en) |
+| [兩分鐘行車實錄](https://swchen44.github.io/n-gauge-simulator/alishan-03.mp4) | [Two-minute film](https://swchen44.github.io/n-gauge-simulator/alishan-03.mp4) |
+| [下載阿里山隨行包](https://swchen44.github.io/n-gauge-simulator/alishan-03.zip) | [Portable player, guide and CSVs](https://swchen44.github.io/n-gauge-simulator/alishan-03.zip) |
+| [紙本路線圖](https://swchen44.github.io/n-gauge-simulator/alishan-03.pdf) | [Parts](https://swchen44.github.io/n-gauge-simulator/alishan-parts.csv) · [Track cuts](https://swchen44.github.io/n-gauge-simulator/alishan-track.csv) |
+
+本機執行 `npm run alishan:pack` 可產生 `dist/Alishan-03.zip`，含三間房的離線遊戲、兩頁 A4 路線圖、用料和裁切表。解壓縮後開啟 `Alishan.html`。手機試玩方式見[阿里山操作說明](docs/ALISHAN.md)。
+
+Run `npm run alishan:pack` to build a portable player with the two-page route guide and CSVs. Extract the folder and open `Alishan.html`. The guide and bundled CSVs are in Traditional Chinese. Choose another language in the game to export a localized list.
 
 ## 本機開發 · Development
 
@@ -59,7 +85,7 @@ npm ci
 npm run dev
 ```
 
-Open the [room menu](http://127.0.0.1:5180/), [Room 01](http://127.0.0.1:5180/?room=01) or [Room 02](http://127.0.0.1:5180/?room=02) on the local server. In a second terminal run
+Open the [room menu](http://127.0.0.1:5180/), [Room 01](http://127.0.0.1:5180/?room=01), [Room 02](http://127.0.0.1:5180/?room=02) or [Room 03](http://127.0.0.1:5180/?room=03) on the local server. In a second terminal run
 
 ```sh
 npm run check

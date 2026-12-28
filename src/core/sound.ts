@@ -1,3 +1,4 @@
+import {TrailSound,type ListenerOnFoot} from './walk-sound.ts'
 import { clamp,rng } from './geometry.ts'
 import { bridgeDeck,exhaustBeat,railSection,resonance } from './wheel-sound.ts'
 import { isInside,type Car,type Railway,type Train } from './operation.ts'
@@ -201,6 +202,7 @@ export class RoomSound {
   master?:GainNode
   buffers?:SoundBank
   voices=new Map<string,Voice>()
+  private trail?:TrailSound
   analyser?:AnalyserNode
   trumpet?:GainNode
   whistle?:Whistle
@@ -211,7 +213,12 @@ export class RoomSound {
   blocked=false
   bell=0
   events={joints:0,bridgeFrames:0,steel:0,wood:0,stone:0,tunnelFrames:0,doorClose:0,doorOpen:0,bells:0,horns:0,exhaust:0}
+  private leaveTrail(){
+    this.trail?.leave()
+    this.trail=undefined
+  }
   leave(){
+    this.leaveTrail()
     this.sequence++
     this.hold=false
     this.whistle?.release(true)
@@ -239,6 +246,7 @@ export class RoomSound {
     this.enabled=on
     if(this.trumpet)this.trumpet.gain.value=on?this.volume:0
     if(!on){
+      this.leaveTrail()
       this.sequence++
       this.whistle?.release(true)
       this.master!.gain.value=0
@@ -261,12 +269,18 @@ export class RoomSound {
     if(this.hold)this.whistle?.release()
     this.hold=false
   }
-  update(rail:Railway,camera:CameraRig){
+  update(rail:Railway,camera:CameraRig,walker?:ListenerOnFoot){
     if(!this.enabled||!this.ctx||!this.master)return
     const now=this.ctx.currentTime
     const muted=rail.paused||document.hidden||this.blocked
     ramp(this.master.gain,muted?0:.71*this.volume,now,.023)
     ramp(this.trumpet!.gain,document.hidden||this.blocked?0:this.volume,now)
+    // The train mix is silent on the path. The horn bus follows the
+    // user's volume and the host audio gate independently of rail time.
+    if(walker&&!document.hidden&&!this.blocked){
+      this.trail??=new TrailSound(this.ctx,this.trumpet!,this.buffers!.noise,this.buffers!.clack)
+      this.trail.update(walker)
+    }else if(this.trail)this.leaveTrail()
     if(muted)return
     for(const [id,voice] of this.voices)if(!rail.trains.has(id)){
       voice.release();this.voices.delete(id)

@@ -3,11 +3,15 @@ import {join} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import assert from 'node:assert/strict'
 
-// Both title formats use the same live view of the Glacier Express.
+// Both title formats use the same live view of the red train at Shenmu.
 export async function coverPhoto(path){
   const r=await openBrowser(1920,1200,process.env.URL||'dist/index.html')
   try{
-    await r.go('room=02&journey=trestle&clean&freeze&quality=high&time=daytime')
+    await r.go('room=03&stop=shenmu&view=shenmu&clean&freeze&quality=high&time=10:15')
+    await r.page.evaluate(()=>{
+      game.camera.example({id:'cover',name:['',''],eye:[1002,579,-491],target:[1148,557,-572],fov:27,aperture:.224},true)
+      game.stage.pausedFrame.invalidate()
+    })
     await frames(r.page,24)
     await r.page.screenshot({path})
     assert.deepEqual(r.errors,[])
@@ -36,12 +40,8 @@ export async function listingPhotos(out,width=960){
     await r.go('freeze&lang=en&view=valley&quality=high&part=20-430')
     await p.waitForFunction(()=>game.ui.parts.sku==='20-430')
     await shot('parts-en')
-    await r.go('clean&freeze&time=12:00&quality=high&ride=383&aisle&car=2')
-    await p.evaluate(()=>{game.camera.tilt-=.105})
-    await shot('aisle')
     await r.go('room=02&clean&freeze&time=daytime&quality=high')
-    await shot('terraces')
-    for(const [id,seconds] of [['viaduct',1.75],['driver',0],['heidi',5.15]]){
+    for(const [id,seconds] of [['viaduct',1.75],['driver',0]]){
       await p.evaluate(({id,seconds})=>{
         const {stage,rail,ui}=game
         ui.journey(id)
@@ -52,6 +52,24 @@ export async function listingPhotos(out,width=960){
       },{id,seconds})
       await shot(id)
     }
+    await r.go('room=03&stop=fenqihu&view=fenqihu&clean&freeze&quality=high&time=08:51')
+    await shot('fenqihu')
+    await p.evaluate(()=>{
+      const {camera,rail,fleet,stage}=game
+      rail.active.s=11147
+      fleet.update(rail)
+      camera.preset('valley',true)
+      stage.pausedFrame.invalidate()
+    })
+    await shot('canyon')
+    await p.evaluate(()=>{
+      const {camera,studio,stage}=game
+      studio.minute=studio.dawn+10
+      camera.preset('sunrise',true)
+      camera.illuminate(true)
+      stage.pausedFrame.invalidate()
+    })
+    await shot('sunrise')
     assert.deepEqual(r.errors,[])
   }finally{await r.browser.close()}
 }

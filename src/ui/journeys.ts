@@ -4,7 +4,8 @@ import type {Railway} from '../core/operation.ts'
 import {icon} from './marks.ts'
 import photographs from '../rooms/02/journeys.generated.json' with {type:'json'}
 
-const prints:Record<string,string>=photographs
+import forest from '../rooms/03/journeys.generated.json' with {type:'json'}
+const prints:Record<string,string>={...photographs,...forest}
 export const journeyLabels={
   title:['山線之旅','Alpine journeys'],
   resume:['回到我的列車','Return to my trains'],

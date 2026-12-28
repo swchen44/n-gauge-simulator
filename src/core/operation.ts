@@ -1,4 +1,5 @@
 import { clamp, deg, diff, mod, offset, type Pose, type V3 } from './geometry.ts'
+import {advanceMountain,alignTrain,beginAscentOrDescent,mountainPose} from './mountain.ts'
 import type { Circuit, Layout, Stock } from './types.ts'
 
 export const lengthOf=(model:Stock)=>model.lengths.reduce((a,b)=>a+b,0)
@@ -8,7 +9,7 @@ export const toSpeed=(kmh:number,scale:number)=>kmh*1000000/(3600*scale)
 export type Train={
   stock:Stock, route:Circuit, s:number, dir:number, orientation:number,
   v:number, requested:number, auto:boolean, hold:number,
-  onSpur:boolean, travelled:number, departed:boolean, braking:boolean,
+  onSpur:boolean, leg?:number, travelled:number, departed:boolean, braking:boolean,
   door:number, lastStop?:'buffer'|'station',laps:number
   headlights:boolean,interior:boolean,chosenCar:number,entry?:number
 }
@@ -37,7 +38,7 @@ export function sample(t:Train,s:number):Pose{
       return pt
     }
   }
-  return t.route.path.at(s)
+  return t.leg===undefined?t.route.path.at(s):mountainPose(t,s)
 }
 export function isInside(t:Train,s=t.s) {
   const d=mod(s,t.route.path.length)
@@ -139,6 +140,7 @@ export class Railway {
       const tr=this.make(q.circuit,q.stock,q.dir)
       tr.s=q.center;tr.auto=true;tr.v=Math.min(q.speed,tr.stock.limit??120)
       tr.requested=Math.min(tr.route.speed,tr.stock.limit??120);tr.hold=q.hold
+      alignTrain(tr)
       tr.departed=true;tr.door=tr.hold>1?1:0
       this.trains.set(q.circuit,tr)
       this.updateCrossings(0,tr)
@@ -149,9 +151,11 @@ export class Railway {
   model(id:string){return this.layout.stock.find(x=>x.id===id)!}
   make(id:string,stock:string,dir:number):Train {
     const r=this.route(id)
-    return {stock:this.model(stock),route:r,s:r.stop.s,dir,orientation:dir,v:0,requested:0,
+    const t:Train={stock:this.model(stock),route:r,s:r.stop.s,dir,orientation:dir,v:0,requested:0,
       headlights:true,interior:true,chosenCar:this.model(stock).window.car,
       auto:false,hold:0,onSpur:false,travelled:0,departed:true,braking:false,door:0,laps:0}
+    alignTrain(t)
+    return t
   }
   // One independent DC block per circuit. The spur is part of that block.
   check(id:string,model:string,swap=false,through=false,s?:number):Result {
@@ -171,8 +175,9 @@ export class Railway {
     if(e)return e
     const existing=this.trains.get(id), tr=this.make(id,model,dir)
     if(swap && existing){tr.s=existing.s;tr.onSpur=existing.onSpur}
-    if(!swap && s!==undefined)tr.s=mod(s,tr.route.path.length)
+    if(!swap && s!==undefined)tr.s=tr.route.path.loop?mod(s,tr.route.path.length):s
     else if(through && !swap)tr.s=tr.route.path.pieces.find(p=>p.name==='feed2')?.s??tr.route.stop.s
+    alignTrain(tr)
     this.selected=id;this.trains.set(id,tr)
     this.updateCrossings(0,tr)
   }
@@ -192,12 +197,13 @@ export class Railway {
   throttle(kmh:number,t=this.active){
     if(!t)return
     t.requested=clamp(kmh,0,t.stock.limit??120);t.auto=false;t.hold=0
-    if(kmh>0){t.departed=true;t.lastStop=undefined}
+    if(kmh>0){beginAscentOrDescent(t);t.departed=true;t.lastStop=undefined}
   }
   cruise(t=this.active){
     if(!t)return
     if(t.auto)this.throttle(t.v,t)
     else {
+      beginAscentOrDescent(t)
       t.auto=true;t.requested=Math.min(t.route.speed,t.stock.limit??120)
       const j=t.route.siding
       if(!t.v && t.onSpur && j && t.dir===j.sign && j.path.length-spurD(t)-lengthOf(t.stock)/2<80)t.dir*=-1
@@ -269,6 +275,7 @@ export class Railway {
   advance(t:Train,dt:number) {
     const c=t.route,j=c.siding,L=c.path.length,half=lengthOf(t.stock)/2
     const factor=toSpeed(1,t.stock.scale??this.layout.scale)
+    if(c.stations)return advanceMountain(t,dt,factor)
     const decel=26, brake=decel*factor
     const towards=t.dir
     let left=Infinity, stop:'station'|'buffer'='station'

@@ -10,6 +10,8 @@ export type Section = {
   sku: string, length: number, radius: number, sweep: number, name?: string,
   /** A turnout has two paths, but one physical (and purchasable) unit. */
   shared?: boolean
+  /** Leave a level headshunt in the opposite direction, sharing its approach. */
+  reverseStart?:boolean
   /** Portion of the alignment crossing a separately modelled bridge. */
   deck?:[number,number]
   deckType?:'wood'|'stone'|'steel'
@@ -71,6 +73,7 @@ export class Path {
     this.start=this.end=origin
     this.loop=loop
     for(const sec of sections){
+      if(sec.reverseStart)this.end={...this.end,a:this.end.a+PI}
       const p={...sec,origin:this.end,s:this.length,id:id+'-'+String(this.pieces.length+1).padStart(3,'0')}
       this.pieces.push(p)
       this.length+=p.length

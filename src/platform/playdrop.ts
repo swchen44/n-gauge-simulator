@@ -55,10 +55,13 @@ export class PlayDropSession {
   }
   private corners(rect:Corners){
     const style=document.documentElement.style
+    let top=0
     for(const [side,size] of [['left',rect?.topLeft],['right',rect?.topRight]] as const){
       const w=Math.max(0,size?.width||0),h=Math.max(0,size?.height||0)
       style.setProperty('--host-'+side,(w&&h?Math.ceil(w)+5:0)+'px')
+      if(w&&h)top=Math.max(top,Math.ceil(h)+5)
     }
+    style.setProperty('--host-top',top+'px')
   }
   async connect(){
     if(!window.playdrop){

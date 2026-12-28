@@ -14,7 +14,7 @@ export const M={
   curtain:75,coachWood:76,crushed:77,stainedTie:78,fastening:79,shard:80,
   tweed:81,headcloth:82,tartan:83,crystal:84,check:85,cord:86,
   parquet:87,shutter:88,fascia:89,lining:90,diffuser:91,platform:92,tactile:93,fall:94,transfer:95,streetLight:96,
-  paintedResin:97,velvet:98,trestle:99,casework:100
+  paintedResin:97,velvet:98,trestle:99,casework:100,horizon:101,cypress:102,panorama:103
 } as const
 export type Surface=number
 export type Rotation=V3|number|T.Quaternion

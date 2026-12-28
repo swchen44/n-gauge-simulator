@@ -31,7 +31,13 @@ function piece(t:Train,s:number){
 export function railSection(t:Train,s:number){
   const list=t.route.railCuts
   if(!list?.length||t.onSpur)return piece(t,s).id
-  return preceding(list,mod(s,t.route.path.length)).id
+  const {path,folds}=t.route
+  if(folds){
+    const leg=t.leg??0
+    if(s<folds[leg-1])return 'R'+leg+'-001'
+    if(s>=folds[leg])return 'R'+(leg+1)+'-001'
+  }
+  return preceding(list,path.loop?mod(s,path.length):s).id
 }
 
 export function bridgeDeck(t:Train,s:number):Piece['deckType']{

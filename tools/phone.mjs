@@ -29,9 +29,10 @@ function scan(url){
   qr.addData(url);qr.make()
   return qr.createSvgTag({cellSize:8,margin:32,scalable:true})
 }
-function landing(origin,local,alpine){
-  const game=origin+(alpine?'?room=02':'?room=01')
-  const guide=origin+'?guide'+(alpine?'&room=02':'')
+const rooms=[['01','水瀨川','MINASEGAWA'],['02','鷹谷','FALKENTAL'],['03','阿里山','ALISHAN']]
+function landing(origin,local,room){
+  const game=origin+'?room='+room
+  const guide=origin+'?guide'+(room==='01'?'':'&room='+room)
   const link=guide.replace('&','&amp;')
   return `<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,"><title>N Gauge · 連上手機</title>
@@ -45,13 +46,15 @@ function landing(origin,local,alpine){
     summary{cursor:pointer}details{margin-top:16px}details p{font-size:14px}
     main{max-width:min(100vw - 2rem,640px);padding:24px clamp(12px,5vw,32px)}
     nav{display:flex;justify-content:center;gap:5px;margin:0 auto 14px}
-    nav a{padding:5px 10px;flex:1;border-radius:5px;color:#124638;border:1px solid #cbcabc;
+    nav a{min-width:0;padding:5px clamp(2px,1.3vw,10px);flex:1;border-radius:5px;color:#124638;border:1px solid #cbcabc;
       text-decoration:none;font-weight:600;line-height:1.35}
-    nav span{display:block;font-size:12px}nav [aria-current=true]{background:#164d41;color:#ffe3ad}
+    nav span{display:block;font-size:clamp(9px,2.45vw,12px)}
+    @media(max-width:460px){nav{font-size:13px}nav span{letter-spacing:-.35px}}
+    @media(max-width:360px){nav span{display:none}}
+    nav [aria-current=true]{background:#164d41;color:#ffe3ad}
     svg{max-width:100%}a{overflow-wrap:anywhere}
   </style></head><body><main><nav aria-label="選擇房間 · Choose a room">
-    <a href="?room=01" aria-current="${!alpine}">01　水瀨川<span>MINASEGAWA</span></a>
-    <a href="?room=02" aria-current="${alpine}">02　鷹谷<span>FALKENTAL</span></a>
+    ${rooms.map(([id,title,en])=>`<a href="?room=${id}" aria-current="${room===id}">${id}　${title}<span>${en}</span></a>`).join('')}
   </nav>
   <h1>橫放手機或平板</h1>
   ${local?'<aside>本機測試模式 · This computer only</aside>':''}
@@ -84,7 +87,8 @@ export async function servePhone({address=loopback,port=5183,game=gameURL}={}){
         const isPage=host===loopback&&path==='/phone'
         if(!isPage&&path!=='/'&&path!=='/index.html'){response.writeHead(404);response.end();return}
         const zip=!isPage&&/\bgzip\b/.test(request.headers['accept-encoding']??'')
-        const data=isPage?pages?.[new URLSearchParams(request.url.split('?')[1]).get('room')==='02'?1:0]:zip?small:file
+        const room=isPage?new URLSearchParams(request.url.split('?')[1]).get('room'):null
+        const data=isPage?(pages?.get(room)??pages?.get('01')):zip?small:file
         if(!data){response.writeHead(503);response.end();return}
         response.setHeader('Content-Type','text/html; charset=utf-8')
         response.setHeader('Content-Length',data.byteLength)
@@ -100,7 +104,7 @@ export async function servePhone({address=loopback,port=5183,game=gameURL}={}){
   try{
     const chosen=await listen(address,port)
     origin='http://'+address+':'+chosen+'/'
-    pages=[false,true].map(alpine=>Buffer.from(landing(origin,local,alpine)))
+    pages=new Map(rooms.map(([id])=>[id,Buffer.from(landing(origin,local,id))]))
     if(!local)await listen(loopback,chosen)
     return {origin,qr:'http://'+loopback+':'+chosen+'/phone',close}
   }catch(error){close();throw error}
@@ -116,9 +120,11 @@ async function main(args){
   const address=local?loopback:preferred
   if(!address)throw Error('找不到實體網路。連上 Wi-Fi 或使用 npm run phone -- --list。 No local network found.')
   console.log('正在開啟遊戲　'+fileURLToPath(gameURL))
-  const server=await servePhone({address,port:Number(process.env.PORT)||5183})
-  console.log('手機或平板　Landscape  '+server.origin)
-  console.log('電腦開啟掃碼頁　Scan here  '+server.qr+(args.includes('--alpine')?'?room=02':''))
+  const room=args.includes('--alishan')?'03':args.includes('--alpine')?'02':'01'
+  const query=room==='01'?'':'?room='+room
+  const server=await servePhone({address,port:Number(process.env.PORT)||(room==='03'?5184:5183)})
+  console.log('手機或平板　Landscape  '+server.origin+query)
+  console.log('電腦開啟掃碼頁　Scan here  '+server.qr+query)
   console.log(local?'僅供本機測試　Local only':'同網路裝置可開啟此遊戲。 Other devices on this network can load the game.')
   console.log('Ctrl+C 停止　Stop')
   process.once('SIGINT',server.close)

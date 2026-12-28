@@ -1,4 +1,4 @@
-// Regenerate the same room-specific QR helper for both offline kits.
+// Regenerate the same room-specific QR helper for the offline kits.
 import {readFile} from 'node:fs/promises'
 import {build} from 'esbuild'
 

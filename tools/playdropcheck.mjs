@@ -82,7 +82,7 @@ try{
   }
   const parked=await sample()
   await p.evaluate(()=>{window.firstRenderer=game.stage.renderer})
-  for(const room of ['01','02']){
+  for(const room of ['01','02','03']){
     if(room==='02'){
       await p.setViewportSize({width:1440,height:900})
       await visit(room)
@@ -101,6 +101,43 @@ try{
       assert.equal(await gain(),.5)
       await p.keyboard.press('p')
       record.alpine={onSlope,after:await sample(),readyOnce:true}
+    }
+    if(room==='03'){
+      await p.setViewportSize({width:1440,height:900})
+      await visit(room)
+      assert.deepEqual(await p.evaluate(()=>[game.rail.paused,game.rail.active.stock.id,game.stage.renderer===firstRenderer]),[true,'ALISHAN',true])
+      await p.tap('[data-hill=sunrise]')
+      await p.waitForFunction(()=>game.mountain.outing.progress>.025)
+      await emit('Pause')
+      const progress=await p.evaluate(()=>game.mountain.outing.progress)
+      await p.waitForTimeout(300)
+      assert.equal(await p.evaluate(()=>game.mountain.outing.progress),progress)
+      await emit('Resume')
+      await p.waitForFunction(n=>game.mountain.outing.progress>n,progress)
+      const clearOfCorners=async selector=>{
+        const covered=await p.evaluate(s=>[...document.querySelectorAll(s)]
+          .filter(e=>e.offsetWidth)
+          .filter(e=>{
+            const r=e.getBoundingClientRect()
+            return r.top<56&&(r.left<64||r.right>innerWidth-96)
+          }).map(e=>e.outerHTML.slice(0,75)),selector)
+        assert.deepEqual(covered,[])
+      }
+      for(const [width,height] of [[1440,900],[1024,768],[844,390],[568,320]]){
+        await p.setViewportSize({width,height})
+        await clearOfCorners('#footpath header>*')
+        await shot('walk-'+width)
+      }
+      await p.tap('[data-foot=return]')
+      assert(await p.evaluate(()=>game.rail.paused&&!game.mountain.outing))
+      await p.tap('[data-hill=choose]')
+      for(const [width,height] of [[568,320],[844,390],[1024,768],[1440,900]]){
+        await p.setViewportSize({width,height})
+        await clearOfCorners('#stations header>*,#stations [data-walk]')
+        await shot('station-'+width)
+      }
+      await p.tap('[data-hill=close]')
+      record.alishan={progress,readyOnce:true}
     }
     for(const [width,height] of [[1440,900],[1366,1024],[1280,800],[1180,820],[1024,768],[932,430],[844,390],[812,375],[768,374],[740,360],[667,375],[640,360],[568,320]]){
     await p.setViewportSize({width,height})

@@ -3,13 +3,13 @@
     {
       "name": "n-gauge-simulator",
       "displayName": "n-gauge-simulator",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "file": "index.html",
       "authMode": "NONE",
-      "subtitle": "Ride two N-scale mountain railways",
-      "description": "Watch the Shinano glide into Minasegawa in Japan’s Kiso Valley. Switch to Falkental in the Swiss Alps and take the Glacier Express up a timber trestle. Walk down the aisle, look out on a waterfall or take the controls as the line enters a tunnel. Both layouts are fictional.\n\nFalkental has 17 starting scenes, 36 train formations and 59 illustrated stories. Try different horns and lights. Tap a bridge or a track section to find its locations, parts and pack counts. Test the table in your own floor plan. Check real dimensions and availability before buying.\n\nSolo play in ten languages. Use landscape on phones and tablets. The 3D room uses WebGL 2. The 2D parts guide also works without it.",
-      "controls": "Drag to look around, scroll or pinch to zoom, and choose Window then 360° to walk. Use WASD to move, 0 to sit down, J for the horn and L or I for the lights.",
-      "releaseNotes": "Choose Minasegawa or Falkental from two photos at startup. Ride five new Swiss trains, explore 17 journeys and check the fit of each table at home.",
+      "subtitle": "Ride three N-scale mountain railways",
+      "description": "Start in Chiayi and follow the red forest train past tea fields and through the Dulishan spiral. Stop for a boxed lunch at Fenqihu, watch the train reverse on the grade and walk among the ancient cypresses at Shenmu. At Zhushan, climb the steps to the sunrise terrace.\n\nBack in the photo menu, ride the Shinano at Minasegawa or take the Glacier Express over a timber trestle at Falkental. Each room is a model layout. The Alishan model joins the main line and the sunrise branch for a continuous ride.\n\nTry a table in your floor plan. Tap a bridge or track to see its locations, quantities and shopping list. Check measurements and availability before buying. Play solo in ten languages. Use landscape on phones and tablets. The 3D rooms use WebGL 2. A 2D parts guide is also available.",
+      "controls": "Drag to orbit, right-drag or use WASD to pan, and scroll or pinch to zoom. In Alishan, press 5 for the whole mountain, 6 for overhead and F to follow the train.",
+      "releaseNotes": "Room 03 adds Alishan, with 20 stations, four reversals, a cypress boardwalk and sunrise at Zhushan. Pull back freely from the train or view the entire layout from above.",
       "sourceRepository": "https://github.com/swchen44/n-gauge-simulator",
       "emoji": "🚆",
       "color": "#143830",
@@ -45,14 +45,14 @@
         "heroLandscape": "listing/landscape.png",
         "heroPortrait": "listing/portrait.png",
         "screenshotsLandscape": [
+          "listing/canyon.png",
+          "listing/rooms.png",
           "listing/viaduct.png",
           "listing/station.png",
-          "listing/rooms.png",
+          "listing/fenqihu.png",
           "listing/driver.png",
-          "listing/terraces.png",
-          "listing/aisle.png",
           "listing/parts-en.png",
-          "listing/heidi.png"
+          "listing/sunrise.png"
         ],
         "videosLandscape": [
           "listing/journey.mp4"
@@ -61,59 +61,59 @@
       "listingLocalizations": {
         "zh-Hant": {
           "displayName": "n-gauge-simulator",
-          "subtitle": "從木曾谷到瑞士山線，搭上 N 規列車",
-          "description": "看信濃號滑進日本山城水瀨川，再切換到瑞士鷹谷，跟著冰河特快沿木棧橋爬坡。從窗邊看瀑布，沿走道往前走，或坐上駕駛台，看車頭鑽進隧道。兩間模型室都是虛構場景。\n\n鷹谷有 17 個出發點、36 組編組和 59 篇車史。試聽不同鳴笛，點亮車廂。點橋梁或軌道，查位置、配件和包裝數。輸入房間尺寸，先看看模型桌放不放得下。購買前請核對實物尺寸與供貨。\n\n單人遊玩，支援十種語言。手機和平板請橫放。3D 場景使用 WebGL 2，也可開啟 2D 配件圖鑑。",
-          "controls": "拖曳轉頭，滾輪或雙指縮放。點「窗邊」再點 360° 走動，也能按 WASD 移動、0 回座、J 鳴笛、L 和 I 控制車燈。",
-          "releaseNotes": "開場先從兩張實景照片選擇水瀨川或鷹谷。新增瑞士山線、五組列車和 17 段旅程。可先試擺兩張模型桌，再決定要搭哪一班車。"
+          "subtitle": "從嘉義到祝山，開進三座 N 規鐵道模型",
+          "description": "從嘉義發車，搭紅色小火車穿過竹林、茶園，繞上獨立山。到奮起湖看月台上的鐵路便當，沿途看列車四次換端折返。神木站旁的棧道通往巨木群，祝山站外的階梯通往觀日坪。\n\n選房畫面還能帶你到水瀨川看信濃號進站，或搭鷹谷的冰河特快走上木棧橋。三間房都是桌上模型。阿里山這一桌把本線與祝山線接起來，同一班車就能從平地開到山頂。\n\n點橋樑或軌道可查配件、位置、數量和採購清單。在「家中試擺」輸入房間尺寸，購買前請再確認實物規格和供貨。單人遊玩，支援十種語言。手機和平板請橫放。3D 場景使用 WebGL 2，也可開啟 2D 配件圖鑑。",
+          "controls": "拖曳旋轉，右鍵拖曳或 WASD 平移，滾輪或雙指縮放。阿里山按 5 看全山、6 正俯視、F 恢復跟車。",
+          "releaseNotes": "第三間房阿里山開放了！沿線有 20 個車站、四處折返、神木站巨木步道和祝山日出。從跟車視角直接拉遠，就能俯瞰整座模型。"
         },
         "zh-Hans": {
           "displayName": "n-gauge-simulator",
-          "subtitle": "从木曾谷到瑞士山线，搭上 N 比例列车",
-          "description": "看信浓号驶入日本山城水濑川，再切换到瑞士鹰谷，跟着冰川快车沿木栈桥爬坡。从车窗看瀑布，沿过道向前走，或坐上驾驶台，看车头钻进隧道。两间模型室都是虚构场景。\n\n鹰谷有 17 个出发点、36 组列车和 59 篇车辆故事。试听不同的鸣笛声，点亮车厢。点击桥梁或轨道，查看位置、配件和包装数量。输入房间尺寸，看看模型桌能否放得下。购买前请核实尺寸和库存。\n\n单人游戏，支持十种语言。手机和平板请横屏游玩。3D 场景使用 WebGL 2，也可以打开 2D 配件图鉴。",
-          "controls": "拖动转头，滚轮或双指缩放。选车窗和 360° 进入过道，也可用 WASD 移动、0 回座、J 鸣笛、L 和 I 控制车灯。",
-          "releaseNotes": "开场先从两张实景照片选择水濑川或鹰谷。新增瑞士山线、五组列车和 17 段旅程。可以先在家中试摆两张模型桌，再决定乘哪一班车。"
+          "subtitle": "从嘉义开往祝山，探索三座 N 比例铁路模型",
+          "description": "从嘉义出发，坐红色小火车穿过竹林和茶园，盘旋登上独立山。到奋起湖看看站台上的铁路便当，沿途观察列车四次换端折返。在神木站走进巨木林，再从祝山站登上观日平台。\n\n回到选房画面，还能到水濑川看信浓号进站，或乘鹰谷的冰河特快驶过木栈桥。三间房都是桌上模型。阿里山模型把主线和祝山线连在一起，同一班车就能从平地开到山顶。\n\n点击桥梁或轨道，可查看配件、位置、数量和采购清单。输入房间尺寸试摆模型桌，购买前请核实实物规格和供货情况。单人游玩，支持十种语言。手机和平板请横屏使用。3D 场景使用 WebGL 2，也可打开 2D 配件图鉴。",
+          "controls": "拖动旋转，右键拖动或 WASD 平移，滚轮或双指缩放。阿里山按 5 看全山、6 垂直俯视、F 恢复跟车。",
+          "releaseNotes": "第三间房阿里山开放了！沿途有 20 座车站、四处折返、神木站巨木步道和祝山日出。跟车时可以直接拉远，俯瞰整个模型。"
         },
         "ja": {
           "displayName": "n-gauge-simulator",
-          "subtitle": "木曽谷とスイスの山を走る N ゲージ鉄道",
-          "description": "特急しなのが水瀬川駅に到着。スイスのファルケンタールに切り替えると、氷河特急が木の橋を上っていきます。車窓から滝を眺めたり、通路を歩いたり、運転台からトンネルに入る瞬間を楽しんだり。二つのレイアウトはいずれも架空の風景です。\n\nファルケンタールには 17 の出発シーンと 36 編成、59 本の車両の物語があります。警笛を聴き比べ、室内灯を点けてみましょう。橋や線路を選ぶと部品の位置や必要なパック数がわかります。部屋の寸法を入力して模型台の配置も試せます。購入前に実寸と在庫をご確認ください。\n\n1 人用、10 言語対応。スマートフォンとタブレットは横向きでお楽しみください。3D には WebGL 2 を使用。2D の部品図鑑もあります。",
-          "controls": "ドラッグで見回し、ホイールかピンチでズーム。窓辺で 360° を選び、方向ボタンか WASD で移動、0 で着席、J で警笛、L と I でライトを操作します。",
-          "releaseNotes": "起動時に写真から二つの模型室を選べます。スイスの山岳鉄道に 5 編成と 17 の出発シーンを追加。どちらの模型台も自宅の間取りで配置を試せます。"
+          "subtitle": "阿里山の朝日を目指す、三つのNゲージ鉄道",
+          "description": "嘉義を出発した赤い列車が、茶畑を抜けて独立山のループ線を登ります。奮起湖のホームで駅弁を見つけ、山道で四度のスイッチバックを体験しましょう。神木駅では巨木の森の遊歩道へ。祝山駅から階段を登れば、日の出を望む展望台です。\n\n写真を選ぶと、水瀬川で特急しなのの入線を眺めたり、鷹谷の木橋を氷河特急で渡ったりできます。三つとも卓上のレイアウトです。阿里山の模型では本線と祝山線をつなぎ、同じ列車で山頂まで走れます。\n\n橋や線路を選ぶと部品の位置、数量、買い物リストを確認できます。部屋の寸法で配置を試し、購入前には実物の寸法と在庫をご確認ください。1人用、10言語対応。スマートフォンとタブレットは横向きでプレイ。3D表示にはWebGL 2を使用し、2D部品図鑑も用意しています。",
+          "controls": "ドラッグで回転、右ドラッグまたはWASDで平行移動、ホイールやピンチで拡大縮小します。阿里山では5で全景、6で真上、Fで列車の追尾に戻ります。",
+          "releaseNotes": "3番目の部屋に阿里山が登場。20駅と4か所のスイッチバック、神木駅の巨木の遊歩道、祝山の日の出を楽しめます。列車の追尾中にもカメラを引いて全体を見渡せます。"
         },
         "es": {
           "displayName": "n-gauge-simulator",
-          "subtitle": "De Kiso a los Alpes en escala N",
-          "description": "El Shinano entra en Minasegawa, en el valle de Kiso. Cambia a Falkental, en los Alpes suizos, y sube por el puente de madera a bordo del Glacier Express. Mira la cascada por la ventanilla o entra en el túnel desde la cabina. Ambas maquetas son ficticias.\n\nFalkental ofrece 17 puntos de partida, 36 composiciones y 59 historias ilustradas. Prueba las bocinas y las luces. Selecciona una vía o un puente para ver las piezas, su ubicación y los paquetes necesarios. Comprueba si la mesa cabe en casa. Antes de comprar, confirma las medidas y la disponibilidad.\n\nPara un jugador, en diez idiomas. En móviles y tabletas, juega en horizontal. La vista 3D usa WebGL 2. También hay una guía de piezas en 2D.",
-          "controls": "Arrastra para mirar y usa la rueda o dos dedos para acercarte. Elige una ventana y pulsa 360° para caminar con WASD, 0 para sentarte, J para la bocina y L o I para las luces.",
-          "releaseNotes": "Elige Minasegawa o Falkental en el menú de fotos al iniciar. Descubre cinco trenes suizos y 17 recorridos. Prueba las dos mesas en el plano de tu habitación."
+          "subtitle": "Tres ferrocarriles de montaña en escala N",
+          "description": "Sal de Chiayi en el tren rojo, cruza los campos de té y asciende por la espiral de Dulishan. Busca las cajas de comida en el andén de Fenqihu y observa los cuatro cambios de sentido en la subida. Recorre la pasarela entre los cipreses de Shenmu y sube al mirador de Zhushan para ver el amanecer.\n\nElige otra foto para ver llegar al Shinano a Minasegawa o cruzar el puente de madera de Falkental en el Glacier Express. Son tres maquetas de sobremesa. En Alishan, la línea principal y el ramal de Zhushan se unen para que puedas subir sin cambiar de tren.\n\nPrueba la mesa en el plano de tu habitación. Selecciona un puente o una vía para ver piezas, ubicaciones, cantidades y la lista de compra. Comprueba las medidas y la disponibilidad antes de comprar. Un jugador, diez idiomas. Usa el móvil o la tableta en horizontal. Las salas 3D usan WebGL 2. También hay una guía de piezas en 2D.",
+          "controls": "Arrastra para girar, usa el botón derecho o WASD para desplazarte y ajusta la distancia con la rueda o dos dedos. En Alishan, 5 muestra la montaña, 6 la vista cenital y F sigue el tren.",
+          "releaseNotes": "La sala 03 presenta Alishan, con 20 estaciones, cuatro inversiones de marcha, la pasarela de Shenmu y el amanecer en Zhushan. Aleja la cámara desde el tren para ver toda la maqueta."
         },
         "pt-BR": {
           "displayName": "n-gauge-simulator",
-          "subtitle": "Do vale do Kiso aos Alpes em escala N",
-          "description": "O Shinano chega a Minasegawa, no vale do Kiso. Mude para Falkental, nos Alpes suíços, e suba pela ponte de madeira a bordo do Glacier Express. Veja a cachoeira pela janela ou acompanhe a entrada no túnel da cabine. As duas maquetes são fictícias.\n\nFalkental tem 17 pontos de partida, 36 composições e 59 histórias ilustradas. Teste as buzinas e as luzes. Toque em uma ponte ou via para ver as peças, os locais e as quantidades de pacotes. Veja se a mesa cabe em casa. Confira as medidas e o estoque antes da compra.\n\nUm jogador, dez idiomas. Jogue na horizontal em celulares e tablets. A cena 3D usa WebGL 2. Há também um guia 2D de peças.",
-          "controls": "Arraste para olhar e use a roda do mouse ou dois dedos para ajustar o zoom. Na janela, toque em 360° para andar com WASD, 0 para sentar, J para buzinar e L ou I para as luzes.",
-          "releaseNotes": "Ao começar, escolha Minasegawa ou Falkental pelas fotos. Conheça cinco trens suíços e 17 percursos. Experimente as duas mesas na planta do seu cômodo."
+          "subtitle": "Três ferrovias de montanha em escala N",
+          "description": "Saia de Chiayi no trem vermelho, atravesse as plantações de chá e suba pela espiral de Dulishan. Procure as marmitas na plataforma de Fenqihu e observe as quatro inversões de marcha na serra. Percorra a passarela entre os ciprestes de Shenmu e suba até o mirante de Zhushan para ver o sol nascer.\n\nEscolha outra foto para ver o Shinano chegar a Minasegawa ou cruzar a ponte de madeira de Falkental no Glacier Express. São três maquetes de mesa. Em Alishan, o ramal de Zhushan e a linha principal se unem para que você possa subir sem trocar de trem.\n\nTeste a mesa na planta da sua casa. Selecione uma ponte ou um trilho para ver peças, posições, quantidades e a lista de compras. Confira as medidas e a disponibilidade antes de comprar. Um jogador, dez idiomas. Use o celular ou tablet na horizontal. As salas 3D usam WebGL 2. Há também um guia de peças em 2D.",
+          "controls": "Arraste para girar, use o botão direito ou WASD para mover a câmera e ajuste a distância com a roda ou dois dedos. Em Alishan, 5 mostra a montanha, 6 a vista de cima e F acompanha o trem.",
+          "releaseNotes": "A sala 03 traz Alishan, com 20 estações, quatro inversões de marcha, a passarela de Shenmu e o nascer do sol em Zhushan. Afaste a câmera do trem para ver a maquete inteira."
         },
         "fr": {
           "displayName": "n-gauge-simulator",
-          "subtitle": "Du val de Kiso aux Alpes en N",
-          "description": "Le Shinano entre en gare de Minasegawa, dans la vallée de Kiso. Passez à Falkental, dans les Alpes suisses, et montez sur le viaduc en bois à bord du Glacier Express. Admirez la cascade par la fenêtre ou entrez dans le tunnel depuis la cabine. Les deux réseaux sont imaginaires.\n\nFalkental propose 17 points de départ, 36 rames et 59 récits illustrés. Essayez les avertisseurs et les feux. Sélectionnez un pont ou une voie pour voir les pièces, leur emplacement et le nombre de lots à prévoir. Essayez la table sur le plan de votre pièce. Vérifiez les dimensions et la disponibilité avant tout achat.\n\nJeu solo en dix langues. Sur mobile et tablette, jouez en mode paysage. La 3D utilise WebGL 2. Un guide des pièces en 2D est aussi disponible.",
-          "controls": "Faites glisser pour regarder, pincez pour zoomer. Choisissez Fenêtre puis 360° pour marcher avec WASD, 0 pour vous asseoir, J pour le klaxon et L ou I pour les feux.",
-          "releaseNotes": "Choisissez Minasegawa ou Falkental en photo au démarrage. Découvrez cinq trains suisses et 17 parcours. Testez les deux tables sur le plan de votre pièce."
+          "subtitle": "Trois chemins de fer de montagne à l’échelle N",
+          "description": "Quittez Chiayi à bord du petit train rouge. Traversez les plantations de thé et gravissez la spirale de Dulishan. Repérez les boîtes-repas sur le quai de Fenqihu et observez les quatre rebroussements. À Shenmu, empruntez la passerelle parmi les cyprès géants. À Zhushan, montez les marches jusqu’au belvédère pour voir le soleil se lever.\n\nChoisissez une autre photo pour voir le Shinano entrer en gare de Minasegawa ou franchir le pont en bois de Falkental à bord du Glacier Express. Les trois réseaux sont des maquettes. À Alishan, la ligne principale rejoint la branche de Zhushan pour un trajet sans changement.\n\nEssayez la table sur le plan de votre pièce. Sélectionnez un pont ou une voie pour consulter les pièces, les emplacements, les quantités et la liste d’achats. Vérifiez dimensions et disponibilité avant tout achat. Jeu solo en dix langues. Mode paysage sur téléphone et tablette. La 3D utilise WebGL 2. Un guide des pièces en 2D est aussi disponible.",
+          "controls": "Faites glisser pour tourner, utilisez le bouton droit ou WASD pour vous déplacer et la molette ou deux doigts pour zoomer. À Alishan, 5 montre la montagne, 6 la vue de dessus et F suit le train.",
+          "releaseNotes": "La salle 03 vous emmène à Alishan avec 20 gares, quatre rebroussements, la passerelle de Shenmu et le lever du soleil à Zhushan. Reculez la caméra pour voir toute la maquette."
         },
         "de": {
           "displayName": "n-gauge-simulator",
-          "subtitle": "Mit der Spur N vom Kiso-Tal in die Alpen",
-          "description": "Der Shinano fährt in Minasegawa im Kiso-Tal ein. Wechsle nach Falkental in den Schweizer Alpen und fahre mit dem Glacier Express über die Holzbrücke bergauf. Schau aus dem Fenster zum Wasserfall oder erlebe die Einfahrt in den Tunnel vom Führerstand aus. Beide Anlagen sind fiktiv.\n\nIn Falkental gibt es 17 Startpunkte, 36 Zuggarnituren und 59 bebilderte Geschichten. Probiere Hörner und Beleuchtung aus. Wähle eine Brücke oder ein Gleis, um Teile, Einbauorte und Packungszahlen zu sehen. Prüfe im Grundriss, ob der Tisch zu Hause Platz hat. Kläre Maße und Lieferbarkeit vor dem Kauf.\n\nFür eine Person in zehn Sprachen. Auf Mobilgeräten im Querformat spielen. Die 3D-Ansicht verwendet WebGL 2. Ein 2D-Teilekatalog ist ebenfalls verfügbar.",
-          "controls": "Zum Umsehen ziehen, zum Zoomen das Mausrad oder zwei Finger benutzen. Am Fenster 360° wählen, mit WASD gehen, mit 0 hinsetzen, mit J das Horn und mit L oder I das Licht betätigen.",
-          "releaseNotes": "Wähle zum Start auf den Fotos zwischen Minasegawa und Falkental. Entdecke fünf Schweizer Züge und 17 Fahrten. Teste beide Tische im Grundriss deines Zimmers."
+          "subtitle": "Drei Gebirgsbahnen in Spur N",
+          "description": "Fahre mit dem roten Zug von Chiayi durch Teefelder und die Spirale am Dulishan. Entdecke die Lunchboxen am Bahnsteig von Fenqihu und erlebe vier Spitzkehren auf der Bergfahrt. In Shenmu führt ein Holzsteg zwischen riesigen Zypressen hindurch. Steige in Zhushan zur Aussichtsplattform hinauf und erlebe den Sonnenaufgang.\n\nWähle ein anderes Foto, um den Shinano in Minasegawa einfahren zu sehen oder mit dem Glacier Express die Holzbrücke in Falkental zu überqueren. Alle drei Anlagen sind Tischmodelle. In Alishan verbindet das Modell die Hauptstrecke mit der Zweigstrecke nach Zhushan, sodass du ohne Umstieg ans Ziel kommst.\n\nPlane die Anlage im Grundriss deines Zimmers. Wähle eine Brücke oder ein Gleis für Einbauorte, Mengen und Einkaufsliste. Prüfe Maße und Verfügbarkeit vor dem Kauf. Für eine Person in zehn Sprachen. Auf Handy und Tablet im Querformat spielen. Die 3D-Ansicht nutzt WebGL 2. Es gibt auch einen 2D-Teilekatalog.",
+          "controls": "Ziehen dreht die Ansicht, die rechte Maustaste oder WASD verschieben sie, Mausrad oder zwei Finger ändern den Abstand. In Alishan zeigt 5 den Berg, 6 die Draufsicht und F folgt dem Zug.",
+          "releaseNotes": "Raum 03 führt nach Alishan mit 20 Stationen, vier Spitzkehren, dem Zypressenweg in Shenmu und dem Sonnenaufgang in Zhushan. Ziehe die Kamera vom Zug zurück, um die ganze Anlage zu sehen."
         },
         "it": {
           "displayName": "n-gauge-simulator",
-          "subtitle": "Dalla valle del Kiso alle Alpi in scala N",
-          "description": "Lo Shinano entra a Minasegawa, nella valle del Kiso. Passa a Falkental, nelle Alpi svizzere, e sali sul ponte di legno a bordo del Glacier Express. Guarda la cascata dal finestrino o entra in galleria dalla cabina di guida. Entrambi i plastici sono di fantasia.\n\nFalkental offre 17 punti di partenza, 36 convogli e 59 storie illustrate. Prova le trombe e le luci. Seleziona un ponte o un binario per vedere i componenti, le posizioni e le confezioni necessarie. Verifica se il tavolo entra nella stanza. Controlla misure e disponibilità prima dell’acquisto.\n\nUn giocatore, dieci lingue. Su smartphone e tablet gioca in orizzontale. La scena 3D usa WebGL 2. È disponibile anche un catalogo in 2D.",
-          "controls": "Trascina per guardarti intorno e usa la rotellina o due dita per lo zoom. Dal finestrino seleziona 360° per camminare con WASD, 0 per sederti, J per la tromba e L o I per le luci.",
-          "releaseNotes": "Al primo sguardo scegli tra le foto di Minasegawa e Falkental. Scopri cinque treni svizzeri e 17 percorsi. Prova entrambi i tavoli sulla pianta della stanza."
+          "subtitle": "Tre ferrovie di montagna in scala N",
+          "description": "Parti da Chiayi sul trenino rosso, attraversa le piantagioni di tè e sali lungo la spirale di Dulishan. Cerca i cestini del pranzo sul marciapiede di Fenqihu e osserva le quattro inversioni di marcia. A Shenmu percorri la passerella tra i cipressi giganti. A Zhushan sali i gradini del belvedere e aspetta l’alba.\n\nScegli un’altra foto per vedere lo Shinano entrare a Minasegawa o attraversare il ponte di legno di Falkental sul Glacier Express. Sono tre plastici da tavolo. Ad Alishan il modello collega la linea principale alla diramazione di Zhushan per salire senza cambiare treno.\n\nProva il tavolo sulla pianta della stanza. Seleziona un ponte o un binario per vedere componenti, posizioni, quantità e lista della spesa. Verifica misure e disponibilità prima di acquistare. Un giocatore, dieci lingue. Su telefono e tablet gioca in orizzontale. La vista 3D usa WebGL 2. È disponibile anche un catalogo dei pezzi in 2D.",
+          "controls": "Trascina per ruotare, usa il tasto destro o WASD per spostarti e la rotella o due dita per lo zoom. Ad Alishan, 5 mostra la montagna, 6 la vista dall’alto e F segue il treno.",
+          "releaseNotes": "La sala 03 ti porta ad Alishan con 20 stazioni, quattro inversioni di marcia, la passerella di Shenmu e l’alba a Zhushan. Allontana la telecamera dal treno per vedere tutto il plastico."
         }
       },
       "visibility": "PRIVATE"

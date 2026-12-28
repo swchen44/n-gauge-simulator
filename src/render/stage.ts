@@ -14,6 +14,7 @@ import {localLamps} from './lamps.ts'
 import {PausedFrame} from './pause.ts'
 import {Reflections} from './reflections.ts'
 import {makeNoise,makeLeaves,makeFlock} from './textures.ts'
+import {daybreak} from './daybreak.ts'
 import {vertex,fragment,shadow,picking,fullscreen,combine,foreground,post} from './shaders.ts'
 function makeTarget(size:number,compare=false,samples=0) {
   const d=new T.DepthTexture(size,size,T.UnsignedIntType)
@@ -47,6 +48,7 @@ export class Stage {
     this.farValid=this.nearValid=this.savedFrame=false
   }
   roomSet=new T.Group()
+  panorama?:(inside:boolean)=>void
   private walls=new Map<T.Group,T.Plane>()
   wall(group:T.Group,outward:T.Plane){
     this.walls.set(group,outward)
@@ -91,6 +93,7 @@ export class Stage {
   farTarget=makeTarget(4096,true)
   renderTarget=makeTarget(4,false,4)
   idTarget=new T.WebGLRenderTarget(5,5,{minFilter:T.NearestFilter,magFilter:T.NearestFilter})
+  readonly backdrop:T.ShaderMaterial
   depthPass:T.ShaderMaterial
   idPass:T.ShaderMaterial
   aim=new T.Vector3()
@@ -140,9 +143,9 @@ export class Stage {
     this.fixed.add(this.sceneryLids)
     this.sun=new T.Vector3(...layout.light.sun).normalize()
     const u=this.uniform={
-      uDials:value(new T.Vector4()),
+      uDials:value(new T.Vector4()),uDawn:value(new T.Vector4()),uWalkTime:value(0),
       uLampGrid:value(new T.Vector4()),tLampGrid:value<T.DataTexture|null>(null),
-      tBores:value<T.DataTexture|null>(null),uBoreScale:value(new T.Vector2()),
+      tBores:value<T.DataTexture|null>(null),uBoreScale:value(new T.Vector3(0,0,510)),
       tStone:value<T.DataTexture|null>(null),tGravel:value<T.DataTexture|null>(null),
       ...this.reflections.uniforms,...this.resin.uniforms,...this.cabin.uniforms,
       uTime:value(0),uHeight:value(1),uSolo:value(0),uSelected:value(0),uMeasure:value(0),tSelected:value(this.marked),uDetail:value(1),uNight:value(0),uRange:value(3072),uGlobal:value(0),
@@ -178,6 +181,9 @@ export class Stage {
       pane.blendDstAlpha=T.OneFactor
     }
     this.materials={solid,glass,wire,detail:{enabled:true,budget:0}}
+    // Only the mountain backdrop uses the six layers of distant ridges.
+    // Keep that work out of both variants of the general surface shader.
+    this.backdrop=new T.ShaderMaterial({...common,fragmentShader:daybreak,blending:T.NoBlending})
     this.depthPass=new T.ShaderMaterial({...common,colorWrite:false,fragmentShader:shadow})
     this.idPass=new T.ShaderMaterial({...common,fragmentShader:picking})
     const f=this.filters={
@@ -210,6 +216,10 @@ export class Stage {
     renderer.compile(warm,this.camera)
     instanced.material=plain.material=solid
     this.compiled=renderer.compileAsync(warm,this.camera).then(()=>{})
+    if(layout.shots.some(s=>s.panorama)){
+      instanced.material=plain.material=this.backdrop
+      renderer.compile(warm,this.camera)
+    }
     renderer.compile(this.accumulation,this.lens)
     renderer.compile(this.defocus,this.lens)
     renderer.setRenderTarget(null)
@@ -233,6 +243,7 @@ export class Stage {
     this.fixed.clear();this.moving.clear();this.roomSet.clear()
     this.sceneryLids.clear();this.fixed.add(this.sceneryLids)
     this.motion.clear();this.walls.clear();this.lightPositions.length=0
+    this.panorama=undefined
     this.tiles=new Tiles()
     this.reflections.views.length=0
     this.resin.clear()
@@ -245,7 +256,7 @@ export class Stage {
     u.uLampGrid.value.set(0,0,0,0)
     u.tBores.value?.dispose()
     u.tBores.value=null
-    u.uBoreScale.value.set(0,0)
+    u.uBoreScale.value.set(0,0,510)
     this.cabin.slot=0
     this.terrainRadius=3000
     this.obstacle=undefined
@@ -431,8 +442,8 @@ export class Stage {
     u.uSelected.value=this.selected
     u.uGlobal.value=cutoff?1:0
     if(u.tBores.value&&this.sceneryLids.visible&&!this.below&&!this.isolate)
-      u.uBoreScale.value.set(.5/u.uBounds.value.x,.5/u.uBounds.value.y)
-    else u.uBoreScale.value.set(0,0)
+      u.uBoreScale.value.set(.5/u.uBounds.value.x,.5/u.uBounds.value.y,u.uBoreScale.value.z)
+    else u.uBoreScale.value.set(0,0,u.uBoreScale.value.z)
     if(u.tLampGrid.value)u.uCount.value=u.uLampGrid.value.y
     else if(u.uLamp.value>.001){
       const target=this.aim

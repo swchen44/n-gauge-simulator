@@ -40,11 +40,15 @@ export class Interface {
   album:Album
   seatBar:HTMLElement
   private walk:WalkPad
+  private hillViews?:HTMLElement
+  private restoreDesk=false
   private originalView?:()=>void
   viewer:HTMLDialogElement
   private hornPointer?:number
   panel:Drawer=''
   changeRoom?:(id:string)=>void
+  journeyStarted?:(id:string)=>void
+  syncTrains(){this.sync();this.draw()}
   lang=preference()
   hidden=false
   private toast:HTMLElement
@@ -66,6 +70,10 @@ export class Interface {
     this.parts=new PartsPanel(bill,camera,add('atlasLayer'))
     this.settings=new SettingsPanel(camera,plan,sound,configure,add('focusMark'))
     this.desk=new ControlDesk(add('controller','section'),this.rail)
+    if(this.rail.layout.id==='03'){
+      this.hillViews=add('hillViews','nav')
+      this.hillViews.className='navGroup'
+    }
     this.album=new Album(this.rail,photographs)
     this.seatBar=add('seatBar','section')
     this.walk=new WalkPad(this.seatBar,camera)
@@ -103,6 +111,7 @@ export class Interface {
     window.addEventListener('blur',()=>{this.endHorn();this.cancel()},{signal})
     camera.change=()=>{
       this.seats()
+      this.mountainViews()
       this.previous=''
       if(this.panel==='camera')this.renderPanel()
     }
@@ -116,12 +125,15 @@ export class Interface {
     this.hide(clean)
   }
   t=(key:Key)=>{
-    if(this.rail.layout.id==='02'){
-      if(key==='album')key='alpineAlbum'
+    if(this.rail.layout.id!=='01'){
+      const forest=this.rail.layout.id==='03'
+      if(key==='album')key=forest?'forestAlbum':'alpineAlbum'
+      if(forest&&key==='guideMapText')key='forestMap'
+      if(forest&&key==='guideSigns')key='forestSigns'
       if(key==='guideMap')key='mountainMap'
       if(key==='guideCameraText'){
         const {shortcuts,shots}=this.rail.layout
-        return tr(messages.mountainCamera,this.lang)+' '+shortcuts.map((id,i)=>
+        return tr(forest?messages.forestCamera:messages.mountainCamera,this.lang)+' '+shortcuts.map((id,i)=>
           (i+1)+' · '+tr(shots.find(s=>s.id===id)!.name,this.lang)).join('  /  ')
       }
     }
@@ -159,6 +171,7 @@ export class Interface {
     this.renderNav()
     this.desk.paint(this.lang)
     this.seats()
+    this.mountainViews()
     this.renderPanel()
   }
   hide(hidden=!this.hidden){
@@ -174,6 +187,34 @@ export class Interface {
       this.draw()
       this.parts.locator.resize()
     }
+  }
+  private mountainViews(){
+    const nav=this.hillViews
+    if(!nav)return
+    const {rig:c,desk,root}=this
+    const wide=c.view==='all'||c.view==='top'
+    // Make room for Chiayi in the lower left. Keep the small controls
+    // while exploring from overhead, and respect a manual expansion.
+    if(wide||c.view){
+      const was=root.classList.contains('hill-wide')
+      if(wide!==was){
+        root.classList.toggle('hill-wide',wide)
+        if(wide)this.restoreDesk=!desk.folded
+        if(this.restoreDesk){
+          desk.folded=wide||innerHeight<=550
+          desk.paint(this.lang)
+        }
+      }
+    }
+    nav.hidden=c.mode==='window'||c.mode==='cab'
+    nav.setAttribute('aria-label',this.t('camera'))
+    nav.innerHTML=(['follow','all','top'] as const).map(id=>{
+      const {shots,shortcuts}=this.rail.layout
+      const label=id==='follow'?this.t('follow'):tr(shots.find(s=>s.id===id)!.name,this.lang)
+      const key=id==='follow'?'F':shortcuts.indexOf(id)+1
+      return `<button data-quick="${id}" aria-pressed="${c.view===id}" aria-label="${label}" aria-keyshortcuts="${key}" title="${label} (${key})">
+        ${icon(id==='follow'?'follow':id==='all'?'mountain':'overhead',18)}<span>${label}</span><kbd>${key}</kbd></button>`
+    }).join('')
   }
   private renderNav(){
     const l=this.lang,t=this.t,r=this.rail
@@ -227,8 +268,16 @@ export class Interface {
     }
     if(k==='map')this.desk.routing(body)
     if(k==='camera'){
+      const {shots,shortcuts,id}=this.rail.layout
+      const wide=(s:typeof shots[number])=>id==='03'&&(s.id==='all'||s.id==='top')
+      const view=(s:typeof shots[number],i:number)=>{
+        const key=shortcuts.indexOf(s.id)+1
+        const mark=id==='03'?(key?`<kbd>${key}</kbd>`:''):`<small>${String(i+1).padStart(2,'0')}</small>`
+        return `<button data-view="${s.id}" aria-pressed="${s.id===this.rig.view}">${mark}${tr(s.name,l)}</button>`
+      }
       body.innerHTML=`<div class="rides">${moving.map(k=>`<button data-ride="${k}" aria-pressed="${this.rig.mode===k&&!this.rig.atDesk}">${icon(k,21)}${t(k)}</button>`).join('')}
       </div>
+      ${id==='03'?`<div class="views hill-wide-views">${shots.filter(wide).map(view).join('')}</div>`:''}
       ${this.rig.desk?`<button class="keepsake deskSeat" data-do="desk" aria-pressed="${this.rig.atDesk}">
         ${icon('cab',17)}${tr(['司機員旁座','Cab observer seat'],l)}<kbd>⇧ C</kbd></button>`:''}
       <div class="cameraTools"><button class="keepsake" data-do="photo">${icon('camera',17)}${t('keepsake')}<kbd>K</kbd></button>
@@ -236,17 +285,16 @@ export class Interface {
       ${tripButton(this.rail,l)}
       <button class="keepsake roomSwitch" data-do="rooms" aria-haspopup="dialog">${icon('rooms',17)}${switchLabel(l)} · ${tr(this.rail.layout.title,l)}</button>
       <h3>${t('viewLabel')}</h3>
-      <div class="views">${this.rail.layout.shots.map((s,i)=>
-        `<button data-view="${s.id}" aria-pressed="${s.id===this.rig.view}"><small>${String(i+1).padStart(2,'0')}</small>${tr(s.name,l)}</button>`).join('')}</div>`
+      <div class="views">${shots.filter(s=>!wide(s)).map(view).join('')}</div>`
     }
     if(k==='help'){
       body.innerHTML=`<section class="guide">${(['guideCamera','guideControls','guideMap','guideStock','guideTable'] as const).map((title,i)=>
         `<h3>${t(title)}</h3><p>${t((title==='guideMap'&&this.rail.layout.outline?'helixGuide':title==='guideTable'?'guidePartsText':title+'Text') as Key)}</p>${i===0?'<p>'+t('guideRideText')+'</p><p>'+t('guideWhistleText')+'</p><p>'+t('postGuide')+'</p>':''}`).join('')}
-        ${this.rail.layout.id==='02'?`<p>${t('alpinePins')}</p><p>${t('alpineSize')}</p>`:`<p>${t('howPins')}</p><p>${t('areaGuide')}</p>`}<p>${t('howBuy')}</p>
+        ${this.rail.layout.id!=='01'?`<p>${t('alpinePins')}</p><p>${t(this.rail.layout.id==='03'?'forestSize':'alpineSize')}</p>`:`<p>${t('howPins')}</p><p>${t('areaGuide')}</p>`}<p>${t('howBuy')}</p>
         <h3>${t('walkMode')}</h3><p>${t('walkGuide')}</p>
         <h3>${t('touchControls')}</h3><p>${t('touchNote')}</p>
         <h3>${t('settings')}</h3><p>${t('roomGuide')}</p>
-        <h3>${t(this.rail.layout.id==='02'?'alpineSigns':'guideSigns')}</h3>${this.rail.layout.signs.map(([name,zh,en])=>`<div><b lang="${this.rail.layout.id==='02'?'de':'ja'}">${name}</b> <span>${tr([zh,en],l)}</span></div>`).join('')}</section>`
+        <h3>${t(this.rail.layout.id==='02'?'alpineSigns':'guideSigns')}</h3>${this.rail.layout.signs.map(([name,zh,en])=>`<div><b lang="${this.rail.layout.id==='03'?'zh-Hant':this.rail.layout.id==='02'?'de':'ja'}">${name}</b> <span>${tr([zh,en],l)}</span></div>`).join('')}</section>`
     }
     if(original)body.scrollTop=scroll
   }
@@ -383,6 +431,7 @@ export class Interface {
     c.stage.pausedFrame.invalidate()
     this.draw()
     c.stage.renderer.domElement.focus({preventScroll:true})
+    this.journeyStarted?.(id)
   }
   private click(e:MouseEvent){
     const button=(e.target as HTMLElement).closest('button')
@@ -391,6 +440,11 @@ export class Interface {
     if(a==='rooms'){
       this.rig.cancelMotion()
       roomPicker(r.layout,this.lang,id=>this.changeRoom?.(id),r)
+      return
+    }
+    if(d.quick){
+      if(d.quick==='follow')this.ride('follow')
+      else this.rig.preset(d.quick)
       return
     }
     if(a==='desk'){this.ride('cab',undefined,true);return}
@@ -411,7 +465,11 @@ export class Interface {
       else this.settings.act(d)
     }
     if(d.lang!==undefined)this.language(Number(d.lang) as Lang)
-    if(d.view){this.open('');this.rig.preset(d.view)}
+    if(d.view){
+      this.open('')
+      if(d.view==='sunrise'&&this.rail.layout.id==='03')this.journeyStarted?.('sunrise')
+      else this.rig.preset(d.view)
+    }
     if(d.ride)this.ride(d.ride as MovingView)
     if(this.panel==='parts'&&!button.closest('#toolbar')){
       this.parts.act(d)
@@ -454,7 +512,7 @@ export class Interface {
       case 'board':this.ride('window');break
       case 'leave':this.ride('follow');break
       case 'pause':r.paused=!r.paused;break
-      case 'fold':this.desk.folded=!this.desk.folded;this.desk.paint(this.lang);break
+      case 'fold':this.restoreDesk=false;this.desk.folded=!this.desk.folded;this.desk.paint(this.lang);break
       case 'reverse':this.handle(r.reverse());break
       case 'auto':r.cruise();break
       case 'brake':r.throttle(0);break
@@ -491,7 +549,7 @@ export class Interface {
     box.hidden=false
     const height=p?.route.path.pieces[0].profile?' · '+p.route.path.at(p.s).y.toFixed(1)+' mm':''
     const info=p?(p.route.id+' · '+tr(p.route.name,this.lang)+height+' / '+(p.error?tr(failures[p.error],this.lang):p.through?t('through'):t('drop'))):t('dragTo')
-    box.textContent=tr(m.title,this.lang)+' · '+trainLength(m)+' · '+t(dirKey(d.view.dir))+'\n'+info
+    box.textContent=tr(m.title,this.lang)+' · '+trainLength(m)+' · '+t(dirKey(d.view.dir,this.rail.layout.id==='03'))+'\n'+info
     box.classList.toggle('rejected',!!p?.error)
     box.style.left=clamp(x+19,9,innerWidth-box.offsetWidth-9)+'px'
     box.style.top=clamp(y-box.offsetHeight-18,9,innerHeight-box.offsetHeight-9)+'px'
@@ -514,7 +572,7 @@ export class Interface {
     this.root.querySelector<HTMLElement>('#dropNote')!.hidden=true
   }
   private keydown(e:KeyboardEvent){
-    if(this.sound.blocked||e.ctrlKey||e.metaKey||e.altKey||e.isComposing||this.viewer.open||this.postcard.dialog.open||document.querySelector('#rooms[open],#space[open],#excursions[open],#templates[open]'))return
+    if(e.defaultPrevented||this.sound.blocked||e.ctrlKey||e.metaKey||e.altKey||e.isComposing||this.viewer.open||this.postcard.dialog.open||document.querySelector('#rooms[open],#space[open],#excursions[open],#templates[open],#stations[open],#footpath[open]'))return
     if(e.code==='Escape'){
       if(typeof __PLAYDROP__!=='undefined'&&__PLAYDROP__)return
       if(this.dragging)this.cancel()

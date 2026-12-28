@@ -5,7 +5,7 @@ import type { Installation,Shot } from './types.ts'
 export type Pin={x:number,y:number,index:number}
 export type GroupPin=Pin & {members:number[]}
 
-export const onWall=(p:Installation)=>p.sku==='case-415'||p.sku==='alpenbild'
+export const onWall=(p:Installation)=>p.sku==='case-415'||p.sku==='alpenbild'||p.sku==='horizon'
 
 // The switchboard and the horizontal runs are below the lowest girder.
 // A terminal joiner remains located at the rails on the upper side.
@@ -86,11 +86,35 @@ export function zone(p:Installation & {example?:Shot},l:Lang,width=5000){
     return p.key.split('-')[0]+(l===0?' 線 · ':l===3?' 线 · ':' · ')+carName(car,l)
   }
   const [x,y,z]=p.pos
+  if(width===4000&&onWall(p))return tr(['山景背板','Mountain backdrop'],l)
   if(p.sku==='shell'||p.size[0]>=width*.8&&p.sku!=='vault')return tr(['全桌範圍','Whole layout'],l)
   if(p.sku==='riser')return tr(['路基支架','Roadbed risers'],l)
   if(p.sku==='plinth')return tr(['橋墩承座','Bridge foundations'],l)
   if(p.sku==='rib')return tr(['木製路基','Plywood roadbed'],l)
   if(p.underCover)return tr(['隧道內','Tunnel'],l)
+  if(width===4000){
+    if(belowDeck(p))return tr(['桌下','Under table'],l)
+    if(p.sku==='giant'||p.sku==='boardwalk'||p.sku==='relic'||x>948&&z< -434&&z> -675)return tr(['神木','Shenmu'],l)
+    if(y>640&&x>838||z< -722&&x>827)return tr(['祝山','Zhushan'],l)
+    if(z< -847)return tr(x< -211?['沼平','Zhaoping']:['對高岳','Duigaoyue'],l)
+    if(z< -646)return tr(['阿里山','Alishan'],l)
+    if(z< -481)return tr(['二萬平','Erwanping'],l)
+    if(z< -287)return tr(['第二分道','Switchback II'],l)
+    if(z< -99)return tr(x< -483?['屏遮那','Pingzhena']:['第一分道','Switchback I'],l)
+    if(x< -1398&&z<325)return tr(['十字路','Shizilu'],l)
+    if(x>1231&&z<50)return tr(['梨園寮','Liyuanliao'],l)
+    if(x>501&&z<714)return tr(['獨立山','Dulishan'],l)
+    if(z<543||y>231){
+      if(x< -1004)return tr(['多林','Duolin'],l)
+      if(x< -281)return tr(['奮起湖','Fenqihu'],l)
+      return tr(x<113?['水社寮','Shuisheliao']:['交力坪','Jiaoliping'],l)
+    }
+    if(x< -1350)return tr(['嘉義','Chiayi'],l)
+    if(x< -824)return tr(['北門','Beimen'],l)
+    if(x< -406)return tr(['鹿麻產','Lumachan'],l)
+    if(x<401)return tr(['竹崎','Zhuqi'],l)
+    return tr(x<789?['木履寮','Mululiao']:['樟腦寮','Zhangnaoliao'],l)
+  }
   if(width===3048){
     if(onWall(p))return tr(['壁掛收藏','Wall display'],l)
     if(p.sku==='fenster')return tr(['岩廊站','Felsgalerie'],l)

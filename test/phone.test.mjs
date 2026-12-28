@@ -26,7 +26,12 @@ test('the local preview serves one document and the local QR page only',async()=
     const alpine=await (await fetch(qr+'?room=02')).text()
     assert(alpine.includes('href="'+origin+'?room=02"')&&alpine.includes('href="'+origin+'?guide&amp;room=02"'))
     assert.notDeepEqual(alpine.match(/<svg.*?<\/svg>/g),body.match(/<svg.*?<\/svg>/g))
-    for(const path of ['','index.html?part=FC183','?guide&part=20-000','?room=02','?guide&room=02']){
+    const forest=await (await fetch(qr+'?room=03')).text()
+    assert(forest.includes('href="?room=03" aria-current="true"'))
+    assert(forest.includes('href="'+origin+'?room=03"')&&forest.includes('href="'+origin+'?guide&amp;room=03"'))
+    assert.notDeepEqual(forest.match(/<svg.*?<\/svg>/g),alpine.match(/<svg.*?<\/svg>/g))
+    assert.equal(await (await fetch(qr+'?room=unknown')).text(),body)
+    for(const path of ['','index.html?part=FC183','?guide&part=20-000','?room=02','?guide&room=02','?room=03','?guide&room=03']){
       const page=await fetch(origin+path)
       assert.equal(page.status,200)
       assert.equal(page.headers.get('Content-Encoding'),'gzip')

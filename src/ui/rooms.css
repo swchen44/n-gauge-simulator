@@ -162,7 +162,11 @@
   #arrival figcaption svg{width:34px;height:34px}
   #arrival small{font-size:11px}
 }
-#toolbar .roomBrand{padding:2px;gap:1px;min-height:0}
+#toolbar .roomBrand{padding:2px;gap:1px;min-height:0;min-width:0}
+.roomBrand [data-do=home],.roomBrand [data-do=home] span{min-width:0}
+.roomBrand [data-do=home] span{grid-template-columns:minmax(0,1fr)}
+.roomBrand [data-do=home] :is(b,small){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.roomBrand [data-do=rooms]{flex:none}
 .roomBrand button{color:var(--cream);text-align:left;min-height:40px;gap:9px;padding:5px 9px}
 .roomBrand button:hover{background-color:#406256}
 .roomBrand [data-do=rooms]{color:var(--brass);gap:4px;align-self:stretch;position:relative}

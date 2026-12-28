@@ -1,11 +1,20 @@
 import type { V3, Bilingual, Path } from './geometry.ts'
 export type Stop={ s:number, length:number, title:Bilingual }
 export type Siding={ path:Path, joint:number, sign:number, title:Bilingual }
+export type CallingPoint=Stop & {
+  id:string, altitude:number, km:number, dwell:number, fold?:boolean, story:Bilingual,
+  /** Side of the platform relative to the uphill arriving train. */
+  platformSide:-1|1
+}
 export type Circuit={
+  /** Open, end-to-end line. Each fold has a level runout beyond its stop. */
+  stations?:CallingPoint[], folds?:number[]
   id:string, name:Bilingual, path:Path, color:string, stop:Stop, siding?:Siding,
   tunnel:[number,number][], crossings:number[], speed:number
   signals?:{s:number,dir:number,side:number,id:string}[]
   tunnelFollow?:boolean
+  /** Local camera range and rotation around the leading vehicle. */
+  chase?:(s:number,leg:number)=>{range:number,turn:number}
   /** Physical rail lengths, sorted by start chainage, when they span several path elements. */
   railCuts?:{start:number,id:string}[]
 }
@@ -41,7 +50,7 @@ export type SeatFraming={lateral:number,turn:number,tilt:number,zoom:number}
 export type Journey={id:string,title:Bilingual,view:string,line:string,side?:-1|1,starts?:Omit<Traffic,'dir'>[],seat?:SeatFraming,cruise?:number,desk?:boolean}
 export type Shot={id:string, name:Bilingual, eye:V3, target:V3, fov:number, focus?:number, aperture?:number, night?:boolean, cutaway?:boolean,
   /** Optional sightline to a unique installation, also used by the parts guide. */
-  subject?:string,frameAspect?:number}
+  subject?:string,frameAspect?:number,panorama?:boolean}
 export type Installation={
   key:string, sku:string, pos:V3, yaw:number, size:V3, qty:number, note?:Bilingual,
   moving?:boolean, underCover?:boolean, variant?:string, materials?:{sku:string,qty:number}[], exhibit?:number

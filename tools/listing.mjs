@@ -1,5 +1,5 @@
 // Capture the railway's own title cards and live game views. No external
-// art is downloaded. The optional MP4 is cut from both rooms’ recorded journeys.
+// art is downloaded. The optional MP4 is cut from the three recorded journeys.
 import {chromium} from 'playwright-core'
 import {mkdir,readFile,writeFile,stat} from 'node:fs/promises'
 import {resolve,join} from 'node:path'
@@ -49,9 +49,9 @@ try{
     .rail::before{position:absolute;right:0;content:'';border-radius:50%;width:15px;height:15px;background:#ff8c4d;top:-6px}
     h1{font:600 7.5vw/.93 Georgia,serif;margin:12px 0;letter-spacing:-.05em;text-shadow:0 3px 20px #17241a77}
     @media(orientation:portrait){
-      img{object-position:60% 50%}
+      img{object-position:34% 50%}
       .title{left:8%;top:11%}
-      .brand{font-size:3.2vw;gap:15px}
+      .brand{font-size:2.9vw;letter-spacing:.13em;gap:14px}
       svg{width:7vw;height:7vw}.rail{width:11vw}
       h1{font-size:16vw;max-width:83vw;margin-top:36px}
       aside{background:linear-gradient(180deg,#051c18de 0%,#142b28b0 30%,#0000 51%,#0d211e38 100%)}
@@ -60,7 +60,7 @@ try{
     <img alt="" src="playdrop-cover.png">
     <aside></aside>
     <div class="title">
-      <div class="brand">${crest} MINASEGAWA <span class="rail"></span> FALKENTAL</div>
+      <div class="brand">${crest} ALISHAN <span class="rail"></span> MINASEGAWA · FALKENTAL</div>
       <h1>n-gauge-<wbr>simulator</h1>
     </div>
   `
@@ -75,15 +75,16 @@ const app=catalogue.apps[0]
 const trailer=join(out,'journey.mp4')
 if(!process.argv.includes('--stills')){
   // Individual audio fades avoid abrupt cuts in the synthesized train sounds.
-  // [film, first second, duration] with 0 = Minasegawa and 1 = Falkental.
-  const cuts=[[1,11.3,4.2],[1,16.5,3.8],[1,22.5,4.2],[0,1,4],[0,13.6,3.9],[0,32.4,3.1],[1,48.7,4],[1,107.6,5.5]]
+  // [film, first second, duration] in the order of the three rooms.
+  const cuts=[[2,66.4,4.5],[2,34.3,4],[0,1,4],[0,13.6,3.9],[1,11.3,4.2],[1,22.5,4.2],
+    [2,39.6,4.6],[2,73,4.7],[2,105.6,6.8]]
   const filters=cuts.flatMap(([film,start,duration],i)=>[
-    `[${film}:v]trim=start=${start}:duration=${duration},setpts=PTS-STARTPTS,scale=1280:720:flags=lanczos[v${i}]`,
+    `[${film}:v]trim=start=${start}:duration=${duration},setpts=PTS-STARTPTS,fps=30,scale=1280:720:flags=lanczos,setsar=1[v${i}]`,
     `[${film}:a]atrim=start=${start}:duration=${duration},asetpts=PTS-STARTPTS,afade=t=in:d=0.09,afade=t=out:st=${duration-.16}:d=0.15[a${i}]`
   ])
   filters.push(cuts.map((_,i)=>`[v${i}][a${i}]`).join('')+'concat=n='+cuts.length+':v=1:a=1[v][a]')
-  execFileSync('ffmpeg',['-nostdin','-loglevel','error','-y','-i','docs/minasegawa.mp4','-i','docs/falkental/falkental.mp4','-filter_complex',filters.join(';'),
-    '-map','[v]','-map','[a]','-c:v','libx264','-crf','20','-threads','5','-pix_fmt','yuv420p','-movflags','+faststart','-c:a','aac','-b:a','128k',trailer])
+  execFileSync('ffmpeg',['-nostdin','-loglevel','error','-y','-i','docs/minasegawa.mp4','-i','docs/falkental/falkental.mp4','-i','dist/Alishan-03.mp4','-filter_complex',filters.join(';'),
+    '-map','[v]','-map','[a]','-c:v','libx264','-crf','20','-threads','5','-pix_fmt','yuv420p','-movflags','+faststart','-c:a','aac','-b:a','128k','-map_metadata','-1','-map_chapters','-1',trailer])
 }else delete app.listing.videosLandscape
 const all=['index.html',...Object.values(app.listing).flat()]
 let size=0

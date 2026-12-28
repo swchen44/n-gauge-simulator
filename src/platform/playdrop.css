@@ -6,6 +6,22 @@
   container-type:inline-size;
   container-name:host-toolbar;
 }
+#footpath header{
+  left:max(var(--left),var(--host-left,0px));
+  right:max(var(--right),var(--host-right,0px));
+}
+/* At tablet widths the centred station guide can extend under a host
+   button. Reserve just the extra clearance above the scrollable guide. */
+@media(max-width:1150px){
+  #stations{
+    --guide-extra:max(0px,var(--host-top,0px) - var(--top));
+    top:var(--guide-extra);
+    height:min(680px,100dvh - var(--top) - var(--bottom) - var(--guide-extra));
+  }
+}
+@media(max-width:900px){
+  #footpath header{left:var(--left);right:var(--right);top:max(var(--top),var(--host-top,0px))}
+}
 @container host-toolbar (max-width:1200px){
   #toolbar .brand span,#toolbar .brand i,#toolbar .navGroup.sections button[data-do] span{display:none}
   #toolbar .navGroup.languages .locale span{display:none}

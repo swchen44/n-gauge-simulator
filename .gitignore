@@ -47,7 +47,9 @@ Thumbs.db
 /docs/photos/*
 !/docs/photos/station.png
 !/docs/photos/rooms.jpg
+!/docs/photos/alishan*.jpg
 !/docs/FALKENTAL.md
+!/docs/ALISHAN.md
 !/docs/falkental/
 /docs/falkental/*
 !/docs/falkental/index.html

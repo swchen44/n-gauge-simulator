@@ -14,6 +14,7 @@ const paths={
   walk:'M16 4a2 2 0 1 1-4 0 2 2 0 1 1 4 0M5 12l2-3 5-2 4 5 3 1m-7-6-2 7 5 3 1 5m-6-8-1 4-4 3',
   leave:'M11 3H4v18h7m-1-9h11m-4-4 4 4-4 4',
   language:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M3 12h18M12 3c-5 4-5 14 0 18 5-4 5-14 0-18Z',
+  mountain:'M2 19 9 5l4 7 3-5 6 12H2z M6 11l3 1 2-2m2 2 2 4',
   overhead:'M3 5h18v14H3z M9 5v14m6-14v14M3 12h18',
   pin:'M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0zm-4 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
   eye:'M2 12q10-15 20 0-10 15-20 0M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0',
@@ -57,7 +58,7 @@ export const crest=`<svg focusable="false" aria-hidden="true" width="42" height=
 <circle cx="22" cy="22" r="19.25" stroke-width="1.35"/>
 <path stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" d="M6 24 16 12l9 11m-3-4 6-8 10 13M7 25h30M8 29h28M11 33h22M19 25l-4 12m10-12 4 12"/>
 <circle fill="currentColor" cx="21" cy="10" r="2.1" stroke="none"/></svg>`
-export const wheel=`<svg viewBox="-58 -58 116 116" aria-hidden="true" class="dialMarks">
+export const wheel=(limit=120)=>`<svg viewBox="-58 -58 116 116" aria-hidden="true" class="dialMarks">
  ${Array.from({length:25},(_,i)=>`<path d="M0 -48v${i%4?4:7}" stroke="${i>20?'#ed9360':'currentColor'}" stroke-width="${i%4?1:2}" transform="rotate(${i*11-132})"/>`).join('')}
- <g fill="currentColor" font-size="10" font-weight="600" text-anchor="middle"><text x="-27" y="46">0</text><text x="0" y="-50">60</text><text x="27" y="46">120</text></g>
+ <g fill="currentColor" font-size="10" font-weight="600" text-anchor="middle"><text x="-27" y="46">0</text><text x="0" y="-50">${Math.round(limit/2)}</text><text x="27" y="46">${limit}</text></g>
 </svg><i class="dialMetal"><i class="dialStem"></i></i>`

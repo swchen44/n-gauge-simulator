@@ -10,9 +10,9 @@ The root `index.html` is the development shell. Start the dev process and visit 
 
 ## 選房入口 · Room selection
 
-[Entry routing](../src/core/launch.ts) resolves explicit room numbers, journeys, stock, album pages and parts. Shared Room 01 entries remain valid. The [photo menu](../src/ui/rooms.ts) handles ordinary opens without creating a WebGL context. Language and quality alone keep the menu visible. A selection stays in memory so refreshing a plain URL returns to the two photos. The [host](../src/platform/playdrop.ts) receives one ready signal for the menu or the directly requested scene.
+[Entry routing](../src/core/launch.ts) resolves explicit room numbers, journeys, stock, album pages and parts. Shared Room 01 entries remain valid. The [photo menu](../src/ui/rooms.ts) handles ordinary opens without creating a WebGL context. Language and quality alone keep the menu visible. A selection stays in memory so refreshing a plain URL returns to the three photos. The [host](../src/platform/playdrop.ts) receives one ready signal for the menu or the directly requested scene.
 
-Run `node tools/room-covers.mjs` with the dev server on port 5180 to refresh the two switcher images and two larger entrance photographs. Inspect both aspect ratios and commit the generated JSON with the scene change.
+Run `node tools/room-covers.mjs` with the dev server on port 5180 to refresh the switcher and entrance images for Rooms 01 and 02. Room 03 uses `node tools/alishan-photos.mjs --cover`. Inspect both aspect ratios and commit the generated JSON with the scene change.
 
 ## 第二間模型室 · Room 02
 
@@ -23,6 +23,17 @@ Run `node tools/room-covers.mjs` with the dev server on port 5180 to refresh the
 - [Assemblies](../src/rooms/02/assemblies.ts) link sites to components. Bridge plans, stock cuts, templates, markers and the rendered locations must agree. Rebuild the affected generated inputs and check a bidirectional part lookup after changing geometry.
 - [Languages](../src/i18n/alps.json) adds the eight translations for the Chinese and English text pairs in the room. The main game supports all ten languages. The illustrated guide, worksheets and cutting lists are bilingual.
 - [Room sizing](../src/core/space.ts) uses the whole rectangular blank. [Floor plan](../src/ui/floor.ts) also traces the cut edge. Preserve this distinction in the exported PNG.
+
+## 第三間模型室 · Room 03
+
+[Alishan](ALISHAN.md) connects the Chiayi main line to a model of the sunrise branch. Start at `/?room=03`. Use `/?room=03&stop=shenmu&direction=down&view=window` to test the reverse approach to a switchback.
+
+- [Station data](../src/rooms/03/stops.ts) holds prototype distances, elevations, the platform side and the stories. [Track geometry](../src/rooms/03/tracks.ts) sets the model distance, vertical easements, bridges and tunnel limits. Place the station by distance along its own track section. Use `stationPose` for buildings at a reversing stop.
+- [Train movement](../src/core/mountain.ts) stores the active leg independently of the position. Uphill chainage always increases. Wheels can occupy the straight extension beyond the centre mark. Preserve each car’s world position when changing ends. A parked train at Zhushan waits until the passenger asks to descend.
+- [Alignment](../src/rooms/03/alignment.ts) accounts for each shared rail once. Rebuild [cuts](../src/rooms/03/schedule.ts), [feeds](../src/rooms/03/wiring.ts) and the 2D snapshot together. Keep feeder joints off bridges and out of tunnels. Inventory IDs and WebP keys must remain stable.
+- [Guide](../src/ui/alishan.ts), [walk controls](../src/ui/excursion.ts), [footpaths](../src/rooms/03/walk.ts) and the [sky shader](../src/render/daybreak.ts) share a model-space sunrise direction. Check the view at the platform, stair landing and terrace. Preview lighting must leave the saved room clock untouched. [Walking audio](../src/core/walk-sound.ts) follows the visitor’s motion and surface. Route all sources through the shared player and host volume controls.
+- [Translations](../src/i18n/forest.json) follow the shared eight-language order after Traditional Chinese and English. With the local dev server running, `npm run alishan:photos` regenerates the plan and five photo sets. To review just one shot use `node tools/alishan-photos.mjs --preview --stops fenqihu`. Remove `--preview` to update that embedded photo.
+- `npm run alishan:guide` builds the two-page Traditional Chinese guide and the opening inventory and track CSVs under `dist/`. The printable overlay uses the same orthographic bounds as the parts guide. Run the command again after station or track edits to check that the labels still clear the line.
 
 ## 資料流 · Where to make a change
 
@@ -72,7 +83,7 @@ Settings, favourites and inventory are local to the browser and origin. An offli
 
 - **Source.** Start a branch from `main`. Run `npm run check`, `npm test` and `npm run build`. [Verification](TESTING.md) describes the optional browser tests.
 - **Single file.** The public entry is `dist/index.html`. Keep the Three.js and QR code notices embedded. Keep all private design references, OAuth credentials and local export files out of the build.
-- **Pages.** Both rooms ship together. After `npm run build`, use `npm run pages -- --published-pack .work/site` for a code-only release on a clean clone. It downloads the published Minasegawa kit, lap video and Falkental kit. The player in both ZIP files comes from the current build. Rebuild changed photos, plans, films and workbooks locally and use `npm run alpine:pages -- .work/site` for a full release. See the [rebuild steps](FALKENTAL.md). Both commands require a fresh output directory. Start `node tools/preview.mjs .work/site` for local checks. Inspect the staged tree and publish only that directory at the root of `gh-pages`. Pushing source to `main` leaves the site unchanged.
+- **Pages.** All three rooms ship together. After `npm run alishan:pack`, use `npm run pages -- --published-pack .work/site` for a code-only release on a clean clone. It downloads the published Minasegawa and Falkental supplements and the web copy of the Alishan film. All three ZIP files use the current player. The Alishan kit supplies the route PDF and the parts and track CSVs. A local media build also requires the original two-minute film at `dist/Alishan-03.mp4`. Rebuild changed photos, plans, films and workbooks locally and use `npm run alpine:pages -- .work/site` for a full release. See the [rebuild steps](FALKENTAL.md). Both commands require a fresh output directory. Start `node tools/preview.mjs .work/site` for local checks. Inspect the staged tree and publish only that directory at the root of `gh-pages`. Pushing source to `main` leaves the site unchanged.
 - **Release extras.** [Player guide](../PLAYER.md) lists optional PDF, workbook, photography and video prerequisites. The reference library, past developer studies, test recordings and generated binary downloads are separate from the source checkout.
 ### PlayDrop
 
@@ -87,7 +98,7 @@ npm run test:playdrop
 npm run listing:playdrop -- --stills
 ```
 
-The listing command uses Chrome to photograph both rooms directly. The last command is a local preview that omits the trailer. For a full release, supply the 96-second lap at `docs/minasegawa.mp4` and the 122-second mountain film at `docs/falkental/falkental.mp4`, both with audio. Install FFmpeg and run `npm run listing:playdrop` without `--stills`. Check both hero crops, all eight game captures and the combined trailer. See [the player guide](../PLAYER.md) for filming. Check [the catalogue](../release/playdrop.json), the image sizes, spelling, release notes and version. The title and slug both stay `n-gauge-simulator`. The platform lists nine languages. Russian is selectable inside the player.
+The listing command uses Chrome to photograph all three rooms directly. The last command is a local preview that omits the trailer. For a full release, supply the 96-second lap at `docs/minasegawa.mp4`, the 122-second mountain film at `docs/falkental/falkental.mp4` and the two-minute forest railway film at `dist/Alishan-03.mp4`, all with audio. Install FFmpeg and run `npm run listing:playdrop` without `--stills`. Check both hero crops, all eight game captures and the combined trailer. See [the player guide](../PLAYER.md) for filming. Check [the catalogue](../release/playdrop.json), the image sizes, spelling, release notes and version. The title and slug both stay `n-gauge-simulator`. The platform lists nine languages. Russian is selectable inside the player.
 
 Use the owner's [PlayDrop MCP connection](https://www.playdrop.ai/create/learn/mcp-publishing) only for an authorised release.
 

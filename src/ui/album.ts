@@ -294,7 +294,7 @@ export class Album{
       <label class="reservation">${icon('window',15)}<span>${t('seating')}</span><select id="seatChoice" aria-label="${t('changeSeat')}">${m.lengths.map((_,i)=>canBoard(m,i)?
         `<option value="${i}" ${i===this.seat?'selected':''}>${esc(coachName(m,i,l))}</option>`:'').join('')}</select></label>
       </section>
-      <div class="direction"><span>${t('direction')}</span>${[1,-1].map(dir=>`<button data-dir="${dir}" aria-pressed="${this.dir===dir}">${dirIcon(dir)}${t(dirKey(dir))}</button>`).join('')}</div>
+      <div class="direction"><span>${t('direction')}</span>${[1,-1].map(dir=>`<button data-dir="${dir}" aria-pressed="${this.dir===dir}">${dirIcon(dir)}${t(dirKey(dir,this.rail.layout.id==='03'))}</button>`).join('')}</div>
       <h4>${t('available')}</h4>
       <div id="destinations"></div>
       <p class="tip">${t('photoDrag')} ${t('routeNote')}</p>

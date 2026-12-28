@@ -12,6 +12,7 @@ import { uses } from '../rooms/01/uses.ts'
 import { samples,sampleMap,type Example } from '../rooms/01/finishes.ts'
 import photos from '../rooms/01/parts.generated.json'
 import localPhotos from '../rooms/02/parts.generated.json'
+import {byCut as forestCuts,cutCSV as forestCSV,cutNote} from '../rooms/03/schedule.ts'
 import { byCut,headings,cutCSV,riserCSV,pierCSV,bedCSV } from '../rooms/02/schedule.ts'
 import { byBed } from '../rooms/02/beds.ts'
 import { divideStock,longStock,stockCSV,stockLabels } from '../rooms/02/cut-stock.ts'
@@ -33,7 +34,9 @@ import { ShoppingList } from './shopping.ts'
 import { applyInventory,inventoryFile,stocked } from '../core/inventory.ts'
 import { inventoryImport } from './inventory.ts'
 
+import forestPhotos from '../rooms/03/parts.generated.json' with {type:'json'}
 const alpine={...photos,...localPhotos}
+const forest={...photos,...forestPhotos}
 const perPage=16
 type Tab='siteTab'|'buyTab'|'infoTab'
 type Filter='allItems'|'onlyBuy'|'onlyOwned'
@@ -71,7 +74,8 @@ export class PartsPanel {
     this.bill=bill;this.rig=rig
     this.storageKey='layout.packs.'+this.rail.layout.id
     this.grid=new TableGrid(this.rail.layout.table)
-    this.pictures=this.rail.layout.id==='02'?alpine:photos
+    this.pictures=this.rail.layout.id==='03'?forest:this.rail.layout.id==='02'?alpine:photos
+    if(this.rail.layout.id==='03')this.map.code='A4'
     if(this.rail.layout.id==='02'){
       this.map.code='B4'
       this.assemblies=relatedSites(bill.records)
@@ -282,7 +286,7 @@ export class PartsPanel {
       });break
       case 'beds':this.file(bedCSV(this.lang),'N-02-Roadbeds-'+codeOf(this.lang)+'.csv');break
       case 'stockCut':if(this.measured&&longStock.has(this.sku))this.file(stockCSV(this.measured,this.lang),'N-02-'+this.sku+'-'+codeOf(this.lang)+'.csv');break
-      case 'cuts':this.file(cutCSV(this.lang),'N-02-Atlas-2500-'+codeOf(this.lang)+'.csv');break
+      case 'cuts':this.file((this.rail.layout.id==='03'?forestCSV:cutCSV)(this.lang),'N-'+this.rail.layout.id+'-Atlas-2500-'+codeOf(this.lang)+'.csv');break
       case 'risers':this.file(riserCSV(this.lang),'N-02-Risers-'+codeOf(this.lang)+'.csv');break
       case 'piers':this.file(pierCSV(this.lang),'N-02-Piers-'+codeOf(this.lang)+'.csv');break
       case 'nearby':if(this.item)this.browse(this.grid.square(this.item),areaLayer(this.item));break
@@ -526,6 +530,7 @@ export class PartsPanel {
     const about=`<button class="productPrint" data-part-photo="${p.sku}" title="${t('photoZoom')}">
       <img src="${this.pictures[p.sku]}" alt="${esc(tr(p.title,l))}"><small>${display}</small></button>
       <p class="tip">${t('compareNote')}</p>`
+    const railCut=this.rail.layout.id==='03'&&p.sku==='2500'&&forestCuts.get(part.key)
     const cut=this.rail.layout.id==='02'&&byCut.get(part.key),frame=byFrame.get(part.key)
     const printable=this.rail.layout.id==='02'&&(cut||frame||/^(?:(?:Portal|Bore)-\d+|[JW]-[ABCD]-\d+)$/.test(part.key))
     const bridge=bridgesByKey.get(part.key),bed=byBed.get(part.key)
@@ -534,7 +539,9 @@ export class PartsPanel {
       <button data-do="bents" aria-haspopup="dialog">${icon('print',16)}${tr(lumber.drawing,l)}</button>
       <button data-do="linden" title="${tr(lumber.saw,l)}">${icon('export',15)}${tr(lumber.table,l)} · CSV</button>
       ${bent?templateButton(l):''}<span>${bent?bent.site+' · ↓ '+bent.depth.toFixed(2)+' mm':trestle.id+' · '+trestle.plan.span.id}</span></div>`:''
-    const schedule=bed?`<div class="cutRow">
+    const schedule=railCut?`<div class="cutRow">
+      <button data-do="cuts" title="${tr(cutNote,l)}">${icon('export',15)}${tr(headings.plan,l)} · CSV</button>
+      <span>${railCut.key} · #${railCut.stock} · ${tr(headings.blank,l)} ${(railCut.length+railCut.allow).toFixed(2)} mm</span></div>`:bed?`<div class="cutRow">
       <button data-do="patterns" aria-haspopup="dialog">${icon('print',16)}${tr(headings.sheets,l)}</button>
       <button data-do="beds" title="${tr(headings.bedNote,l)}">${icon('export',15)}${tr(headings.beds,l)} · CSV</button>
       ${templateButton(l)}<span>${bed.id} · ${bed.width} × ${bed.height} mm</span></div>`:bridge?`<div class="cutRow">

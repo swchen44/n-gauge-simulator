@@ -1,3 +1,4 @@
+import {boardingSide,relocate} from './mountain.ts'
 import { canBoard,chooseCoach,lengthOf,Railway } from './operation.ts'
 import type { Layout } from './types.ts'
 
@@ -15,6 +16,8 @@ export function destination(params:URLSearchParams,rooms:readonly Layout[],ownsS
   const stock=params.get('ride')||params.get('album')
   const journey=params.get('journey'),view=params.get('view'),part=params.get('part')
   const match=rooms.find(r=>stock&&entryFor(r,stock))??
+    rooms.find(r=>r.id==='03'&&['sunrise','grove'].includes(params.get('walk')??''))??
+    rooms.find(r=>r.circuits.some(c=>c.stations?.some(p=>p.id===params.get('stop'))))??
     rooms.find(r=>journey&&r.journeys?.some(j=>j.id===journey))??
     rooms.find(r=>view&&r.shots.some(s=>s.id===view))??
     rooms.find(r=>part&&r.products.some(p=>p.sku===part))??
@@ -56,6 +59,7 @@ export function launch(room:Layout,params:URLSearchParams){
       const ahead=m.lengths.slice(0,i).reduce((a,b)=>a+b,0)
       center+=initial.dir*(ahead+m.lengths[i]*.5)
     }
+    if(s.stations)center=initial.center
     traffic=[{...initial,stock:m.id,center},...room.traffic.slice(1)]
   }
   const rail=new Railway(room,traffic)
@@ -73,10 +77,17 @@ export function launch(room:Layout,params:URLSearchParams){
   if(t){
     if(page||Number.isInteger(seat)&&seat>=0)
       chooseCoach(t,Number.isInteger(seat)&&canBoard(t.stock,seat)?seat:page?.car??t.stock.window.car,page?.id)
+    const at=t.route.stations?.find(p=>p.id===params.get('stop')||trip?.id==='sunrise'&&p.id==='zhushan')
+    if(at){
+      relocate(t,at,params.get('direction')==='down'?-1:1)
+      rail.updateCrossings(0,t)
+    }
     const kmh=Number(params.get('speed'))
     if(params.has('speed')&&Number.isFinite(kmh)&&kmh>=0)rail.throttle(kmh)
   }
-  return {rail,view,side:trip?.side,seatView:trip?.seat,desk:shot==='desk'||!shot&&!!trip?.desk}
+  const here=t?.route.stations?.find(p=>p.id===params.get('stop'))
+  const side=t&&here?boardingSide(here,t.dir,view==='window'):trip?.side
+  return {rail,view:here&&!shot&&!trip&&!requested?'follow':view,side,seatView:trip?.seat,desk:shot==='desk'||!shot&&!!trip?.desk}
 }
 
 // A journey is a playable second timetable on the same physical layout.

@@ -8,7 +8,7 @@ import { messages,failures,type Key } from './text.ts'
 import { plan,updateElevation } from './plan.ts'
 import { templateButton } from './templates.ts'
 
-export const dirKey=(dir:number)=>dir>0?'forwards':'backwards'
+export const dirKey=(dir:number,hill=false)=>hill?dir>0?'uphill':'downhill':dir>0?'forwards':'backwards'
 export const badge=(c:Circuit)=>`<i class="badge" style="--route:${c.color}">${c.id}</i>`
 export const dirIcon=(dir:number)=>icon(dir>0?'up':'down',16)
 function write(el:Element|undefined|null,v:string){
@@ -20,12 +20,13 @@ export class ControlDesk {
   lang:Lang=0
   controller:HTMLElement
   folded=false
+  private get maximum(){return this.rail.active?.stock.limit??120}
   constructor(controller:HTMLElement,rail:Railway) {
     this.controller=controller;this.rail=rail
     let start:{y:number,v:number,x:number,id:number}|undefined
     const adjust=(e:PointerEvent)=>{
       if(!start||start.id!==e.pointerId)return
-      this.turn(start.v+.67*(start.y-e.clientY+e.clientX-start.x))
+      this.turn(start.v+.67*this.maximum/120*(start.y-e.clientY+e.clientX-start.x))
     }
     controller.addEventListener('pointerdown',e=>{
       const wheel=(e.target as HTMLElement).closest<HTMLElement>('#dial')
@@ -43,7 +44,7 @@ export class ControlDesk {
       if(Math.hypot(e.clientX-start.x,e.clientY-start.y)<4){
         const rect=dial.getBoundingClientRect()
         const x=e.clientX-rect.left-rect.width/2,y=e.clientY-rect.top-rect.height/2
-        if(Math.hypot(x,y)>rect.width*.14)this.turn(60+Math.atan2(x,-y)*180/Math.PI/2.2)
+        if(Math.hypot(x,y)>rect.width*.14)this.turn(this.maximum*(.5+Math.atan2(x,-y)*180/Math.PI/264))
       }
       start=undefined
     })
@@ -54,7 +55,7 @@ export class ControlDesk {
     },{passive:false})
   }
   turn(v:number){
-    this.rail.throttle(Math.round(clamp(v,0,120)))
+    this.rail.throttle(Math.round(clamp(v,0,this.maximum)))
     this.update()
   }
   t=(key:Key)=>tr(messages[key],this.lang)
@@ -84,7 +85,7 @@ export class ControlDesk {
           <button data-do="reverse" id="reverse" title="${t('reverse')} (R)">${icon('reverse',17)}${t('reverse')}</button>
           <button data-do="brake" class="brake" title="${t('brake')} (Space)">${icon('brake',13)}${t('brake')}</button>
         </div></div>
-        <div id="dial" role="slider" tabindex="0" aria-label="${t('throttle')}" title="${t('throttle')}" aria-valuemin="0" aria-valuemax="120" aria-orientation="vertical">${wheel}</div></div>
+        <div id="dial" role="slider" tabindex="0" aria-label="${t('throttle')}" title="${t('throttle')}" aria-valuemin="0" aria-valuemax="${this.maximum}" aria-orientation="vertical">${wheel(this.maximum)}</div></div>
         <div class="accessories">
           <button data-do="horn" title="${t('holdHorn')} (J)">${icon('horn',17)}${t('horn')}</button>
           <button data-do="headlights" title="${t('lightsNote')} (L)">${icon('headlights',16)}${t('headlights')}</button>
@@ -114,7 +115,7 @@ export class ControlDesk {
     write(at('#desired'),t('target')+' '+target)
     const d=at('#dial')!
     if(d.getAttribute('aria-valuenow')!==String(target)){
-      d.style.setProperty('--turn',(2.2*target-132)+'deg')
+      d.style.setProperty('--turn',(264*target/this.maximum-132)+'deg')
       d.setAttribute('aria-valuenow',String(target))
     }
     const auto=at('#auto')!
@@ -123,7 +124,8 @@ export class ControlDesk {
     const indicator=at('#state i')!
     indicator.classList.toggle('amber',key2!=='auto'&&key2!=='driving')
     write(at('#state span'),t(key2)+(train.hold>0?' '+Math.ceil(train.hold)+'s':''))
-    write(at('#state span:last-child'),(train.dir>0?'↺ ':'↻ ')+t(dirKey(train.dir)))
+    const hill=!!train.route.stations
+    write(at('#state span:last-child'),(hill?train.dir>0?'↑ ':'↓ ':train.dir>0?'↺ ':'↻ ')+t(dirKey(train.dir,hill)))
   }
   routing(panel:HTMLElement){
     const t=this.t,l=this.lang,r=this.rail

@@ -82,15 +82,15 @@ void main(){
 `
 const trackOcclusion=/* glsl */`
 uniform sampler2D tBores;
-uniform vec2 uBoreScale;
+uniform vec3 uBoreScale;
 float underground(vec3 p){
-  if(uBoreScale.x<=0.||p.y< -18.||p.y>371.)return 0.;
-  vec2 uv=p.xz*uBoreScale+.5;
+  if(uBoreScale.x<=0.||p.y< -18.||p.y>uBoreScale.z)return 0.;
+  vec2 uv=p.xz*uBoreScale.xy+.5;
   if(any(lessThanEqual(uv,vec2(.002)))||any(greaterThanEqual(uv,vec2(.998))))return 0.;
   uv.y*=.5;
   vec4 depths=texture2D(tBores,uv);
   if(dot(depths,vec4(1.))<.001)return 0.;
-  vec4 dy=vec4(p.y)-510.*texture2D(tBores,uv+vec2(0.,.5));
+  vec4 dy=vec4(p.y)-uBoreScale.z*texture2D(tBores,uv+vec2(0.,.5));
   vec4 slab=min(dy+16.,55.-dy);
   vec4 t=depths*smoothstep(vec4(0.),vec4(10.),slab);
   return max(max(t.r,t.g),max(t.b,t.a));
@@ -618,6 +618,22 @@ void main(){
     base*=.963+noise*.19+.212*cloud+.159*fine+.27*fleck+aa*a.y*.132-cut*.312;
     N=normalize(N+vX.xyz*a.x*.24*aa+vZ.xyz*(a.y*.18+cut*.14));
     spec=m==69?.067:.024;sharp=52.;
+  }break;
+  case 102: {
+    // Cypress fibres follow the growth lines of the stem, even where a
+    // buttress twists out of the ground. UVs are arc length and height.
+    vec2 s=vUv;
+    vec2 t=s/vec2(24.,97.);
+    vec2 split=texture2D(tNoise,t).rg-.5;
+    t.x+=.025*split.x+.061*split.y;
+    vec3 rind=texture2D(tNoise,t*vec2(1.46,.51)).rgb-.5;
+    float fibre=texture2D(tNoise,t*vec2(5.81,1.1)).r-.5;
+    float furrow=smoothstep(.02,.244,rind.g-.38*rind.r+.24*split.x);
+    float mossPatch=smoothstep(.107,.41,noise-.27*fine+.33*cloud-.006*s.y);
+    base*=1.08+.43*split.x+.62*rind.r+.41*fibre-.38*furrow+.23*fine;
+    base=mix(base,vec3(.278,.343,.169)*(.75+.48*noise),mossPatch*.83);
+    N=normalize(N+cross(N,vec3(0.,1.,0.))*(rind.g*.67+fibre*.36+split.x*.28)+.21*fine);
+    spec=.012;sharp=35.;
   }break;
   case 70: {
     float y=vPos.y*.764;
@@ -1224,7 +1240,7 @@ uniform vec2 px;
 uniform float zMin,zMax,focus,aperture,focalPx,quality,evening,detail;
 varying vec2 st;
 float depthAt(vec2 p){
-  float z=texture2D(depthTex,p).r;
+  float z=textureLod(depthTex,p,0.).r;
   return zMin*zMax/(zMax-z*(zMax-zMin));
 }
 vec3 eye(vec2 uv,float z){return vec3((uv-.5)*z/(px*focalPx),-z);}
@@ -1313,7 +1329,7 @@ uniform vec2 px;
 uniform float blended,zMin,zMax,focus,aperture,focalPx,quality,evening,detail,isolated;
 varying vec2 st;
 float depthAt(vec2 p){
-  float z=texture2D(depthTex,p).r;
+  float z=textureLod(depthTex,p,0.).r;
   return zMin*zMax/(zMax-z*(zMax-zMin));
 }
 float hash(vec2 p){return fract(52.982*(fract(dot(p,vec2(.06711,.00584)))));}
