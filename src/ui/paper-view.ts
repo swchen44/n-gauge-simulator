@@ -1,9 +1,9 @@
 import { OrthographicCamera,Vector3 } from 'three'
 import type { Railway } from '../core/operation.ts'
 import { onWall } from '../core/locations.ts'
-import type { Item } from '../render/workshop.ts'
+import type { Installation } from '../core/types.ts'
 
-type Area={x:number,y:number,z:number,w:number,d:number,item?:Item,below?:boolean}
+type Area={x:number,y:number,z:number,w:number,d:number,item?:Installation,below?:boolean}
 
 export class PaperView {
   readonly paper=true

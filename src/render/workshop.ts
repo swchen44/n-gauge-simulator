@@ -14,7 +14,8 @@ export const M={
   curtain:75,coachWood:76,crushed:77,stainedTie:78,fastening:79,shard:80,
   tweed:81,headcloth:82,tartan:83,crystal:84,check:85,cord:86,
   parquet:87,shutter:88,fascia:89,lining:90,diffuser:91,platform:92,tactile:93,fall:94,transfer:95,streetLight:96,
-  paintedResin:97,velvet:98,trestle:99,casework:100,horizon:101,cypress:102,panorama:103
+  paintedResin:97,velvet:98,trestle:99,casework:100,horizon:101,cypress:102,panorama:103,
+  brick:106,thatch:107,pantile:108,wetSand:109,london:110
 } as const
 export type Surface=number
 export type Rotation=V3|number|T.Quaternion
@@ -30,6 +31,9 @@ const base:Record<string,T.BufferGeometry>={
   // A spacing of round indices and a square bezel would disagree at the
   // lowest quality level. Only a handful of clock bodies use this die.
   dial:new T.CylinderGeometry(.5,.5,1,40),
+  // Roadside wheels can be directly beside a passenger's window. Keep
+  // their round profile even when distant scenery uses four-sided posts.
+  tyre:new T.CylinderGeometry(.5,.5,1,12),
   turning:new T.CylinderGeometry(.5,.5,1,28),
   box:new T.BoxGeometry(),cyl:new T.CylinderGeometry(.5,.5,1,12),
   pipe:new T.CylinderGeometry(.5,.5,1,7),cone:new T.CylinderGeometry(.21,.5,1,8),

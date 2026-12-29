@@ -6,6 +6,7 @@ import { type Railway } from '../core/operation.ts'
 import { icon,wheel } from './marks.ts'
 import { messages,failures,type Key } from './text.ts'
 import { plan,updateElevation } from './plan.ts'
+import {chartLinks} from '../rooms/04/chart.ts'
 import { templateButton } from './templates.ts'
 
 export const dirKey=(dir:number,hill=false)=>hill?dir>0?'uphill':'downhill':dir>0?'forwards':'backwards'
@@ -30,7 +31,7 @@ export class ControlDesk {
     }
     controller.addEventListener('pointerdown',e=>{
       const wheel=(e.target as HTMLElement).closest<HTMLElement>('#dial')
-      if(!wheel||!rail.active)return
+      if(!wheel||!rail.active||rail.active.loading)return
       e.preventDefault()
       const y=e.clientY,x=e.clientX
       start={y,v:rail.active.requested,x,id:e.pointerId}
@@ -62,6 +63,7 @@ export class ControlDesk {
   paint(l:Lang){
     this.lang=l
     const root=this.controller,t=this.t,r=this.rail,current=r.active
+    root.removeAttribute('data-loading')
     root.classList.toggle('compact',this.folded)
     const tabs=r.layout.circuits.map(c=>{
       const label=tr(c.name,l)+' · '+(optional(r.trains.get(c.id)?.stock.title,l)??t('clear'))
@@ -70,7 +72,8 @@ export class ControlDesk {
     if(this.folded){
       const quick=(name:'horn'|'brake'|'board',glyph:'horn'|'brake'|'window',label:Key)=>
         `<button data-do="${name}" aria-label="${t(label)}" title="${t(label)}">${icon(glyph,20)}</button>`
-      root.innerHTML=`<button data-do="fold" class="reopen" title="${t('controller')}" aria-label="${t('controller')}">${current?badge(current.route):icon('collection')} <b id="velocity"></b> km/h ${icon('expand',16)}</button>
+      const dual=r.layout.id==='05'&&r.trains.size===2
+      root.innerHTML=`${dual?`<div class="tabs">${tabs}</div>`:''}<button data-do="fold" class="reopen" title="${t('controller')}" aria-label="${t('controller')}">${dual?'':current?badge(current.route):icon('collection')} <b id="velocity"></b> km/h ${icon('expand',16)}</button>
         <div class="quickDrive"><button data-do="pause" id="pause"></button>
         ${current?quick('horn','horn','holdHorn')+quick('brake','brake','brake')+quick('board','window','window'):''}</div>`
     }else{
@@ -106,6 +109,12 @@ export class ControlDesk {
     if(pause.dataset.status!==key){
       pause.innerHTML=icon(key,15);pause.title=t(key)+' (P)';pause.setAttribute('aria-label',t(key));pause.dataset.status=key
     }
+    const locked=!!train?.loading
+    if(root.hasAttribute('data-loading')!==locked){
+      root.toggleAttribute('data-loading',locked)
+      at('#dial')?.setAttribute('aria-disabled',String(locked))
+      for(const b of root.querySelectorAll<HTMLButtonElement>('.switches button,[data-do=brake]'))b.disabled=locked
+    }
     if(this.folded||!train||!at('#state'))return
     for(const k of ['headlights','interior'] as const){
       const el=at('[data-do="'+k+'"]')!,v=String(train[k])
@@ -120,7 +129,7 @@ export class ControlDesk {
     }
     const auto=at('#auto')!
     if(auto.getAttribute('aria-pressed')!==String(train.auto))auto.setAttribute('aria-pressed',String(train.auto))
-    const key2=r.paused?'paused':train.hold>0?train.lastStop==='buffer'?'turnback':'waiting':!train.v?'stopped':train.braking?'slowing':train.auto?'auto':'driving'
+    const key2=r.paused?'paused':locked?'lockedShort':train.hold>0?train.lastStop==='buffer'?'turnback':'waiting':!train.v?'stopped':train.braking?'slowing':train.auto?'auto':'driving'
     const indicator=at('#state i')!
     indicator.classList.toggle('amber',key2!=='auto'&&key2!=='driving')
     write(at('#state span'),t(key2)+(train.hold>0?' '+Math.ceil(train.hold)+'s':''))
@@ -130,13 +139,14 @@ export class ControlDesk {
   routing(panel:HTMLElement){
     const t=this.t,l=this.lang,r=this.rail
     const profile=r.layout.circuits.some(c=>c.path.pieces[0].profile)
-    panel.innerHTML=`<canvas id="diagram" aria-label="${t('map')}" role="img"></canvas>
+    const canvas=`<canvas id="diagram" aria-label="${t('map')}" role="img"></canvas>`
+    panel.innerHTML=`${r.layout.id==='04'?chartLinks(r,l,canvas):canvas}
       ${profile?`<div id="elevation"><header><b></b>${t('railHeight')}<output aria-live="off"></output></header>
         <figure></figure><footer><span>${t('tunnelKey')}</span><span>${t('bridgeKey')}</span><span>${t('platformKey')}</span></footer></div>`:''}
       ${r.layout.id==='02'?templateButton(l):''}
       <div id="lines">${r.layout.circuits.map(c=>`<section class="route" data-path="${c.id}">
        <button data-train="${c.id}">${badge(c)}<b>${tr(c.name,l)}</b><small></small></button>
-       <div class="lineInfo"><span>${tr(c.stop.title,l)} · ${c.stop.length} mm</span><span>R${c.path.minR}</span></div>
+       <div class="lineInfo"><span>${[c.stop,...c.otherStops??[]].map(p=>tr(p.title,l)+' · '+p.length+' mm').join(' / ')}</span><span>R${c.path.minR}</span></div>
        ${c.siding?`<div class="points"><span>${tr(c.siding.title,l)} ${dirIcon(c.siding.sign)} ${t(dirKey(c.siding.sign))}</span><button data-point="${c.id}"></button></div>`:''}
       </section>`).join('')}</div>
       ${r.crossings.length?`<div class="gate">${t('relay')} <b></b></div>`:''}`

@@ -1,6 +1,7 @@
 import { tr } from '../i18n/index.ts'
 import { Vector3 } from 'three'
 import { type Lang,type Row } from '../core/bill.ts'
+import {exposeFlats} from '../rooms/04/tide.ts'
 import { belowDeck,bounds,groupPins,onWall,TableGrid,square,squares,type Pin,type GroupPin } from '../core/locations.ts'
 import type { Item } from '../render/workshop.ts'
 import type { Example } from '../rooms/01/finishes.ts'
@@ -115,7 +116,11 @@ export class Locator {
     rig.survey(this.rect)
     const [w,,d]=rig.rail.layout.table
     const below=belowDeck(item)
-    const covered=this.table.step===381&&item.underCover&&!item.moving?item:undefined
+    // In Sylt a single SKU may sit both on the dike and behind the
+    // backdrop. Lift the lid for a mixed set, even with a front pin first.
+    const covered=['04','05'].includes(rig.rail.layout.id)?
+      (mode==='range'&&this.group?this.group.map(i=>current.locations[i]):current.locations).find(q=>q.underCover):
+      this.table.step===381&&item.underCover&&!item.moving?item:undefined
     if(mode==='overview')rig.overhead({x:0,y:below?-292:10,z:0,w,d,below,item:covered},instant)
     if(mode==='range'&&this.group?.length){
       const list=this.group.map(i=>current.locations[i])
@@ -181,8 +186,10 @@ export class Locator {
       mode==='range'?(this.area||t('clusterList'))+' · '+sites(this.group?.length??0):
       this.table.square(item)+' · '+this.table.zone(item,lang)
     const layer=mode!=='here'&&belowDeck(item)?' · '+t('underBoard'):''
+    const coast=this.rig.rail.layout.id==='04',scene=mode!=='here'&&!('paper' in this.rig)
     const hint=this.dividing?t(this.table.step===381?'alpineGrid':'gridHelp'):item.example?t('exampleHint'):mode==='overview'&&current.locations.length>1?t('clusterHelp'):
-      item.underCover&&mode!=='here'&&!('paper' in this.rig)?t('coverNote'):item.key
+      scene&&coast&&exposeFlats(item.sku)?tr(['定位時暫時退潮','Low tide for inspection'],lang):
+      scene&&item.underCover?(this.rig.rail.layout.id==='05'?tr(['已移開上層造景','Scenery lifted'],lang):coast?tr(['已掀開回程蓋','Return track uncovered'],lang):t('coverNote')):item.key
     this.cells.hidden=true
     this.layoutKey=''
     this.wiring=''
@@ -274,7 +281,7 @@ export class Locator {
       this.prev='';this.groups=[]
       return
     }
-    if(this.mode!=='inspect'&&(item.sku==='24-825'||item.sku==='24-841'||item.sku==='harness'))this.showCables(current,item)
+    if(this.mode!=='inspect'&&(item.sku==='24-825'||item.sku==='24-841'||item.sku==='harness'||item.sku==='bc-lead'||item.sku==='bc-feed'))this.showCables(current,item)
     else this.lines.hidden=true
     const v=this.sample,points:Pin[]=[],rect=this.rect
     const gap=this.coarse?42:32

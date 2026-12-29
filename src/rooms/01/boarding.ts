@@ -19,6 +19,9 @@ export function cabinSpace(m:Stock,w:ViewSeat):CabinSpace{
       high,standing:Math.min(18.9,high-.45),aisle:1.24,crew:false,
       row:{back:local?.5:1.63,ahead:local?4.68:2.82,shelf:{z:5.45,y:7.44+(20.46-7.44)*scale-.42}}}
   }
+  if(v.shell==='laeks'){
+    return {minX:w.x-1,maxX:w.x+1.9,halfWidth:4.14,standing:w.y,high:w.y+.76,aisle:4.14,crew:true}
+  }
   const halfWidth=Math.max(w.z,v.width*.5-2.1)
   if(!v.seat){
     // A locomotive crew cab is much shorter than the vehicle.

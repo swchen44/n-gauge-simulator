@@ -10,9 +10,11 @@ The root `index.html` is the development shell. Start the dev process and visit 
 
 ## 選房入口 · Room selection
 
-[Entry routing](../src/core/launch.ts) resolves explicit room numbers, journeys, stock, album pages and parts. Shared Room 01 entries remain valid. The [photo menu](../src/ui/rooms.ts) handles ordinary opens without creating a WebGL context. Language and quality alone keep the menu visible. A selection stays in memory so refreshing a plain URL returns to the three photos. The [host](../src/platform/playdrop.ts) receives one ready signal for the menu or the directly requested scene.
+[Entry routing](../src/core/launch.ts) resolves explicit room numbers, journeys, stock, album pages and parts. Shared Room 01 entries remain valid. The [photo menu](../src/ui/rooms.ts) handles ordinary opens without creating a WebGL context. Language and quality alone keep the menu visible. A selection stays in memory so refreshing a plain URL returns to the five photos. The [host](../src/platform/playdrop.ts) receives one ready signal for the menu or the directly requested scene.
 
-Run `node tools/room-covers.mjs` with the dev server on port 5180 to refresh the switcher and entrance images for Rooms 01 and 02. Room 03 uses `node tools/alishan-photos.mjs --cover`. Inspect both aspect ratios and commit the generated JSON with the scene change.
+Run `node tools/room-covers.mjs` with the dev server on port 5180 to refresh the switcher and entrance images for Rooms 01 and 02. Room 03 uses `node tools/alishan-photos.mjs --cover`. Room 04 uses `node tools/sylt-photos.mjs --cover` and Room 05 uses `node tools/bellcourt-photos.mjs --cover`. Inspect both aspect ratios and commit the generated JSON with the scene change.
+
+1.4.0 的選單共五間房。第五房已接入遊戲、配件平面圖和房間切換器。[第五房筆記](BELLCOURT.md)有操作和沿線史料。舊的 `docs/bellcourt` 是獨立審查圖冊，保留當時的尺寸草圖和設計驗證。線上版本以實際發布紀錄為準。
 
 ## 第二間模型室 · Room 02
 
@@ -24,16 +26,116 @@ Run `node tools/room-covers.mjs` with the dev server on port 5180 to refresh the
 - [Languages](../src/i18n/alps.json) adds the eight translations for the Chinese and English text pairs in the room. The main game supports all ten languages. The illustrated guide, worksheets and cutting lists are bilingual.
 - [Room sizing](../src/core/space.ts) uses the whole rectangular blank. [Floor plan](../src/ui/floor.ts) also traces the cut edge. Preserve this distinction in the exported PNG.
 
+## 第 3 至 5 房共用的鏡頭與狀態 · Shared camera and room state
+
+[CameraRig](../src/render/camera.ts) 的 `mountainTable` 同時用於阿里山、北海和倫敦。改動這段邏輯時，三間房都要從跟車視角開始測。車窗、駕駛室和配件特寫各有自己的操作方式。
+
+- **手動接管。** 第一次滾輪、拖曳或鍵盤操作由 `release()` 接手當下的鏡頭。保留視線、注視點 `aim`、構圖比例與光圈。平移時讓相機和 `aim` 移動相同距離，拉遠時讓 `dolly()` 沿視線後退，保持視角 `fov`。列車繼續跑，按 `F` 可恢復跟車。
+- **從桌角看全景。** [tableReach](../src/render/table-view.ts) 依鏡頭朝向、畫幅和桌面邊界計算後退距離。`7,660 mm` 是計算起點，設成固定上限會讓偏離桌心的鏡頭拉不夠遠。調整桌面尺寸或山高時，一併檢查 `tablePitch`、平移範圍和 `project()` 的遠裁切面。
+- **操作驗收。** 從桌角斜看，用滾輪或 `−` 拉到看見四角，再試右鍵拖曳、`WASD` 和 `Shift` ＋方向鍵。環繞時車速應保持不變。按 `5` 看全景、`6` 看正俯視，再用橫式窄螢幕測雙指縮放和平移。第一步不應跳回預設鏡位。
+- **切房。** [主迴圈](../src/main.ts) 保留各房的 `Railway` 並重用同一個 [Stage](../src/render/stage.ts)。新增事件要綁當次工作階段的 `AbortSignal`，自建材質與貼圖由 `roomCleanup` 釋放。測一次 03 → 04 → 03，確認舊房間的聲音、按鍵和面板都已退出，回來後列車位置仍在。
+
+Rooms 03–05 share the same table controls. Test the first manual input during automatic tracking, then pull back from an off-centre view. Check that the lens moves, the aim stays put and the full table fits on a narrow landscape screen.
+
 ## 第三間模型室 · Room 03
 
-[Alishan](ALISHAN.md) connects the Chiayi main line to a model of the sunrise branch. Start at `/?room=03`. Use `/?room=03&stop=shenmu&direction=down&view=window` to test the reverse approach to a switchback.
+[阿里山林業鐵路](ALISHAN.md)的桌面為 4,000 × 2,000 mm，車體與地景採 1∶150，行車軌距採 9 mm。[房間設定](../src/rooms/03/room.ts) 集中管理編組、鏡位、旅程與快捷鍵。從 `/?room=03` 由嘉義出發。
 
-- [Station data](../src/rooms/03/stops.ts) holds prototype distances, elevations, the platform side and the stories. [Track geometry](../src/rooms/03/tracks.ts) sets the model distance, vertical easements, bridges and tunnel limits. Place the station by distance along its own track section. Use `stationPose` for buildings at a reversing stop.
-- [Train movement](../src/core/mountain.ts) stores the active leg independently of the position. Uphill chainage always increases. Wheels can occupy the straight extension beyond the centre mark. Preserve each car’s world position when changing ends. A parked train at Zhushan waits until the passenger asks to descend.
-- [Alignment](../src/rooms/03/alignment.ts) accounts for each shared rail once. Rebuild [cuts](../src/rooms/03/schedule.ts), [feeds](../src/rooms/03/wiring.ts) and the 2D snapshot together. Keep feeder joints off bridges and out of tunnels. Inventory IDs and WebP keys must remain stable.
-- [Guide](../src/ui/alishan.ts), [walk controls](../src/ui/excursion.ts), [footpaths](../src/rooms/03/walk.ts) and the [sky shader](../src/render/daybreak.ts) share a model-space sunrise direction. Check the view at the platform, stair landing and terrace. Preview lighting must leave the saved room clock untouched. [Walking audio](../src/core/walk-sound.ts) follows the visitor’s motion and surface. Route all sources through the shared player and host volume controls.
-- [Translations](../src/i18n/forest.json) follow the shared eight-language order after Traditional Chinese and English. With the local dev server running, `npm run alishan:photos` regenerates the plan and five photo sets. To review just one shot use `node tools/alishan-photos.mjs --preview --stops fenqihu`. Remove `--preview` to update that embedded photo.
-- `npm run alishan:guide` builds the two-page Traditional Chinese guide and the opening inventory and track CSVs under `dist/`. The printable overlay uses the same orthographic bounds as the parts guide. Run the command again after station or track edits to check that the labels still clear the line.
+### 站序、折返與實體鋪軌
+
+- [站點資料](../src/rooms/03/stops.ts) 的 `km`、`altitude` 供站牌和海拔圖使用。[線形](../src/rooms/03/tracks.ts) 的 `s` 是沿模型路線量的毫米數。移站先調整所在路段的 `at(name, t)`，以 `stationPose(id)` 定位站房及月台，讓折返站朝向進站端。
+- 嘉義到祝山是開放路線，`s` 往山上增加。[行車邏輯](../src/core/mountain.ts) 以 `leg` 區分第一分道、第二分道、神木及阿里山的進出方向。`mountainPose()` 讓越過停車中心的輪軸繼續沿原切線前進。換端瞬間每節車的位置和車號都應保持不變。手動駕駛也要在四處折返點停妥，抵達祝山後等旅客選擇下山。
+- 走行距離和採購長度分開計算。[實體軌段](../src/rooms/03/alignment.ts) 將共用軌計一次，另加延伸軌、側線、外軌餘量與鋸路。改線時一起核對[裁切表](../src/rooms/03/schedule.ts)、[供電接縫](../src/rooms/03/wiring.ts)及 `2500` 配件位置。餵電點須避開橋面與隧道，供電接軌片取代該處的一般接軌片。
+
+### 山體、步道與日出
+
+- 獨立山有上下重疊的軌道。[地形](../src/rooms/03/land.ts) 沿露天路段整地，洞內保留覆土，橋下保留谷地。調整洞口、樹木或棚架後，檢查兩側路肩及淨空，並在[場景組裝](../src/rooms/03/index.ts)完成後更新 `ground.sight()`。跟車進洞再拉遠時，`tunnelExit()` 只在首次退出時協助越過山壁或背板，後續應能自由環繞。
+- [植被](../src/rooms/03/forest.ts) 用 `floraHeight()` 將模型高度換成植被帶，讓低地竹林、闊葉樹、柳杉和紅檜逐漸交錯。[神木群](../src/rooms/03/giants.ts) 另有個別編號，移樹後要重查[棧道](../src/rooms/03/trail.ts)淨空及圖鑑標記。
+- [沿線選站](../src/ui/alishan.ts) 的行程速度 `pace`（1、3 或 6 倍）只影響行車。改[祝山月台](../src/rooms/03/zhushan.ts)時，沿[步行路徑](../src/rooms/03/walk.ts)檢查階梯、頭頂淨空及觀日坪視線。[步行控制](../src/ui/excursion.ts) 暫停列車，借用設定的日出時間照明，每次繪製後還原房間時間。[腳步聲](../src/core/walk-sound.ts) 應隨地面和動作改變，並服從共用音量與暫停控制。
+- [阿里山天空](../src/render/daybreak.ts) 的實體背板 `M.horizon` 使用板面座標，乘車及步行的 `M.panorama` 使用視線方向延伸遠景。調整時分別驗收，特別留意從觀日坪回到桌邊時的背景切換。
+
+**快速重現**　`/?room=03&stop=shenmu&direction=down&view=window` 看下山換端，`/?room=03&walk=grove` 走神木棧道，`/?room=03&journey=sunrise` 重播日出並返回列車。
+
+Alishan runs end to end. Keep the active leg separate from model distance at all four reversals. Check both directions after moving a platform, reconcile physical cuts with the parts map, and verify that a sunrise walk leaves the room clock intact.
+
+## 第四間模型室 · Room 04
+
+[德國北海・敘爾特](SYLT.md)是第四間模型室。[房間設定](../src/rooms/04/room.ts) 採 1∶160，桌面 5,000 × 1,500 mm，軌頂為 `y = 0`。從 `/?room=04` 看海堤。
+
+### 海堤、運車列車與年代切換
+
+- [外線 A、內線 B](../src/rooms/04/tracks.ts) 各自成環，直線中心距 33 mm。回程線藏在可拆背板下，與正面行車方向相反。移動接縫後，核對[供電位置](../src/rooms/04/wiring.ts) `F-A1`、`F-A2`、`F-B1`、`F-B2`，並在檢修視角看後側接點。
+- [小黃車](../src/rooms/04/voyage.ts) 經過 `load → ready → cross → unload → landed`。改[編組長度或車位](../src/rooms/04/stock.ts)時，用 `pilotOffset` 核對兩端[裝卸坡道](../src/rooms/04/ramp.ts)與上層甲板的銜接。裝卸時列車鎖定，抵達 `arrival` 並停妥後才卸車。確認車輪轉正、乘客視線隨車移動，退出行程時清除停車要求和乘客定位。
+- [SeaGuide](../src/ui/tides.ts) 在 `rail.tick()` 後、車隊同步與相機更新前執行。裝卸進度依 `rail.time` 計算，暫停後應原地續行。玩家手動轉鏡頭時要交回控制權。切換[通車日](../src/rooms/04/index.ts)時，同步更新典禮人群、現代車場、風機、陰影與靜止畫面快取。退出後要能恢復原編組。
+
+### 潮汐、雲景與桌邊收口
+
+- [潮汐](../src/rooms/04/tide.ts) 依房間時鐘每 12 小時 25 分鐘（745 分鐘）一輪，跨午夜仍連續。手動調整固定水位，切回自動時接續原相位。查 `fr-gull`、`fr-groyne` 或 `fr-watt` 時，`waterline()` 暫時顯示低潮。海面、[船](../src/rooms/04/cutter.ts)和[水鳥](../src/rooms/04/wildlife.ts)共用這個顯示值，保留使用者的潮汐設定。
+- **雲跟著鏡頭走。** [牆面與背板](../src/rooms/04/bench.ts) 由 [mural()](../src/rooms/04/ocean.ts) 依固定的世界座標取樣。牆面、車內環景和桌上背板都要固定，背板使用獨立的雲形與尺度。`cameraPosition` 只參與水平海面的視角反光。固定時間左右平移時，同一朵雲應對準同一處板面，日夜照明仍可改變色調。
+- **桌邊出現直條、閃爍或毛邊。** [fitWaterSection()](../src/rooms/04/relief.ts) 沿[海床](../src/rooms/04/land.ts)最後一列，每 5 mm 計算水面與岸坡的交點。水層與土層只共用邊界，乾地上的水層高度為零。水網格的開頭留給切面，每段用四個頂點更新潮位，垂直切面使用 `waterCut`，水平波紋留在 `waterMode`。改取樣間距時同步核對海床貼圖的尺寸、座標及[潮溝圖](../src/rooms/04/chart.ts)。
+- **重現與驗收。** 開 `/?room=04&view=watt&tide=low`，改成 `tide=50` 和 `tide=high`，從桌前低角度斜看兩側岸坡。保持潮位，讓波紋繼續動，切面應穩定。再試 `/?room=04&journey=shuttle` 的車內外切換和 `/?room=04&journey=opening` 的 1927 年場景。
+
+Sylt uses independent clocks for the car crossing and the tide. Keep both ramps aligned to the same carrier seat. Recheck the wall, passenger surround and tabletop painting during a pan, then inspect the exposed water section at both tide limits.
+
+## 第五間模型室 · Room 05
+
+[倫敦・鐘庭與星潮號](BELLCOURT.md)採 1905 年的英國城市做架空縮景。進入 [05](http://127.0.0.1:5180/?room=05) 後可選 20 個鏡位、7 段旅程、3 條散步路線。輸入 `?journey=star` 直接試乘，`?journey=meet` 重播雙車交會，`?journey=timeball` 從報時前開始。列車圖鑑頁為 501–506，編組識別碼是 `STAR`、`POST`、`FINCH`。
+
+- **座標與軌道。** [tracks.ts](../src/rooms/05/tracks.ts) 用毫米，左後角為圖面原點，街面高 0，軌面高 64。用 `world(x,y,z)` 轉成桌面中心與軌頂為零的世界座標。A、B 兩線里程 0 都在 X = 525，Z 分別是 1,640 和 1,676。A 內環 R450、B 外環 R486，兩線彎心相同。兩站中心里程皆為 610、3,495。兩條路徑從同一方向量距，B 線編組以 `dir: -1` 開出，保留機車朝前。D1、D2 只展示行李貨車。雙向停站由 [Railway](../src/core/operation.ts) 的 `otherStops` 處理，切勿把展示軌放進行車區段。
+- **配料與配線。** 兩條主線各 14 段，兩條展示軌各 2 段。用 `cuts` 與 `boards` 按外側軌頭長度加 1 mm 鋸路排入 29 支 914 mm 的 SL-300F，兩段 474 mm 取自餘料。以 `feedAt(path, s)` 查詢接縫，兩線在站內使用相同里程。變更分段時一併檢查 [軌道幾何](../src/rooms/05/permanent.ts)、[裁切 CSV](../src/rooms/05/schedule.ts)、[兩組各四處的饋電](../src/rooms/05/wiring.ts) 和數量表。圖號 `bc-*` 供自製件定位，包數為零。商業模型參考連結和實際採購料號分開記錄。
+- **零件與動畫。** [Builder](../src/rooms/05/builder.ts) 先登記零件再分批繪製。新增幾何時確認 `shop.source` 仍是正確的上層零件。可拆景物放在 `sceneryLids`，摩天輪、行星儀、報時球和臂木用 `sceneryMotion`，維修圖同時移除兩組。進出站時保留玻璃棚。[跟車攝影機](../src/core/chase.ts) 依 `Circuit.shed` 及車頭位置降低鏡頭。棚下保持日光和蒸汽，只有 `tunnel` 觸發入洞效果。手動掀棚和配件檢視在 `BellGuide`、`furnish` 處理。更新零件順序或位置後重拍所有平面圖，否則離線標記會對不到 3D 實物。
+- **時間與鏡頭。** [Passage](../src/rooms/05/passage.ts) 依首節客車中心與報時桅杆的距離決定 `callAt`，目前星潮號停在里程 2,498。等臨時停車確定後，才開始 7.6 秒的倒影與票孔投影。河上停車保持車門關閉，抵達學院以車速為零和站停狀態判斷。報時停車綁定 A 線的列車，切換 B 線時繼續更新。改車長或座位時，驗證整段試乘、橋上會車及單獨重播。[BellGuide](../src/ui/bellcourt.ts) 用 `sceneMinute` 顯示旅程光線，結束後回復玩家時鐘。滑鼠、鍵盤或手勢接管視角後，由「跟隨導覽」恢復。
+- **步行與切房。** [walk.ts](../src/rooms/05/walk.ts) 採分段距離，廣場沿樓梯回望，麵包巷通過正中橋孔，學院通過柱廊到行星儀。保留視點離地 11.7 mm，檢查柱子、馬車和人偶的淨空。切房只保留行車及故事狀態。用 `AbortSignal` 清理票面與事件，避免回房後兩張車票重疊。
+
+第一次重拍請先啟動開發伺服器。以下指令在第二個終端機執行。若改用其他埠，先以環境變數 `URL` 設定含結尾斜線的網址，測試單檔前清除該變數。
+
+```sh
+npm run bellcourt:photos
+npm run check
+npm test
+npm run build
+npm run test:bellcourt
+npm run test:entrance
+```
+
+執行 `npm run bellcourt:pack -- --play` 可產生含手冊、用料、位置表和 PECO 裁切表的 `dist/Bellcourt-05.zip`，並測試解壓副本。兩頁手冊由 [bellcourt-guide.mjs](../tools/bellcourt-guide.mjs) 建立，與 04 共用 [room-print.mjs](../tools/room-print.mjs) 的列印、文字重疊檢查和位置表欄位。改共用欄位後請各跑一次 `npm run sylt:guide` 和 `npm run bellcourt:guide -- --proof`。
+
+[照片腳本](../tools/bellcourt-photos.mjs) 支援 `--cover`、`--album`、`--journeys`、`--parts` 和 `--preview`。用 `node tools/tabletop.mjs --london` 單獨更新正常、檢修和桌下正投影。`npm run phone -- --london` 可在自行選定的區域網路測手機，預設連接埠為 5186。檢查項目見[第五房驗收](TESTING.md)。
+
+## 第 3、4 房的資料與驗收 · Assets and verification
+
+實景、配件圖鑑、2D 平面圖與紙本都要能指回同一個安裝位置。保留站點與圖鑑頁 ID、`sku`、安裝位置代號及照片鍵值。[北海配件](../src/rooms/04/products.ts) 用 `fr-` 標示自製件，兩節連結的運車平台按一組計。新增文案時同步更新[阿里山翻譯](../src/i18n/forest.json)或[北海翻譯](../src/i18n/tides.json)，依下方語系順序檢查十種語言。
+
+### 更新照片與平面圖
+
+在專案根目錄執行 `npm run dev`，用另一個終端機執行對應房間的命令。拍攝工具預設連到 `http://127.0.0.1:5180/`。若使用其他連接埠，把環境變數 `URL` 設為實際開發網址，結尾保留 `/`。
+
+| 工作 | 阿里山 | 北海 |
+| --- | --- | --- |
+| 試拍一張到 `.work/` | `node tools/alishan-photos.mjs --preview --stops fenqihu` | `node tools/sylt-photos.mjs --preview --parts fr-light` |
+| 重建平面圖與整套照片 | `npm run alishan:photos` | `npm run sylt:photos` |
+| 產生兩頁手冊與 CSV | `npm run alishan:guide` | `npm run sylt:guide` |
+| 建置遊戲、手冊與離線 ZIP | `npm run alishan:pack` | `npm run sylt:pack` |
+
+單張確認後移除 `--preview` 才會更新內嵌照片。改動幾何或配件後，先重建該房平面圖與照片，檢查 `src/rooms/03/` 或 `src/rooms/04/` 下的 `*.generated.json`，再建置。北海整套拍攝也會更新 `docs/photos/`。兩個打包命令都不會重新拍照。
+
+用 `/?room=03&guide&part=2500` 對照裁切表與軌段，再用 `/?room=04&guide&part=fr-light` 對照位置表與[地圖編號](../src/rooms/04/chart.ts)。兩間房的紙本套圖都要與正俯視平面圖對齊。北海可執行 `node tools/sylt-guide.mjs dist --proof` 檢視校樣。
+
+### 修改後要跑哪些測試
+
+在專案根目錄執行。瀏覽器測試需要 Chrome，預設讀取 `dist/index.html`。若先前設定了 `URL`，測離線版前請清除或改為 `dist/index.html`。
+
+```sh
+node --test test/alishan.test.mjs test/sylt.test.mjs
+npm run build
+npm run test:alishan-camera
+npm run test:alishan
+npm run test:sylt
+```
+
+- [阿里山鏡頭測試](../tools/alishan-camera.mjs) 在 `.work/room03/camera/` 留下各鏡位和洞口拉遠紀錄。[行程測試](../tools/test-alishan.mjs) 檢查換房、上下山、步道、保存時鐘與裁切表下載。
+- [北海測試](../tools/test-sylt.mjs) 將結果寫入 `.work/room04/play/report.json`。查看 `paint`，平移後同一板面位置的色差 `world` 應小於同一螢幕像素的色差 `screen`，固定潮位時 `cut.drift` 應接近零。
+- 動到文字、面板或觸控操作時，再跑 `npm run test:alishan-layouts` 和 `npm run test:sylt-layouts`。切房選單要和入口顯示相同的房號與順序。實機效能及上架前檢查見[驗收清單](TESTING.md)。
 
 ## 資料流 · Where to make a change
 
@@ -83,8 +185,10 @@ Settings, favourites and inventory are local to the browser and origin. An offli
 
 - **Source.** Start a branch from `main`. Run `npm run check`, `npm test` and `npm run build`. [Verification](TESTING.md) describes the optional browser tests.
 - **Single file.** The public entry is `dist/index.html`. Keep the Three.js and QR code notices embedded. Keep all private design references, OAuth credentials and local export files out of the build.
-- **Pages.** All three rooms ship together. After `npm run alishan:pack`, use `npm run pages -- --published-pack .work/site` for a code-only release on a clean clone. It downloads the published Minasegawa and Falkental supplements and the web copy of the Alishan film. All three ZIP files use the current player. The Alishan kit supplies the route PDF and the parts and track CSVs. A local media build also requires the original two-minute film at `dist/Alishan-03.mp4`. Rebuild changed photos, plans, films and workbooks locally and use `npm run alpine:pages -- .work/site` for a full release. See the [rebuild steps](FALKENTAL.md). Both commands require a fresh output directory. Start `node tools/preview.mjs .work/site` for local checks. Inspect the staged tree and publish only that directory at the root of `gh-pages`. Pushing source to `main` leaves the site unchanged.
+- **Pages.** All five offline packs share the current `dist/index.html`. After `npm run build`, run `npm run pages:kits` to produce the three smaller kits, including their plans, coordinates and cutting lists where applicable. This uses Chrome with a Traditional Chinese font. Use `npm run pages -- --published-pack .work/site` to stage the site with published supplements for Rooms 01 and 02 and web copies of the three later films. The game itself has no dependency on a previous release.
+- **Local media.** To recreate the most recent films with Chrome, FFmpeg and FFprobe, use `npm run alishan:film`, `npm run sylt:film` and `npm run bellcourt:film`. [Capture scripts, chapter lists and captions](../tools/films/) use the player in `dist`. Record with `URL` unset. They write intermediate files under `.work` and MP4s under `dist`. The Alishan captions require FFmpeg with libass. For a full site with local supplements see [the player guide](../PLAYER.md) and [Falkental](FALKENTAL.md), then use `npm run pages -- --local-pack .work/site`. Either site command needs an empty output directory. Publish its contents at the root of `gh-pages`. Keep the source and its version tag on `main`.
 - **Release extras.** [Player guide](../PLAYER.md) lists optional PDF, workbook, photography and video prerequisites. The reference library, past developer studies, test recordings and generated binary downloads are separate from the source checkout.
+
 ### PlayDrop
 
 一般版與 PlayDrop 版共用模擬器。一般版可離線遊玩，平台版另載入 PlayDrop SDK。維護者可在本機測試兩個版本。以下建置與檢查指令都不會發布遊戲。
@@ -98,7 +202,7 @@ npm run test:playdrop
 npm run listing:playdrop -- --stills
 ```
 
-The listing command uses Chrome to photograph all three rooms directly. The last command is a local preview that omits the trailer. For a full release, supply the 96-second lap at `docs/minasegawa.mp4`, the 122-second mountain film at `docs/falkental/falkental.mp4` and the two-minute forest railway film at `dist/Alishan-03.mp4`, all with audio. Install FFmpeg and run `npm run listing:playdrop` without `--stills`. Check both hero crops, all eight game captures and the combined trailer. See [the player guide](../PLAYER.md) for filming. Check [the catalogue](../release/playdrop.json), the image sizes, spelling, release notes and version. The title and slug both stay `n-gauge-simulator`. The platform lists nine languages. Russian is selectable inside the player.
+The [listing captures](../tools/listing-photos.mjs) use the five-room player in `dist/index.html`. The last command above creates a local stills preview. For the complete catalogue, run `npm run listing:playdrop` with `URL` unset and FFmpeg available. The trailer uses `docs/minasegawa.mp4`, `docs/falkental/falkental.mp4`, `dist/Alishan-03.mp4`, `dist/Sylt-04.mp4` and `dist/Bellcourt-05.mp4`, with audio. Review the two hero crops, eight stills and trailer. Align [catalogue](../release/playdrop.json) and package versions and update all nine listing languages. Russian remains available in the player. Keep the title and slug `n-gauge-simulator`.
 
 Use the owner's [PlayDrop MCP connection](https://www.playdrop.ai/create/learn/mcp-publishing) only for an authorised release.
 

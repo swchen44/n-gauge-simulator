@@ -1,3 +1,4 @@
+import {coastFinishes} from './coast-finishes.ts'
 import {furnishing,joineryLighting} from './woodwork.ts'
 
 export const vertex = /* glsl */`
@@ -63,7 +64,7 @@ export const shadow = varyings+/* glsl */`
 void main(){
   if(vPos.y>uSection)discard;
   int m=int(vLook.w+.5);
-  if(m==24||m==5||m==34||m==32||m==21||m==94||m==36||m==84||m==95)discard;
+  if(m==24||m==5||m==34||m==32||m==21||m==94||m==36||m==84||m==95||m==104||m==105)discard;
   if(mask(m).a<.395)discard;
   gl_FragColor=vec4(1.);
 }
@@ -619,6 +620,7 @@ void main(){
     N=normalize(N+vX.xyz*a.x*.24*aa+vZ.xyz*(a.y*.18+cut*.14));
     spec=m==69?.067:.024;sharp=52.;
   }break;
+  ${coastFinishes}
   case 102: {
     // Cypress fibres follow the growth lines of the stem, even where a
     // buttress twists out of the ground. UVs are arc length and height.

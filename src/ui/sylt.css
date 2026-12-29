@@ -1,0 +1,133 @@
+/* Four destinations share the same sight line on a landscape display. */
+#entrance .booking{width:min(1790px,96%,237vh)}
+.destinations,#rooms section{grid-template-columns:repeat(4,minmax(0,1fr))}
+#rooms{width:min(1340px,calc(100% - var(--left,18px) - var(--right,18px) - 12px))}
+[data-visit="04"] .roomCountry i{background:linear-gradient(#16171b 33%,#ca352c 33% 67%,#eeb646 67%)}
+#entrance .destinations{gap:clamp(7px,1.17vw,21px)}
+#entrance .roomCaption strong{font-size:clamp(14px,2.14vw,36px)}
+#entrance .roomPrint{height:clamp(96px,min(39vh,19.1vw),360px)}
+#entrance [data-visit]{--pad:clamp(7px,1.14vw,21px)}
+#entrance .roomCountry{grid-column:1/-1;font-size:clamp(10px,1vw,16px)}
+#entrance .roomSpec{font-size:clamp(10px,.99vw,15px);gap:.36em}
+#entrance .depart{width:clamp(23px,2.65vw,44px)}
+@media(max-width:990px){
+  #entrance .booking{width:99%}
+  #entrance .roomCaption{gap:4px}
+  #entrance .roomCountry{gap:4px}
+  #entrance .depart{display:none}
+}
+@media(max-width:760px),(max-height:375px){
+  #entrance .roomSpec,#entrance .roomCountry{font-size:9px}
+  #entrance .destinations{gap:5px}
+  #entrance [data-visit]{--pad:5px}
+  #entrance .roomCountry i{display:none}
+  #entrance .roomPrint{height:min(35vh,18.8vw)}
+}
+
+@media(max-width:505px){
+  #entrance .roomCaption strong{font-size:13px}
+}
+
+#tideDock{
+  position:absolute;bottom:var(--bottom);right:var(--right);pointer-events:auto;width:clamp(273px,21vw,327px);
+  border:1px solid #fffeeda1;border-radius:12px;box-shadow:var(--shade);overflow:hidden;
+  background:var(--paper);color:#173c3c;line-height:1.2;font-variant-numeric:tabular-nums
+}
+#ui:not([data-panel=""]) #tideDock{display:none}
+#tideDock button{min-height:36px;padding:6px 8px;font-size:13px;gap:6px;color:#204349;flex:1;line-height:1.1}
+#tideDock button:focus-visible{outline:2px solid #bd763d;outline-offset:-3px}
+#tideDock button:hover{background:#e0e4db}
+#tideDock svg:not(.tideGraph){flex:none}
+.seaRow,.tideSheet>div,.crossName{display:flex;align-items:center;padding:4px 6px;gap:4px}
+.seaRow{background:#f5f0e3}
+#tideDock [data-sea=toggle]{flex:2;color:#226574;white-space:nowrap;justify-content:flex-start;padding-right:3px}
+#tideDock [data-sea=opening]{font:700 15px/1.1 Georgia,serif;color:#765226;border-left:1px solid var(--rule);border-radius:0}
+#tideDock .seaGo,#tideDock [aria-pressed=true]{background:#15454b;color:#fff9df;font-weight:600}
+#tideDock .seaGo:hover,#tideDock [aria-pressed=true]:hover{background:#176169}
+#tideDock .seaGo{flex:1.42}
+#tideDock .seaGo svg{color:#f6c76b}
+#tideDock .seaBack{flex:0 1 auto;color:#625237;border-left:1px solid var(--rule);border-radius:0}
+@media(max-width:690px){
+  #tideDock .seaBack span{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+}
+.tideSheet{border-bottom:1px solid var(--rule);padding:7px 11px 10px;background:#fffcf0}
+.tideSheet>div{padding:0;justify-content:space-between}
+.tideSheet strong{font-size:15px}
+#tideDock .tideSheet [data-sea=view]{flex:none}
+.tideGraph{display:block;width:100%}
+.tideSheet small{font-size:12px;line-height:1.4;display:block;text-align:center;color:#476260;margin-top:4px}
+.tideSheet input{width:100%;height:26px;accent-color:#1e655d;margin:0;touch-action:pan-y}
+.tideSheet [data-sea]{border:1px solid var(--rule)}
+#tideDock .tideTabs button{padding-inline:3px}
+.crossName,.era{padding:6px 12px 7px;font-size:13px;color:#f8f2de;background:#19444a}
+.crossName{justify-content:space-between}
+.crossName output,.era b{color:#f3cd88}
+.era{padding-block:10px;line-height:1.4}
+.era p{margin:4px 0 0;font-size:12px}
+.crossPath{height:3px;background:#36656b}
+.crossPath i{display:block;height:100%;width:var(--journey);background:#e6aa43}
+@media(max-width:1215px){.sylt #hillViews span{display:none}.sylt #hillViews{left:54%}}
+@media(max-width:978px),(max-height:550px){
+  .sylt #hillViews{display:none}
+  #tideDock{width:min(266px,40vw);border-radius:9px}
+  .seaRow,.crossName{padding:3px 4px;gap:1px}
+  #tideDock button{font-size:12px;padding:5px 6px;min-height:33px}
+  .crossName{padding-inline:10px;font-size:12px}
+  .sylt.seated #tideDock{bottom:calc(var(--bottom) + 55px)}
+}
+@media(max-height:550px){
+  #tideDock{max-height:calc(100% - var(--top) - var(--bottom) - 49px);overflow:auto}
+  #ui.seated #tideDock{top:calc(var(--top) + 47px);bottom:auto;max-height:calc(100% - 110px - var(--top) - var(--bottom))}
+  #tideDock.expanded .crossName,#tideDock.expanded .crossPath,#tideDock.expanded .seaFoot,#tideDock.expanded .crossRow,
+  #tideDock.expanded .era{display:none}
+  .tideSheet{padding:3px 9px}
+  .tideSheet small{font-size:11px}
+  .tideGraph{max-height:28px}
+}
+@media(max-width:710px){
+  #tideDock{width:38vw}
+  #tideDock button{padding-inline:4px;font-size:11px}
+  .seaRow button svg{width:15px}
+  #tideDock [data-sea=opening]{font-size:13px}
+  #tideDock .seaFoot [data-sea=side] span,#tideDock [data-sea=opening] svg{display:none}
+  #tideDock .seaFoot [data-sea=side]{flex:0}
+}
+
+/* Keep the walking pad clear of the clock and crossing controls. */
+#ui.sylt.seated #tideDock{top:calc(var(--top) + 55px);bottom:auto}
+#ui.sylt.seated:has(#walkControls:not([hidden])) #tideDock{display:none}
+#ui.sylt.seated #tideDock:not(.expanded) .seaRow:not(.crossRow){background:#f5f0e3eb}
+@media(max-height:550px){
+  #ui.sylt.seated #tideDock{top:calc(var(--top) + 45px)}
+  #ui.sylt.seated #tideDock.expanded{max-height:calc(100% - 103px - var(--top) - var(--bottom))}
+}
+@media(min-height:551px){
+  #tideDock.expanded{max-height:calc(100% - 76px - var(--top) - var(--bottom));overflow:auto}
+}
+
+@media(max-width:630px){
+  #tideDock [data-sea=view]{flex-shrink:0}
+  #tideDock [data-sea=view] span{display:none}
+  #tideDock .tideSheet strong{min-width:0;overflow-wrap:anywhere}
+}
+@media(max-width:548px){
+  #ui.sylt:not(.seated) #tideDock{bottom:calc(var(--bottom) + 53px);width:min(244px,50vw)}
+  #ui.sylt:not(.seated) #tideDock.expanded{max-height:calc(100% - 102px - var(--top) - var(--bottom))}
+  #tideDock .tideSheet small:last-child{display:none}
+  #tideDock .tideSheet .tideGraph{height:18px;margin:0}
+  #tideDock .tideSheet input{height:18px}
+  #tideDock .tideSheet button{min-height:26px}
+  #tideDock .tideSheet>div:first-child{font-size:12px}
+}
+
+/* The five buttons match the printed chart. Keep the map scale and
+   placement overlay centred on the very same 5000 x 1500 mm area. */
+.sylt [data-loading] :is(#dial,.switches button,[data-do=brake]){opacity:.48;cursor:default}
+.seaMap{position:relative;margin:0 auto 8px;background:#e9ecde;border-radius:6px}
+.seaMap #diagram{aspect-ratio:3.1;margin:0;background:transparent}
+.seaMap>div{position:absolute;left:6px;right:6px;top:50%;transform:translateY(-50%);aspect-ratio:10/3}
+.seaMap button{position:absolute;transform:translate(-50%,-66%);padding:4px;min-height:26px;border-radius:50%}
+.seaPlaces{display:flex;flex-wrap:wrap;gap:2px 6px;margin:0 0 11px}
+.seaPlaces button{padding:5px 4px;font-size:12px;line-height:1.3;min-height:30px;gap:5px;text-align:left}
+.seaMap button b,.seaPlaces button b{background:#103943;color:#fffdf1;outline:1px solid #fffdf1;border-radius:50%;font:700 11px/18px Arial;min-width:18px;text-align:center}
+.seaMap button:is(:hover,:focus-visible) b,.seaPlaces button:is(:hover,:focus-visible) b{background:#ac4427}

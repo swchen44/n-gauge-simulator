@@ -4,10 +4,15 @@ import {clamp} from '../core/geometry.ts'
 import {timeText} from '../core/studio.ts'
 import {tr,type Lang} from '../i18n/index.ts'
 import type {CameraRig} from '../render/camera.ts'
+import {LondonWalk,londonView,type LondonPath} from '../rooms/05/walk.ts'
 import {Walkway,type Walk} from '../rooms/03/walk.ts'
 import {icon,type Icon} from './marks.ts'
 
 const captions={
+  street:['麵包巷橋下','Under Baker’s Yard viaduct'],
+  square:['鐘庭大階梯','Bellcourt grand staircase'],
+  college:['學院柱廊','College cloister'],
+  board:['坐進車廂','Take a window seat'],
   sunrise:['祝山觀日坪','Zhushan sunrise terrace'],
   grove:['巨木群棧道','Cypress boardwalk'],
   return:['回到列車','Back to the train'],
@@ -32,7 +37,7 @@ const distance=(points:Map<number,Point>)=>{
 }
 
 export class Excursion {
-  path:Walkway
+  path:Walkway|LondonWalk
   root=document.createElement('dialog')
   progress=0
   time=-33
@@ -53,19 +58,21 @@ export class Excursion {
   private strafe=0
   get moving(){return this.playing||this.step!==0}
   private label=(key:Label)=>tr(captions[key],this.lang)
-  constructor(kind:Walk,c:CameraRig,l:Lang,sound:RoomSound,done:(travel:boolean)=>void){
+  constructor(kind:Walk|LondonPath,c:CameraRig,l:Lang,sound:RoomSound,done:(travel:boolean)=>void){
     this.c=c;this.lang=l;this.done=done
-    this.path=new Walkway(kind)
+    const london=kind!=='grove'&&kind!=='sunrise'
+    this.path=london?new LondonWalk(kind):new Walkway(kind)
     const {root,label:t}=this,sky=kind==='sunrise'
     this.restore=c.bookmark()
     this.paused=c.rail.paused
-    c.cancelMotion();c.rail.paused=true
-    c.preset(sky?'sunrise':'giants',true)
+    c.cancelMotion()
+    if(!london)c.rail.paused=true
+    c.preset(london?londonView[kind]:sky?'sunrise':'giants',true)
     root.id='footpath'
     root.setAttribute('aria-label',t(kind))
     const btn=(key:Label,image:Icon,show=true)=>`<button data-foot="${key}" type="button" aria-label="${t(key)}" title="${t(key)}">${icon(image)}${show?'<span>'+t(key)+'</span>':''}</button>`
     root.innerHTML=`<div class="walk-glass"></div><header>
-      <strong>${icon(sky?'dawn':'walk',24)}<span>${t(kind)} <small>${sky?'2,451':'2,138'} m</small></span></strong>
+      <strong>${icon(sky?'dawn':'walk',24)}<span>${t(kind)} <small>${london?'1905':sky?'2,451 m':'2,138 m'}</small></span></strong>
       ${sky?'<span class="walk-time">'+t('preview')+' <time></time></span>':''}<button type="button" data-foot="sound"></button>${btn('hide','hide',false)}
       ${btn('return','leave')}</header>
       <footer>
@@ -74,7 +81,7 @@ export class Excursion {
         <input type="range" min="0" max="1000" value="0" aria-label="${t('progress')}">
         ${btn('centre','locate',false)}
         ${sky?btn('skip','dawn'):''}${btn('watch','reset')+btn('walk','walk')}
-        ${btn(sky?'descend':'climb','cab')}</div>
+        ${btn(london?'board':sky?'descend':'climb',london?'window':'cab')}</div>
       </footer>`
     root.querySelector<HTMLElement>('[data-foot=watch]')!.hidden=true
     root.querySelector<HTMLElement>('[data-foot=walk]')!.hidden=true
@@ -98,7 +105,7 @@ export class Excursion {
       const key=(e.target as Element).closest('button')?.dataset.foot
       switch(key){
         case 'return':this.end(false);return
-        case 'descend':case 'climb':this.end(true);return
+        case 'board':case 'descend':case 'climb':this.end(true);return
         case 'centre':this.yaw=this.tilt=0;this.zoom=1;break
         case 'walk':this.seek(0);this.playing=true;break
         case 'skip':case 'watch':this.seek(1);this.playing=true;break
@@ -179,7 +186,7 @@ export class Excursion {
     this.done(travel)
   }
   private toggle(){
-    if(!this.playing&&this.progress===1&&(this.path.kind==='grove'||this.time>=30))this.seek(this.path.kind==='grove'?0:1)
+    if(!this.playing&&this.progress===1&&(this.path.kind!=='sunrise'||this.time>=30))this.seek(this.path.kind!=='sunrise'?0:1)
     this.playing=!this.playing
   }
   private seek(p:number){

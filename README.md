@@ -1,12 +1,12 @@
 # n-gauge-simulator
 
-**[選擇模型室 · Play](https://swchen44.github.io/n-gauge-simulator/)　·　[水瀨川 · 01](https://swchen44.github.io/n-gauge-simulator/?room=01)　·　[鷹谷 · 02](https://swchen44.github.io/n-gauge-simulator/?room=02)　·　[阿里山 · 03](https://swchen44.github.io/n-gauge-simulator/?room=03)　·　[PlayDrop](https://www.playdrop.ai/@swchen/n-gauge-simulator)　·　[走進 383 系 · Board](https://swchen44.github.io/n-gauge-simulator/?ride=383&car=1&aisle)　·　[配件圖鑑 · Parts](https://swchen44.github.io/n-gauge-simulator/?area=F4)　·　[開發計畫 · Roadmap](https://swchen44.github.io/n-gauge-simulator/plan/)**
+**[選擇模型室 · Play](https://swchen44.github.io/n-gauge-simulator/)　·　[水瀨川 · 01](https://swchen44.github.io/n-gauge-simulator/?room=01)　·　[鷹谷 · 02](https://swchen44.github.io/n-gauge-simulator/?room=02)　·　[阿里山 · 03](https://swchen44.github.io/n-gauge-simulator/?room=03)　·　[敘爾特 · 04](https://swchen44.github.io/n-gauge-simulator/?room=04)　·　[倫敦 · 05](https://swchen44.github.io/n-gauge-simulator/?room=05)　·　[PlayDrop](https://www.playdrop.ai/@swchen/n-gauge-simulator)　·　[走進 383 系 · Board](https://swchen44.github.io/n-gauge-simulator/?ride=383&car=1&aisle)　·　[配件圖鑑 · Parts](https://swchen44.github.io/n-gauge-simulator/?area=F4)　·　[開發計畫 · Roadmap](https://swchen44.github.io/n-gauge-simulator/plan/)**
 
-[![水瀨川、鷹谷和阿里山的選房畫面 · Choose a model railway](docs/photos/rooms.jpg)](https://swchen44.github.io/n-gauge-simulator/)
+[![五間模型室的選房畫面 · Choose a model railway](docs/photos/rooms.jpg)](https://swchen44.github.io/n-gauge-simulator/)
 
-1.3.0 新增 [03 阿里山森林鐵路](https://swchen44.github.io/n-gauge-simulator/?room=03&lang=zh-TW)。每次開啟一般入口都可從照片選房，按數字鍵也能入室。「家中試擺」可以先比較模型桌與走道。在遊戲中點房號換房。指定車站、列車、行程或配件的連結會直達場景。
+1.4.0 新增[德國北海的敘爾特運車列車](https://swchen44.github.io/n-gauge-simulator/?room=04&journey=shuttle&lang=zh-TW)和[倫敦泰晤士橋上的蒸汽列車會車](https://swchen44.github.io/n-gauge-simulator/?room=05&journey=meet&lang=zh-TW)。每次開啟一般入口都可從照片選房，按數字鍵也能入室。「家中試擺」可以先比較模型桌與走道。在遊戲中點房號換房。指定車站、列車、行程或配件的連結會直達場景。
 
-Version 1.3.0 adds [Room 03, Alishan Forest Railway](https://swchen44.github.io/n-gauge-simulator/?room=03&lang=en). Pick a photo or use the number keys to enter a room. Try the floor planner to check dimensions and aisles. In the player, tap the room number to switch layouts.
+Version 1.4.0 adds [Sylt on the North Sea](https://swchen44.github.io/n-gauge-simulator/?room=04&lang=en) and [London Bellcourt](https://swchen44.github.io/n-gauge-simulator/?room=05&lang=en). Pick a photo or use the number keys to enter a room. Try the floor planner to check dimensions and aisles. In the player, tap the room number to switch layouts.
 
 ## 01　水瀨川 · Minasegawa
 
@@ -40,11 +40,11 @@ On PlayDrop, select the **02 Falkental** photo. Open **Views → Alpine journeys
 | --- | --- |
 | [從木棧橋上山](https://swchen44.github.io/n-gauge-simulator/?room=02&journey=ascent) | [Drive the Glacier Express](https://swchen44.github.io/n-gauge-simulator/?room=02&journey=driver&lang=en) |
 | [窗邊看雪峰](https://swchen44.github.io/n-gauge-simulator/?room=02&journey=snowline) | [Meet Heidi at Falkental](https://swchen44.github.io/n-gauge-simulator/?room=02&journey=heidi&lang=en) |
-| [比較三張模型桌的尺寸](https://swchen44.github.io/n-gauge-simulator/?room=02&guide&space) | [Try the tables at home](https://swchen44.github.io/n-gauge-simulator/?room=02&guide&space&lang=en) |
+| [比較五張模型桌的尺寸](https://swchen44.github.io/n-gauge-simulator/?room=02&guide&space) | [Try the tables at home](https://swchen44.github.io/n-gauge-simulator/?room=02&guide&space&lang=en) |
 | [用自家月台比較五組列車](https://swchen44.github.io/n-gauge-simulator/falkental/#fleet) | [Try five trains on your platform](https://swchen44.github.io/n-gauge-simulator/falkental/?lang=en#fleet) |
 | [找塔爾溪第 7 排架](https://swchen44.github.io/n-gauge-simulator/?room=02&guide&part=BT-S5-07) | [Find the timber and its pattern](https://swchen44.github.io/n-gauge-simulator/?room=02&guide&part=BT-S5-07&lang=en) |
 | [山線導覽、圖面與影片](https://swchen44.github.io/n-gauge-simulator/falkental/) | [Guide, plans and film](https://swchen44.github.io/n-gauge-simulator/falkental/?lang=en) |
-| [下載鷹谷隨行包](https://swchen44.github.io/n-gauge-simulator/falkental-02.zip) | [All three rooms and the Alpine guide](https://swchen44.github.io/n-gauge-simulator/falkental-02.zip) |
+| [下載鷹谷隨行包](https://swchen44.github.io/n-gauge-simulator/falkental-02.zip) | [All five rooms and the Alpine guide](https://swchen44.github.io/n-gauge-simulator/falkental-02.zip) |
 
 The fictional Swiss room has 17 playable starts. Its album includes the original 53 stories and six more for five Swiss formations. See the [field guide and design notes](docs/FALKENTAL.md), [track drawing](docs/falkental/track-plan.svg), [parts](docs/falkental/parts-en.csv) and [purchase estimate](docs/falkental/shopping-en.csv). The 5 by 10 ft design still needs a physical trial.
 
@@ -70,11 +70,37 @@ The model connects the main line and sunrise branch for a single, continuous cli
 | [下載阿里山隨行包](https://swchen44.github.io/n-gauge-simulator/alishan-03.zip) | [Portable player, guide and CSVs](https://swchen44.github.io/n-gauge-simulator/alishan-03.zip) |
 | [紙本路線圖](https://swchen44.github.io/n-gauge-simulator/alishan-03.pdf) | [Parts](https://swchen44.github.io/n-gauge-simulator/alishan-parts.csv) · [Track cuts](https://swchen44.github.io/n-gauge-simulator/alishan-track.csv) |
 
-本機執行 `npm run alishan:pack` 可產生 `dist/Alishan-03.zip`，含三間房的離線遊戲、兩頁 A4 路線圖、用料和裁切表。解壓縮後開啟 `Alishan.html`。手機試玩方式見[阿里山操作說明](docs/ALISHAN.md)。
+本機執行 `npm run alishan:pack` 可產生 `dist/Alishan-03.zip`，含五間房的離線遊戲、兩頁 A4 路線圖、用料和裁切表。解壓縮後開啟 `Alishan.html`。手機試玩方式見[阿里山操作說明](docs/ALISHAN.md)。
 
 Run `npm run alishan:pack` to build a portable player with the two-page route guide and CSVs. Extract the folder and open `Alishan.html`. The guide and bundled CSVs are in Traditional Chinese. Choose another language in the game to export a localized list.
 
+## 04　敘爾特・德國北海潮汐鐵道 · Sylt
+
+[![運車列車沿潮灘駛向利斯特東燈塔 · Sylt car train in the simulator](docs/photos/sylt.webp)](https://swchen44.github.io/n-gauge-simulator/?room=04)
+
+在第 04 間選[開車上火車](https://swchen44.github.io/n-gauge-simulator/?room=04&journey=shuttle)。從黃車的前座看列車駛出尼比爾，轉頭看海，再跟著小車抵達韋斯特蘭。打開潮位，拖動滑桿找出露出水面的木樁，或點 **1927** 回到海堤通車日。[敘爾特手帖](docs/SYLT.md)有實景來源、配件用量、房間尺寸及六個出發點。
+
+Visit the [Sylt layout](https://swchen44.github.io/n-gauge-simulator/?room=04&lang=en) or [drive aboard](https://swchen44.github.io/n-gauge-simulator/?room=04&journey=shuttle&lang=en). Run `npm run sylt:pack` to build the offline player, a two-page A4 guide and two CSVs in `dist/Sylt-04.zip`.
+
+[行車實錄 · Film](https://swchen44.github.io/n-gauge-simulator/sylt-04.mp4) · [離線包 · ZIP](https://swchen44.github.io/n-gauge-simulator/sylt-04.zip) · [手帖 · PDF](https://swchen44.github.io/n-gauge-simulator/sylt-04.pdf) · [配件 · Parts](https://swchen44.github.io/n-gauge-simulator/sylt-parts.csv) · [位置 · Locations](https://swchen44.github.io/n-gauge-simulator/sylt-positions.csv)
+
+## 05　倫敦・鐘庭與星潮號 · London Bellcourt
+
+[![鐘庭站月台與星潮號，遊戲取景](docs/photos/bellcourt.webp)](https://swchen44.github.io/n-gauge-simulator/?room=05)
+
+1905 年的倫敦，一張打了星孔的車票，從玻璃拱棚下一路帶你到湖畔的魔法學院。按「搭星潮號」，看左窗的伯爵宮大摩天輪與西敏宮，再看右窗報時球落下。星潮號走 A 內環，子午郵車走 B 外環，兩車在九孔橋交會。點 A、B 切換控制，按 F 跟車。沿途可改用自由視角、切換車窗或下車散步。
+
+開啟[第五房](https://swchen44.github.io/n-gauge-simulator/?room=05)、[全程試乘](https://swchen44.github.io/n-gauge-simulator/?journey=star)、[泰晤士橋上會車](https://swchen44.github.io/n-gauge-simulator/?room=05&journey=meet)、[重播報時](https://swchen44.github.io/n-gauge-simulator/?journey=timeball)、[麵包巷散步](https://swchen44.github.io/n-gauge-simulator/?walk=street)或[彈性軌裁切表](https://swchen44.github.io/n-gauge-simulator/?guide&room=05&part=SL-300F)。`dist/index.html` 可離線開啟，在照片選單按 `5`。詳見[沿線故事、尺寸與操作](docs/BELLCOURT.md)。
+
+[行車實錄 · Film](https://swchen44.github.io/n-gauge-simulator/bellcourt-05.mp4) · [離線包 · ZIP](https://swchen44.github.io/n-gauge-simulator/bellcourt-05.zip) · [手冊 · PDF](https://swchen44.github.io/n-gauge-simulator/bellcourt-05.pdf) · [配件 · Parts](https://swchen44.github.io/n-gauge-simulator/bellcourt-parts.csv) · [位置 · Locations](https://swchen44.github.io/n-gauge-simulator/bellcourt-positions.csv) · [裁切表 · Track cuts](https://swchen44.github.io/n-gauge-simulator/bellcourt-track.csv)
+
+執行 `npm run bellcourt:pack -- --play` 會在 `dist/Bellcourt-05.zip` 放入遊戲、兩頁 A4 手冊、配件與位置表及裁切表，並以斷網瀏覽器驗證。
+
+Choose [London Bellcourt](https://swchen44.github.io/n-gauge-simulator/?room=05&lang=en). Watch [two trains pass over the Thames](https://swchen44.github.io/n-gauge-simulator/?room=05&journey=meet&lang=en). Select A or B to control either train, and press F to follow it under the glass roof. Ride the [Tidemere Star](https://swchen44.github.io/n-gauge-simulator/?journey=star&lang=en) or walk from the lakeside platform to the [college orrery](https://swchen44.github.io/n-gauge-simulator/?walk=college&lang=en). The 5,000 × 2,200 mm British N scale layout uses a 9 mm gauge. The parts guide distinguishes workshop models from commercial parts. See the [development guide](docs/DEVELOPMENT.md) for the 3D scene, photographs and tests.
+
 ## 本機開發 · Development
+
+原始碼、模型、音效、十種語言和選單照片都隨專案提供。用 Node.js 24.22 以上的 24.x 版執行下方指令。只需要離線版時，安裝相依套件後執行 `npm run build`，再開啟 `dist/index.html`。要取得這次發布的版本，可在安裝前執行 `git switch --detach v1.4.0`。
 
 Use Node.js 24.22 or newer in the 24.x line and npm. To start from the public release run
 
@@ -85,7 +111,7 @@ npm ci
 npm run dev
 ```
 
-Open the [room menu](http://127.0.0.1:5180/), [Room 01](http://127.0.0.1:5180/?room=01), [Room 02](http://127.0.0.1:5180/?room=02) or [Room 03](http://127.0.0.1:5180/?room=03) on the local server. In a second terminal run
+Open the [room menu](http://127.0.0.1:5180/), [Room 01](http://127.0.0.1:5180/?room=01), [Room 02](http://127.0.0.1:5180/?room=02), [Room 03](http://127.0.0.1:5180/?room=03), [Room 04](http://127.0.0.1:5180/?room=04) or [Room 05](http://127.0.0.1:5180/?room=05) on the local server. In a second terminal run
 
 ```sh
 npm run check

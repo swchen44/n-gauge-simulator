@@ -123,12 +123,12 @@ export function placementCSV(row:Row,l:Lang,table:[number,number,number]){
     ['方格','Grid'],['區域','Area'],['此處用量','Local amount'],['單位','Unit'],
     ['包裝內款式','Component'],['主項索引','Host key'],['從左緣 mm','From left mm'],
     ['從後緣 mm','From back mm'],['X mm','X mm'],['Y mm','Y mm'],['Z mm','Z mm'],
-    ['方向 °','Angle °'],['山蓋下','Covered'],['移動中車輛位置','Rolling position'],
+    ['方向 °','Angle °'],[w===5000&&d===1500?'回程蓋下':'山蓋下','Covered'],['移動中車輛位置','Rolling position'],
     ['加工與備註','Notes'],['規格來源','Specification URL']
   ].map(pair=>tr(pair,l))
   return csv([header,...row.locations.map(part=>{
     const [x,y,z]=part.pos,alloc=charge(p,part)
-    return [idOf(p),tr(p.title,l),part.key,square(part,w,d),zone(part,l,w),fmt(alloc.qty),
+    return [idOf(p),tr(p.title,l),part.key,square(part,w,d),zone(part,l,w,d),fmt(alloc.qty),
       tr(units[p.unit],l),optional(alloc.variant?.title,l)??'',part.sku,fmt(x+w/2),fmt(z+d/2),fmt(x),fmt(y),fmt(z),
       fmt(((part.yaw*180/Math.PI)%360+360)%360),Number(!!part.underCover),Number(!!part.moving),optional(part.note,l)??'',p.source]
   })])

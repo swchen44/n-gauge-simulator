@@ -104,6 +104,77 @@ void main(){
   if(vPos.y>uSection)discard;
   if(uGlassIndex<-.5&&dot(uGlassPlane,vec4(vPos,1.))>-.67)discard;
   if(uMirrorPlane.y>.5&&vPos.y<uMirrorPlane.x-.049)discard;
+  if(int(vLook.a+.5)==110){
+    // A fixed painted surround for Bellcourt. Sample in world coordinates,
+    // with the same corners on adjacent walls, even from a moving coach.
+    float h=vPos.y;
+    // Planar cloud projection stays continuous above the ceiling and along
+    // the join behind the Thames. The skyline repeats only after a full turn.
+    vec2 skyCoord=vPos.xz/(940.+max(380.,h)*1.83);
+    float haze=veilNoise(.82*skyCoord+vec2(.28,.65));
+    float height=smoothstep(-150.,1430.,h+93.*haze);
+    vec3 sky=mix(vec3(.937,.89,.805),vec3(.256,.548,.79),height);
+    float light=smoothstep(.46,.713,haze)*smoothstep(85.,485.,h);
+    sky=mix(sky,vec3(.933,.911,.865),.66*light);
+    float dusk=sin(clamp(uNight,0.,1.)*3.14159);
+    sky=mix(sky,vec3(.994,.486,.292),dusk*(1.-height)*.68);
+    sky=mix(sky,vec3(.038,.061,.138)+.04*(light+1.-height),uNight);
+    if(h>405.&&uNight>.18){
+      vec2 p=skyCoord*134.;
+      float star=fract(sin(dot(floor(p),vec2(43.321,39.124)))*863.68);
+      sky+=step(.987,star)*.53*smoothstep(.32,1.,uNight)*
+        (1.-smoothstep(.026,.12,length(fract(p)-.5)))*smoothstep(425.,626.,h);
+    }
+    if(h<345.){
+      float turn=atan(vPos.x,-vPos.z)*.15915494+.5;
+      for(int i=0;i<3;i++){
+        float f=float(i),n=390.-72.*f;
+        float u=turn*n+f*4.25;
+        float q=fract(sin(mod(floor(u),n)*.714+f)*152.97);
+        float span=fract(u),gable=abs(span-.5);
+        float row=26.+37.*sin(turn*50.26548+f*.4)+24.*cos(turn*131.947);
+        float line=row-48.*f+q*56.+(q>.386?17.*(1.-gable*2.):0.);
+        if(abs(span-.14)<.049&&q>.32)line+=14.;
+        if(q>.96)line+=44.*(1.-smoothstep(.082,.13,gable))+53.*max(0.,1.-gable*9.);
+        // A distant cupola between low terraces on the far bank.
+        float a=abs(turn-.503)*15834.;
+        if(i==0&&a<76.){
+          float drum=178.+68.*sqrt(max(0.,1.-a*a/4096.));
+          line=max(line,drum+(a<11.?25.:0.)+(a<3.?23.:0.));
+        }
+        vec3 roof=mix(vec3(.739,.737,.675),vec3(.37,.409,.408),f*.379)*(1.-.815*uNight);
+        roof+=vec3(.062,.044,.03)*(q-.5);
+        vec2 cell=fract(vec2(u*4.,h/17.));
+        float window=(1.-smoothstep(.1,.24,max(abs(cell.x-.5),abs(cell.y-.5))));
+        // Keep window rows legible in daylight on the outward-facing
+        // seats too. Fade street level into the painted foreground.
+        float street=1.-smoothstep(6.,68.,line-h);
+        roof+=window*step(h,line-17.)*step(.23,q)*(vec3(.57,.413,.217)*uNight-.091);
+        roof+=vec3(.053,.044,.034)*street*(1.-uNight);
+        sky=mix(roof,sky,smoothstep(line-1.54,line+1.7,h));
+      }
+      if(h<72.){
+        float bank=-56.+29.*sin(turn*62.832)+13.*cos(turn*125.664);
+        float grove=0.;
+        for(int i=0;i<2;i++){
+          float f=float(i),piece=turn*(233.+f*102.)+f*8.;
+          float leaf=fract(sin(mod(floor(piece),233.+f*102.)*.593+f)*279.52);
+          float spread=abs(fract(piece)-.5)*2.;
+          float crown=bank+leaf*29.+(24.+leaf*21.)*sqrt(max(0.,1.-spread*spread))-41.*f;
+          float branch=smoothstep(crown-13.,crown+6.,h+12.*(haze-.45));
+          float slope=clamp((crown-h)*.021,0.,1.);
+          vec3 green=mix(vec3(.488,.541,.417),vec3(.342,.397,.32),slope);
+          green+=vec3(.065,.063,.03)*(leaf-.5)+.062*(1.-f);
+          sky=mix(green*(1.-uNight*.83),sky,branch);
+          grove+=slope;
+        }
+        float shore=smoothstep(-169.,-144.,h);
+        vec3 heath=mix(vec3(.337,.397,.298),vec3(.547,.556,.409),shore*.5+haze*.38);
+        sky=mix(heath*(1.-uNight*.84),sky,smoothstep(-147.,-83.,h+9.*grove));
+      }
+    }
+    gl_FragColor=vec4(sky,1.);return;
+  }
   bool panorama=int(vLook.a+.5)==103;
   vec2 sheet=vPos.xy;
   float rise=0.,slope=0.;

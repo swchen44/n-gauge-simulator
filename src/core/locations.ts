@@ -62,7 +62,7 @@ export class TableGrid {
   }
   square(p:Installation){return square(p,this.w,this.d)}
   squares(list:Installation[]){return squares(list,this.w,this.d)}
-  zone(p:Installation,l:Lang){return zone(p,l,this.w)}
+  zone(p:Installation,l:Lang){return zone(p,l,this.w,this.d)}
 }
 export function square(p:Installation,width=5000,depth=2500){
   if(onWall(p))return '—'
@@ -79,13 +79,42 @@ export function squares(places:Installation[],width=5000,depth=2500){
   }
   return cells
 }
-export function zone(p:Installation & {example?:Shot},l:Lang,width=5000){
+export function zone(p:Installation & {example?:Shot},l:Lang,width=5000,depth=2500){
   if(p.example)return tr(p.example.name,l)
   if(p.moving){
     const car=Number(p.key.split('-').at(-1))+1
     return p.key.split('-')[0]+(l===0?' 線 · ':l===3?' 线 · ':' · ')+carName(car,l)
   }
   const [x,y,z]=p.pos
+  if(depth===2200){
+    if(['shell','timber','bc-base','bc-cobbles'].includes(p.sku))return tr(['全桌範圍','Whole layout'],l)
+    if(belowDeck(p))return tr(['桌下','Under table'],l)
+    if(z< -798||Math.abs(x)>2150)return tr(['回程線','Return line'],l)
+    if(p.sku==='bc-time'||x>568&&x<900&&z>680)return tr(['紅球報時所','Meridian Lock'],l)
+    if(p.sku==='bc-wheel')return tr(['伯爵宮大摩天輪','The Great Wheel'],l)
+    if(p.sku==='bc-palace'||x>-300&&x<26&&z< -39)return tr(['西敏宮','Westminster'],l)
+    if(x>4&&x<675)return tr(['泰晤士河','Thames'],l)
+    if(x>670&&x<1027&&z>287)return tr(['星拱隧道','The star tunnel'],l)
+    if(x>1027&&z>615)return tr(['學院湖','College lake'],l)
+    if(x>996&&z>366)return tr(['星潮學院站','Tidemere College'],l)
+    if(x>=675)return tr(['星潮魔法學院','Tidemere College'],l)
+    if(x< -834&&z>795)return tr(['鐘庭站前廣場','Bellcourt Square'],l)
+    if(x< -834&&z>274)return tr(['鐘庭總站','London Bellcourt'],l)
+    return tr(['麵包巷','Baker’s Yard'],l)
+  }
+  if(depth===1500){
+    if(['shell','ground','timber'].includes(p.sku))return tr(['全桌範圍','Whole layout'],l)
+    if(y< -140)return tr(['桌下','Under table'],l)
+    if(p.sku==='fr-sky'||z< -528&&Math.abs(x)<1849)return tr(['回程線','Return line'],l)
+    if(p.sku==='fr-light'||z< -171&&x>444&&x<933)return tr(['燈塔沙丘','Lighthouse dunes'],l)
+    if(x>784&&x<1489&&z>350)return tr(['海灘','Beach'],l)
+    if(x>1240&&z< -132)return tr(['凱圖姆','Keitum'],l)
+    if(x>869)return tr(['韋斯特蘭','Westerland'],l)
+    if(x< -885&&z< -151)return tr(['防潮堤牧場','Dike pastures'],l)
+    if(x< -1100)return tr(['尼比爾','Niebüll'],l)
+    if(x< -885)return tr(['克蘭克斯比爾','Klanxbüll'],l)
+    return tr(Math.abs(z-137.5)<111?['海堤','Causeway']:['潮間帶','Tidal flats'],l)
+  }
   if(width===4000&&onWall(p))return tr(['山景背板','Mountain backdrop'],l)
   if(p.sku==='shell'||p.size[0]>=width*.8&&p.sku!=='vault')return tr(['全桌範圍','Whole layout'],l)
   if(p.sku==='riser')return tr(['路基支架','Roadbed risers'],l)

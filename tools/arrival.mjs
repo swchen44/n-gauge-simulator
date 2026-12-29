@@ -9,6 +9,8 @@ import {openBrowser,save,frames} from './browser.mjs'
 import {room as first} from '../src/rooms/01/room.ts'
 import {room as third} from '../src/rooms/03/room.ts'
 import {room as second} from '../src/rooms/02/room.ts'
+import {room as fourth} from '../src/rooms/04/room.ts'
+import {room as fifth} from '../src/rooms/05/room.ts'
 
 const page=resolve(process.argv[3]||'dist/index.html')
 const out=process.argv[2]||'.work/arrival'
@@ -65,7 +67,7 @@ async function verify(room,hidden){
     await p.waitForFunction(()=>window.game?.ready,null,{polling:90,timeout:60000})
     const start=await snapshot(),elapsed=await p.evaluate(()=>Math.round(performance.now()))
     assert.equal(start.room,room.id)
-    assert.equal(start.id,room===third?'ALISHAN':room===second?'HEIDI':'383')
+    assert.equal(start.id,room===second?'HEIDI':room.traffic[0].stock)
     assert.equal(start.label,title)
     assert.deepEqual(start.opening,[title])
     assert.equal(start.canvases,1)
@@ -93,4 +95,4 @@ async function verify(room,hidden){
     await save(join(out,'report.json'),report)
   }finally{await run.browser.close()}
 }
-for(const room of [first,second,third])for(const hidden of [false,true])await verify(room,hidden)
+for(const room of [first,second,third,fourth,fifth])for(const hidden of [false,true])await verify(room,hidden)

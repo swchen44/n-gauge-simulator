@@ -4,18 +4,21 @@ import type {Railway} from '../core/operation.ts'
 import {icon} from './marks.ts'
 import photographs from '../rooms/02/journeys.generated.json' with {type:'json'}
 
+import london from '../rooms/05/journeys.generated.json' with {type:'json'}
+import sylt from '../rooms/04/journeys.generated.json' with {type:'json'}
 import forest from '../rooms/03/journeys.generated.json' with {type:'json'}
-const prints:Record<string,string>={...photographs,...forest}
+const prints:Record<string,string>={...photographs,...forest,...sylt,...london}
 export const journeyLabels={
   title:['山線之旅','Alpine journeys'],
   resume:['回到我的列車','Return to my trains'],
   help:['選一個場景開始駕駛。保留此分頁，隨時從這裡回到原來的列車。','Choose a scene to drive. You can return here to resume your original trains in this tab.']
 } as const
 
+const title=(r:Railway,l:Lang)=>tr(r.layout.id==='05'?['鐘庭之旅','Bellcourt journeys']:r.layout.id==='04'?['北海之旅','North Sea journeys']:journeyLabels.title,l)
 export function tripButton(r:Railway,l:Lang){
   if(!r.layout.journeys?.length)return ''
   const id=currentJourney(r)
-  const name=tr(journeyLabels.title,l)
+  const name=title(r,l)
   return `<div class="tripTools">
     <button class="keepsake trips" data-do="journeys" aria-haspopup="dialog">
       ${icon('map',17)}${name} <small>${r.layout.journeys.length}</small>${icon('next',13)}
@@ -30,7 +33,7 @@ export function tripPicker(r:Railway,l:Lang,select:(id:string)=>void){
   d.id='excursions'
   d.setAttribute('aria-labelledby','tripHeading')
   d.setAttribute('aria-describedby','tripHelp')
-  d.innerHTML=`<header>${icon('map',25)}<h2 id="tripHeading">${tr(journeyLabels.title,l)}</h2>
+  d.innerHTML=`<header>${icon('map',25)}<h2 id="tripHeading">${title(r,l)}</h2>
     ${id?`<button class="tripHome" data-trip="return">${icon('reset',16)}${tr(journeyLabels.resume,l)}</button>`:''}
     <button data-dismiss autofocus aria-label="${tr(['關閉','Close'],l)}">${icon('close',24)}</button></header>
     <p id="tripHelp">${tr(journeyLabels.help,l)}</p>

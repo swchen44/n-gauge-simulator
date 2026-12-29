@@ -97,7 +97,7 @@ export class Album{
       <button data-album="starred" title="${t('favourites')}" aria-label="${t('favourites')}" aria-pressed="${this.region==='favourites'}">${icon('star',17)}</button>
       </div>
       <div class="narrow">
-        <select id="collectionRegion" aria-label="${t('allRegions')}">${(['allRegions','CH','TW','JP','DE','workshop','favourites'] as const)
+        <select id="collectionRegion" aria-label="${t('allRegions')}">${(['allRegions','CH','TW','JP','DE','GB','workshop','favourites'] as const)
           .filter(k=>k==='allRegions'||k==='favourites'||this.rail.layout.catalogue.some(e=>e.region===k)).map(k=>
           `<option value="${k}" ${this.region===k?'selected':''}>${t(k)}</option>`).join('')}</select>
         <select id="collectionType" aria-label="${t('all')}">${(['all',...categories] as const).map(k=>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#123c35">
+  <title>鐘庭車站與星潮號 · 1905 倫敦｜N 規鐵道 第五房設計預覽</title>
+  <style><!--STYLE--></style>
+</head>
+<body>
+  <div id="book">
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 64 59" role="img" aria-label="玻璃拱棚與車站鐘" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+          <path d="M3 53h58M8 22v29m48 0V22M4 48V32a28 26 0 0156 0v16M8 32a24 22 0 0148 0M5 33h54M14 45V33m36 12V33M32 10v6M12 19l10 8m30-8-10 8M21 13l6 9m16-9-6 9M17 49l10-12m20 12L37 37M25 49l5-12m9 12-5-12M24 45h16M27 41h10"/>
+          <circle cx="32" cy="26" r="9"/><path d="M32 19v7l5 3M1 56h62"/>
+        </svg>
+        <div><h1>鐘庭車站與星潮號</h1><span lang="en">BELLCOURT RAILWAY · LONDON 1905</span></div>
+      </div>
+      <nav aria-label="設計預覽">
+        <button data-page="album" aria-current="page">旅程圖冊</button>
+        <button data-page="model">3D 模型桌</button>
+        <button data-page="study">配置與審查</button>
+      </nav>
+      <div class="issue"><strong>05</strong><div>模型室提案<br><small>N · 1∶148</small></div></div>
+    </header>
+    <main>
+      <section id="album" aria-label="六幕旅程概念圖">
+        <div id="spread">
+          <button id="plate" aria-label="放大概念圖">
+            <img id="photo" alt="">
+            <span class="origin">概念圖</span><span class="expand" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10V3h7m4 0h7v7M3 14v7h7m4 0h7v-7"/></svg></span>
+          </button>
+          <article class="letter">
+            <div id="story" aria-live="polite"></div>
+            <div class="turn"><button id="look" class="solid"></button>
+              <button class="arrow prev" aria-label="上一張">‹</button><button class="arrow next" aria-label="下一張">›</button>
+            </div>
+          </article>
+        </div>
+        <div class="stops" aria-label="沿線六景"></div>
+        <footer>
+          <span>1905 年 9 月　倫敦鐘庭站　<span class="gold">✦</span>　星潮魔法學院</span>
+          <span>原創故事與 AI 概念圖　·　<a href="#study">查看史料與模型尺寸</a></span>
+        </footer>
+      </section>
+      <section id="model" aria-label="可旋轉的 3D 配置模型" hidden>
+        <div id="viewer">
+          <div id="viewport">
+            <canvas tabindex="0" aria-label="3D 模型桌。拖曳旋轉、右鍵平移、滾輪縮放。"></canvas>
+            <div class="sash" aria-hidden="true"></div>
+            <svg viewBox="0 0 224 86" class="ticket" aria-hidden="true" hidden>
+              <path d="M2 2H222V35Q206 43 222 51V84H2V51Q18 43 2 35Z M182 21L187 36 204 36 191 47 195 63 182 54 168 63 173 47 160 36 177 36Z" fill="#f4dfab" fill-rule="evenodd" stroke="#8a5223" stroke-width="1.8"/>
+              <path d="M146 3V83" stroke="#83522a" fill="none" stroke-dasharray="3 3"/>
+              <g font-family="Georgia,serif" fill="#613612" text-anchor="middle">
+                <text x="77" y="19" font-size="9" letter-spacing="1.1">BELLCOURT RAILWAY</text>
+                <path d="M18 26H136M18 59H136" fill="none" stroke="#9b7040" stroke-width="1.2"/>
+                <text x="77" y="49" font-size="17" letter-spacing=".7">TIDEMERE</text>
+                <text x="77" y="74" font-size="10" letter-spacing="1.3">SEPT. 1905</text>
+              </g>
+            </svg>
+            <div id="reflection" hidden aria-hidden="true"></div>
+            <div class="plateName"><strong id="camera"></strong><span id="moment"></span></div>
+            <div class="badge">3D 配置模型</div>
+            <div id="nowebgl" hidden>這個瀏覽器無法顯示 WebGL 2。仍可閱讀圖冊，或打開配置圖查看各景位置。<br><a href="#study">打開配置圖</a></div>
+          </div>
+          <div id="controls">
+            <div class="route">
+              <button id="start" class="solid">全程試乘</button><button id="play" class="outline">行車</button>
+              <input type="range" id="seek" min="0" max="1000" step="1" value="0" aria-label="行車進度">
+              <output for="seek" id="position">0%</output>
+            </div>
+            <div class="cameraList" aria-label="取景選項">
+              <button data-mode="table" title="重設視角，看到完整桌面">全桌</button>
+              <button data-mode="roof">掀開拱棚</button>
+              <button data-mode="viaduct">九孔橋</button>
+              <button data-mode="street">街上散步</button>
+              <button data-mode="wheel">摩天輪</button>
+              <button data-mode="river">河橋</button>
+              <button data-mode="left">左窗</button>
+              <button data-mode="right">右窗</button>
+              <button data-mode="replay">重播報時</button>
+              <button data-mode="steps">學院階梯</button>
+            </div>
+          </div>
+        </div>
+        <div class="stops" aria-label="六個取景點"></div>
+        <footer>
+          <span id="hint">單指或左鍵旋轉　·　雙指或右鍵平移　·　捏合或滾輪縮放　·　空白鍵播放</span>
+          <span>模型簡化了材質和人物，供檢查空間與運鏡。　<a href="#album">回到概念圖</a></span>
+        </footer>
+      </section>
+      <section id="study" aria-label="桌面配置、備料與設計審查" hidden></section>
+    </main>
+  </div>
+  <dialog id="lightbox" aria-label="放大概念圖">
+    <img alt=""><div><button class="arrow prev" aria-label="上一張">‹</button><span></span><button class="arrow next" aria-label="下一張">›</button><button id="close" aria-label="關閉">×</button></div>
+  </dialog>
+  <section id="paper" aria-label="列印版"></section>
+  <script id="plates" type="application/json"><!--PLATES--></script>
+  <script><!--SCRIPT--></script>
+</body>
+</html>

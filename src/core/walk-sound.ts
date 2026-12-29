@@ -3,7 +3,7 @@ import {clamp,rng} from './geometry.ts'
 // Distance is measured along the actual boardwalk. Seeking in the preview
 // or reversing the walk must not queue a backlog of impacts.
 export type ListenerOnFoot={
-  path:{kind:'grove'|'sunrise',length:number}
+  path:{kind:'grove'|'sunrise'|'street'|'college'|'square',length:number}
   progress:number
   moving:boolean
 }
@@ -78,6 +78,7 @@ export class TrailSound {
   }
   update(listener:ListenerOnFoot){
     const {path,progress,moving}=listener,forest=path.kind==='grove',now=this.ctx.currentTime
+    const city=path.kind==='street'||path.kind==='square'
     const wind=clamp(.48+.31*Math.sin(now*1.21)+.21*Math.sin(now*.57))
     this.mix.gain.setTargetAtTime(moving?.087+.046*wind:0,now,moving?.152:.028)
     this.breeze.frequency.setTargetAtTime((forest?308:193)+wind*214,now,.27)
@@ -87,7 +88,7 @@ export class TrailSound {
     if(moving&&progress<1&&this.previous!==undefined&&Math.abs(foot-this.previous)===1)
       this.step(foot,forest||progress>.73)
     this.previous=foot
-    if(moving&&now>this.nextCall)this.call()
+    if(!city&&moving&&now>this.nextCall)this.call()
   }
   leave(){
     const now=this.ctx.currentTime

@@ -3,15 +3,24 @@ import {join} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import assert from 'node:assert/strict'
 
-// Both title formats use the same live view of the red train at Shenmu.
+// Keep both locomotives in frame for the tall and wide storefront covers.
+async function london(page,bridge){
+  await page.evaluate(bridge=>{
+    const {rail:r,stage,camera,fleet,london}=game
+    r.paused=true;london.autoFollow=false
+    r.trains.get('A').s=bridge?2032:610
+    r.trains.get('B').s=bridge?2522:1004
+    fleet.update(r)
+    camera.preset(bridge?'meeting':'station',true)
+    camera.illuminate(true)
+    stage.pausedFrame.invalidate()
+  },bridge)
+}
 export async function coverPhoto(path){
   const r=await openBrowser(1920,1200,process.env.URL||'dist/index.html')
   try{
-    await r.go('room=03&stop=shenmu&view=shenmu&clean&freeze&quality=high&time=10:15')
-    await r.page.evaluate(()=>{
-      game.camera.example({id:'cover',name:['',''],eye:[1002,579,-491],target:[1148,557,-572],fov:27,aperture:.224},true)
-      game.stage.pausedFrame.invalidate()
-    })
+    await r.go('room=05&clean&freeze&quality=high&time=12:43')
+    await london(r.page,true)
     await frames(r.page,24)
     await r.page.screenshot({path})
     assert.deepEqual(r.errors,[])
@@ -31,17 +40,36 @@ export async function listingPhotos(out,width=960){
   try{
     const entrance=/^https?:/.test(file)?new URL(file):pathToFileURL(file)
     entrance.searchParams.set('lang','en')
+    await p.setViewportSize({width:1600,height:900})
     await p.goto(entrance.href)
     await p.waitForSelector('#entrance')
     await p.evaluate(()=>Promise.all([...document.images].map(img=>img.decode())))
+    await p.screenshot({path:'docs/photos/rooms.jpg',quality:92})
+    await p.setViewportSize({width,height:width*9/16})
+    await frames(p,5)
     await p.screenshot({path:join(out,'rooms.png')})
+    await r.go('room=05&clean&freeze&quality=high&time=12:43')
+    await london(p,true)
+    await shot('thames')
+    await london(p,false)
+    await shot('bellcourt')
+    await r.go('room=04&clean&freeze&quality=high&time=11:00')
+    await p.evaluate(()=>{
+      const {rail,stage,camera,fleet,tide}=game
+      rail.trains.get('A').s=2316
+      rail.trains.get('B').s=3712
+      tide.setLevel(.58);fleet.update(rail)
+      camera.example({id:'sylt',name:['',''],eye:[948,112,529],target:[662,30,121],fov:28,aperture:.244},true)
+      camera.illuminate(true);stage.pausedFrame.invalidate()
+    })
+    await shot('sylt')
     await r.go('freeze&clean&quality=high&time=12:00')
     await shot('station')
     await r.go('freeze&lang=en&view=valley&quality=high&part=20-430')
     await p.waitForFunction(()=>game.ui.parts.sku==='20-430')
     await shot('parts-en')
     await r.go('room=02&clean&freeze&time=daytime&quality=high')
-    for(const [id,seconds] of [['viaduct',1.75],['driver',0]]){
+    {
       await p.evaluate(({id,seconds})=>{
         const {stage,rail,ui}=game
         ui.journey(id)
@@ -49,19 +77,10 @@ export async function listingPhotos(out,width=960){
         if(seconds)rail.tick(seconds)
         rail.paused=true
         stage.pausedFrame.invalidate()
-      },{id,seconds})
-      await shot(id)
+      },{id:'viaduct',seconds:1.75})
+      await shot('viaduct')
     }
     await r.go('room=03&stop=fenqihu&view=fenqihu&clean&freeze&quality=high&time=08:51')
-    await shot('fenqihu')
-    await p.evaluate(()=>{
-      const {camera,rail,fleet,stage}=game
-      rail.active.s=11147
-      fleet.update(rail)
-      camera.preset('valley',true)
-      stage.pausedFrame.invalidate()
-    })
-    await shot('canyon')
     await p.evaluate(()=>{
       const {camera,studio,stage}=game
       studio.minute=studio.dawn+10

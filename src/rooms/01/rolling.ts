@@ -39,7 +39,7 @@ function underframe(g:Shop,m:Stock,i:number,ext:number){
     g.tube([-34,6.84,s*8.06],[34,6.84,s*8.06],.44,0x5a5a51,M.zinc)
   }
 }
-function wheel(g:Shop){
+export function wheel(g:Shop){
   g.cyl(0,0,0,1.16,12,0x595951,M.steel,[PI/2,0,0])
   for(const s of sides){
     const wheel=(r:number,z:number,w:number,c:number,m:number)=>g.shape('turning',0,0,s*z,2*r,w,2*r,c,m,[PI/2,0,0])
@@ -344,8 +344,8 @@ function pose(g:T.Group,p:Pose){g.position.set(...pos(p));g.rotation.set(0,-p.a,
 export type MakeGroup=(fn:(g:Shop)=>void,parent?:T.Group)=>T.Group
 export type RollingWorkshop={
   paint:(g:Shop,m:Stock,i:number,lamp:Fittings,riders:Rider[])=>boolean
-  drive?:(shell:string,group:MakeGroup,body:T.Group)=>Built['drive']
-  instrument?:(v:Vehicle,group:MakeGroup,body:T.Group)=>Built['instrument']
+  drive?:(shell:string,group:MakeGroup,body:T.Group,vehicle:Vehicle)=>Built['drive']
+  instrument?:(v:Vehicle,group:MakeGroup,body:T.Group,riders:Rider[])=>Built['instrument']
 }
 class Model {
   root=new T.Group()
@@ -385,7 +385,7 @@ class Model {
       },body)
       const wb=v?.wheelbase??m.wheelbase,axles=v?.axles??2
       const isSteam=v?.shell==='pacific',tender=v?.shell==='tender',tiny=v?.shell==='kiso'
-      const customDrive=v&&workshop?.drive?.(v.shell,group,body)
+      const customDrive=v&&workshop?.drive?.(v.shell,group,body,v)
       const trucks=(customDrive?[]:[1,-1]).map((end:number)=>{
         const count=isSteam?(end===1?2:1):axles
         const base=isSteam?9.12:wb
@@ -410,7 +410,7 @@ class Model {
         }
       },body)
       const part:Built={slot,body,trucks,head:lamps(true),tail:lamps(false),drive:customDrive}
-      if(v)part.instrument=workshop?.instrument?.(v,group,body)
+      if(v)part.instrument=workshop?.instrument?.(v,group,body,this.riders)
       if(isSteam||v?.shell==='puff')part.drive=valveGear(group,body,isSteam)
       this.parts.push(part)
       if(i>0)this.drawbars.push(group(g=>{
@@ -441,10 +441,6 @@ class Model {
   update(stage:Stage){
     const t=this.train,forward=t.orientation===t.dir
     this.state=cars(t)
-    for(const {part,car,at,yaw} of this.riders){
-      const c=this.state[car]
-      part.pos=bodyPoint(c,...at);part.yaw=c.pose.a+yaw
-    }
     this.state.forEach((c,i)=>{
       const p=this.parts[i],item=this.items[i]
       item.pos=pos(c.pose);item.yaw=c.pose.a
@@ -455,7 +451,7 @@ class Model {
       stage.uniform.uCabin.value[p.slot]=t.interior?1:0
       if(t.headlights && (forward?i===0:i===this.parts.length-1)){
         const car=t.stock.vehicles?.[i]
-        const tailOnly=!!car&&!forward&&['blue','chu','kiso','future','hopper','panorama','landau','bernina','ew1'].includes(car.shell)
+        const tailOnly=!!car&&!forward&&['blue','chu','kiso','future','hopper','panorama','landau','bernina','ew1','laeks','autoflat','bpmmz','prussia','pullman'].includes(car.shell)
         if(!tailOnly)stage.headlamp(bodyPoint(c,(c.length*.5-1.8)*(forward?1:-1),13.7),c.pose.a+(forward?0:PI),1,(c.pose.incline??0)*(forward?1:-1))
       }
       p.trucks.forEach((truck,j)=>{
@@ -472,6 +468,10 @@ class Model {
           Math.atan2(u[1]-v[1],Math.hypot(u[2]-v[2],u[0]-v[0])),'YZX')
       }
     })
+    for(const {part,car,at,yaw} of this.riders){
+      const c=this.state[car]
+      part.pos=bodyPoint(c,...at);part.yaw=c.pose.a+yaw
+    }
   }
 }
 export class Fleet {

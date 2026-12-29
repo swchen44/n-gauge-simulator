@@ -9,6 +9,10 @@ import {crest,icon} from './marks.ts'
 import type {Railway} from '../core/operation.ts'
 import {fitTable,spaceLabels} from './space.ts'
 import {room as forest} from '../rooms/03/room.ts'
+import {room as bellcourt} from '../rooms/05/room.ts'
+import londonPhoto from '../rooms/05/cover.generated.json' with {type:'json'}
+import {room as sylt} from '../rooms/04/room.ts'
+import syltPhoto from '../rooms/04/cover.generated.json' with {type:'json'}
 import alishan from '../rooms/03/cover.generated.json' with {type:'json'}
 import covers from './room-covers.generated.json' with {type:'json'}
 
@@ -17,7 +21,7 @@ export const switchLabel=(l:Lang)=>tr(['切換房間','Switch rooms'],l)
 // to the room in which it was selected. A host may disallow replaceState.
 export function roomAddress(id:string){
   const url=new URL(location.href)
-  for(const k of ['part','area','layer','sample','album','ride','journey','speed','car','view','side','aisle','settings','clean','space','stop','walk','direction','pace'])
+  for(const k of ['part','area','layer','sample','album','ride','journey','speed','car','view','side','aisle','settings','clean','space','stop','walk','direction','pace','tide'])
     url.searchParams.delete(k)
   url.searchParams.set('room',id)
   return url
@@ -25,7 +29,9 @@ export function roomAddress(id:string){
 const gallery=[
   {place:minase,image:covers['01'],photo:covers.entrance['01'],name:['水瀨川','Minasegawa'],scene:['日本・溪谷車站與朱橋','Japan · Valley station and red bridge']},
   {place:alpine,image:covers['02'],photo:covers.entrance['02'],name:['鷹谷','Falkental'],scene:['瑞士・螺旋山線與鐘堡','Switzerland · Mountain spirals and castle']},
-  {place:forest,image:alishan.card,photo:alishan.entry,name:['阿里山','Alishan'],scene:['台灣・森林鐵路與日出','Taiwan · Forest railway and sunrise']}
+  {place:forest,image:alishan.card,photo:alishan.entry,name:['阿里山','Alishan'],scene:['台灣・森林鐵路與日出','Taiwan · Forest railway and sunrise']},
+  {place:sylt,image:syltPhoto.card,photo:syltPhoto.entry,name:['敘爾特','Sylt'],scene:['德國・北海潮汐與運車列車','Germany · Tides and car trains']},
+  {place:bellcourt,image:londonPhoto.card,photo:londonPhoto.entry,name:['倫敦・鐘庭','London Bellcourt'],scene:['英國・蒸汽特快與魔法學院','Britain · Steam express and magic college']}
 ] as const
 
 // The entrance is independent of the renderer. Only the chosen room gets a

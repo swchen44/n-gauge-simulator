@@ -50,6 +50,11 @@ Thumbs.db
 !/docs/photos/alishan*.jpg
 !/docs/FALKENTAL.md
 !/docs/ALISHAN.md
+!/docs/SYLT.md
+!/docs/BELLCOURT.md
+!/docs/bellcourt/
+!/docs/photos/sylt*.webp
+!/docs/photos/bellcourt*.webp
 !/docs/falkental/
 /docs/falkental/*
 !/docs/falkental/index.html

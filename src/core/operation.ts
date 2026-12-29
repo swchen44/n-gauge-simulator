@@ -3,14 +3,17 @@ import {advanceMountain,alignTrain,beginAscentOrDescent,mountainPose} from './mo
 import type { Circuit, Layout, Stock } from './types.ts'
 
 export const lengthOf=(model:Stock)=>model.lengths.reduce((a,b)=>a+b,0)
-export type Failure='occupied'|'radius'|'tooShort'|'moving'|'locked'|'buffer'|'noTrain'|'points'|'wrongSide'
+export type Failure='occupied'|'radius'|'tooShort'|'moving'|'locked'|'loading'|'buffer'|'noTrain'|'points'|'wrongSide'
 export type Result=Failure|undefined
 export const toSpeed=(kmh:number,scale:number)=>kmh*1000000/(3600*scale)
 export type Train={
   stock:Stock, route:Circuit, s:number, dir:number, orientation:number,
   v:number, requested:number, auto:boolean, hold:number,
-  onSpur:boolean, leg?:number, travelled:number, departed:boolean, braking:boolean,
-  door:number, lastStop?:'buffer'|'station',laps:number
+  onSpur:boolean, leg?:number, travelled:number, departed:boolean, braking:boolean
+  /** A booked stop on an excursion and its temporary loading interlock. */
+  callAt?:number,loading?:boolean
+  passengerPoint?:(car:number,x:number,y:number,z:number)=>V3,
+  door:number, lastStop?:'buffer'|'station'|'signal',laps:number
   headlights:boolean,interior:boolean,chosenCar:number,entry?:number
 }
 export type Car={pose:Pose, roll:number,axis:number,bogies:[Pose,Pose], pitch:number, s:number, length:number}
@@ -160,6 +163,7 @@ export class Railway {
   // One independent DC block per circuit. The spur is part of that block.
   check(id:string,model:string,swap=false,through=false,s?:number):Result {
     const r=this.route(id),m=this.model(model),t=this.trains.get(id)
+    if(t?.loading)return 'loading'
     if(!swap && t)return 'occupied'
     if(swap&&!t)return 'noTrain'
     if(t?.v)return 'moving'
@@ -184,6 +188,7 @@ export class Railway {
   remove(id=this.selected):Result {
     const t=this.trains.get(id)
     if(!t)return 'noTrain'
+    if(t.loading)return 'loading'
     if(t.v)return 'moving'
     this.trains.delete(id)
     this.updateCrossings(0)
@@ -191,16 +196,17 @@ export class Railway {
   }
   reverse(t=this.active):Result {
     if(!t)return 'noTrain'
+    if(t.loading)return 'loading'
     if(t.v)return 'moving'
     t.dir=-t.dir;t.hold=0;t.departed=true;t.lastStop=undefined;t.door=0
   }
   throttle(kmh:number,t=this.active){
-    if(!t)return
+    if(!t||t.loading)return
     t.requested=clamp(kmh,0,t.stock.limit??120);t.auto=false;t.hold=0
     if(kmh>0){beginAscentOrDescent(t);t.departed=true;t.lastStop=undefined}
   }
   cruise(t=this.active){
-    if(!t)return
+    if(!t||t.loading)return
     if(t.auto)this.throttle(t.v,t)
     else {
       beginAscentOrDescent(t)
@@ -275,6 +281,7 @@ export class Railway {
   advance(t:Train,dt:number) {
     const c=t.route,j=c.siding,L=c.path.length,half=lengthOf(t.stock)/2
     const factor=toSpeed(1,t.stock.scale??this.layout.scale)
+    if(t.loading)return
     if(c.stations)return advanceMountain(t,dt,factor)
     const decel=26, brake=decel*factor
     const towards=t.dir
@@ -282,7 +289,7 @@ export class Railway {
     if(t.hold>0){
       t.hold=Math.max(0,t.hold-dt)
       if(t.hold<=0 && t.lastStop==='buffer')t.dir*=-1
-      t.door=t.lastStop==='buffer'?0:clamp((t.hold-.35)*2)
+      t.door=t.lastStop==='buffer'||t.lastStop==='signal'?0:clamp((t.hold-.35)*2)
       return
     }
     t.door=0
@@ -294,10 +301,23 @@ export class Railway {
     }
     if(t.onSpur && j && towards===j.sign){
       left=j.path.length-spurD(t)-half-55;stop='buffer'
+    }else if(!t.onSpur&&t.callAt!==undefined){
+      left=mod((t.callAt-t.s)*towards,L)
     }else if(!t.onSpur && t.auto && half*2+12<=c.stop.length) {
-      const d=mod((c.stop.s-t.s)*towards,L)
-      if(t.departed && d>700 && d<L-120)t.departed=false
-      if(!t.departed)left=d
+      if(c.otherStops){
+        // Skip only the platform we have just left. An excursion may
+        // release the train between platforms, in either direction.
+        for(const q of [c.stop,...c.otherStops]){
+          const distance=mod((q.s-t.s)*towards,L)
+          if(half*2+12>q.length||t.departed&&distance<120)continue
+          left=Math.min(left,distance)
+        }
+        if(left<L-120)t.departed=false
+      }else{
+        const d=mod((c.stop.s-t.s)*towards,L)
+        if(t.departed && d>700 && d<L-120)t.departed=false
+        if(!t.departed)left=d
+      }
     }
     const limit=Math.sqrt(Math.max(0,2*brake*left))/factor
     const target=Math.min(t.requested,limit)
@@ -307,6 +327,9 @@ export class Railway {
     const old=t.s
     t.s+=towards*dist;t.travelled+=dist*towards
     if(left<=dist+1e-4 && t.requested>0){
+      if(t.callAt!==undefined&&stop==='station'){
+        t.s=t.callAt;t.callAt=undefined
+      }
       t.v=0;t.lastStop=stop;t.departed=true
       if(t.auto)t.hold=stop==='buffer'?3:6
       else t.requested=0

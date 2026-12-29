@@ -1,0 +1,222 @@
+[
+  [
+    0,
+    "station",
+    275,
+    0,
+    463,
+    1.65,
+    "阿里山森林鐵路",
+    "ALISHAN FOREST RAILWAY     /     N   03"
+  ],
+  [
+    6,
+    "gate",
+    769,
+    27,
+    494,
+    0,
+    "嘉義 · 北門",
+    "CHIAYI   —   BEIMEN      /      30 m"
+  ],
+  [
+    10,
+    "riverside",
+    1867,
+    33,
+    506,
+    0,
+    "竹崎 · 溪橋",
+    "ZHUQI     /     OVER THE RIVER"
+  ],
+  [
+    15,
+    "follow",
+    2720,
+    29,
+    523,
+    0,
+    "樟腦寮",
+    "ZHANGNAOLIAO     /     INTO THE FOOTHILLS"
+  ],
+  [
+    20,
+    "spiral",
+    6555,
+    38,
+    540,
+    0,
+    "獨立山螺旋",
+    "DULISHAN     /     THE SPIRAL"
+  ],
+  [
+    24,
+    "desk",
+    8461,
+    32,
+    587,
+    0,
+    "穿過林間隧道",
+    "IN THE DRIVING COACH"
+  ],
+  [
+    29,
+    "cedars",
+    9010,
+    35,
+    610,
+    0,
+    "獨立山 · 候車亭",
+    "DULISHAN     /     743 m"
+  ],
+  [
+    34,
+    "valley",
+    10994,
+    35,
+    648,
+    0,
+    "出谷高架橋",
+    "ABOVE THE LOWER LINE"
+  ],
+  [
+    39,
+    "town",
+    12323,
+    36,
+    694,
+    0,
+    "奮起湖",
+    "FENQIHU     /     1,403 m"
+  ],
+  [
+    43,
+    "fenqihu",
+    12519,
+    24,
+    704,
+    0,
+    "",
+    ""
+  ],
+  [
+    47,
+    "lunch",
+    12651,
+    0,
+    715,
+    8,
+    "月台上的便當",
+    "LUNCH ON THE PLATFORM"
+  ],
+  [
+    50,
+    "tea",
+    13483,
+    31,
+    777,
+    0,
+    "茶園與柳杉",
+    "TEA GARDENS AND JAPANESE CEDARS"
+  ],
+  [
+    54,
+    "wall",
+    17170,
+    30,
+    850,
+    0,
+    "第一分道 · 火車碰壁",
+    "SWITCHBACK   I     /     CHANGING ENDS"
+  ],
+  [
+    61,
+    "follow",
+    17342,
+    21,
+    880,
+    0,
+    "",
+    ""
+  ],
+  [
+    66,
+    "shenmu",
+    22925,
+    31,
+    940,
+    0,
+    "神木車站",
+    "SHENMU     /     2,138 m"
+  ],
+  [
+    72,
+    "grove",
+    23218,
+    0,
+    946,
+    0.431,
+    "巨木群棧道",
+    "THE RED CYPRESS TRAIL"
+  ],
+  [
+    79,
+    "alishan",
+    25688,
+    32,
+    1032,
+    0,
+    "阿里山車站",
+    "ALISHAN     /     2,216 m"
+  ],
+  [
+    85,
+    "sakura",
+    26734,
+    24,
+    1043,
+    0,
+    "沼平 · 春櫻",
+    "ZHAOPING     /     2,274 m"
+  ],
+  [
+    89,
+    "zhushan",
+    28552,
+    30,
+    292,
+    0,
+    "祝山 · 觀日列車",
+    "ZHUSHAN     /     2,451 m"
+  ],
+  [
+    96,
+    "sunrise",
+    28831,
+    0,
+    297,
+    0.013,
+    "從月台走向觀日坪",
+    "FROM THE PLATFORM TO THE TERRACE"
+  ],
+  [
+    104,
+    "sunrise",
+    28831,
+    0,
+    321,
+    1,
+    "玉山山脈日出",
+    "FIRST LIGHT OVER THE YUSHAN RANGE"
+  ],
+  [
+    114,
+    "all",
+    734,
+    33,
+    400,
+    0,
+    "阿里山 · 03",
+    "N GAUGE SIMULATOR     /     4,000 × 2,000 mm"
+  ]
+]

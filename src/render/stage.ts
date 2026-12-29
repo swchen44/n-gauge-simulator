@@ -37,13 +37,15 @@ export class Stage {
   shadowCache=new ShadowCache()
   moving=new T.Group()
   sceneryLids=new T.Group()
+  // Props that lift with the scenery but must not enter the static shadow map.
+  sceneryMotion=new T.Group()
   get below(){return this.uniform.uSection.value<0}
   serviceView(open:boolean,below=false){
     if(this.sceneryLids.visible===!open&&this.below===below)return
     // Slice just below the cross members. Colour, pick and shadow passes
     // use the same clipping height, including the moving throttle dials.
     this.uniform.uSection.value=below?-258.25:10000
-    this.sceneryLids.visible=!open
+    this.sceneryLids.visible=this.sceneryMotion.visible=!open
     this.still.clear()
     this.farValid=this.nearValid=this.savedFrame=false
   }
@@ -120,6 +122,7 @@ export class Stage {
     this.uniform.uDials.value.set(Math.sin(hour),Math.cos(hour),Math.sin(hand),Math.cos(hand))
   }
   isolate=0
+  inspection?:Item
   selected=0
   private marked=new T.DataTexture(new Uint8Array(256*256),256,256,T.RedFormat)
   detail=1
@@ -232,7 +235,9 @@ export class Stage {
   /** Release model-specific GPU buffers at the door. Keep one WebGL
    * context, the warmed shader programs and the display-sized targets.
    * This avoids two full layouts resident at once on iOS. */
+  roomCleanup?:()=>void
   changeRoom(layout:Layout){
+    this.roomCleanup?.();this.roomCleanup=undefined
     const r=this.renderer,u=this.uniform
     r.setRenderTarget(null)
     this.scene.traverse(mesh=>{
@@ -242,6 +247,7 @@ export class Stage {
     r.renderLists.dispose()
     this.fixed.clear();this.moving.clear();this.roomSet.clear()
     this.sceneryLids.clear();this.fixed.add(this.sceneryLids)
+    this.sceneryMotion.clear()
     this.motion.clear();this.walls.clear();this.lightPositions.length=0
     this.panorama=undefined
     this.tiles=new Tiles()
@@ -340,6 +346,7 @@ export class Stage {
     this.still.clear()
     const selection=items.length?(closeUp?2:1):0
     if(target!==this.isolate||this.selected!==selection)this.savedFrame=false
+    this.inspection=isolated??chosen
     this.isolate=target
     this.selected=selection
     if(!this.selected)return

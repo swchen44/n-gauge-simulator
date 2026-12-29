@@ -3,6 +3,8 @@ import type {Layout} from '../core/types.ts'
 import type {Railway} from '../core/operation.ts'
 import {tr,type Lang} from '../i18n/index.ts'
 import photo01 from '../rooms/01/plan.generated.json' with {type:'json'}
+import photo05 from '../rooms/05/plan.generated.json' with {type:'json'}
+import photo04 from '../rooms/04/plan.generated.json' with {type:'json'}
 import photo03 from '../rooms/03/plan.generated.json' with {type:'json'}
 import photo02 from '../rooms/02/plan.generated.json' with {type:'json'}
 import {drawFloor,floorView,measure,type View} from './floor.ts'
@@ -91,7 +93,7 @@ export function fitTable(rooms:Layout[],current:Layout,l:Lang,rail?:Railway){
   function load(){
     select.value=room.id
     d.querySelector<HTMLElement>('aside p span')!.hidden=room.id!=='02'
-    photo.src=room.id==='03'?photo03.photo:room.id==='02'?photo02.photo:photo01.photo
+    photo.src=room.id==='05'?photo05.photo:room.id==='04'?photo04.photo:room.id==='03'?photo03.photo:room.id==='02'?photo02.photo:photo01.photo
     display()
   }
   photo.onload=paint

@@ -43,9 +43,11 @@ const choose=async id=>{
   assert((await p.locator('#stations h3').textContent()).includes(site(id).title[0]))
   assert(await p.evaluate(()=>document.querySelector('#stations img').naturalWidth>0))
 }
+const roomIds=panel=>p.locator(panel+' [data-visit]').evaluateAll(buttons=>buttons.map(b=>b.dataset.visit))
+let entranceIds
 const goRoom=async id=>{
   await tap('[data-do=rooms]')
-  assert.equal(await p.locator('#rooms [data-visit]').count(),3)
+  assert.deepEqual(await roomIds('#rooms'),entranceIds)
   await tap('#rooms [data-visit="'+id+'"]')
   await waitRoom(id)
 }
@@ -74,6 +76,8 @@ const direct=async (id,params)=>{
 try{
   await p.goto(base+'?lang=zh-TW&quality=eco')
   await p.waitForSelector('#entrance [data-visit="03"]')
+  entranceIds=await roomIds('#entrance')
+  assert(entranceIds.includes('04'))
   await snap('menu')
   await tap('#entrance [data-visit="03"]')
   await waitRoom('03')

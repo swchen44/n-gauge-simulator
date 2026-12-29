@@ -7,7 +7,7 @@ import { signs,sideOn,faceOn,along,across,rubber,black,seal,brass,aluminium,knuc
 
 const boiler=0x262629,soot=0x323130,iron=0x4b4540,steel=0x80796a,red=0xb52a19,green=0x205445
 type Assemble=(fn:(g:Shop)=>void,parent?:T.Group)=>T.Group
-function wheel(g:Shop,r:number,tiny:boolean) {
+export function wheel(g:Shop,r:number,tiny:boolean) {
   const rim=(size:number,w:number,z:number,c:number)=>g.shape('turning',0,0,z,size*2,w,size*2,c,M.steel,across)
   rim(.73,12.08,0,seal)
   for(const s of signs){

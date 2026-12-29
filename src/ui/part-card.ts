@@ -157,7 +157,7 @@ export async function partCard(layout:Layout,row:Row,index:number,photo:string,s
   const [w,,d]=layout.table
   words(g,1136,641,layout.id==='02'?w+' × '+d+' mm    /    381 mm':w/1000+' × '+d/1000+' m    /    '+t('halfMetre'),22,muted,495,500,'right')
   drawing(g,layout,places,item)
-  words(g,65,1254,square(item,w,d)+'    '+zone(item,l,w)+'    /    '+item.key,30,ink,1065,700)
+  words(g,65,1254,square(item,w,d)+'    '+zone(item,l,w,d)+'    /    '+item.key,30,ink,1065,700)
   const mm=(v:number)=>Number(v.toFixed(1))
   const [x,y,z]=item.pos
   words(g,65,1302,t('edgeLeft')+' '+mm(x+layout.table[0]/2)+' mm      '+t('edgeBack')+' '+mm(z+layout.table[2]/2)+' mm      Y '+mm(y)+' mm',25,muted,1064)

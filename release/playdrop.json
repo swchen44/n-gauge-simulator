@@ -3,13 +3,13 @@
     {
       "name": "n-gauge-simulator",
       "displayName": "n-gauge-simulator",
-      "version": "1.3.0",
+      "version": "1.4.0",
       "file": "index.html",
       "authMode": "NONE",
-      "subtitle": "Ride three N-scale mountain railways",
-      "description": "Start in Chiayi and follow the red forest train past tea fields and through the Dulishan spiral. Stop for a boxed lunch at Fenqihu, watch the train reverse on the grade and walk among the ancient cypresses at Shenmu. At Zhushan, climb the steps to the sunrise terrace.\n\nBack in the photo menu, ride the Shinano at Minasegawa or take the Glacier Express over a timber trestle at Falkental. Each room is a model layout. The Alishan model joins the main line and the sunrise branch for a continuous ride.\n\nTry a table in your floor plan. Tap a bridge or track to see its locations, quantities and shopping list. Check measurements and availability before buying. Play solo in ten languages. Use landscape on phones and tablets. The 3D rooms use WebGL 2. A 2D parts guide is also available.",
-      "controls": "Drag to orbit, right-drag or use WASD to pan, and scroll or pinch to zoom. In Alishan, press 5 for the whole mountain, 6 for overhead and F to follow the train.",
-      "releaseNotes": "Room 03 adds Alishan, with 20 stations, four reversals, a cypress boardwalk and sunrise at Zhushan. Pull back freely from the train or view the entire layout from above.",
+      "subtitle": "Five N-scale railways from London to Alishan",
+      "description": "Take the Tidemere Star from a glass-roofed station in 1905 London. Watch the red mail train pass on the Thames bridge, then follow either steam engine to the lakeside college. On Sylt, drive a yellow car onto a train and look out over the North Sea as the tide comes in.\n\nRide from Chiayi to sunrise at Alishan, take the Glacier Express over Falkental’s timber trestle or watch the Shinano arrive at Minasegawa. All five railways are tabletop layouts.\n\nTry a table in your floor plan. Tap a bridge or track to see its locations, quantities and shopping list. Check measurements and availability before buying. Play solo in ten languages. Use landscape on phones and tablets. The 3D rooms use WebGL 2. A 2D parts guide is also available.",
+      "controls": "Drag to orbit, right-drag or use WASD to pan, and scroll or pinch to zoom. In London, choose A or B, F to follow and V for a window seat.",
+      "releaseNotes": "Two new layouts bring the total to five. Ride the car train across the Sylt causeway or run two steam trains in opposite directions beneath Bellcourt’s glass roof and across the Thames.",
       "sourceRepository": "https://github.com/swchen44/n-gauge-simulator",
       "emoji": "🚆",
       "color": "#143830",
@@ -45,14 +45,14 @@
         "heroLandscape": "listing/landscape.png",
         "heroPortrait": "listing/portrait.png",
         "screenshotsLandscape": [
-          "listing/canyon.png",
+          "listing/thames.png",
           "listing/rooms.png",
+          "listing/sylt.png",
+          "listing/bellcourt.png",
+          "listing/sunrise.png",
           "listing/viaduct.png",
           "listing/station.png",
-          "listing/fenqihu.png",
-          "listing/driver.png",
-          "listing/parts-en.png",
-          "listing/sunrise.png"
+          "listing/parts-en.png"
         ],
         "videosLandscape": [
           "listing/journey.mp4"
@@ -61,59 +61,59 @@
       "listingLocalizations": {
         "zh-Hant": {
           "displayName": "n-gauge-simulator",
-          "subtitle": "從嘉義到祝山，開進三座 N 規鐵道模型",
-          "description": "從嘉義發車，搭紅色小火車穿過竹林、茶園，繞上獨立山。到奮起湖看月台上的鐵路便當，沿途看列車四次換端折返。神木站旁的棧道通往巨木群，祝山站外的階梯通往觀日坪。\n\n選房畫面還能帶你到水瀨川看信濃號進站，或搭鷹谷的冰河特快走上木棧橋。三間房都是桌上模型。阿里山這一桌把本線與祝山線接起來，同一班車就能從平地開到山頂。\n\n點橋樑或軌道可查配件、位置、數量和採購清單。在「家中試擺」輸入房間尺寸，購買前請再確認實物規格和供貨。單人遊玩，支援十種語言。手機和平板請橫放。3D 場景使用 WebGL 2，也可開啟 2D 配件圖鑑。",
-          "controls": "拖曳旋轉，右鍵拖曳或 WASD 平移，滾輪或雙指縮放。阿里山按 5 看全山、6 正俯視、F 恢復跟車。",
-          "releaseNotes": "第三間房阿里山開放了！沿線有 20 個車站、四處折返、神木站巨木步道和祝山日出。從跟車視角直接拉遠，就能俯瞰整座模型。"
+          "subtitle": "從倫敦到阿里山，搭遍五座 N 規鐵道模型",
+          "description": "1905 年的倫敦，星潮號從鐘庭總站的玻璃棚下出發，在泰晤士鐵橋與酒紅色子午郵車交會。換搭另一列車，或在湖畔下車走進學院。來到德國北海，把黃色小車開上敘爾特的運車列車，從前座看潮水慢慢淹過泥灘。\n\n在選房畫面挑一張照片。從嘉義搭小火車到祝山看日出、坐冰河特快過鷹谷的木棧橋，或在水瀨川看信濃號進站。五間房都是桌上模型。\n\n點橋樑或軌道可查配件、位置、數量和採購清單。在「家中試擺」輸入房間尺寸，購買前請再確認實物規格和供貨。單人遊玩，支援十種語言。手機和平板請橫放。3D 場景使用 WebGL 2，也可開啟 2D 配件圖鑑。",
+          "controls": "拖曳旋轉，右鍵拖曳或 WASD 平移，滾輪或雙指縮放。在倫敦點 A 或 B 選車，按 F 跟車、V 坐到窗邊。",
+          "releaseNotes": "新增兩間房，共五間。搭敘爾特運車列車橫越北海潮灘，或在倫敦駕駛兩列反向蒸汽火車。從鐘庭總站出發，穿過玻璃棚，在泰晤士橋上會車。"
         },
         "zh-Hans": {
           "displayName": "n-gauge-simulator",
-          "subtitle": "从嘉义开往祝山，探索三座 N 比例铁路模型",
-          "description": "从嘉义出发，坐红色小火车穿过竹林和茶园，盘旋登上独立山。到奋起湖看看站台上的铁路便当，沿途观察列车四次换端折返。在神木站走进巨木林，再从祝山站登上观日平台。\n\n回到选房画面，还能到水濑川看信浓号进站，或乘鹰谷的冰河特快驶过木栈桥。三间房都是桌上模型。阿里山模型把主线和祝山线连在一起，同一班车就能从平地开到山顶。\n\n点击桥梁或轨道，可查看配件、位置、数量和采购清单。输入房间尺寸试摆模型桌，购买前请核实实物规格和供货情况。单人游玩，支持十种语言。手机和平板请横屏使用。3D 场景使用 WebGL 2，也可打开 2D 配件图鉴。",
-          "controls": "拖动旋转，右键拖动或 WASD 平移，滚轮或双指缩放。阿里山按 5 看全山、6 垂直俯视、F 恢复跟车。",
-          "releaseNotes": "第三间房阿里山开放了！沿途有 20 座车站、四处折返、神木站巨木步道和祝山日出。跟车时可以直接拉远，俯瞰整个模型。"
+          "subtitle": "从伦敦到阿里山，体验五座 N 比例铁路模型",
+          "description": "1905 年的伦敦，星潮号从钟庭总站的玻璃顶棚下出发，在泰晤士河铁路桥上与酒红色的子午邮车交会。换乘另一列车，或在湖畔下车走进学院。来到德国北海，把黄色小车开上叙尔特的汽车运输列车，坐在前排看潮水漫过滩涂。\n\n在选房画面挑一张照片。从嘉义坐小火车到祝山看日出，乘冰河特快过鹰谷的木栈桥，或在水濑川看信浓号进站。五间房都是桌上模型。\n\n点击桥梁或轨道，可查看配件、位置、数量和采购清单。输入房间尺寸试摆模型桌，购买前请核实实物规格和供货情况。单人游玩，支持十种语言。手机和平板请横屏使用。3D 场景使用 WebGL 2，也可打开 2D 配件图鉴。",
+          "controls": "拖动旋转，右键拖动或 WASD 平移，滚轮或双指缩放。在伦敦点 A 或 B 选车，按 F 跟车、V 坐到窗边。",
+          "releaseNotes": "新增两间房，共五间。搭叙尔特汽车运输列车穿过北海滩涂，或在伦敦驾驶两列反向行驶的蒸汽火车。穿过钟庭总站的玻璃顶棚，在泰晤士河大桥上会车。"
         },
         "ja": {
           "displayName": "n-gauge-simulator",
-          "subtitle": "阿里山の朝日を目指す、三つのNゲージ鉄道",
-          "description": "嘉義を出発した赤い列車が、茶畑を抜けて独立山のループ線を登ります。奮起湖のホームで駅弁を見つけ、山道で四度のスイッチバックを体験しましょう。神木駅では巨木の森の遊歩道へ。祝山駅から階段を登れば、日の出を望む展望台です。\n\n写真を選ぶと、水瀬川で特急しなのの入線を眺めたり、鷹谷の木橋を氷河特急で渡ったりできます。三つとも卓上のレイアウトです。阿里山の模型では本線と祝山線をつなぎ、同じ列車で山頂まで走れます。\n\n橋や線路を選ぶと部品の位置、数量、買い物リストを確認できます。部屋の寸法で配置を試し、購入前には実物の寸法と在庫をご確認ください。1人用、10言語対応。スマートフォンとタブレットは横向きでプレイ。3D表示にはWebGL 2を使用し、2D部品図鑑も用意しています。",
-          "controls": "ドラッグで回転、右ドラッグまたはWASDで平行移動、ホイールやピンチで拡大縮小します。阿里山では5で全景、6で真上、Fで列車の追尾に戻ります。",
-          "releaseNotes": "3番目の部屋に阿里山が登場。20駅と4か所のスイッチバック、神木駅の巨木の遊歩道、祝山の日の出を楽しめます。列車の追尾中にもカメラを引いて全体を見渡せます。"
+          "subtitle": "ロンドンから阿里山まで、五つのNゲージ鉄道",
+          "description": "1905年のロンドン。ベルコート駅のガラス屋根の下から蒸気列車で出発し、テムズ川の鉄橋で赤い郵便列車とすれ違います。湖畔の駅で降りて学院を散策しましょう。ドイツのジルト島へ向かう列車には黄色い車で乗り込み、助手席から北海の潮の満ち引きを眺められます。\n\n写真から次の行き先を選びましょう。嘉義から祝山へ朝日を見に行く旅、鷹谷の木橋を渡る氷河特急、水瀬川駅に到着する特急しなの。五つの部屋はすべて卓上の鉄道模型です。\n\n橋や線路を選ぶと部品の位置、数量、買い物リストを確認できます。部屋の寸法で配置を試し、購入前には実物の寸法と在庫をご確認ください。1人用、10言語対応。スマートフォンとタブレットは横向きでプレイ。3D表示にはWebGL 2を使用し、2D部品図鑑も用意しています。",
+          "controls": "ドラッグで回転、右ドラッグかWASDで平行移動、ホイールやピンチでズームします。ロンドンではAとBで列車を選び、Fで追尾、Vで窓際へ。",
+          "releaseNotes": "ジルト島とロンドンが加わり、全5室に。北海の干潟を渡る自動車輸送列車や、ガラス屋根の駅から発車してテムズ川の橋ですれ違う2本の蒸気列車を楽しめます。"
         },
         "es": {
           "displayName": "n-gauge-simulator",
-          "subtitle": "Tres ferrocarriles de montaña en escala N",
-          "description": "Sal de Chiayi en el tren rojo, cruza los campos de té y asciende por la espiral de Dulishan. Busca las cajas de comida en el andén de Fenqihu y observa los cuatro cambios de sentido en la subida. Recorre la pasarela entre los cipreses de Shenmu y sube al mirador de Zhushan para ver el amanecer.\n\nElige otra foto para ver llegar al Shinano a Minasegawa o cruzar el puente de madera de Falkental en el Glacier Express. Son tres maquetas de sobremesa. En Alishan, la línea principal y el ramal de Zhushan se unen para que puedas subir sin cambiar de tren.\n\nPrueba la mesa en el plano de tu habitación. Selecciona un puente o una vía para ver piezas, ubicaciones, cantidades y la lista de compra. Comprueba las medidas y la disponibilidad antes de comprar. Un jugador, diez idiomas. Usa el móvil o la tableta en horizontal. Las salas 3D usan WebGL 2. También hay una guía de piezas en 2D.",
-          "controls": "Arrastra para girar, usa el botón derecho o WASD para desplazarte y ajusta la distancia con la rueda o dos dedos. En Alishan, 5 muestra la montaña, 6 la vista cenital y F sigue el tren.",
-          "releaseNotes": "La sala 03 presenta Alishan, con 20 estaciones, cuatro inversiones de marcha, la pasarela de Shenmu y el amanecer en Zhushan. Aleja la cámara desde el tren para ver toda la maqueta."
+          "subtitle": "Cinco maquetas ferroviarias en escala N",
+          "description": "Londres, 1905. Sal de la estación de Bellcourt bajo su techo de cristal y cruza el Támesis junto al tren postal rojo que viene de frente. Baja junto al lago para pasear por la academia. En Sylt, sube tu coche amarillo al tren y mira cómo la marea cubre las marismas del mar del Norte.\n\nElige otra foto para subir de Chiayi a Zhushan al amanecer, cruzar el puente de madera de Falkental en el Glacier Express o ver llegar el Shinano a Minasegawa. Las cinco salas contienen maquetas de sobremesa.\n\nPrueba la mesa en el plano de tu habitación. Selecciona un puente o una vía para ver piezas, ubicaciones, cantidades y la lista de compra. Comprueba las medidas y la disponibilidad antes de comprar. Un jugador, diez idiomas. Usa el móvil o la tableta en horizontal. Las salas 3D usan WebGL 2. También hay una guía de piezas en 2D.",
+          "controls": "Arrastra para girar, usa el botón derecho o WASD para desplazar la vista y la rueda o dos dedos para acercarte. En Londres, elige A o B, pulsa F para seguir el tren y V para mirar por la ventana.",
+          "releaseNotes": "Dos salas nuevas, cinco en total. Viaja en el tren portacoches de Sylt o dirige dos trenes de vapor en sentidos opuestos por Londres, desde la estación acristalada hasta el puente del Támesis."
         },
         "pt-BR": {
           "displayName": "n-gauge-simulator",
-          "subtitle": "Três ferrovias de montanha em escala N",
-          "description": "Saia de Chiayi no trem vermelho, atravesse as plantações de chá e suba pela espiral de Dulishan. Procure as marmitas na plataforma de Fenqihu e observe as quatro inversões de marcha na serra. Percorra a passarela entre os ciprestes de Shenmu e suba até o mirante de Zhushan para ver o sol nascer.\n\nEscolha outra foto para ver o Shinano chegar a Minasegawa ou cruzar a ponte de madeira de Falkental no Glacier Express. São três maquetes de mesa. Em Alishan, o ramal de Zhushan e a linha principal se unem para que você possa subir sem trocar de trem.\n\nTeste a mesa na planta da sua casa. Selecione uma ponte ou um trilho para ver peças, posições, quantidades e a lista de compras. Confira as medidas e a disponibilidade antes de comprar. Um jogador, dez idiomas. Use o celular ou tablet na horizontal. As salas 3D usam WebGL 2. Há também um guia de peças em 2D.",
-          "controls": "Arraste para girar, use o botão direito ou WASD para mover a câmera e ajuste a distância com a roda ou dois dedos. Em Alishan, 5 mostra a montanha, 6 a vista de cima e F acompanha o trem.",
-          "releaseNotes": "A sala 03 traz Alishan, com 20 estações, quatro inversões de marcha, a passarela de Shenmu e o nascer do sol em Zhushan. Afaste a câmera do trem para ver a maquete inteira."
+          "subtitle": "Cinco ferrovias em miniatura na escala N",
+          "description": "Londres, 1905. Saia sob o teto de vidro da estação Bellcourt e cruze com o trem postal vermelho sobre o Tâmisa. Desça à beira do lago para conhecer a academia. Em Sylt, embarque com o carro amarelo no trem e observe a maré cobrir os bancos de lama do mar do Norte.\n\nEscolha outra foto para subir de Chiayi a Zhushan ao amanhecer, cruzar a ponte de madeira de Falkental no Glacier Express ou ver o Shinano chegar a Minasegawa. As cinco salas têm maquetes de mesa.\n\nTeste a mesa na planta da sua casa. Selecione uma ponte ou um trilho para ver peças, posições, quantidades e a lista de compras. Confira as medidas e a disponibilidade antes de comprar. Um jogador, dez idiomas. Use o celular ou tablet na horizontal. As salas 3D usam WebGL 2. Há também um guia de peças em 2D.",
+          "controls": "Arraste para girar, use o botão direito ou WASD para mover a câmera e a roda ou a pinça para ajustar o zoom. Em Londres, escolha A ou B, F para seguir o trem e V para sentar à janela.",
+          "releaseNotes": "Duas novas salas completam a coleção de cinco. Embarque com o carro no trem de Sylt ou controle dois trens a vapor em sentidos opostos em Londres e veja o encontro na ponte do Tâmisa."
         },
         "fr": {
           "displayName": "n-gauge-simulator",
-          "subtitle": "Trois chemins de fer de montagne à l’échelle N",
-          "description": "Quittez Chiayi à bord du petit train rouge. Traversez les plantations de thé et gravissez la spirale de Dulishan. Repérez les boîtes-repas sur le quai de Fenqihu et observez les quatre rebroussements. À Shenmu, empruntez la passerelle parmi les cyprès géants. À Zhushan, montez les marches jusqu’au belvédère pour voir le soleil se lever.\n\nChoisissez une autre photo pour voir le Shinano entrer en gare de Minasegawa ou franchir le pont en bois de Falkental à bord du Glacier Express. Les trois réseaux sont des maquettes. À Alishan, la ligne principale rejoint la branche de Zhushan pour un trajet sans changement.\n\nEssayez la table sur le plan de votre pièce. Sélectionnez un pont ou une voie pour consulter les pièces, les emplacements, les quantités et la liste d’achats. Vérifiez dimensions et disponibilité avant tout achat. Jeu solo en dix langues. Mode paysage sur téléphone et tablette. La 3D utilise WebGL 2. Un guide des pièces en 2D est aussi disponible.",
-          "controls": "Faites glisser pour tourner, utilisez le bouton droit ou WASD pour vous déplacer et la molette ou deux doigts pour zoomer. À Alishan, 5 montre la montagne, 6 la vue de dessus et F suit le train.",
-          "releaseNotes": "La salle 03 vous emmène à Alishan avec 20 gares, quatre rebroussements, la passerelle de Shenmu et le lever du soleil à Zhushan. Reculez la caméra pour voir toute la maquette."
+          "subtitle": "Cinq réseaux miniatures à l’échelle N",
+          "description": "Londres, 1905. Quittez la verrière de Bellcourt et croisez le train postal rouge sur le pont de la Tamise. Descendez au bord du lac pour explorer l’académie. À Sylt, montez dans le train avec la voiture jaune et regardez la marée recouvrir les vasières de la mer du Nord.\n\nChoisissez une autre photo pour rejoindre Zhushan au lever du soleil depuis Chiayi, franchir le pont en bois de Falkental à bord du Glacier Express ou voir le Shinano entrer en gare de Minasegawa. Chaque salle présente un réseau miniature sur table.\n\nEssayez la table sur le plan de votre pièce. Sélectionnez un pont ou une voie pour consulter les pièces, les emplacements, les quantités et la liste d’achats. Vérifiez dimensions et disponibilité avant tout achat. Jeu solo en dix langues. Mode paysage sur téléphone et tablette. La 3D utilise WebGL 2. Un guide des pièces en 2D est aussi disponible.",
+          "controls": "Faites glisser pour tourner, utilisez le bouton droit ou WASD pour déplacer la vue et la molette ou deux doigts pour zoomer. À Londres, choisissez A ou B, puis F pour suivre le train ou V pour vous asseoir près de la fenêtre.",
+          "releaseNotes": "Deux nouvelles salles portent le total à cinq. Embarquez avec votre voiture pour Sylt ou conduisez deux trains à vapeur en sens inverse à Londres, de la verrière de Bellcourt au pont sur la Tamise."
         },
         "de": {
           "displayName": "n-gauge-simulator",
-          "subtitle": "Drei Gebirgsbahnen in Spur N",
-          "description": "Fahre mit dem roten Zug von Chiayi durch Teefelder und die Spirale am Dulishan. Entdecke die Lunchboxen am Bahnsteig von Fenqihu und erlebe vier Spitzkehren auf der Bergfahrt. In Shenmu führt ein Holzsteg zwischen riesigen Zypressen hindurch. Steige in Zhushan zur Aussichtsplattform hinauf und erlebe den Sonnenaufgang.\n\nWähle ein anderes Foto, um den Shinano in Minasegawa einfahren zu sehen oder mit dem Glacier Express die Holzbrücke in Falkental zu überqueren. Alle drei Anlagen sind Tischmodelle. In Alishan verbindet das Modell die Hauptstrecke mit der Zweigstrecke nach Zhushan, sodass du ohne Umstieg ans Ziel kommst.\n\nPlane die Anlage im Grundriss deines Zimmers. Wähle eine Brücke oder ein Gleis für Einbauorte, Mengen und Einkaufsliste. Prüfe Maße und Verfügbarkeit vor dem Kauf. Für eine Person in zehn Sprachen. Auf Handy und Tablet im Querformat spielen. Die 3D-Ansicht nutzt WebGL 2. Es gibt auch einen 2D-Teilekatalog.",
-          "controls": "Ziehen dreht die Ansicht, die rechte Maustaste oder WASD verschieben sie, Mausrad oder zwei Finger ändern den Abstand. In Alishan zeigt 5 den Berg, 6 die Draufsicht und F folgt dem Zug.",
-          "releaseNotes": "Raum 03 führt nach Alishan mit 20 Stationen, vier Spitzkehren, dem Zypressenweg in Shenmu und dem Sonnenaufgang in Zhushan. Ziehe die Kamera vom Zug zurück, um die ganze Anlage zu sehen."
+          "subtitle": "Fünf Modellbahnen in Spur N",
+          "description": "London 1905. Unter dem Glasdach von Bellcourt beginnt die Reise. Auf der Themsebrücke kommt dir der rote Postzug entgegen. Steig am See aus und erkunde die Akademie. Auf dem Weg nach Sylt fährst du im gelben Auto auf den Autozug und beobachtest die Flut im Wattenmeer.\n\nWähle ein Foto für die Fahrt von Chiayi zum Sonnenaufgang in Zhushan, überquere die Holzbrücke in Falkental mit dem Glacier Express oder erlebe die Ankunft des Shinano in Minasegawa. In jedem der fünf Zimmer steht eine Modellbahnanlage.\n\nPlane die Anlage im Grundriss deines Zimmers. Wähle eine Brücke oder ein Gleis für Einbauorte, Mengen und Einkaufsliste. Prüfe Maße und Verfügbarkeit vor dem Kauf. Für eine Person in zehn Sprachen. Auf Handy und Tablet im Querformat spielen. Die 3D-Ansicht nutzt WebGL 2. Es gibt auch einen 2D-Teilekatalog.",
+          "controls": "Ziehen dreht die Ansicht, die rechte Maustaste oder WASD verschieben sie. Mausrad oder zwei Finger zum Zoomen. In London wählst du A oder B, mit F folgst du dem Zug und mit V sitzt du am Fenster.",
+          "releaseNotes": "Zwei neue Anlagen, insgesamt fünf. Fahre mit dem Autozug nach Sylt oder steuere zwei Dampfzüge in London. Sie fahren in entgegengesetzte Richtungen und begegnen sich auf der Themsebrücke."
         },
         "it": {
           "displayName": "n-gauge-simulator",
-          "subtitle": "Tre ferrovie di montagna in scala N",
-          "description": "Parti da Chiayi sul trenino rosso, attraversa le piantagioni di tè e sali lungo la spirale di Dulishan. Cerca i cestini del pranzo sul marciapiede di Fenqihu e osserva le quattro inversioni di marcia. A Shenmu percorri la passerella tra i cipressi giganti. A Zhushan sali i gradini del belvedere e aspetta l’alba.\n\nScegli un’altra foto per vedere lo Shinano entrare a Minasegawa o attraversare il ponte di legno di Falkental sul Glacier Express. Sono tre plastici da tavolo. Ad Alishan il modello collega la linea principale alla diramazione di Zhushan per salire senza cambiare treno.\n\nProva il tavolo sulla pianta della stanza. Seleziona un ponte o un binario per vedere componenti, posizioni, quantità e lista della spesa. Verifica misure e disponibilità prima di acquistare. Un giocatore, dieci lingue. Su telefono e tablet gioca in orizzontale. La vista 3D usa WebGL 2. È disponibile anche un catalogo dei pezzi in 2D.",
-          "controls": "Trascina per ruotare, usa il tasto destro o WASD per spostarti e la rotella o due dita per lo zoom. Ad Alishan, 5 mostra la montagna, 6 la vista dall’alto e F segue il treno.",
-          "releaseNotes": "La sala 03 ti porta ad Alishan con 20 stazioni, quattro inversioni di marcia, la passerella di Shenmu e l’alba a Zhushan. Allontana la telecamera dal treno per vedere tutto il plastico."
+          "subtitle": "Cinque plastici ferroviari in scala N",
+          "description": "Londra, 1905. Parti sotto la volta di vetro di Bellcourt e incrocia il treno postale rosso sul ponte del Tamigi. Scendi in riva al lago per esplorare l’accademia. A Sylt, sali sul treno con l’auto gialla e osserva la marea che ricopre le distese fangose del Mare del Nord.\n\nScegli un’altra foto per salire da Chiayi a Zhushan all’alba, attraversare il ponte di legno di Falkental sul Glacier Express o vedere lo Shinano arrivare a Minasegawa. In ogni sala c’è un plastico da tavolo.\n\nProva il tavolo sulla pianta della stanza. Seleziona un ponte o un binario per vedere componenti, posizioni, quantità e lista della spesa. Verifica misure e disponibilità prima di acquistare. Un giocatore, dieci lingue. Su telefono e tablet gioca in orizzontale. La vista 3D usa WebGL 2. È disponibile anche un catalogo dei pezzi in 2D.",
+          "controls": "Trascina per ruotare, usa il tasto destro o WASD per spostarti e la rotella o due dita per lo zoom. A Londra scegli A o B, premi F per seguire il treno o V per sederti al finestrino.",
+          "releaseNotes": "Due nuove sale, cinque in tutto. Sali sul treno navetta per Sylt con la tua auto o guida due treni a vapore in direzioni opposte a Londra, dalla volta di vetro di Bellcourt al ponte sul Tamigi."
         }
       },
       "visibility": "PRIVATE"

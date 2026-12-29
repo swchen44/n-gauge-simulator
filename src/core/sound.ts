@@ -1,3 +1,4 @@
+import {SeaSound} from '../rooms/04/sound.ts'
 import {TrailSound,type ListenerOnFoot} from './walk-sound.ts'
 import { clamp,rng } from './geometry.ts'
 import { bridgeDeck,exhaustBeat,railSection,resonance } from './wheel-sound.ts'
@@ -203,6 +204,7 @@ export class RoomSound {
   buffers?:SoundBank
   voices=new Map<string,Voice>()
   private trail?:TrailSound
+  private sea?:SeaSound
   analyser?:AnalyserNode
   trumpet?:GainNode
   whistle?:Whistle
@@ -213,12 +215,13 @@ export class RoomSound {
   blocked=false
   bell=0
   events={joints:0,bridgeFrames:0,steel:0,wood:0,stone:0,tunnelFrames:0,doorClose:0,doorOpen:0,bells:0,horns:0,exhaust:0}
-  private leaveTrail(){
+  private leaveAmbience(){
     this.trail?.leave()
     this.trail=undefined
+    this.sea?.leave();this.sea=undefined
   }
   leave(){
-    this.leaveTrail()
+    this.leaveAmbience()
     this.sequence++
     this.hold=false
     this.whistle?.release(true)
@@ -246,11 +249,20 @@ export class RoomSound {
     this.enabled=on
     if(this.trumpet)this.trumpet.gain.value=on?this.volume:0
     if(!on){
-      this.leaveTrail()
+      this.leaveAmbience()
       this.sequence++
       this.whistle?.release(true)
       this.master!.gain.value=0
       await this.ctx.suspend()
+    }
+  }
+  chime(star=false){
+    if(!this.enabled||this.blocked||this.ctx?.state!=='running'||!this.master)return
+    if(star){
+      for(const [i,hz] of [659,988,1318,1661].entries())tone(this.ctx,this.master,hz,.048,1.27,.112*i)
+    }else{
+      for(const [f,p,t] of [[164.8,.127,3.68],[329.6,.134,3.46],[395,.077,2.76],[493.8,.061,2.03],[661.1,.047,1.87],[1084,.026,1.11]])
+        tone(this.ctx,this.master,f,p,t)
     }
   }
   async horn(stock:Stock,held=false,train?:Train){
@@ -280,8 +292,12 @@ export class RoomSound {
     if(walker&&!document.hidden&&!this.blocked){
       this.trail??=new TrailSound(this.ctx,this.trumpet!,this.buffers!.noise,this.buffers!.clack)
       this.trail.update(walker)
-    }else if(this.trail)this.leaveTrail()
+    }else if(this.trail)this.leaveAmbience()
     if(muted)return
+    if(rail.layout.id==='04'){
+      this.sea??=new SeaSound(this.ctx,this.master,this.buffers!.noise)
+      this.sea.update(rail,camera)
+    }else if(this.sea){this.sea.leave();this.sea=undefined}
     for(const [id,voice] of this.voices)if(!rail.trains.has(id)){
       voice.release();this.voices.delete(id)
     }

@@ -29,7 +29,7 @@ function scan(url){
   qr.addData(url);qr.make()
   return qr.createSvgTag({cellSize:8,margin:32,scalable:true})
 }
-const rooms=[['01','水瀨川','MINASEGAWA'],['02','鷹谷','FALKENTAL'],['03','阿里山','ALISHAN']]
+const rooms=[['01','水瀨川','MINASEGAWA'],['02','鷹谷','FALKENTAL'],['03','阿里山','ALISHAN'],['04','敘爾特','SYLT'],['05','倫敦鐘庭','BELLCOURT']]
 function landing(origin,local,room){
   const game=origin+'?room='+room
   const guide=origin+'?guide'+(room==='01'?'':'&room='+room)
@@ -49,7 +49,7 @@ function landing(origin,local,room){
     nav a{min-width:0;padding:5px clamp(2px,1.3vw,10px);flex:1;border-radius:5px;color:#124638;border:1px solid #cbcabc;
       text-decoration:none;font-weight:600;line-height:1.35}
     nav span{display:block;font-size:clamp(9px,2.45vw,12px)}
-    @media(max-width:460px){nav{font-size:13px}nav span{letter-spacing:-.35px}}
+    @media(max-width:570px){nav{font-size:13px;display:grid;grid-template-columns:1fr 1fr}nav span{letter-spacing:-.35px}}
     @media(max-width:360px){nav span{display:none}}
     nav [aria-current=true]{background:#164d41;color:#ffe3ad}
     svg{max-width:100%}a{overflow-wrap:anywhere}
@@ -120,9 +120,9 @@ async function main(args){
   const address=local?loopback:preferred
   if(!address)throw Error('找不到實體網路。連上 Wi-Fi 或使用 npm run phone -- --list。 No local network found.')
   console.log('正在開啟遊戲　'+fileURLToPath(gameURL))
-  const room=args.includes('--alishan')?'03':args.includes('--alpine')?'02':'01'
+  const room=args.includes('--london')?'05':args.includes('--sylt')?'04':args.includes('--alishan')?'03':args.includes('--alpine')?'02':'01'
   const query=room==='01'?'':'?room='+room
-  const server=await servePhone({address,port:Number(process.env.PORT)||(room==='03'?5184:5183)})
+  const server=await servePhone({address,port:Number(process.env.PORT)||(room==='05'?5186:room==='04'?5185:room==='03'?5184:5183)})
   console.log('手機或平板　Landscape  '+server.origin+query)
   console.log('電腦開啟掃碼頁　Scan here  '+server.qr+query)
   console.log(local?'僅供本機測試　Local only':'同網路裝置可開啟此遊戲。 Other devices on this network can load the game.')

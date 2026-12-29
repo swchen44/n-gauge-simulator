@@ -3,7 +3,7 @@ import { clamp,lerp,mod,offset,PI,smooth,type V3 } from '../core/geometry.ts'
 import { cab,cars,bodyPoint,isInside,sample,windowAt,type Railway,type Car,type Train } from '../core/operation.ts'
 import type { Stage } from './stage.ts'
 import type { Item } from './workshop.ts'
-import type { Shot, Stock, ViewSeat,SeatFraming } from '../core/types.ts'
+import type { Installation, Shot, Stock, ViewSeat,SeatFraming } from '../core/types.ts'
 import { Passenger,fieldAtWindow,heading,pitchLimit,seatDip,saloonNear,type CabinSpace } from '../core/passenger.ts'
 import { inspectPose } from './survey.ts'
 import { belowDeck } from '../core/locations.ts'
@@ -46,6 +46,9 @@ export class CameraRig {
   slot:(id:string,i:number)=>number
   pose:(id:string)=>Car[]|undefined
   studio=new Studio()
+  // A guided journey can borrow a time of day without changing saved settings.
+  sceneMinute?:number
+  get displayMinute(){return this.sceneMinute??this.studio.minute}
   private overrideLight?:number
   private targetNight=0
   get night(){return this.targetNight}
@@ -56,15 +59,15 @@ export class CameraRig {
   }
   get lensName(){return depthKey(this.view)}
   illuminate(instant=false,dt=0){
-    const key=this.studio.light(this.rail.layout.light)
+    const key=this.studio.light(this.rail.layout.light,this.displayMinute)
     this.targetNight=this.overrideLight??key.night
     const s=this.stage,step=dt*1.34
     s.night=instant?this.night:clamp(this.night,s.night-step,s.night+step)
     const lamp=this.studio.lights==='autoLamp'?s.night:key.glow
     s.illuminate(key,lamp,instant,dt)
-    if(this.rail.layout.id!=='01')s.clock(this.studio.minute)
-    if(this.rail.layout.id==='03'){
-      const {minute:m,dawn,set}=this.studio,d=m-dawn
+    if(this.rail.layout.id!=='01')s.clock(this.displayMinute)
+    if(this.rail.layout.id==='03'||this.rail.layout.id==='04'||this.rail.layout.id==='05'){
+      const {dawn,set}=this.studio,m=this.displayMinute,d=m-dawn
       const day=smooth(18,96,Math.min(d,set-m))
       const gold=smooth(-67,-7,Math.min(d,set-m))*(1-day)
       s.uniform.uDawn.value.set(clamp(d/37,-2,8),day,smooth(-48,-3,d)*(1-smooth(59,164,d)),gold)
@@ -88,7 +91,7 @@ export class CameraRig {
   // Camera gate in CSS pixels. Projection shifts the optical centre into
   // the unobscured part of the live model, without resizing the WebGL canvas.
   gate?:{x:number,y:number,w:number,h:number}
-  private atMap?:{x:number,y:number,z:number,w:number,d:number,item?:Item}
+  private atMap?:{x:number,y:number,z:number,w:number,d:number,item?:Installation}
   private previous?:()=>void
   private wheelGoal?:number
   private free?:{aspect?:number,panorama:boolean,aperture:number,exit?:ReturnType<typeof tunnelExit>}
@@ -98,7 +101,7 @@ export class CameraRig {
   // Alishan starts following automatically. The first manual table gesture
   // takes over the last rendered pose, without another terrain or bore scan.
   private get mountainTable(){
-    return this.rail.layout.id==='03'&&!this.gate&&(this.mode==='orbit'||this.mode==='follow'&&!this.tracked)
+    return (this.rail.layout.id==='03'||this.rail.layout.id==='04'||this.rail.layout.id==='05')&&!this.gate&&(this.mode==='orbit'||this.mode==='follow'&&!this.tracked)
   }
   readonly signal:AbortSignal
   constructor(stage:Stage,rail:Railway,poses:(id:string)=>Car[]|undefined,slot:(id:string,i:number)=>number,
@@ -217,7 +220,7 @@ export class CameraRig {
     if(this.stage.camera.view?.enabled)this.stage.camera.clearViewOffset()
     if(back&&restore)back()
   }
-  overhead(area:{x:number,y:number,z:number,w:number,d:number,item?:Item,below?:boolean},instant=false){
+  overhead(area:{x:number,y:number,z:number,w:number,d:number,item?:Installation,below?:boolean},instant=false){
     this.release()
     this.atMap=area
     const gate=this.gate,s=this.stage
@@ -411,10 +414,11 @@ export class CameraRig {
         const stop=t.route.stop
         s.uniform.uDarkBore.value*=1-.84*smooth(-42,18,stop.length*.5-Math.abs(seat-stop.s))
       }
-      eye.set(...bodyPoint(q,x,y,z))
+      const point=(x:number,y:number,z:number)=>t.passengerPoint?bodyPoint(q,...t.passengerPoint(w.car,x,y,z)):bodyPoint(q,x,y,z)
+      eye.set(...point(x,y,z))
       const yaw=heading(this.side,this.look),pitch=seatDip+this.tilt
       const distance=68*Math.cos(pitch)*end
-      aim.set(...bodyPoint(q,x+Math.cos(yaw)*distance,y+68*Math.sin(pitch),z+Math.sin(yaw)*distance))
+      aim.set(...point(x+Math.cos(yaw)*distance,y+68*Math.sin(pitch),z+Math.sin(yaw)*distance))
       this.fov=clamp(fieldAtWindow(s.camera.aspect)*this.followZoom,14,100)
       const saloon=!!t.stock.vehicles?.[w.car]?.saloon
       s.focus=saloon?35:56;s.aperture=saloon?.031:.069
@@ -642,7 +646,7 @@ export class CameraRig {
       const limit=v?.enabled?saloonNear(fov,c.aspect,v.offsetX/v.fullWidth,v.offsetY/v.fullHeight):saloonNear(fov,c.aspect)
       near=Math.min(near,limit)
     }
-    const far=this.rail.layout.id==='03'?Math.max(11000,r+7400):11000
+    const far=this.rail.layout.id==='03'||this.rail.layout.id==='04'||this.rail.layout.id==='05'?Math.max(11000,r+7400):11000
     if(c.near!==near||c.fov!==fov||c.far!==far){
       c.fov=fov;c.near=near;c.far=far;c.updateProjectionMatrix()
     }

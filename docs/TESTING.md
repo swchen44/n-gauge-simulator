@@ -15,7 +15,43 @@ The build is a single file at `dist/index.html`. For the bilingual project cover
 
 ## 開場選房 · Photo menu
 
-Run `npm run test:entrance` after building. Use `npm run test:entrance -- .work/entry-webkit --webkit` with the Playwright WebKit binary installed. Each run checks 220 combinations of viewport, language and reserved corners. It also tests three selections, reopening the same address, the floor plan, orientation and fallback with WebGL disabled. Confirm all three photographs are visible before a room is assembled. Use `npm run test:playdrop` to verify that choosing a room does not signal readiness twice.
+Run `npm run test:entrance` after building. Use `npm run test:entrance -- .work/entry-webkit --webkit` with the Playwright WebKit binary installed. Each run checks 220 combinations of viewport, language and reserved corners. It also tests five selections, reopening the same address, the floor plan, orientation and fallback with WebGL disabled. Confirm all five photographs are visible before a room is assembled. Use `npm run test:playdrop` to verify that choosing a room does not signal readiness twice.
+
+## 倫敦・鐘庭 · Room 05
+
+```sh
+node --test test/bellcourt.test.mjs
+npm run build
+npm run test:bellcourt
+```
+
+The browser test opens `dist/index.html` offline by default. Set `URL` to the dev server for iteration. The test writes a report and rendered views to `.work/room05/check/`. It advances the simulation through the trip and checks taps, drags, wheel input, keystrokes, downloads and room changes. At 844 × 390, it simulates two-finger panning, pinch zoom and two complete turns from a window seat in Chrome. Review the pictures and try the following on a landscape device.
+
+- `npm run bellcourt:pack -- --play` 會解壓縮成另一份遊戲，斷網開啟五個捷徑，再以本機迴路測試手機分享頁的兩個連結和遊戲內容。實機測試請解壓縮後執行 `node Phone.mjs --london`，連上同一個 Wi-Fi 掃碼。
+- 從選房畫面進入 05。選 A 按 `F` 跟車，等列車出站後以滾輪拉遠並轉身看總站。進站、出站和脫離跟車時都應看到完整玻璃棚。B 線反方向也要檢查。
+- `?room=05&journey=meet` 從 B 線開始，兩個車頭在橋中段交會。點 B 只改郵車的燈與速度，暫停會凍結兩線。「再搭一次」要重新會車。「結束旅程」要恢復原本兩列車的位置、編組和選取狀態。
+- 主動掀棚後應看見兩條有車擋的展示軌與 13 輛行李貨車。切回月台，拖曳和滾輪不應被導覽搶回。按 `5` 和 `6` 應能看到全桌並繼續後退。
+- 選「搭星潮號」，先看到車頭穿過九孔橋，再看到左窗的伯爵宮大摩天輪和鐘塔。右窗的報時球下降後，倒影穿過星形票孔。暫停應凍結事件，切左窗要收起車票，按「跟隨導覽」能恢復。車門只在車站打開。
+- 抵站後沿石階走向行星儀，另走鐘庭廣場和麵包巷。試轉身、縮放、暫停、向後走和回車廂。換房後回到 05，檢查引導狀態、光線、聲音和工具列。結束旅程應復原原編組。
+- 列車換成雀橋區間車和子午郵車後，各自確認水櫃機車、分揀郵車的數量。由配件圖鑑切換多個位置和「全部／單一／關閉」標記。以 2D 圖鑑開啟 `SL-300F`、展示軌與桌下配線，檢查裁切表、俯視方向及桌邊距離。
+- `test/bellcourt.test.mjs` checks the actual track assemblies, coach coupling pins, all three walking paths, both directions of service and the time ball at 10, 30, 60 and 120 steps per second. The browser test checks a 30 mm wide and 30 mm high clearance envelope along both lines. Compare `under-shed.jpg` and `departed.jpg` with the deliberately opened `lifted.jpg`. Physical kits still require a clearance and electrical check with the intended stock.
+
+## 敘爾特 · Room 04
+
+Build `dist/index.html` first. With Chrome installed, set `URL` to `dist/index.html` or a development URL with a trailing slash. Use separate runs for performance measurements.
+
+```sh
+node --test test/sylt.test.mjs
+npm run test:sylt
+npm run test:sylt-layouts
+npm run sylt:pack
+```
+
+Check the operating sequence in `.work/room04/play`. The car should drive to the upper deck, turn its front wheels straight, cross and exit on the island. Pause the clock at high water, inspect a wader, then close Parts and verify that the water returns. Check the four rear and front supply anchors, the five numbered map targets and the two service views. Compare the printed scale bar with a 50 mm ruler when printing at actual size.
+
+The `paint` entry in `report.json` compares two views of each sky after a sideways camera move. Matching points on the same painted surface should be closer in colour than matching pixels on the screen. At fixed tide, moving waves should leave the vertical water section steady. Inspect the front edge from a low diagonal angle at both tide limits and check that the exposed banks stay dry.
+
+The layout test covers ten languages, nine landscape sizes and five states. Verify actual touch controls and available memory on a phone or tablet separately. The browser tests also exercise cue changes, sound suspension, restoration of the original stock, a shared renderer, wheel zoom and keyboard pullback.
 
 ## 阿里山 · Room 03
 
@@ -32,11 +68,11 @@ The unit suite follows four complete return journeys, probes the track shoulders
 
 The camera test waits for automatic tracking at Chiayi. It compares the lens position, direction, aim and field of view before and after mouse wheel input. It checks right-drag, Shift-drag, the keyboard, two-finger gestures, the tunnel exit and both overhead shortcuts. Review the captures in `.work/room03/camera`. Check that the entire deck is visible, that Shift with the arrow keys leaves the throttle alone, and that F resumes tracking.
 
-On hardware, check the long climb, window rotation, dragging and zoom on the terrace, portrait pause, audio interruptions and the return trip. Simulated viewport tests alone cannot establish GPU or memory limits on a real phone. The local host stub in `test:playdrop` covers 390 toolbar cases and suspending a walk without advancing its clock.
+On hardware, check the long climb, window rotation, dragging and zoom on the terrace, portrait pause, audio interruptions and the return trip. Simulated viewport tests alone cannot establish GPU or memory limits on a real phone. The local host stub in `test:playdrop` covers 650 toolbar cases and suspending a walk without advancing its clock.
 
 ## 鷹谷 · Room 02
 
-The same build includes all three rooms. After the checks above, run the two suites in sequence on an idle GPU.
+The local preview includes all five rooms. After the checks above, run the two suites in sequence on an idle GPU.
 
 ```sh
 npm run verify:alpine
@@ -78,13 +114,13 @@ For every UI change, check Traditional Chinese, English and one long-label local
 
 ## 發行檢查 · Release tests
 
-`npm run test:arrival` opens each room twice with animation callbacks withheld. One trial reports the page hidden. The other reports it visible, as an embedded browser sometimes does before its first paint. Check that the canvas has the correct room name from the loading stage onward, the opening scene is drawn once, and the clock and trains stay at their start until animation resumes. The four trials write measurements and screenshots to `.work/arrival`.
+`npm run test:arrival` opens each room twice with animation callbacks withheld. One trial reports the page hidden. The other reports it visible, as an embedded browser sometimes does before its first paint. Check that the canvas has the correct room name from the loading stage onward, the opening scene is drawn once, and the clock and trains stay at their start until animation resumes. The ten trials write measurements and screenshots to `.work/arrival`.
 
 For the Alpine comparison, `npm run alpine:fleet` prepares the five formations and the two sets of A4 cutouts. `npm run alpine:guide -- --play` checks both languages, lengths above and below each critical stop, story and ride destinations, and video seeking. After `npm run alpine:pack`, `npm run alpine:guide -- --pack` repeats those checks from a newly extracted copy and verifies the phone helper on loopback.
 
 `npm run build:playdrop` writes the hosted HTML. Run `npm run test:playdrop` with Chrome to check the first frame, the simulated host's pause and audio policy, the 2D fallback, ten languages and reserved screen space. This local test substitutes a host. Verify the exact private version inside PlayDrop before release.
 
-上架後，請在沒有登入的瀏覽器開啟 [PlayDrop](https://www.playdrop.ai/@swchen/n-gauge-simulator)，分別測試桌機及橫放手機。按下 Play 後，應看到三間模型室的照片。點 01 看 383 系、02 看冰河特快、03 搭阿里山小火車。確認可拉遠看全山、切換正俯視和恢復跟車。三間房的時鐘預設皆為 60 倍。切換車窗、打開 360°、試用平台的暫停、繼續和靜音。確認平台按鈕沒有遮住車次、設定或語言選單。
+上架後，請在沒有登入的瀏覽器開啟 [PlayDrop](https://www.playdrop.ai/@swchen/n-gauge-simulator)，分別測試桌機及橫放手機。按下 Play 後，檢查本次發行包含的選房照片。點 01 看 383 系、02 看冰河特快、03 搭阿里山小火車。包含 04 的版本另測「開車上火車」及切換潮汐。包含 05 的版本另測報時、散步與可掀拱棚。確認可拉遠看全山、切換正俯視和恢復跟車。各房時鐘預設皆為 60 倍。切換車窗、打開 360°、試用平台的暫停、繼續和靜音。確認平台按鈕沒有遮住車次、設定或語言選單。
 
 For a full offline release, generate the supporting media listed in [the player guide](../PLAYER.md). Run the following after building the game and the album.
 

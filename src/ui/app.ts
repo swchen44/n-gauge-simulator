@@ -70,7 +70,7 @@ export class Interface {
     this.parts=new PartsPanel(bill,camera,add('atlasLayer'))
     this.settings=new SettingsPanel(camera,plan,sound,configure,add('focusMark'))
     this.desk=new ControlDesk(add('controller','section'),this.rail)
-    if(this.rail.layout.id==='03'){
+    if(['03','04','05'].includes(this.rail.layout.id)){
       this.hillViews=add('hillViews','nav')
       this.hillViews.className='navGroup'
     }
@@ -126,14 +126,22 @@ export class Interface {
   }
   t=(key:Key)=>{
     if(this.rail.layout.id!=='01'){
-      const forest=this.rail.layout.id==='03'
-      if(key==='album')key=forest?'forestAlbum':'alpineAlbum'
+      const forest=this.rail.layout.id==='03',coast=this.rail.layout.id==='04'
+      if(this.rail.layout.id==='05'){
+        if(key==='album')return tr(messages.londonAlbum,this.lang)
+        if(key==='guideMapText')return tr(messages.londonMap,this.lang)
+        if(key==='guideMap')return tr(messages.londonRoute,this.lang)
+        if(key==='guideSigns')return tr(messages.londonSigns,this.lang)
+      }
+      if(coast&&key==='guideMapText')key='syltMap'
+      if(coast&&key==='guideSigns')key='alpineSigns'
+      if(key==='album')key=coast?'syltAlbum':forest?'forestAlbum':'alpineAlbum'
       if(forest&&key==='guideMapText')key='forestMap'
       if(forest&&key==='guideSigns')key='forestSigns'
-      if(key==='guideMap')key='mountainMap'
+      if(key==='guideMap')key=coast?'coastRoute':'mountainMap'
       if(key==='guideCameraText'){
         const {shortcuts,shots}=this.rail.layout
-        return tr(forest?messages.forestCamera:messages.mountainCamera,this.lang)+' '+shortcuts.map((id,i)=>
+        return tr(coast||this.rail.layout.id==='05'?messages.syltCamera:forest?messages.forestCamera:messages.mountainCamera,this.lang)+' '+shortcuts.map((id,i)=>
           (i+1)+' · '+tr(shots.find(s=>s.id===id)!.name,this.lang)).join('  /  ')
       }
     }
@@ -228,7 +236,7 @@ export class Interface {
       <div class="navGroup sections">${(['camera','map','collection','parts'] as const).map(k=>
         `<button data-do="${k}" aria-pressed="${k===this.panel}" aria-label="${t(k)}" title="${t(k)}">${icon(k)} <span>${t(k)}</span></button>`).join('')}</div>
       <div class="navGroup tools"><button data-do="settings" aria-pressed="${this.panel==='settings'}" aria-label="${t('settings')}" title="${t('settings')}">
-        ${icon('settings',19)}<time id="roomClock" class="${this.rig.studio.flow?'running':''}">${timeText(this.rig.studio.minute)}</time></button>${([mode,audio,'help','hide'] as const).map(k=>
+        ${icon('settings',19)}<time id="roomClock" class="${this.rig.studio.flow?'running':''}">${timeText(this.rig.displayMinute)}</time></button>${([mode,audio,'help','hide'] as const).map(k=>
         `<button data-do="${k}" ${k==='help'?'aria-pressed="'+(this.panel==='help')+'"':''} aria-label="${t(k)}" title="${t(k)}${k==='hide'?' (H)':''}">${icon(k,18)}</button>`).join('')}</div>
       ${languagePicker(l)}`
   }
@@ -269,15 +277,16 @@ export class Interface {
     if(k==='map')this.desk.routing(body)
     if(k==='camera'){
       const {shots,shortcuts,id}=this.rail.layout
-      const wide=(s:typeof shots[number])=>id==='03'&&(s.id==='all'||s.id==='top')
+      const wideRoom=['03','04','05'].includes(id)
+      const wide=(s:typeof shots[number])=>wideRoom&&(s.id==='all'||s.id==='top')
       const view=(s:typeof shots[number],i:number)=>{
         const key=shortcuts.indexOf(s.id)+1
-        const mark=id==='03'?(key?`<kbd>${key}</kbd>`:''):`<small>${String(i+1).padStart(2,'0')}</small>`
+        const mark=wideRoom?(key?`<kbd>${key}</kbd>`:''):`<small>${String(i+1).padStart(2,'0')}</small>`
         return `<button data-view="${s.id}" aria-pressed="${s.id===this.rig.view}">${mark}${tr(s.name,l)}</button>`
       }
       body.innerHTML=`<div class="rides">${moving.map(k=>`<button data-ride="${k}" aria-pressed="${this.rig.mode===k&&!this.rig.atDesk}">${icon(k,21)}${t(k)}</button>`).join('')}
       </div>
-      ${id==='03'?`<div class="views hill-wide-views">${shots.filter(wide).map(view).join('')}</div>`:''}
+      ${wideRoom?`<div class="views hill-wide-views">${shots.filter(wide).map(view).join('')}</div>`:''}
       ${this.rig.desk?`<button class="keepsake deskSeat" data-do="desk" aria-pressed="${this.rig.atDesk}">
         ${icon('cab',17)}${tr(['司機員旁座','Cab observer seat'],l)}<kbd>⇧ C</kbd></button>`:''}
       <div class="cameraTools"><button class="keepsake" data-do="photo">${icon('camera',17)}${t('keepsake')}<kbd>K</kbd></button>
@@ -290,11 +299,11 @@ export class Interface {
     if(k==='help'){
       body.innerHTML=`<section class="guide">${(['guideCamera','guideControls','guideMap','guideStock','guideTable'] as const).map((title,i)=>
         `<h3>${t(title)}</h3><p>${t((title==='guideMap'&&this.rail.layout.outline?'helixGuide':title==='guideTable'?'guidePartsText':title+'Text') as Key)}</p>${i===0?'<p>'+t('guideRideText')+'</p><p>'+t('guideWhistleText')+'</p><p>'+t('postGuide')+'</p>':''}`).join('')}
-        ${this.rail.layout.id!=='01'?`<p>${t('alpinePins')}</p><p>${t(this.rail.layout.id==='03'?'forestSize':'alpineSize')}</p>`:`<p>${t('howPins')}</p><p>${t('areaGuide')}</p>`}<p>${t('howBuy')}</p>
+        ${this.rail.layout.id!=='01'?`<p>${t('alpinePins')}</p><p>${t(this.rail.layout.id==='05'?'londonSize':this.rail.layout.id==='03'?'forestSize':this.rail.layout.id==='04'?'syltSize':'alpineSize')}</p>`:`<p>${t('howPins')}</p><p>${t('areaGuide')}</p>`}<p>${t('howBuy')}</p>
         <h3>${t('walkMode')}</h3><p>${t('walkGuide')}</p>
         <h3>${t('touchControls')}</h3><p>${t('touchNote')}</p>
         <h3>${t('settings')}</h3><p>${t('roomGuide')}</p>
-        <h3>${t(this.rail.layout.id==='02'?'alpineSigns':'guideSigns')}</h3>${this.rail.layout.signs.map(([name,zh,en])=>`<div><b lang="${this.rail.layout.id==='03'?'zh-Hant':this.rail.layout.id==='02'?'de':'ja'}">${name}</b> <span>${tr([zh,en],l)}</span></div>`).join('')}</section>`
+        <h3>${t(this.rail.layout.id==='02'?'alpineSigns':'guideSigns')}</h3>${this.rail.layout.signs.map(([name,zh,en])=>`<div><b lang="${this.rail.layout.id==='03'?'zh-Hant':this.rail.layout.id==='01'?'ja':this.rail.layout.id==='05'?'en':'de'}">${name}</b> <span>${tr([zh,en],l)}</span></div>`).join('')}</section>`
     }
     if(original)body.scrollTop=scroll
   }
@@ -316,7 +325,7 @@ export class Interface {
     this.open('parts')
     if(framed)this.parts.locator.frame(inspect?'inspect':'above')
   }
-  private select(id:string,expand=true){
+  select(id:string,expand=true){
     const r=this.rail
     if(r.trains.has(id)){
       this.active=r.trains.get(id)
@@ -407,7 +416,7 @@ export class Interface {
   private keysound() {
     this.sound.set(!this.sound.enabled).then(()=>this.renderNav()).catch(()=>this.say('audioError'))
   }
-  private journey(id:string){
+  journey(id:string){
     const r=this.rail,c=this.rig
     this.open('')
     this.endHorn();this.sound.leave();c.cancelMotion()
@@ -480,7 +489,7 @@ export class Interface {
         this.viewer.showModal()
       }
     }
-    if(d.train)this.select(d.train)
+    if(d.train)this.select(d.train,!button.closest('#controller.compact'))
     if(d.point){this.handle(r.toggle(d.point));this.desk.traffic(this.body)}
     if(d.entry||d.album||d.dir||d.reserve)this.album.act(this.body,d)
     if(d.photo){
@@ -623,7 +632,7 @@ export class Interface {
     this.walk.update()
     if(!this.toast.hidden&&now>this.until)this.toast.hidden=true
     if(this.previous!==(this.rig.night>=.5?'sun':'moon')+(this.sound.enabled?'audio':'mute'))this.renderNav()
-    const clock=this.toolbar.querySelector('time')!,value=timeText(this.rig.studio.minute)
+    const clock=this.toolbar.querySelector('time')!,value=timeText(this.rig.displayMinute)
     if(clock.textContent!==value)clock.textContent=value
     clock.classList.toggle('running',this.rig.studio.flow&&!this.rail.paused)
     if(this.panel==='settings')this.settings.update()

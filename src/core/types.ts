@@ -11,14 +11,18 @@ export type Circuit={
   stations?:CallingPoint[], folds?:number[]
   id:string, name:Bilingual, path:Path, color:string, stop:Stop, siding?:Siding,
   tunnel:[number,number][], crossings:number[], speed:number
+  /** Other stopping platforms on a loop, in the same chainage as stop. */
+  otherStops?:Stop[]
   signals?:{s:number,dir:number,side:number,id:string}[]
   tunnelFollow?:boolean
+  /** A glazed station needs camera clearance without darkening the cars. */
+  shed?:[number,number]
   /** Local camera range and rotation around the leading vehicle. */
   chase?:(s:number,leg:number)=>{range:number,turn:number}
   /** Physical rail lengths, sorted by start chainage, when they span several path elements. */
   railCuts?:{start:number,id:string}[]
 }
-export type Region='JP'|'TW'|'DE'|'CH'|'workshop'
+export type Region='JP'|'TW'|'DE'|'CH'|'GB'|'workshop'
 export type StockKind='engine'|'set'|'coach'|'freight'|'service'
 export type CatalogueEntry={
   id:number, stock:string, car:number, region:Region, kind:StockKind,
@@ -47,7 +51,7 @@ export type Traffic={stock:string, circuit:string, center:number, dir:number, sp
 // Optional departures used by the local illustrated route guide. Each one
 // describes only the trains whose starting positions differ from the room.
 export type SeatFraming={lateral:number,turn:number,tilt:number,zoom:number}
-export type Journey={id:string,title:Bilingual,view:string,line:string,side?:-1|1,starts?:Omit<Traffic,'dir'>[],seat?:SeatFraming,cruise?:number,desk?:boolean}
+export type Journey={id:string,title:Bilingual,view:string,line:string,side?:-1|1,starts?:Omit<Traffic,'dir'>[],seat?:SeatFraming,cruise?:number,desk?:boolean,single?:boolean}
 export type Shot={id:string, name:Bilingual, eye:V3, target:V3, fov:number, focus?:number, aperture?:number, night?:boolean, cutaway?:boolean,
   /** Optional sightline to a unique installation, also used by the parts guide. */
   subject?:string,frameAspect?:number,panorama?:boolean}
@@ -56,7 +60,7 @@ export type Installation={
   moving?:boolean, underCover?:boolean, variant?:string, materials?:{sku:string,qty:number}[], exhibit?:number
 }
 export type Category='rails'|'turnouts'|'bridge'|'power'|'station'|'town'|'life'|'plants'|'land'|'trains'
-export type Unit='piece'|'car'|'m'|'m²'|'m³'|'g'|'ml'|'tree'|'figure'|'vehicle'|'building'|'set'
+export type Unit='piece'|'car'|'m'|'m²'|'m³'|'g'|'ml'|'tree'|'figure'|'animal'|'vessel'|'turbine'|'vehicle'|'building'|'set'
 export type Supply='listed'|'order'|'absent'|'unknown'|'custom'|'reserve'|'existing'|'handmade'
 export type Component={id:string,pack:number,title:Bilingual}
 export type Product={

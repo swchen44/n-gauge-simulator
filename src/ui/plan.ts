@@ -6,9 +6,12 @@ import type { CameraRig } from '../render/camera.ts'
 import { cableLines } from './cables.ts'
 import { gridStep } from '../core/locations.ts'
 import { alignTrain } from '../core/mountain.ts'
+import {byCut as londonCuts} from '../rooms/05/schedule.ts'
+import {roads} from '../rooms/05/tracks.ts'
 import { byCut as forestCuts } from '../rooms/03/schedule.ts'
 import { yards } from '../rooms/03/alignment.ts'
 import { bridges,tails } from '../rooms/03/tracks.ts'
+import {drawTidalChart} from '../rooms/04/chart.ts'
 import { byCut } from '../rooms/02/schedule.ts'
 
 type G=CanvasRenderingContext2D
@@ -71,14 +74,37 @@ export function plan(canvas:HTMLCanvasElement,rail:Railway,locations?:Installati
     g.fillStyle='#e4e2cd';g.fill()
     g.strokeStyle='#a6ab92';g.lineWidth=1/u;g.stroke()
   }else{
-    g.fillStyle='#e4e2cd';g.fillRect(-w*.5,-d*.5,w,d)
+    if(rail.layout.id==='04'&&!locations)drawTidalChart(g,rail)
+    else{g.fillStyle='#e4e2cd';g.fillRect(-w*.5,-d*.5,w,d)}
   }
+  if(rail.layout.id==='05'){
+    if(!locations){
+      // Use the same water boundaries and buildings as the board.
+      g.fillStyle='#abc8c5'
+      g.fillRect(10,-1100,660,2200)
+      g.fillRect(1019,620,962,480)
+      g.fillStyle='#c8bca2'
+      g.fillRect(-1890,306,1060,316)
+      g.fillRect(-1800,622,826,113)
+      g.fillRect(1048,-615,903,861)
+      g.fillStyle='#e9d8ae'
+      g.fillRect(-427,-520,65,1620)
+      disc(g,-706,-393,184,'#bca47c')
+      disc(g,-706,-393,145,'#e4e2cd')
+      disc(g,630,748,56,'#9e4939')
+      g.fillStyle='#95a780'
+      g.fillRect(750,350,270,380)
+      g.fillRect(1013,246,962,265)
+    }
+    for(const p of roads)line(p,'#887665',1.12)
+  }
+  const dual=rail.layout.id==='05'
   const routes=rim?[...rail.layout.circuits].sort((a,b)=>+(a.id===rail.selected)-+(b.id===rail.selected)):rail.layout.circuits
   for(const r of routes) {
     const color=locations?'#a8ac9e':r.color
     const selected=!locations&&rim&&r.id===rail.selected
     if(selected)line(r.path,'#fffdf2',4.2)
-    line(r.path,color,locations?1:selected?2.36:1.62)
+    line(r.path,color,locations?1:selected?2.36:dual?Math.min(1.7,25*u):1.62)
     if(r.stations){
       for(const q of [...yards,...tails])line(q,locations?'#a8ac9e':'#7b8e81',locations?.91:1.23)
     }
@@ -113,11 +139,20 @@ export function plan(canvas:HTMLCanvasElement,rail:Railway,locations?:Installati
       }
       continue
     }
-    const p=r.path.at(r.stop.s)
-    g.save();g.translate(p.x,p.z);g.rotate(p.a)
-    g.fillStyle=rim?'#f9f6ef':'#758379';g.fillRect(-r.stop.length/2,-21,r.stop.length,42)
-    if(rim){g.strokeStyle=r.color;g.lineWidth=1/u;g.strokeRect(-r.stop.length/2,-21,r.stop.length,42)}
-    g.restore()
+    for(const q of [r.stop,...r.otherStops??[]]){
+      const p=r.path.at(q.s)
+      g.save();g.translate(p.x,p.z);g.rotate(p.a)
+      if(dual){
+        // The platform strips flank the running lines. Never paint over
+        // both tracks with a single station bar on a small phone map.
+        g.fillStyle=color
+        g.fillRect(-q.length/2,r.id==='A'?-49:18,q.length,31)
+      }else{
+        g.fillStyle=rim?'#f9f6ef':'#758379';g.fillRect(-q.length/2,-21,q.length,42)
+      }
+      if(rim){g.strokeStyle=r.color;g.lineWidth=1/u;g.strokeRect(-q.length/2,-21,q.length,42)}
+      g.restore()
+    }
   }
   if(locations){
     g.beginPath();g.strokeStyle='#86836d59';g.lineWidth=.75/u
@@ -128,7 +163,7 @@ export function plan(canvas:HTMLCanvasElement,rail:Railway,locations?:Installati
     if(marks==='off')return
     const it=locations[index]
     if(it)cableLines(g,rail.layout,marks==='all'?locations:[],it,([x,,z])=>[x,z],.59/u)
-    const piece=rail.layout.id==='03'&&it?.sku==='2500'&&forestCuts.get(it.key)
+    const piece=it?.sku==='SL-300F'?londonCuts.get(it.key):rail.layout.id==='03'&&it?.sku==='2500'&&forestCuts.get(it.key)
     const cut=piece?{line:piece.line.id,start:piece.start,span:piece.end-piece.start}:rim&&it?.sku==='2500'&&byCut.get(it.key)
     if(cut){
       const path=piece?piece.line:rail.route(cut.line).path
@@ -156,7 +191,7 @@ export function plan(canvas:HTMLCanvasElement,rail:Railway,locations?:Installati
     for(const t of rail.trains.values()){
       const color=t.route.color,dir=t.dir
       const half=lengthOf(t.stock)/2
-      g.beginPath();g.lineWidth=3.6/u;g.strokeStyle=color
+      g.beginPath();g.lineWidth=dual?Math.min(3.6/u,30):3.6/u;g.strokeStyle=color
       for(let j=-half;j<half;j+=12){
         const p=sample(t,t.s+j*dir);g.lineTo(p.x,p.z)
       }
@@ -185,7 +220,7 @@ export function elevationProfile(c:Circuit){
     ${c.tunnel.map(([a,b])=>rect(a,b,'#264c3b20')).join('')}
     ${p.pieces.map(q=>q.deck?`<rect x="${x(q.s+q.deck[0])}" y="50" width="${x(q.deck[1]-q.deck[0])}" height="3" fill="#aa7d3a"/>`:'').join('')}
     ${c.stations?bridges.map(q=>`<rect x="${x(q.lo)}" y="50" width="${x(q.hi-q.lo)}" height="3" fill="#aa7d3a"/>`).join(''):''}
-    ${(c.stations??[c.stop]).map(q=>`<path d="M${x(q.s-q.length/2)} ${y(p.at(q.s).y)}h${x(q.length)}" stroke="${c.folds?.includes(q.s)?'#855324':'#37483d'}" stroke-width="${q.length>200?5:3}"/>`).join('')}
+    ${(c.stations??[c.stop,...c.otherStops??[]]).map(q=>`<path d="M${x(q.s-q.length/2)} ${y(p.at(q.s).y)}h${x(q.length)}" stroke="${c.folds?.includes(q.s)?'#855324':'#37483d'}" stroke-width="${q.length>200?5:3}"/>`).join('')}
     <circle class="profileNose" r="4.1" fill="${c.color}" stroke="white" stroke-width="1.6"/></svg>`
   const profile={low,high,svg}
   profiles.set(p,profile)

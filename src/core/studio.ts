@@ -159,8 +159,7 @@ export class Studio {
     const key=depthKey(view)
     return this.scenes[key]??{strength:this.blur}
   }
-  light(room?:Layout['light']):RoomLight{
-    const m=this.minute
+  light(room?:Layout['light'],m=this.minute):RoomLight{
     // Preserve a neutral midday and a continuous transition even with a
     // shortened day. Anchor the blue hour between sunset and full night.
     const noon=this.at('daytime'),dusk=this.at('twilight')

@@ -12,6 +12,7 @@ import { uses } from '../rooms/01/uses.ts'
 import { samples,sampleMap,type Example } from '../rooms/01/finishes.ts'
 import photos from '../rooms/01/parts.generated.json'
 import localPhotos from '../rooms/02/parts.generated.json'
+import {byCut as londonCuts,cutCSV as londonCSV,cutNote as londonNote} from '../rooms/05/schedule.ts'
 import {byCut as forestCuts,cutCSV as forestCSV,cutNote} from '../rooms/03/schedule.ts'
 import { byCut,headings,cutCSV,riserCSV,pierCSV,bedCSV } from '../rooms/02/schedule.ts'
 import { byBed } from '../rooms/02/beds.ts'
@@ -34,6 +35,8 @@ import { ShoppingList } from './shopping.ts'
 import { applyInventory,inventoryFile,stocked } from '../core/inventory.ts'
 import { inventoryImport } from './inventory.ts'
 
+import londonPhotos from '../rooms/05/parts.generated.json' with {type:'json'}
+import syltPhotos from '../rooms/04/parts.generated.json' with {type:'json'}
 import forestPhotos from '../rooms/03/parts.generated.json' with {type:'json'}
 const alpine={...photos,...localPhotos}
 const forest={...photos,...forestPhotos}
@@ -74,8 +77,10 @@ export class PartsPanel {
     this.bill=bill;this.rig=rig
     this.storageKey='layout.packs.'+this.rail.layout.id
     this.grid=new TableGrid(this.rail.layout.table)
-    this.pictures=this.rail.layout.id==='03'?forest:this.rail.layout.id==='02'?alpine:photos
+    this.pictures=this.rail.layout.id==='05'?{...photos,...londonPhotos}:this.rail.layout.id==='04'?{...photos,...syltPhotos}:this.rail.layout.id==='03'?forest:this.rail.layout.id==='02'?alpine:photos
     if(this.rail.layout.id==='03')this.map.code='A4'
+    if(this.rail.layout.id==='04')this.map.code='F2'
+    if(this.rail.layout.id==='05')this.map.code='C4'
     if(this.rail.layout.id==='02'){
       this.map.code='B4'
       this.assemblies=relatedSites(bill.records)
@@ -286,7 +291,12 @@ export class PartsPanel {
       });break
       case 'beds':this.file(bedCSV(this.lang),'N-02-Roadbeds-'+codeOf(this.lang)+'.csv');break
       case 'stockCut':if(this.measured&&longStock.has(this.sku))this.file(stockCSV(this.measured,this.lang),'N-02-'+this.sku+'-'+codeOf(this.lang)+'.csv');break
-      case 'cuts':this.file((this.rail.layout.id==='03'?forestCSV:cutCSV)(this.lang),'N-'+this.rail.layout.id+'-Atlas-2500-'+codeOf(this.lang)+'.csv');break
+      case 'cuts':{
+        const id=this.rail.layout.id
+        const exportCuts=id==='05'?londonCSV:id==='03'?forestCSV:cutCSV
+        this.file(exportCuts(this.lang),'N-'+id+(id==='05'?'-PECO-SL-300F-':'-Atlas-2500-')+codeOf(this.lang)+'.csv')
+        break
+      }
       case 'risers':this.file(riserCSV(this.lang),'N-02-Risers-'+codeOf(this.lang)+'.csv');break
       case 'piers':this.file(pierCSV(this.lang),'N-02-Piers-'+codeOf(this.lang)+'.csv');break
       case 'nearby':if(this.item)this.browse(this.grid.square(this.item),areaLayer(this.item));break
@@ -467,7 +477,7 @@ export class PartsPanel {
       list.innerHTML=markup?`<p class="tip">${this.grid.step===381?hint.replace('A-024','A-02'):hint}</p>${markup}`:
         `<p class="tip">${t(this.filter==='onlyOwned'&&!q?'inventoryTip':'noneFound')}</p><button class="resetList" data-do="clearParts">${t('clearSearch')}</button>`
       list.insertAdjacentHTML('afterbegin',`<button class="byArea" data-do="byArea" aria-haspopup="dialog">${icon('overhead',18)}
-        <b>${t('areaTitle')}</b><small>${this.grid.step===381?'381 × 381 mm':'50 × 50 cm'}</small>${icon('next',15)}</button>`)
+        <b>${t('areaTitle')}</b><small>${this.grid.step===381?'381 × 381 mm':this.grid.d===2200?'50 × 50 / 50 × 20 cm':'50 × 50 cm'}</small>${icon('next',15)}</button>`)
       if(this.filter==='onlyOwned'){
         const n=stocked(this.rail.layout,this.cupboard).length
         list.insertAdjacentHTML('afterbegin',`<section class="stockTools">
@@ -530,7 +540,7 @@ export class PartsPanel {
     const about=`<button class="productPrint" data-part-photo="${p.sku}" title="${t('photoZoom')}">
       <img src="${this.pictures[p.sku]}" alt="${esc(tr(p.title,l))}"><small>${display}</small></button>
       <p class="tip">${t('compareNote')}</p>`
-    const railCut=this.rail.layout.id==='03'&&p.sku==='2500'&&forestCuts.get(part.key)
+    const railCut=p.sku==='SL-300F'?londonCuts.get(part.key):this.rail.layout.id==='03'&&p.sku==='2500'&&forestCuts.get(part.key)
     const cut=this.rail.layout.id==='02'&&byCut.get(part.key),frame=byFrame.get(part.key)
     const printable=this.rail.layout.id==='02'&&(cut||frame||/^(?:(?:Portal|Bore)-\d+|[JW]-[ABCD]-\d+)$/.test(part.key))
     const bridge=bridgesByKey.get(part.key),bed=byBed.get(part.key)
@@ -540,8 +550,8 @@ export class PartsPanel {
       <button data-do="linden" title="${tr(lumber.saw,l)}">${icon('export',15)}${tr(lumber.table,l)} · CSV</button>
       ${bent?templateButton(l):''}<span>${bent?bent.site+' · ↓ '+bent.depth.toFixed(2)+' mm':trestle.id+' · '+trestle.plan.span.id}</span></div>`:''
     const schedule=railCut?`<div class="cutRow">
-      <button data-do="cuts" title="${tr(cutNote,l)}">${icon('export',15)}${tr(headings.plan,l)} · CSV</button>
-      <span>${railCut.key} · #${railCut.stock} · ${tr(headings.blank,l)} ${(railCut.length+railCut.allow).toFixed(2)} mm</span></div>`:bed?`<div class="cutRow">
+      <button data-do="cuts" title="${tr(p.sku==='SL-300F'?londonNote:cutNote,l)}">${icon('export',15)}${tr(headings.plan,l)} · CSV</button>
+      <span>${railCut.key}${!railCut.line.loop?' · '+tr(['無電展示軌','Unpowered display track'],l):''} · #${railCut.stock} · ${tr(headings.blank,l)} ${(railCut.length+railCut.allow).toFixed(2)} mm</span></div>`:bed?`<div class="cutRow">
       <button data-do="patterns" aria-haspopup="dialog">${icon('print',16)}${tr(headings.sheets,l)}</button>
       <button data-do="beds" title="${tr(headings.bedNote,l)}">${icon('export',15)}${tr(headings.beds,l)} · CSV</button>
       ${templateButton(l)}<span>${bed.id} · ${bed.width} × ${bed.height} mm</span></div>`:bridge?`<div class="cutRow">
@@ -671,7 +681,7 @@ export class PartsPanel {
         <div class="siteHeader"><h3>${t(this.locator.group?'clusterList':part.example?'examples':'fullList')}</h3>
           <b id="spotCount"></b>${this.locator.group?`<button data-do="showAll">${t('firstPlace')}</button>`:''}</div>
         ${n>5?`<div class="spotFilters">${grid}<label class="spotSearch">${icon('search',15)}<input type="search" id="spotQuery" placeholder="${t('locationLabel')}" aria-label="${t('locationLabel')}" value="${esc(this.locationQuery)}"></label></div>`:''}
-        <div class="locations"></div><p class="tip">${t(this.grid.step===381?'alpineSize':'tableSize')}</p>
+        <div class="locations"></div><p class="tip">${t(this.grid.d===2200?'londonSize':this.grid.d===1500?'syltSize':this.grid.step===381?'alpineSize':'tableSize')}</p>
       </div>`
   }
   private places(){

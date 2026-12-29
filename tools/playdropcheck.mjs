@@ -82,7 +82,7 @@ try{
   }
   const parked=await sample()
   await p.evaluate(()=>{window.firstRenderer=game.stage.renderer})
-  for(const room of ['01','02','03']){
+  for(const room of ['01','02','03','04','05']){
     if(room==='02'){
       await p.setViewportSize({width:1440,height:900})
       await visit(room)
@@ -138,6 +138,31 @@ try{
       }
       await p.tap('[data-hill=close]')
       record.alishan={progress,readyOnce:true}
+    }
+    if(room==='04'){
+      await p.setViewportSize({width:1024,height:768})
+      await visit(room)
+      assert.deepEqual(await p.evaluate(()=>[game.rail.active.stock.id,game.stage.renderer===firstRenderer]),['SYLT',true])
+      await p.tap('[data-sea=toggle]')
+      await p.tap('[data-sea=low]')
+      assert.equal(await p.evaluate(()=>game.tide.level),0)
+      await p.tap('[data-sea=toggle]')
+      record.sylt={lowTide:true,readyOnce:true}
+    }
+    if(room==='05'){
+      await p.setViewportSize({width:1024,height:768})
+      await visit(room)
+      assert.deepEqual(await p.evaluate(()=>[game.rail.active.stock.id,game.stage.renderer===firstRenderer]),['STAR',true])
+      await p.tap('[data-bell=star]')
+      await p.waitForFunction(()=>game.london.story&&game.rail.time>.1)
+      await emit('Pause')
+      const pausedAt=await p.evaluate(()=>game.rail.time)
+      await p.waitForTimeout(350)
+      assert.equal(await p.evaluate(()=>game.rail.time),pausedAt)
+      await emit('Resume')
+      await p.waitForFunction(at=>game.rail.time>at,pausedAt)
+      await p.tap('[data-bell=return]')
+      record.bellcourt={signalTrip:true,readyOnce:true}
     }
     for(const [width,height] of [[1440,900],[1366,1024],[1280,800],[1180,820],[1024,768],[932,430],[844,390],[812,375],[768,374],[740,360],[667,375],[640,360],[568,320]]){
     await p.setViewportSize({width,height})

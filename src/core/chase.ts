@@ -26,14 +26,29 @@ export function chase(t:Train,lead:Car,end:number,side:number,r:number,angle:num
     const leave=smooth(exit,27,d-halfway)
     inside=Math.max(inside,Math.min(enter,leave))
   }
+  // Move the lens under a train shed before reaching the first end
+  // truss. A shed admits light and steam, unlike a tunnel. Use the
+  // locomotive's nose, not the midpoint of a long consist on the platform.
+  let covered=false
+  if(t.route.shed){
+    const [a,b]=t.route.shed
+    const d=dir*diff(nose-(a+b)/2,path.length),halfway=(b-a)/2
+    const span=clamp(1.36*r,311,636)
+    const weight=Math.min(smooth(-span,-158,d+halfway),smooth(span*.81,26,d-halfway))
+    if(weight>inside){covered=true;inside=weight}
+  }
   const aim0=offset(p,(half-38)*end,11)
   const h=r*Math.cos(elevation)
   const eye0=offset(p,(half-38+h*Math.sin(angle))*end,11+r*Math.sin(elevation),-end*side*h*Math.cos(angle))
   const focus=Math.max(r*.8,r-24*Math.sin(angle))
   if(!inside)return {eye:eye0,aim:aim0,focus,fov:32,aperture:1.06,inside}
-  const at=sample(t,nose+dir*leadIn)
-  const eye1=offset(at,0,clamp(15+13*Math.sin(elevation),13,29),-dir*side*12.4*Math.cos(angle))
-  const aim1=offset(p,(half-6)*end,13.42)
+  const at=sample(t,nose+dir*(covered?clamp(leadIn*2,80,126):leadIn))
+  // Stay over the running road. At the platform edge the lens would
+  // pass through the two projecting clock faces on the outer platform.
+  const eye1=covered
+    ?offset(at,0,43+14*Math.sin(elevation),-dir*side*18*Math.cos(angle))
+    :offset(at,0,clamp(15+13*Math.sin(elevation),13,29),-dir*side*12.4*Math.cos(angle))
+  const aim1=offset(p,(half-(covered?30:6))*end,13.42)
   const mix=(a:V3,b:V3):V3=>[lerp(a[0],b[0],inside),lerp(a[1],b[1],inside),lerp(a[2],b[2],inside)]
   const aim=mix(aim0,aim1),eye=mix(eye0,eye1)
   // A rear three-quarter view travels over the roof, never through a car.

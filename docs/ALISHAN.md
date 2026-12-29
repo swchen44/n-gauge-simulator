@@ -26,7 +26,7 @@
 
 ## 電腦與手機
 
-執行 `npm run alishan:pack` 可產生 `dist/Alishan-03.zip`。先完整解壓縮，在電腦開啟 `Alishan.html` 可直達嘉義月台，開啟 `index.html` 會看到三間房的照片選單。遊戲可離線執行，實景和商店連結需要網路。
+執行 `npm run alishan:pack` 可產生 `dist/Alishan-03.zip`。先完整解壓縮，在電腦開啟 `Alishan.html` 可直達嘉義月台，開啟 `index.html` 會看到五間房的照片選單。遊戲可離線執行，實景和商店連結需要網路。
 
 如果想在相同 Wi-Fi 的手機或平板上玩，可在有 Node.js 的電腦開啟解壓後的資料夾，執行 `node Phone.mjs --alishan`。在專案根目錄則可執行 `npm run phone -- --alishan`。電腦開啟終端機顯示的掃碼頁，選擇 03 讓手機掃碼，橫放遊玩。另有只顯示配件平面圖的圖碼。啟動分享期間，同網路可連到該位址的裝置都能開啟遊戲。按 `Ctrl+C` 停止分享。
 
