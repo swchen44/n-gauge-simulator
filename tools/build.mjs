@@ -1,4 +1,5 @@
 import {build} from 'esbuild'
+import {webPlayer} from './web-assets.mjs'
 import {styles} from './styles.mjs'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
 import {fileURLToPath} from 'node:url'
@@ -30,5 +31,13 @@ const sdk=hosted?'<script src="https://assets.playdrop.ai/sdk/playdrop.js"></scr
 const html=start.replace('<link rel="stylesheet" href="style.css">',()=>'<style>\n'+style+hostCSS+'\n</style>'+sdk)
   .replace('<script src="app.js"></script>',()=>'<!-- three.js and QR Code Generator\n'+notices+' -->\n<script>\n'+bundle.outputFiles[0].text+'\n</script>')
 await mkdir(target,{recursive:true})
-await writeFile(join(target,'index.html'),html)
-console.log(hosted?'PlayDrop HTML':'Offline HTML',join(target,'index.html'),(Buffer.byteLength(html)/1024).toFixed(1),'KiB')
+let entry=html
+if(hosted){
+  const web=await webPlayer(html)
+  entry=web.entry
+  await mkdir(join(target,'rail-photos'),{recursive:true})
+  for(const [path,bytes] of web.files)await writeFile(join(target,path),bytes)
+  console.log(web.files.size,'on-demand photographs')
+}
+await writeFile(join(target,'index.html'),entry)
+console.log(hosted?'PlayDrop HTML':'Offline HTML',join(target,'index.html'),(Buffer.byteLength(entry)/1024).toFixed(1),'KiB')

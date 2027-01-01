@@ -8,6 +8,10 @@
 
 Version 1.6.0 adds [Ofoten](https://swchen44.github.io/n-gauge-simulator/?room=07&lang=en). [Chase the northern lights](https://swchen44.github.io/n-gauge-simulator/?journey=aurora&lang=en) from a window seat or [watch two trains meet above the fjord](https://swchen44.github.io/n-gauge-simulator/?journey=fjordmeet&lang=en). Pick a photo or press 1–7 to enter a room. Try the floor planner to check dimensions and aisles. In the player, tap the room number to switch layouts.
 
+1.6.1 讓 GitHub Pages 和 PlayDrop 先載入七房選單，開啟圖鑑與平面圖時再讀取大圖。離線包仍內含所有照片。
+
+In 1.6.1, both web editions load large photos and maps on demand. The offline player still includes every image.
+
 ## 01　水瀨川 · Minasegawa
 
 [![水瀨川站的信濃號與普通車 · Two trains at Minasegawa](docs/photos/station.png)](https://swchen44.github.io/n-gauge-simulator/?room=01)
@@ -120,7 +124,7 @@ Choose [Ofoten](https://swchen44.github.io/n-gauge-simulator/?room=07&lang=en), 
 
 ## 本機開發 · Development
 
-原始碼、模型、音效、十種語言和選單照片都隨專案提供。用 Node.js 24.22 以上的 24.x 版執行下方指令。只需要離線版時，安裝相依套件後執行 `npm run build`，再開啟 `dist/index.html`。要取得這次發布的版本，可在安裝前執行 `git switch --detach v1.6.0`。
+原始碼、模型、音效、十種語言和選單照片都隨專案提供。用 Node.js 24.22 以上的 24.x 版執行下方指令。只需要離線版時，安裝相依套件後執行 `npm run build`，再開啟 `dist/index.html`。要取得這次發布的版本，可在安裝前執行 `git switch --detach v1.6.1`。
 
 Use Node.js 24.22 or newer in the 24.x line and npm. To start from the public release run
 

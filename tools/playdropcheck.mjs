@@ -35,8 +35,14 @@ try{
   const shot=name=>p.screenshot({path:join(folder,name+'.jpg'),quality:88})
   await p.route('https://assets.playdrop.ai/sdk/playdrop.js',r=>r.fulfill({contentType:'text/javascript',body:stub}))
   const emit=(n,x)=>p.evaluate(([n,x])=>fakeHost.emit(n,x),[n,x])
+  const requests=[]
+  p.on('request',r=>{if(r.url().includes('/rail-photos/'))requests.push(r.url())})
   await p.goto(src)
   await p.waitForSelector('#entrance')
+  const covers=p.locator('#entrance [data-visit] img')
+  assert.equal(await covers.count(),7)
+  await covers.evaluateAll(photos=>Promise.all(photos.map(photo=>photo.decode())))
+  assert.deepEqual(requests,[],'The opening menu should not request gallery or map files')
   assert.deepEqual(await p.evaluate(()=>[fakeHost.readyCount,!!window.game,document.documentElement.lang]),[1,false,'ja'])
   await emit('Resume')
   await p.locator('#entrance [data-visit="02"]').tap()
@@ -244,6 +250,14 @@ try{
   await p.goto(src+'?guide&lang=zh-Hans&part=20-000')
   await p.waitForFunction(()=>window.guide?.bill&&fakeHost.readyCount===1)
   assert.deepEqual(await p.evaluate(()=>[document.documentElement.lang,guide.parts.current.used]),['zh-CN',94])
+  const map=await p.evaluate(async()=>{
+    const sheet=guide.rig.photo
+    await sheet.decode()
+    return [sheet.getAttribute('src'),sheet.naturalWidth]
+  })
+  assert.match(map[0],/^rail-photos\/[0-9a-f]{32}\.webp$/)
+  assert.ok(map[1]>1000)
+  assert.ok(requests.length>0)
   assert.deepEqual(record.errors,[])
   console.log('Host lifecycle, volume, language, 2D guide and',record.sizes.length,'landscape layouts passed')
 }finally{

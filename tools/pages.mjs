@@ -5,6 +5,7 @@ import {dirname,extname,join,resolve} from 'node:path'
 import {execFileSync} from 'node:child_process'
 import assert from 'node:assert/strict'
 import {portablePhone} from './portable-phone.mjs'
+import {webPlayer} from './web-assets.mjs'
 import {marked} from 'marked'
 import {unzipSync,zipSync} from 'three/addons/libs/fflate.module.js'
 import {kit,packName,readGuide} from './alpine-pack.mjs'
@@ -44,7 +45,9 @@ for(const [full,buf] of Object.entries(tree)){
   assert.match(extname(path),/^\.(html|css|js|json|csv|svg|png|webp|pdf|xlsx)$/)
   publicFiles.set(path,Buffer.from(buf))
 }
-publicFiles.set('index.html',game)
+const web=await webPlayer(game)
+publicFiles.set('index.html',web.entry)
+for(const [path,bytes] of web.files)publicFiles.set(path,bytes)
 tree[key]=game
 tree[prefix+'Phone.mjs']=phone
 // Match the offline pack's per-file levels and timestamps when the
@@ -206,4 +209,4 @@ for(const [name,content] of publicFiles){
   await writeFile(path,content)
 }
 console.log('Staged',publicFiles.size,'files in',output)
-console.log('Player',game.length,'bytes. Travel pack',publicFiles.get(zipName).length,'bytes.')
+console.log('Web player',Buffer.byteLength(web.entry),'bytes with',web.files.size,'on-demand pictures. Travel pack',publicFiles.get(zipName).length,'bytes.')

@@ -1,5 +1,6 @@
 // Check a deployed site with a fresh, signed-out browser profile.
 import {chromium} from 'playwright-core'
+import {webPlayer} from './web-assets.mjs'
 import {mkdir,writeFile,readFile} from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import {join} from 'node:path'
@@ -19,7 +20,7 @@ try{
   p.on('requestfailed',r=>{if(!r.failure()?.errorText.includes('ABORTED'))result.blocked.push(r.url())})
   // The seven-room HTML exceeds the default inspector cache. Keep the
   // actual navigation response so slow connections need only one download.
-  const built=await readFile(local)
+  const built=Buffer.from((await webPlayer(await readFile(local))).entry)
   const network=await p.context().newCDPSession(p)
   const limit=built.length*2
   await network.send('Network.enable',{maxResourceBufferSize:limit,maxTotalBufferSize:limit*2})
@@ -113,6 +114,13 @@ try{
   await p.waitForFunction(()=>window.guide?.parts?.item)
   assert.deepEqual(await p.evaluate(()=>[guide.parts.sku,guide.parts.current.locations.length,
     guide.parts.current.used.toFixed(2)]),['of-feed',8,'26.12'])
+  const map=await p.evaluate(async()=>{
+    const sheet=guide.rig.photo
+    await sheet.decode()
+    return [sheet.getAttribute('src'),sheet.naturalWidth]
+  })
+  assert.match(map[0],/^rail-photos\/[0-9a-f]{32}\.webp$/)
+  assert.ok(map[1]>1000)
   result.steps.push('Board the Arctic Train, walk from Katterat and locate all eight feeders')
   await p.goto(new URL('Album.html?lang=ja#trains/52',root).href)
   await p.waitForSelector('#aisle')

@@ -4,7 +4,7 @@
   "homepage": "https://swchen44.github.io/n-gauge-simulator/",
   "repository": "github:swchen44/n-gauge-simulator",
   "private": true,
-  "version": "1.6.0",
+  "version": "1.6.1",
   "type": "module",
   "scripts": {
     "dev": "node tools/dev.mjs",

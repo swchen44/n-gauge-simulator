@@ -7,6 +7,7 @@ import {pathToFileURL} from 'node:url'
 import {execFileSync} from 'node:child_process'
 import {crest} from '../src/ui/marks.ts'
 import {listingPhotos,coverPhoto} from './listing-photos.mjs'
+import {photoPaths} from './web-assets.mjs'
 import assert from 'node:assert/strict'
 
 const out=resolve('.work/playdrop/listing')
@@ -88,7 +89,11 @@ if(!process.argv.includes('--stills')){
     '-filter_complex',filters.join(';'),
     '-map','[v]','-map','[a]','-c:v','libx264','-crf','20','-threads','5','-pix_fmt','yuv420p','-movflags','+faststart','-c:a','aac','-b:a','128k','-map_metadata','-1','-map_chapters','-1',trailer])
 }else delete app.listing.videosLandscape
-const all=['index.html',...Object.values(app.listing).flat()]
+const web=await readFile(join(project,'index.html'),'utf8')
+const photos=photoPaths(web)
+assert.ok(photos.length&&Buffer.byteLength(web)<14*1024*1024,'Rebuild the PlayDrop entry and photos')
+const all=['index.html',...photos,...Object.values(app.listing).flat()]
+assert.ok(all.length+3<=512,'Allow for the catalogue and both directories')
 let size=0
 for(const name of all){
   const bytes=(await stat(join(project,name))).size
