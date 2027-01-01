@@ -3,6 +3,8 @@ import {areaCSV,areaRows,layers,type AreaRow,type Layer} from '../core/area.ts'
 import {categories,idOf,type Lang,type Row} from '../core/bill.ts'
 import {charge,readable,type Cupboard} from '../core/purchase.ts'
 import plan from '../rooms/01/plan.generated.json' with {type:'json'}
+import ofoten from '../rooms/07/plan.generated.json' with {type:'json'}
+import mesa from '../rooms/06/plan.generated.json' with {type:'json'}
 import london from '../rooms/05/plan.generated.json' with {type:'json'}
 import sylt from '../rooms/04/plan.generated.json' with {type:'json'}
 import forest from '../rooms/03/plan.generated.json' with {type:'json'}
@@ -23,17 +25,18 @@ export class AreaMap{
     if(document.getElementById('areaSheet'))return
     const {step,cols,rows:height}=sheet
     const columns='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.slice(0,cols)
-    const room=sheet.d===2200?london:sheet.d===1500?sylt:sheet.w===4000?forest:step===381?alpine:plan
+    const room=sheet.d===2480?ofoten:sheet.d===2060?mesa:sheet.d===2200?london:sheet.d===1500?sylt:sheet.w===4000?forest:step===381?alpine:plan
     if(code&&code.length===2&&columns.includes(code[0].toUpperCase())&&+code[1]>0&&+code[1]<=height)this.code=code.toUpperCase()
     if(layer)this.layer=layers.find(k=>k===layer)??'deck'
     const t=(key:Key)=>tr(messages[key],l)
     const dialog=document.createElement('dialog')
     dialog.id='areaSheet'
     dialog.setAttribute('aria-labelledby','areaTitle')
-    // The 2,200 mm London board ends in a 200 mm strip. Keep every
-    // ruler, marker and crop in the same coordinate system as the photo.
+    // Partial cells at the front and right edges must stay aligned to the
+    // physical dimensions, including when displaying a magnified crop.
+    const colSpan=sheet.w/step,right=(sheet.w%step)/step
     const rowSpan=sheet.d/step,last=(sheet.d%step)/step
-    dialog.style.setProperty('--columns',String(cols));dialog.style.setProperty('--rows',String(rowSpan))
+    dialog.style.setProperty('--columns',String(colSpan));dialog.style.setProperty('--rows',String(rowSpan))
     const grid=Array.from({length:cols*height},(_,index)=>{
       const cell=columns[index%cols]+(1+Math.floor(index/cols))
       const edge=index===0?cell:index<cols?cell[0]:index%cols===0?cell[1]:''
@@ -63,6 +66,8 @@ export class AreaMap{
         <button data-map-csv class="dark">${icon('export',16)}${t('areaList')} CSV</button></footer>`
     const list=dialog.querySelector<HTMLElement>('.areaList')!
     const field=dialog.querySelector<HTMLElement>('.areaField')!
+    if(right)field.querySelector('div')!.style.gridTemplateColumns=
+      `repeat(${cols-1},minmax(0,1fr)) minmax(0,${right}fr)`
     if(last)field.querySelector('div')!.style.gridTemplateRows=
       `repeat(${height-1},minmax(0,1fr)) minmax(0,${last}fr)`
     const photo=field.querySelector('img')!
@@ -82,7 +87,9 @@ export class AreaMap{
       enlarge.innerHTML=icon(zoom?'overhead':'magnify',18)
       field.querySelector('div')!.hidden=shared||zoom
       field.classList.toggle('magnified',zoom)
-      photo.style.left=zoom?-columns.indexOf(this.code[0])*100+'%':''
+      const col=columns.indexOf(this.code[0])
+      photo.style.left=zoom?-Math.min(col,colSpan-1)*100+'%':''
+      wide.style.setProperty('--area-left',right&&col===cols-1?75-right*50+'%':'25%')
       const row=Number(this.code[1])
       photo.style.top=zoom?-Math.min(row-1,rowSpan-1)*100+'%':''
       wide.style.setProperty('--area-offset',last&&row===height?(1-last)*100+'%':'0%')
@@ -106,8 +113,8 @@ export class AreaMap{
       }
       const x=columns.indexOf(this.code[0])*step,z=(Number(this.code[1])-1)*step
       dialog.querySelector('.areaHelp b')!.textContent=shared?t('areaShared'):
-        `${this.code}　${t('edgeLeft')} ${x}–${x+step} mm　${t('edgeBack')} ${z}–${Math.min(z+step,sheet.d)} mm`
-      dialog.querySelector('.areaHelp p')!.textContent=t(shared?'sharedNote':step===381?'alpineArea':'areaNote')
+        `${this.code}　${t('edgeLeft')} ${x}–${Math.min(x+step,sheet.w)} mm　${t('edgeBack')} ${z}–${Math.min(z+step,sheet.d)} mm`
+      dialog.querySelector('.areaHelp p')!.textContent=t(shared?'sharedNote':step===381?'alpineArea':right||last?'trimArea':'areaNote')
       const entries=areaRows(rows,this.code,this.layer,sheet)
       visible=entries.filter(({row})=>!filter.value||row.product.cat===filter.value)
       const n=visible.length

@@ -3,13 +3,13 @@
     {
       "name": "n-gauge-simulator",
       "displayName": "n-gauge-simulator",
-      "version": "1.5.0",
+      "version": "1.6.0",
       "file": "index.html",
       "authMode": "NONE",
-      "subtitle": "Six N-scale railways, from Alishan to Red Mesa",
-      "description": "Board the Super Chief at 5:15 pm in Albuquerque. From the glass dome, watch a freight train cross the steel bridge and the last sunlight fade on the red cliffs. Try the dining car, look back from the observation lounge or ride high in the caboose of the eastbound freight.\n\nFive more miniature worlds await. Run steam trains over the Thames in London, drive onto the Sylt car train, climb to sunrise at Alishan, cross the trestle at Falkental or watch the Shinano arrive at Minasegawa.\n\nTry a table in your floor plan. Tap a bridge or track to see its locations, quantities and shopping list. Check measurements and availability before buying. Play solo in ten languages. Use landscape on phones and tablets. The 3D rooms use WebGL 2. A 2D parts guide is also available.",
-      "controls": "Drag to orbit, right-drag or use WASD to pan, and scroll or pinch to zoom. In Red Mesa or London, choose A or B, F to follow and V for a window seat.",
-      "releaseNotes": "Room 06 takes you to New Mexico on the Super Chief. Choose from ten journeys, try the glass dome and diner, or take charge of the opposing freight. Explore the new parts guide and two-loop track plan.",
+      "subtitle": "Seven N-scale railways under the northern lights",
+      "description": "Take a window seat in the second coach at Narvik. The last light disappears inside the snow shed. Beyond it, the northern lights ripple over the fjord. Step off at Katterat and follow the lamps to the campfire, or take the controls of a twin-section IORE with up to 68 ore wagons.\n\nWatch the sunset from the Super Chief in Red Mesa, cross the Thames in London, ride the Sylt car train, climb to sunrise at Alishan, cross the trestle at Falkental or watch the Shinano arrive at Minasegawa.\n\nTry a table in your floor plan. Tap a bridge or track to see its locations, quantities and shopping list. Check measurements and availability before buying. Play solo in ten languages. Use landscape on phones and tablets. The 3D rooms use WebGL 2. A 2D parts guide is also available.",
+      "controls": "Drag to orbit, right-drag or use WASD to pan, and scroll or pinch to zoom. In Ofoten, Red Mesa or London, choose A or B, F to follow and V for a window seat.",
+      "releaseNotes": "Room 07 adds eight journeys on the Ofoten Line, a walk from Katterat station, adjustable snowfall, the midnight sun and an ore train with 12, 24, 36 or 68 wagons.",
       "sourceRepository": "https://github.com/swchen44/n-gauge-simulator",
       "emoji": "🚆",
       "color": "#143830",
@@ -45,8 +45,8 @@
         "heroLandscape": "listing/landscape.png",
         "heroPortrait": "listing/portrait.png",
         "screenshotsLandscape": [
+          "listing/ofoten.png",
           "listing/red-mesa.png",
-          "listing/rooms.png",
           "listing/thames.png",
           "listing/sylt.png",
           "listing/sunrise.png",
@@ -61,59 +61,59 @@
       "listingLocalizations": {
         "zh-Hant": {
           "displayName": "n-gauge-simulator",
-          "subtitle": "從阿里山日出到美國西部紅岩，六座 N 規模型鐵道",
-          "description": "下午 5:15，超級酋長號從阿布奎基發車。坐上第 7 車的玻璃穹頂，看列車在鋼橋上交會，等夕陽把紅岩染成金色。到餐車吃晚餐、在展望尾車回望雙線，或換搭反向貨列，從守車瞭望台看向前方。\n\n另有五間模型室。駕駛蒸汽火車穿越倫敦泰晤士河，開車搭上敘爾特的運車列車，從嘉義上阿里山看日出，搭冰河特快過鷹谷的木棧橋，或在水瀨川等信濃號進站。\n\n點橋樑或軌道可查配件、位置、數量和採購清單。在「家中試擺」輸入房間尺寸，購買前請再確認實物規格和供貨。單人遊玩，支援十種語言。手機和平板請橫放。3D 場景使用 WebGL 2，也可開啟 2D 配件圖鑑。",
-          "controls": "拖曳旋轉，右鍵拖曳或 WASD 平移，滾輪或雙指縮放。在紅岩或倫敦點 A 或 B 選車，按 F 跟車、V 坐到窗邊。",
-          "releaseNotes": "第六房「美國西部・紅岩」登場。十段旅程帶你坐進超級酋長號的穹頂、餐車和臥鋪，也能控制反向貨列。新增雙環線配置與配件圖鑑。"
+          "subtitle": "七座 N 規模型鐵道，從阿里山日出到北歐極光",
+          "description": "在納爾維克登上北極列車，坐進第二車的窗邊。穿過漆黑的雪廊，峽灣上空亮起一道極光。在卡特拉特下車，沿著路燈走到營火旁，或換到另一條線，駕駛 IORE 雙節機車，牽引最多 68 節礦車。\n\n還可以從超級酋長號的玻璃穹頂看紅岩夕陽，搭蒸汽火車過倫敦泰晤士河，開車搭上敘爾特的運車列車，從嘉義上阿里山看日出，搭冰河特快過鷹谷的木棧橋，或在水瀨川等信濃號進站。\n\n點橋樑或軌道可查配件、位置、數量和採購清單。在「家中試擺」輸入房間尺寸，購買前請再確認實物規格和供貨。單人遊玩，支援十種語言。手機和平板請橫放。3D 場景使用 WebGL 2，也可開啟 2D 配件圖鑑。",
+          "controls": "拖曳旋轉，右鍵拖曳或 WASD 平移，滾輪或雙指縮放。在北歐、紅岩或倫敦點 A 或 B 選車，按 F 跟車、V 坐到窗邊。",
+          "releaseNotes": "第七房「北歐・極光雪國鐵道」帶來八段旅程。從卡特拉特車站散步到營火旁，調整降雪、看午夜太陽，或駕駛牽引 12、24、36 或 68 節礦車的 IORE。"
         },
         "zh-Hans": {
           "displayName": "n-gauge-simulator",
-          "subtitle": "从阿里山日出到美国西部红岩，六座 N 规模型铁路",
-          "description": "下午 5:15，超级酋长号从阿尔伯克基出发。坐在第 7 节车厢的玻璃穹顶下，看两列火车在钢桥上交会，等夕阳染红岩壁。去餐车吃晚餐，从车尾回望双线，或换乘反向货车，登上守车瞭望台。\n\n另有五间模型室。驾驶蒸汽火车跨过伦敦泰晤士河，开车登上叙尔特的汽车运输列车，从嘉义上阿里山看日出，搭冰川快车过鹰谷木桥，或在水濑川等信浓号进站。\n\n点击桥梁或轨道，可查看配件、位置、数量和采购清单。输入房间尺寸试摆模型桌，购买前请核实实物规格和供货情况。单人游玩，支持十种语言。手机和平板请横屏使用。3D 场景使用 WebGL 2，也可打开 2D 配件图鉴。",
-          "controls": "拖动旋转，右键拖动或 WASD 平移，滚轮或双指缩放。在红岩或伦敦点 A 或 B 选车，按 F 跟车、V 坐到窗边。",
-          "releaseNotes": "第六间模型室带你来到美国西部。十段旅程可体验超级酋长号的穹顶、餐车和卧铺，也能控制反向货列。新增双环线布局与配件图鉴。"
+          "subtitle": "七座 N 规模型铁路，从阿里山日出到北欧极光",
+          "description": "在纳尔维克登上北极列车，坐在第二节车厢的窗边。穿过漆黑的防雪廊，峡湾上空亮起一道极光。在卡特拉特下车，沿着路灯走到篝火旁，或换到另一条线，驾驶 IORE 双节机车牵引最多 68 节矿车。\n\n还可以从超级酋长号的玻璃穹顶看红岩落日，乘蒸汽火车跨过伦敦泰晤士河，开车搭上叙尔特的汽车列车，从嘉义上阿里山看日出，乘冰川快车穿过鹰谷木栈桥，或在水濑川等信浓号进站。\n\n点击桥梁或轨道，可查看配件、位置、数量和采购清单。输入房间尺寸试摆模型桌，购买前请核实实物规格和供货情况。单人游玩，支持十种语言。手机和平板请横屏使用。3D 场景使用 WebGL 2，也可打开 2D 配件图鉴。",
+          "controls": "拖动旋转，右键拖动或 WASD 平移，滚轮或双指缩放。在北欧、红岩或伦敦点 A 或 B 选车，按 F 跟车、V 坐到窗边。",
+          "releaseNotes": "第七个房间「北欧・极光雪国铁路」带来八段旅程。从卡特拉特车站散步到篝火旁，调整降雪、看午夜太阳，或驾驶牵引 12、24、36 或 68 节矿车的 IORE。"
         },
         "ja": {
           "displayName": "n-gauge-simulator",
-          "subtitle": "阿里山の朝日から西部の赤い大地まで、6つのNゲージ鉄道",
-          "description": "午後5時15分、スーパー・チーフがアルバカーキを出発。7両目のドームから鉄橋ですれ違う貨物列車や、夕日に染まる赤い岩山を眺めましょう。食堂車や最後尾の展望車のほか、反対方向に走る貨物列車の車掌車にも乗れます。\n\nほかの5つの部屋ではロンドンの蒸気機関車、ズィルトのカートレイン、阿里山の日の出、ファルケンタールの木造橋、水瀬川に到着する特急しなのを楽しめます。\n\n橋や線路を選ぶと部品の位置、数量、買い物リストを確認できます。部屋の寸法で配置を試し、購入前には実物の寸法と在庫をご確認ください。1人用、10言語対応。スマートフォンとタブレットは横向きでプレイ。3D表示にはWebGL 2を使用し、2D部品図鑑も用意しています。",
-          "controls": "ドラッグで回転、右ドラッグかWASDで平行移動、ホイールやピンチでズームします。アメリカ西部とロンドンではAとBで列車を選び、Fで追尾、Vで窓際へ。",
-          "releaseNotes": "第6の部屋はアメリカ西部。10通りの旅でスーパー・チーフのドーム車、食堂車、寝台車や対向貨物列車を体験できます。2本の周回線と部品図鑑も追加しました。"
+          "subtitle": "阿里山の朝日から北欧のオーロラまで、7つのNゲージ鉄道",
+          "description": "ナルヴィクから北極列車の2号車に乗り、窓際へ。暗いスノーシェルターを抜けると、フィヨルドの上でオーロラが揺れます。カッテラート駅で降りてたき火まで歩いたり、2車体のIORE形機関車で最大68両の鉱石貨車を牽引したりできます。\n\nほかにも、スーパー・チーフのドームカーで眺める夕暮れの赤い岩山、ロンドンのテムズ川、ズィルト島のカートレイン、阿里山のご来光、ファルケンタールの木橋、水瀬川駅に到着する「しなの」が待っています。\n\n橋や線路を選ぶと部品の位置、数量、買い物リストを確認できます。部屋の寸法で配置を試し、購入前には実物の寸法と在庫をご確認ください。1人用、10言語対応。スマートフォンとタブレットは横向きでプレイ。3D表示にはWebGL 2を使用し、2D部品図鑑も用意しています。",
+          "controls": "ドラッグで回転、右ドラッグかWASDで平行移動、ホイールやピンチでズームします。北欧、アメリカ西部、ロンドンではAとBで列車を選び、Fで追尾、Vで窓際へ。",
+          "releaseNotes": "第7室は北欧のオーフォート線。8つの旅と駅からの散歩を楽しめます。雪の強さや季節を変え、白夜の太陽を眺めたり、12・24・36・68両の鉱石貨車を牽引したりできます。"
         },
         "es": {
           "displayName": "n-gauge-simulator",
-          "subtitle": "Seis ferrocarriles en escala N, de Alishan a Nuevo México",
-          "description": "El Super Chief sale de Albuquerque a las 17:15. Desde la cúpula de cristal observa el cruce con el tren de mercancías y la puesta de sol sobre las rocas rojas. Pasa al coche comedor, mira atrás desde el salón panorámico o sube a la garita del furgón de cola.\n\nHay otras cinco maquetas. Cruza el Támesis a vapor, sube tu coche al tren de Sylt, contempla el amanecer en Alishan, atraviesa el puente de madera de Falkental o espera al Shinano en Minasegawa.\n\nPrueba la mesa en el plano de tu habitación. Selecciona un puente o una vía para ver piezas, ubicaciones, cantidades y la lista de compra. Comprueba las medidas y la disponibilidad antes de comprar. Un jugador, diez idiomas. Usa el móvil o la tableta en horizontal. Las salas 3D usan WebGL 2. También hay una guía de piezas en 2D.",
-          "controls": "Arrastra para girar, usa el botón derecho o WASD para desplazar la vista y la rueda o dos dedos para acercarte. En Nuevo México o Londres, elige A o B, pulsa F para seguir el tren y V para mirar por la ventana.",
-          "releaseNotes": "La sexta sala te lleva a Nuevo México. Elige entre diez viajes, prueba la cúpula, el comedor y el coche cama del Super Chief o conduce el tren de mercancías. Incluye dos circuitos y una guía de piezas."
+          "subtitle": "Siete maquetas en escala N bajo la aurora boreal",
+          "description": "Sube al segundo coche en Narvik. Al salir de la galería de nieve verás la aurora sobre el fiordo. Baja en Katterat y sigue las farolas hasta la hoguera o conduce la locomotora doble IORE con hasta 68 vagones de mineral.\n\nContempla la puesta de sol desde el Super Chief en Red Mesa, cruza el Támesis en Londres, lleva tu coche a Sylt en tren, sube al amanecer a Alishan, cruza el puente de madera de Falkental o espera al Shinano en Minasegawa.\n\nPrueba la mesa en el plano de tu habitación. Selecciona un puente o una vía para ver piezas, ubicaciones, cantidades y la lista de compra. Comprueba las medidas y la disponibilidad antes de comprar. Un jugador, diez idiomas. Usa el móvil o la tableta en horizontal. Las salas 3D usan WebGL 2. También hay una guía de piezas en 2D.",
+          "controls": "Arrastra para girar, usa el botón derecho o WASD para desplazar la vista y la rueda o dos dedos para acercarte. En Ofoten, Nuevo México o Londres, elige A o B, pulsa F para seguir el tren y V para mirar por la ventana.",
+          "releaseNotes": "La sala 07 ofrece ocho viajes en Ofoten, un paseo desde la estación de Katterat, nieve regulable, el sol de medianoche y trenes de mineral con 12, 24, 36 o 68 vagones."
         },
         "pt-BR": {
           "displayName": "n-gauge-simulator",
-          "subtitle": "Seis ferrovias em escala N, de Alishan ao Novo México",
-          "description": "O Super Chief sai de Albuquerque às 17h15. Pela cúpula de vidro, veja os trens se cruzarem na ponte de aço e o sol se pôr sobre as rochas vermelhas. Visite o carro-restaurante, olhe para trás no salão panorâmico ou suba à cabine elevada do vagão de cauda.\n\nNas outras cinco maquetes, cruze o Tâmisa a vapor, embarque com o carro no trem de Sylt, veja o nascer do sol em Alishan, atravesse a ponte de madeira de Falkental ou espere o Shinano em Minasegawa.\n\nTeste a mesa na planta da sua casa. Selecione uma ponte ou um trilho para ver peças, posições, quantidades e a lista de compras. Confira as medidas e a disponibilidade antes de comprar. Um jogador, dez idiomas. Use o celular ou tablet na horizontal. As salas 3D usam WebGL 2. Há também um guia de peças em 2D.",
-          "controls": "Arraste para girar, use o botão direito ou WASD para mover a câmera e a roda ou a pinça para ajustar o zoom. No Novo México ou em Londres, escolha A ou B, F para seguir o trem e V para sentar à janela.",
-          "releaseNotes": "A sexta sala leva você ao Novo México. São dez viagens com a cúpula, o restaurante e o dormitório do Super Chief e um trem de carga no sentido contrário. Explore dois circuitos e o guia de peças."
+          "subtitle": "Sete ferrovias em escala N sob a aurora boreal",
+          "description": "Embarque no segundo carro em Narvik. Ao sair da galeria de neve, veja a aurora sobre o fiorde. Desça em Katterat e siga as luzes até a fogueira ou conduza a locomotiva dupla IORE com até 68 vagões de minério.\n\nVeja o pôr do sol do Super Chief em Red Mesa, atravesse o Tâmisa em Londres, leve seu carro de trem a Sylt, suba a Alishan ao amanhecer, cruze a ponte de madeira de Falkental ou espere o Shinano em Minasegawa.\n\nTeste a mesa na planta da sua casa. Selecione uma ponte ou um trilho para ver peças, posições, quantidades e a lista de compras. Confira as medidas e a disponibilidade antes de comprar. Um jogador, dez idiomas. Use o celular ou tablet na horizontal. As salas 3D usam WebGL 2. Há também um guia de peças em 2D.",
+          "controls": "Arraste para girar, use o botão direito ou WASD para mover a câmera e a roda ou a pinça para ajustar o zoom. Em Ofoten, no Novo México ou em Londres, escolha A ou B, F para seguir o trem e V para sentar à janela.",
+          "releaseNotes": "A sala 07 traz oito viagens pela linha de Ofoten, uma caminhada a partir de Katterat, neve ajustável, o sol da meia-noite e trens de minério com 12, 24, 36 ou 68 vagões."
         },
         "fr": {
           "displayName": "n-gauge-simulator",
-          "subtitle": "Six réseaux à l’échelle N, d’Alishan au Nouveau-Mexique",
-          "description": "À 17 h 15, le Super Chief quitte Albuquerque. Sous le dôme vitré, regardez les trains se croiser sur le pont métallique et le soleil se coucher sur les falaises rouges. Prenez place dans la voiture-restaurant, au salon panoramique ou dans la vigie du fourgon de queue du train de marchandises.\n\nCinq autres réseaux vous attendent. Traversez la Tamise en locomotive à vapeur, embarquez votre voiture sur le train de Sylt, admirez l’aube à Alishan, franchissez le pont en bois de Falkental ou attendez le Shinano à Minasegawa.\n\nEssayez la table sur le plan de votre pièce. Sélectionnez un pont ou une voie pour consulter les pièces, les emplacements, les quantités et la liste d’achats. Vérifiez dimensions et disponibilité avant tout achat. Jeu solo en dix langues. Mode paysage sur téléphone et tablette. La 3D utilise WebGL 2. Un guide des pièces en 2D est aussi disponible.",
-          "controls": "Faites glisser pour tourner, utilisez le bouton droit ou WASD pour déplacer la vue et la molette ou deux doigts pour zoomer. Au Nouveau-Mexique et à Londres, choisissez A ou B, puis F pour suivre le train ou V pour vous asseoir près de la fenêtre.",
-          "releaseNotes": "La sixième salle vous emmène au Nouveau-Mexique. Dix voyages à bord du Super Chief ou du train de marchandises, deux circuits et un guide des pièces. Essayez le dôme vitré et la voiture-restaurant."
+          "subtitle": "Sept réseaux à l’échelle N sous les aurores boréales",
+          "description": "À Narvik, prenez place près de la fenêtre de la deuxième voiture. À la sortie de la galerie paravalanche, une aurore éclaire le fjord. À Katterat, suivez les lampadaires jusqu’au feu de camp ou conduisez la locomotive double IORE avec ses 68 wagons de minerai.\n\nAdmirez le couchant à bord du Super Chief à Red Mesa, traversez la Tamise à Londres, prenez le train avec votre voiture pour Sylt, montez à Alishan à l’aube, franchissez le pont de bois de Falkental ou attendez le Shinano à Minasegawa.\n\nEssayez la table sur le plan de votre pièce. Sélectionnez un pont ou une voie pour consulter les pièces, les emplacements, les quantités et la liste d’achats. Vérifiez dimensions et disponibilité avant tout achat. Jeu solo en dix langues. Mode paysage sur téléphone et tablette. La 3D utilise WebGL 2. Un guide des pièces en 2D est aussi disponible.",
+          "controls": "Faites glisser pour tourner, utilisez le bouton droit ou WASD pour déplacer la vue et la molette ou deux doigts pour zoomer. À Ofoten, au Nouveau-Mexique et à Londres, choisissez A ou B, puis F pour suivre le train ou V pour vous asseoir près de la fenêtre.",
+          "releaseNotes": "La salle 07 propose huit voyages sur la ligne d’Ofoten, une balade depuis la gare de Katterat, des chutes de neige réglables, le soleil de minuit et des trains de 12, 24, 36 ou 68 wagons de minerai."
         },
         "de": {
           "displayName": "n-gauge-simulator",
-          "subtitle": "Sechs Spur-N-Anlagen von Alishan bis New Mexico",
-          "description": "Um 17:15 Uhr verlässt der Super Chief Albuquerque. Unter der Glaskuppel siehst du den Güterzug auf der Stahlbrücke und das Abendlicht an den roten Felsen. Besuche den Speisewagen, schau aus dem Aussichtswagen zurück oder steig in die Kanzel des Güterzugbegleitwagens.\n\nFünf weitere Anlagen laden dich ein. Fahre mit Dampf über die Themse oder mit dem Autozug nach Sylt. Erlebe den Sonnenaufgang am Alishan, die Holzbrücke in Falkental und die Ankunft des Shinano in Minasegawa.\n\nPlane die Anlage im Grundriss deines Zimmers. Wähle eine Brücke oder ein Gleis für Einbauorte, Mengen und Einkaufsliste. Prüfe Maße und Verfügbarkeit vor dem Kauf. Für eine Person in zehn Sprachen. Auf Handy und Tablet im Querformat spielen. Die 3D-Ansicht nutzt WebGL 2. Es gibt auch einen 2D-Teilekatalog.",
-          "controls": "Ziehen dreht die Ansicht, die rechte Maustaste oder WASD verschieben sie. Mausrad oder zwei Finger zum Zoomen. In New Mexico und London wählst du A oder B, mit F folgst du dem Zug und mit V sitzt du am Fenster.",
-          "releaseNotes": "Raum 06 führt nach New Mexico. Zehn Fahrten bieten Ausblicke aus dem Kuppel-, Speise- und Schlafwagen des Super Chief und dem entgegenkommenden Güterzug. Mit zwei Gleiskreisen und Teilekatalog."
+          "subtitle": "Sieben Spur-N-Anlagen unter dem Nordlicht",
+          "description": "Nimm in Narvik im zweiten Wagen am Fenster Platz. Hinter der Schneegalerie leuchtet das Nordlicht über dem Fjord. Steige in Katterat aus und folge den Laternen zum Lagerfeuer oder fahre die IORE-Doppellok mit bis zu 68 Erzwagen.\n\nErlebe den Sonnenuntergang im Super Chief in Red Mesa, überquere die Themse in London, fahre im Autozug nach Sylt, begrüße den Tag in Alishan, überquere die Holzbrücke im Falkental oder erwarte den Shinano in Minasegawa.\n\nPlane die Anlage im Grundriss deines Zimmers. Wähle eine Brücke oder ein Gleis für Einbauorte, Mengen und Einkaufsliste. Prüfe Maße und Verfügbarkeit vor dem Kauf. Für eine Person in zehn Sprachen. Auf Handy und Tablet im Querformat spielen. Die 3D-Ansicht nutzt WebGL 2. Es gibt auch einen 2D-Teilekatalog.",
+          "controls": "Ziehen dreht die Ansicht, die rechte Maustaste oder WASD verschieben sie. Mausrad oder zwei Finger zum Zoomen. In Ofoten, New Mexico und London wählst du A oder B, mit F folgst du dem Zug und mit V sitzt du am Fenster.",
+          "releaseNotes": "Raum 07 bietet acht Fahrten auf der Ofotbahn, einen Spaziergang ab Katterat, einstellbaren Schneefall, Mitternachtssonne und Erzzüge mit 12, 24, 36 oder 68 Wagen."
         },
         "it": {
           "displayName": "n-gauge-simulator",
-          "subtitle": "Sei ferrovie in scala N, da Alishan al Nuovo Messico",
-          "description": "Il Super Chief parte da Albuquerque alle 17:15. Dalla cupola di vetro guarda i treni incrociarsi sul ponte d’acciaio e il sole tramontare sulle rocce rosse. Prova la carrozza ristorante, il salone panoramico o la torretta del carro di coda del merci.\n\nNegli altri cinque plastici puoi attraversare il Tamigi a vapore, salire con l’auto sul treno per Sylt, vedere l’alba ad Alishan, percorrere il ponte di legno di Falkental o aspettare lo Shinano a Minasegawa.\n\nProva il tavolo sulla pianta della stanza. Seleziona un ponte o un binario per vedere componenti, posizioni, quantità e lista della spesa. Verifica misure e disponibilità prima di acquistare. Un giocatore, dieci lingue. Su telefono e tablet gioca in orizzontale. La vista 3D usa WebGL 2. È disponibile anche un catalogo dei pezzi in 2D.",
-          "controls": "Trascina per ruotare, usa il tasto destro o WASD per spostarti e la rotella o due dita per lo zoom. Nel Nuovo Messico e a Londra scegli A o B, premi F per seguire il treno o V per sederti al finestrino.",
-          "releaseNotes": "La sesta sala ti porta nel Nuovo Messico. Dieci viaggi per provare la cupola, il ristorante e la carrozza letto del Super Chief o guidare il merci in senso opposto. Con due circuiti e una guida ai pezzi."
+          "subtitle": "Sette plastici in scala N sotto l’aurora boreale",
+          "description": "A Narvik scegli un posto al finestrino nella seconda carrozza. Oltre la galleria paravalanghe, l’aurora illumina il fiordo. Scendi a Katterat e segui i lampioni fino al falò oppure guida la doppia locomotiva IORE con un massimo di 68 carri di minerale.\n\nAmmira il tramonto dal Super Chief a Red Mesa, attraversa il Tamigi a Londra, porta l’auto in treno a Sylt, sali ad Alishan all’alba, percorri il ponte di legno di Falkental o aspetta lo Shinano a Minasegawa.\n\nProva il tavolo sulla pianta della stanza. Seleziona un ponte o un binario per vedere componenti, posizioni, quantità e lista della spesa. Verifica misure e disponibilità prima di acquistare. Un giocatore, dieci lingue. Su telefono e tablet gioca in orizzontale. La vista 3D usa WebGL 2. È disponibile anche un catalogo dei pezzi in 2D.",
+          "controls": "Trascina per ruotare, usa il tasto destro o WASD per spostarti e la rotella o due dita per lo zoom. A Ofoten, nel Nuovo Messico e a Londra scegli A o B, premi F per seguire il treno o V per sederti al finestrino.",
+          "releaseNotes": "Nella sala 07 trovi otto viaggi sulla linea di Ofoten, una passeggiata dalla stazione di Katterat, neve regolabile, il sole di mezzanotte e treni con 12, 24, 36 o 68 carri di minerale."
         }
       },
       "visibility": "PRIVATE"

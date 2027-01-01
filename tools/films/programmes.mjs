@@ -28,9 +28,22 @@ export const mesa=[
  [26,'GALLUP    /    19:42','夜行蓋洛普']
 ]
 
+export const ofoten=[
+ [0,'OFOTBANEN    /    68° N','北歐・極光雪國鐵道'],
+ [4,'NARVIK    /    CLASS 69','納爾維克・追光列車'],
+ [10,'IN THE CAB    /    SNOW SHED','迎向風雪的駕駛室'],
+ [15,'ROMBAK    /    FJORD CROSSING','峽灣鋼橋會車'],
+ [21,'IORE    /    68 WAGONS','來自瑞典的鐵礦列車'],
+ [26,'SUMMER    /    MIDNIGHT SUN','夏夜的午夜太陽'],
+ [31,'WINTER    /    NORTHERN LIGHTS','雪廊之外・第一道極光'],
+ [37,'KATTERAT    /    373 m','卡特拉特山中站'],
+ [42,'BY THE FIRE    /    GÁTTERAK','在營火邊等候'],
+ [46,'N GAUGE SIMULATOR    /    07','雪夜的觀景台']
+]
 export function programme(id){
+  if(id==='07')return {chapters:ofoten,duration:52,name:'Ofoten',title:'北歐・極光雪國鐵道'}
   if(id==='06')return {chapters:mesa,duration:32,name:'Red-Mesa',title:'美國西部・紅岩落日'}
   if(id==='05')return {chapters:bellcourt,duration:18,name:'Bellcourt',title:'倫敦・鐘庭與星潮號'}
   if(id==='04')return {chapters:sylt,duration:72,name:'Sylt',title:'德國北海・潮汐鐵道'}
-  throw Error('Choose room 04, 05 or 06')
+  throw Error('Choose room 04, 05, 06 or 07')
 }

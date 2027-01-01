@@ -22,7 +22,7 @@ export type Circuit={
   /** Physical rail lengths, sorted by start chainage, when they span several path elements. */
   railCuts?:{start:number,id:string}[]
 }
-export type Region='JP'|'TW'|'DE'|'CH'|'GB'|'US'|'workshop'
+export type Region='JP'|'TW'|'DE'|'CH'|'GB'|'US'|'NO'|'SE'|'workshop'
 export type StockKind='engine'|'set'|'coach'|'freight'|'service'
 export type CatalogueEntry={
   id:number, stock:string, car:number, region:Region, kind:StockKind,

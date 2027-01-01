@@ -4,11 +4,13 @@ import {clamp} from '../core/geometry.ts'
 import {timeText} from '../core/studio.ts'
 import {tr,type Lang} from '../i18n/index.ts'
 import type {CameraRig} from '../render/camera.ts'
+import {ArcticWalk} from '../rooms/07/walk.ts'
 import {LondonWalk,londonView,type LondonPath} from '../rooms/05/walk.ts'
 import {Walkway,type Walk} from '../rooms/03/walk.ts'
 import {icon,type Icon} from './marks.ts'
 
 const captions={
+  aurorawalk:['卡特拉特・極光步道','Katterat · Aurora walk'],
   street:['麵包巷橋下','Under Baker’s Yard viaduct'],
   square:['鐘庭大階梯','Bellcourt grand staircase'],
   college:['學院柱廊','College cloister'],
@@ -19,6 +21,7 @@ const captions={
   descend:['搭車下山','Ride downhill'],
   climb:['繼續上山','Continue uphill'],
   skip:['走到觀日坪','Go to the terrace'],
+  deck:['極光觀景台','Aurora terrace'],
   watch:['重看日出','Replay sunrise'],
   walk:['重新走一遍','Walk again'],
   centre:['重設視線','Reset view'],
@@ -37,7 +40,7 @@ const distance=(points:Map<number,Point>)=>{
 }
 
 export class Excursion {
-  path:Walkway|LondonWalk
+  path:Walkway|LondonWalk|ArcticWalk
   root=document.createElement('dialog')
   progress=0
   time=-33
@@ -58,21 +61,22 @@ export class Excursion {
   private strafe=0
   get moving(){return this.playing||this.step!==0}
   private label=(key:Label)=>tr(captions[key],this.lang)
-  constructor(kind:Walk|LondonPath,c:CameraRig,l:Lang,sound:RoomSound,done:(travel:boolean)=>void){
+  constructor(kind:Walk|LondonPath|'aurorawalk',c:CameraRig,l:Lang,sound:RoomSound,done:(travel:boolean)=>void){
     this.c=c;this.lang=l;this.done=done
-    const london=kind!=='grove'&&kind!=='sunrise'
-    this.path=london?new LondonWalk(kind):new Walkway(kind)
-    const {root,label:t}=this,sky=kind==='sunrise'
+    const north=kind==='aurorawalk',london=!north&&kind!=='grove'&&kind!=='sunrise'
+    this.path=north?new ArcticWalk():london?new LondonWalk(kind):new Walkway(kind)
+    const {root}=this,sky=kind==='sunrise'
+    const t=(key:Label)=>this.label(north&&key==='skip'?'deck':key)
     this.restore=c.bookmark()
     this.paused=c.rail.paused
     c.cancelMotion()
     if(!london)c.rail.paused=true
-    c.preset(london?londonView[kind]:sky?'sunrise':'giants',true)
+    c.preset(north?'aurorahill':london?londonView[kind]:sky?'sunrise':'giants',true)
     root.id='footpath'
     root.setAttribute('aria-label',t(kind))
     const btn=(key:Label,image:Icon,show=true)=>`<button data-foot="${key}" type="button" aria-label="${t(key)}" title="${t(key)}">${icon(image)}${show?'<span>'+t(key)+'</span>':''}</button>`
     root.innerHTML=`<div class="walk-glass"></div><header>
-      <strong>${icon(sky?'dawn':'walk',24)}<span>${t(kind)} <small>${london?'1905':sky?'2,451 m':'2,138 m'}</small></span></strong>
+      <strong>${icon(sky?'dawn':'walk',24)}<span>${t(kind)} <small>${north?'373 m':london?'1905':sky?'2,451 m':'2,138 m'}</small></span></strong>
       ${sky?'<span class="walk-time">'+t('preview')+' <time></time></span>':''}<button type="button" data-foot="sound"></button>${btn('hide','hide',false)}
       ${btn('return','leave')}</header>
       <footer>
@@ -80,8 +84,8 @@ export class Excursion {
         <div class="walk-buttons">${btn('pause','pause',false)}
         <input type="range" min="0" max="1000" value="0" aria-label="${t('progress')}">
         ${btn('centre','locate',false)}
-        ${sky?btn('skip','dawn'):''}${btn('watch','reset')+btn('walk','walk')}
-        ${btn(london?'board':sky?'descend':'climb',london?'window':'cab')}</div>
+        ${sky||north?btn('skip','dawn'):''}${btn('watch','reset')+btn('walk','walk')}
+        ${btn(london||north?'board':sky?'descend':'climb',london||north?'window':'cab')}</div>
       </footer>`
     root.querySelector<HTMLElement>('[data-foot=watch]')!.hidden=true
     root.querySelector<HTMLElement>('[data-foot=walk]')!.hidden=true
@@ -199,7 +203,7 @@ export class Excursion {
     const toggle=root.querySelector<HTMLElement>('[data-foot=pause]')!
     toggle.innerHTML=icon(this.playing?'pause':'run')
     toggle.setAttribute('aria-label',toggle.title=this.label(this.playing?'pause':'play'))
-    if(sky)root.querySelector<HTMLElement>('[data-foot=skip]')!.hidden=atEnd
+    if(sky||this.path.kind==='aurorawalk')root.querySelector<HTMLElement>('[data-foot=skip]')!.hidden=atEnd
     root.querySelector<HTMLElement>('[data-foot=watch]')!.hidden=!sky||!atEnd
     root.querySelector<HTMLElement>('[data-foot=walk]')!.hidden=!atEnd
     this.wake=true
@@ -222,7 +226,8 @@ export class Excursion {
     }
     this.slider.value=String(Math.round(this.progress*1000))
     const {eye,target,fov,focus}=path.frame(this.progress,this.yaw,this.tilt),s=c.stage
-    if(this.moving)s.uniform.uWalkTime.value+=dt
+    const arctic=path.kind==='aurorawalk'
+    if(this.moving||arctic)s.uniform.uWalkTime.value+=dt
     s.aim.set(...target);s.camera.position.set(...eye)
     s.focus=focus;s.aperture=sky?.037:.076
     c.fov=clamp(fov*this.zoom,16,99)
@@ -237,7 +242,7 @@ export class Excursion {
     c.illuminate(!dt||this.wake,dt)
     c.studio.minute=minute
     c.project(true)
-    if(this.wake||this.playing)s.pausedFrame.invalidate()
+    if(this.wake||this.playing||arctic)s.pausedFrame.invalidate()
     this.wake=false
   }
 }

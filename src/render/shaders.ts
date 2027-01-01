@@ -1,3 +1,4 @@
+import {polarSurfaces} from './polar.ts'
 import {coastFinishes} from './coast-finishes.ts'
 import {furnishing,joineryLighting} from './woodwork.ts'
 
@@ -56,7 +57,7 @@ float sat(float x){return clamp(x,0.,1.);}
 vec4 mask(int m){
   vec4 l=vec4(1.);
   if(m==17)l=vUv.x<0.?vec4(.35,.35,.35,1.):texture2D(tLeaves,vUv,-.39);
-  if(m==18)l=texture2D(tPine,vUv);
+  if(m==18||m==118)l=texture2D(tPine,vUv);
   return l;
 }
 `
@@ -131,8 +132,8 @@ uniform vec3 uSun;
 uniform vec3 uSunColor,uSky,uRoomLight,uCeiling;
 uniform float uUnlit;
 uniform float uLamp,uBudget,uStatic;
-uniform float uSelected,uTime,uNight,uDetail,uRange,uGlobal,uFill,uDirect,uInside,uExposure,uSolo;
-uniform vec4 uDials;
+uniform float uSelected,uTime,uWalkTime,uNight,uDetail,uRange,uGlobal,uFill,uDirect,uInside,uExposure,uSolo;
+uniform vec4 uDials,uArctic;
 uniform vec4 uBounds;
 uniform vec4 uLampGrid;
 uniform sampler2D tLampGrid;
@@ -320,6 +321,7 @@ void main(){
   // One surface per fragment. Flat dispatch keeps first-use compilation on
   // ANGLE substantially shorter than the deeply nested conditional chain.
   switch(m){
+${polarSurfaces}
   case 112: case 113: {
     // A fixed grain scale in model millimetres. Project beds horizontally
     // across adjacent carved faces without restarting at every facet.

@@ -16,7 +16,23 @@ async function london(page,bridge){
     stage.pausedFrame.invalidate()
   },bridge)
 }
-// Keep the F7 and its windscreen near the centre for both cover crops.
+// The same in-game composition as the Ofoten album cover, with room above
+// the train for the title and enough platform left for a portrait crop.
+async function ofoten(r){
+  await r.go('room=07&clean&freeze&quality=high&time=18:50')
+  await r.page.evaluate(()=>{
+    const {rail,stage,studio,camera,fleet}=game
+    studio.flow=false;studio.minute=1130
+    rail.active.s=585;rail.trains.get('B').s=3496
+    fleet.update(rail)
+    rail.layout.shots.push({id:'polar',name:['',''],eye:[-946,33,727],target:[-1216,48,639],
+      fov:35,aperture:.2,frameAspect:1.7,panorama:true})
+    camera.preset('polar',true);rail.layout.shots.pop()
+    camera.illuminate(true);stage.pausedFrame.invalidate()
+  })
+}
+
+
 async function redMesa(p){
   await p.evaluate(()=>{
     const {rail:r,stage,camera:c,fleet}=game
@@ -31,8 +47,7 @@ async function redMesa(p){
 export async function coverPhoto(path){
   const r=await openBrowser(1920,1200,process.env.URL||'dist/index.html')
   try{
-    await r.go('room=06&clean&freeze&quality=high&time=16:41')
-    await redMesa(r.page)
+    await ofoten(r)
     await frames(r.page,24)
     await r.page.screenshot({path})
     assert.deepEqual(r.errors,[])
@@ -57,10 +72,10 @@ export async function listingPhotos(out,width=960){
     await p.waitForSelector('#entrance')
     await p.evaluate(()=>Promise.all([...document.images].map(img=>img.decode())))
     await p.screenshot({path:'docs/photos/rooms.jpg',quality:92})
-    await p.selectOption('#roomLanguage','en')
+    assert.equal(await p.locator('#entrance [data-visit]').count(),7)
     await p.setViewportSize({width,height:width*9/16})
-    await frames(p,5)
-    await p.screenshot({path:join(out,'rooms.png')})
+    await ofoten(r)
+    await shot('ofoten')
     await r.go('room=06&clean&freeze&quality=high&time=16:41')
     await redMesa(p)
     await shot('red-mesa')

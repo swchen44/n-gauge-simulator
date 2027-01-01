@@ -29,7 +29,7 @@ function scan(url){
   qr.addData(url);qr.make()
   return qr.createSvgTag({cellSize:8,margin:32,scalable:true})
 }
-const rooms=[['01','水瀨川','MINASEGAWA'],['02','鷹谷','FALKENTAL'],['03','阿里山','ALISHAN'],['04','敘爾特','SYLT'],['05','倫敦鐘庭','BELLCOURT'],['06','美國西部','RED MESA']]
+const rooms=[['01','水瀨川','MINASEGAWA'],['02','鷹谷','FALKENTAL'],['03','阿里山','ALISHAN'],['04','敘爾特','SYLT'],['05','倫敦鐘庭','BELLCOURT'],['06','美國西部','RED MESA'],['07','極光雪國','OFOTEN']]
 function landing(origin,local,room){
   const game=origin+'?room='+room
   const guide=origin+'?guide'+(room==='01'?'':'&room='+room)
@@ -120,9 +120,9 @@ async function main(args){
   const address=local?loopback:preferred
   if(!address)throw Error('找不到實體網路。連上 Wi-Fi 或使用 npm run phone -- --list。 No local network found.')
   console.log('正在開啟遊戲　'+fileURLToPath(gameURL))
-  const room=args.includes('--mesa')?'06':args.includes('--london')?'05':args.includes('--sylt')?'04':args.includes('--alishan')?'03':args.includes('--alpine')?'02':'01'
+  const room=args.includes('--ofoten')?'07':args.includes('--mesa')?'06':args.includes('--london')?'05':args.includes('--sylt')?'04':args.includes('--alishan')?'03':args.includes('--alpine')?'02':'01'
   const query=room==='01'?'':'?room='+room
-  const server=await servePhone({address,port:Number(process.env.PORT)||(room==='06'?5187:room==='05'?5186:room==='04'?5185:room==='03'?5184:5183)})
+  const server=await servePhone({address,port:Number(process.env.PORT)||(room==='07'?5188:room==='06'?5187:room==='05'?5186:room==='04'?5185:room==='03'?5184:5183)})
   console.log('手機或平板　Landscape  '+server.origin+query)
   console.log('電腦開啟掃碼頁　Scan here  '+server.qr+query)
   console.log(local?'僅供本機測試　Local only':'同網路裝置可開啟此遊戲。 Other devices on this network can load the game.')

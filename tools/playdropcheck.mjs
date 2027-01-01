@@ -82,7 +82,7 @@ try{
   }
   const parked=await sample()
   await p.evaluate(()=>{window.firstRenderer=game.stage.renderer})
-  for(const room of ['01','02','03','04','05','06']){
+  for(const room of ['01','02','03','04','05','06','07']){
     if(room==='02'){
       await p.setViewportSize({width:1440,height:900})
       await visit(room)
@@ -179,6 +179,27 @@ try{
       await p.tap('#mesaDock [data-do=return]')
       record.mesa={sundown:true}
     }
+    if(room==='07'){
+      await p.setViewportSize({width:844,height:390})
+      await visit(room)
+      assert.equal(await p.evaluate(()=>game.stage.renderer===firstRenderer),true)
+      await p.tap('[data-polar=settings]')
+      await p.tap('[data-polar="68"]')
+      await p.waitForFunction(()=>game.bill.rows.get('of-f050').used===68)
+      await p.tap('[data-polar=hide]')
+      await p.tap('[data-polar=walk]')
+      await p.waitForFunction(()=>game.polar.outing?.progress>.02)
+      await emit('Pause')
+      const at=await p.evaluate(()=>game.polar.outing.progress)
+      await p.waitForTimeout(300)
+      assert.equal(await p.evaluate(()=>game.polar.outing.progress),at)
+      await emit('Resume')
+      await p.waitForFunction(t=>game.polar.outing.progress>t,at)
+      await p.tap('[data-foot=return]')
+      await p.tap('#polarDock [data-do=return]')
+      assert.equal(await p.evaluate(()=>game.bill.rows.get('of-f050').used),68)
+      record.ofoten={rake:68,walk:true}
+    }
     for(const [width,height] of [[1440,900],[1366,1024],[1280,800],[1180,820],[1024,768],[932,430],[844,390],[812,375],[768,374],[740,360],[667,375],[640,360],[568,320]]){
     await p.setViewportSize({width,height})
     for(const lang of ['zh-TW','en','zh-CN','es','fr','pt','it','de','ru','ja']){
@@ -198,6 +219,7 @@ try{
   await p.setViewportSize({width:1280,height:800})
   await visit('01')
   assert.equal((await sample())[2],parked[2])
+  assert.deepEqual(await p.evaluate(()=>[!!game.stage.weather,game.stage.uniform.uArctic.value.toArray(),game.stage.servicePlane]),[false,[0,0,0,0],-258.25])
   await visit('02')
   assert.equal((await sample())[2],record.alpine.after[2])
   await emit('ReservedCornersChange',{topLeft:{width:0,height:0},topRight:{width:0,height:0}})

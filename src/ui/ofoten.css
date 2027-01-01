@@ -1,0 +1,104 @@
+/* Four photographs above three, with a half-column inset on the second row. */
+@media(orientation:landscape){
+  #entrance .booking{width:min(1810px,97%,193vh)}
+  #entrance .destinations,#rooms section{grid-template-columns:repeat(8,minmax(0,1fr))}
+  #entrance [data-visit],#rooms [data-visit]{grid-column:span 2}
+  #entrance [data-visit="05"],#rooms [data-visit="05"]{grid-column:2/span 2}
+  #entrance .roomPrint{height:clamp(86px,min(22.6vh,12.67vw),287px)}
+  #entrance .roomCaption strong{font-size:clamp(15px,min(1.83vw,2.88vh),31px)}
+  #entrance .roomCountry{font-size:clamp(9px,min(.98vw,1.5vh),16px)}
+  #entrance .roomSpec{font-size:clamp(9px,min(.93vw,1.49vh),15px)}
+  #entrance .depart{width:clamp(22px,2.25vw,43px)}
+  #rooms{width:min(1380px,calc(100% - var(--left) - var(--right) - 12px))}
+  #rooms strong{overflow-wrap:anywhere}
+  #rooms img{height:min(20vh,12.5vw,181px)}
+}
+[data-visit="07"] .roomCountry i{
+  background:linear-gradient(90deg,transparent 28%,#143161 28% 37%,transparent 37%),
+    linear-gradient(transparent 44%,#143161 44% 56%,transparent 56%),
+    linear-gradient(90deg,transparent 23%,white 23% 42%,transparent 42%),
+    linear-gradient(#bf2e43 37%,white 37% 63%,#bf2e43 63%)
+}
+@media(orientation:landscape) and (max-height:610px){
+  #entrance .booking{width:99%}
+  #entrance .roomPrint{height:min(20.6vh,12vw)}
+  #entrance .roomCountry{font-size:clamp(8.5px,1.21vw,11px)}
+  #entrance .roomCaption strong{font-size:clamp(13px,3.66vh,18px)}
+  #entrance .roomSpec{grid-row:3;grid-column:1/-1;max-width:none;text-align:left;white-space:nowrap}
+  #rooms strong{font-size:clamp(12px,1.7vw,16px);padding-inline:5px}
+  #rooms [data-visit]{overflow:hidden}
+  #rooms .roomSize{font-size:10px}
+}
+@media(orientation:landscape) and (max-height:411px),(orientation:landscape) and (max-width:850px){
+  #entrance .roomSpec{display:none}
+  #entrance .roomCaption strong{grid-column:1/-1}
+  #entrance .roomCountry{white-space:normal;text-wrap:balance}
+  #rooms .roomSize{font-size:9px}
+}
+@media(orientation:landscape) and (max-width:699px){
+  #entrance .roomCountry{display:none}
+  #entrance .roomCaption strong{font-size:12px}
+  #rooms .roomSize{display:none}
+}
+.ofoten .roomBrand b{font-size:16px;letter-spacing:.01em}
+.ofoten #controller.compact{display:flex;align-items:center}
+.ofoten #controller.compact .tab{min-width:36px;min-height:36px}
+#polarDock{position:absolute;top:calc(var(--top) + 68px);left:var(--left);display:grid;justify-items:start;
+  gap:6px;max-width:calc(100% - var(--left) - var(--right));z-index:3;pointer-events:auto;line-height:1.25}
+#ui:not([data-panel=""]) #polarDock,#ui.ofoten.off-train>*{display:none}
+.polarRow,.polarTray{display:flex;gap:4px;align-items:center;background:var(--paper);
+  border:1px solid #fcf1deab;border-radius:10px;box-shadow:var(--shade);color:var(--pine);padding:4px}
+#polarDock button{font-size:13px;line-height:1.25;padding:6px 10px;min-height:34px;color:var(--pine);gap:6px}
+#polarDock button:hover{background:#dfeddf}
+#polarDock button:focus-visible{outline:2px solid #c79249;outline-offset:-2px}
+#polarDock button[aria-pressed=true],#polarDock button[aria-expanded=true]{background:#175d62;color:#fff7e1}
+#polarDock button[data-polar=ride],#polarDock button.atStop{background:linear-gradient(110deg,#193b52,#146258);color:#fff5d9}
+#polarDock button[data-polar=ride] svg,#polarDock button.atStop svg{color:#85ebc1}
+.polarTray{display:block;width:min(354px,calc(100vw - var(--left) - var(--right)));padding:9px 13px 12px;
+  max-height:calc(100dvh - var(--top) - var(--bottom) - 134px);overflow:auto;overscroll-behavior:contain;touch-action:pan-y}
+.polarTray header{display:flex;align-items:center;justify-content:space-between;font-size:16px}
+.polarTray fieldset{border:none;border-top:1px solid #183e3626;margin:9px 0 6px;padding:0}
+.polarTray legend{font-size:13px;font-weight:700;color:#5a655b;margin-bottom:6px;padding:0 8px 0 0}
+.polarTray fieldset>div{display:flex;gap:4px}
+#polarDock .polarTray fieldset button{flex:1 1 auto;padding-inline:5px;background-color:#395c6110;white-space:normal}
+#polarDock .polarTray fieldset button[aria-pressed=true]{background:#175d62}
+#polarDock .polarTray>button{display:inline-flex}
+.polarTray p{font-size:13px;margin:8px 2px 3px}
+.polarTray p b{color:#1e5b57;font-variant-numeric:tabular-nums;margin-left:6px}
+@media(max-width:930px),(max-height:550px){
+  #polarDock{top:calc(var(--top) + 50px);gap:4px}
+  .polarRow{padding:2px;gap:1px}
+  #polarDock button{min-height:32px;font-size:12px;padding:5px 7px;gap:4px}
+  #polarDock:has(.polarTray){z-index:12}
+  .polarTray{max-height:calc(100dvh - var(--top) - var(--bottom) - 99px)}
+  #ui.ofoten.seated #controller.compact:has(.tabs)+#seatBar{max-width:calc(var(--inside) - 331px)}
+}
+@media(max-width:785px){
+  #ui.ofoten.seated #controller.compact:has(.tabs)+#seatBar{max-width:calc(var(--inside) - 246px)}
+  #polarDock button{font-size:11px;line-height:1.1}
+  .polarRow button{white-space:normal}
+}
+@media(max-width:680px){
+  #ui.ofoten.seated #controller.compact:has(.tabs)+#seatBar{max-width:calc(var(--inside) - 186px)}
+  .polarRow button svg{display:none}
+}
+/* Keep the wagon count and the resulting length together on short displays. */
+@media(orientation:landscape) and (max-height:545px) and (min-width:500px){
+  .polarTray{width:min(654px,calc(100vw - var(--left) - var(--right)));padding:4px 9px 7px;
+    display:grid;grid-template-columns:minmax(0,.87fr) minmax(0,1.13fr);gap:5px 12px;align-items:center}
+  .polarTray header{grid-column:1/-1;font-size:14px}
+  .polarTray fieldset{min-width:0;margin:0;align-self:start}
+  .polarTray legend{font-size:12px;margin-bottom:3px}
+  .polarTray [data-field=season]{grid-area:2/1}
+  .polarTray [data-field=snow],.polarTray .seasonNote{grid-area:2/2}
+  .polarTray [data-field=ore]{grid-area:3/1}
+  .polarTray [aria-live]{grid-area:4/1}
+  .polarTray p{font-size:12px;margin:0}
+  .polarTray fieldset>div{gap:3px;flex-wrap:wrap}
+  #polarDock .polarTray fieldset button{padding-inline:4px;overflow-wrap:anywhere}
+  .polarTray [data-polar=sky],.polarTray [data-polar=look]{grid-area:3/2;white-space:normal}
+  .polarTray [data-polar=sky]{justify-self:start;width:50%}
+  .polarTray [data-polar=look]{justify-self:end;width:49%}
+  .polarTray [data-polar=time]{grid-area:4/2;white-space:normal}
+  #polarDock .polarTray>button svg{flex-shrink:0}
+}

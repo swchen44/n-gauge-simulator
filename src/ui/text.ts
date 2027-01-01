@@ -7,6 +7,7 @@ import {atlasText} from './atlas-text.ts'
 import {studioText} from './studio-text.ts'
 
 export const messages={
+  trimArea:['每格 50 × 50 公分，邊緣依桌面尺寸縮短。以安裝點歸區，每個固定件只計一次。','50 cm grid with trimmed edge cells. Each fixed part is counted once at its anchor.'],
   alpineArea:['每格 381 × 381 mm，按安裝點歸區。跨格物件只算一次，車輛及車上配件另計。','381 × 381 mm squares. Each fixed part belongs to one cell by its anchor. Trains and on-board items are counted separately.'],
   alpineSize:['桌面 3,048 × 1,524 mm，每格 381 mm。面向鷹谷站，從左後角起算。','3,048 × 1,524 mm table. Each square is 381 mm. Start at the back left facing Falkental station.'],
   alpineGrid:['點有數量的格子看位置。每格 381 mm。','Pick a numbered cell. Each square is 381 mm.'],
@@ -17,6 +18,10 @@ export const messages={
   forestSigns:['林鐵站牌','Forest railway signs'],
   londonSize:['5,000 × 2,200 mm，每格 500 mm，前緣一排深 200 mm。自製配件請先試裝。','5,000 × 2,200 mm. Squares are 500 mm, with a 200 mm front row. Test fit handmade parts.'],
   londonAlbum:['倫敦蒸汽列車圖鑑','London steam album'],
+  ofotenSize:['5,400 × 2,480 mm，1∶160，軌距 9 mm。客車和礦列分開供電。','5,400 × 2,480 mm, 1∶160 on 9 mm track. Separate passenger and freight supplies.'],
+  ofotenAlbum:['北歐列車圖鑑','Nordic train album'],
+  ofotenRoute:['奧福特鐵道','Ofoten Line'],
+  ofotenMap:['A 線客車在港口與山中站停靠，B 線礦列反向通過。點路線可切換列車。','Passenger line A calls at the harbour and mountain station. Ore trains run the other way on B. Tap a line to switch.'],
   mesaSize:['5,260 × 2,060 mm，1∶160，軌距 9 mm。兩環各自供電。','5,260 × 2,060 mm, 1∶160 on 9 mm track. Independent power per loop.'],
   mesaAlbum:['西部列車圖鑑','Western train album'],
   mesaRoute:['新墨西哥雙線','New Mexico main lines'],
@@ -83,7 +88,7 @@ export const messages={
   index:['車輛索引','Rolling stock'],album:['水瀨川鐵道圖鑑','Minasegawa rail archive'],
   lineShortcut:['放車','Place'],storyShortcut:['車史','Story'],shortFind:['車名或品號','Train or code'],
   findTrain:['車名、年份或品號','Train, year or code'],noTrains:['找不到相符的車輛。','No matching vehicles.'],
-  resetFilters:['顯示全部車輛','Show all vehicles'],allRegions:['全部','All'],JP:['日本','Japan'],TW:['臺灣','Taiwan'],DE:['德國','Germany'],GB:['英國','United Kingdom'],US:['美國','United States'],CH:['瑞士','Switzerland'],workshop:['本室創作','Workshop'],
+  resetFilters:['顯示全部車輛','Show all vehicles'],allRegions:['全部','All'],JP:['日本','Japan'],TW:['臺灣','Taiwan'],DE:['德國','Germany'],GB:['英國','United Kingdom'],US:['美國','United States'],NO:['挪威','Norway'],SE:['瑞典','Sweden'],CH:['瑞士','Switzerland'],workshop:['本室創作','Workshop'],
   allStock:['全部車種','All types'],engineShort:['機車','Engines'],coachShort:['客車','Coaches'],
   engine:['機車','Locomotives'],set:['列車組','Trainsets'],coach:['客車與中間車','Coaches & trailers'],freight:['貨車','Freight'],service:['工程車','Work cars'],
   favourites:['珍藏','Favourites'],addFavourite:['加入珍藏','Save as favourite'],removeFavourite:['移出珍藏','Remove favourite'],

@@ -6,11 +6,13 @@ import type { CameraRig } from '../render/camera.ts'
 import { cableLines } from './cables.ts'
 import { gridStep } from '../core/locations.ts'
 import { alignTrain } from '../core/mountain.ts'
+import {byCut as polarCuts} from '../rooms/07/schedule.ts'
 import {byCut as londonCuts} from '../rooms/05/schedule.ts'
 import {roads} from '../rooms/05/tracks.ts'
 import { byCut as forestCuts } from '../rooms/03/schedule.ts'
 import { yards } from '../rooms/03/alignment.ts'
 import { bridges,tails } from '../rooms/03/tracks.ts'
+import {drawOfoten} from '../rooms/07/chart.ts'
 import {drawMesa} from '../rooms/06/chart.ts'
 import {drawTidalChart} from '../rooms/04/chart.ts'
 import { byCut } from '../rooms/02/schedule.ts'
@@ -78,6 +80,7 @@ export function plan(canvas:HTMLCanvasElement,rail:Railway,locations?:Installati
     if(rail.layout.id==='04'&&!locations)drawTidalChart(g,rail)
     else{g.fillStyle='#e4e2cd';g.fillRect(-w*.5,-d*.5,w,d)}
   }
+  if(rail.layout.id==='07'&&!locations)drawOfoten(g,u)
   if(rail.layout.id==='06'&&!locations)drawMesa(g,u)
   if(rail.layout.id==='05'){
     if(!locations){
@@ -100,7 +103,7 @@ export function plan(canvas:HTMLCanvasElement,rail:Railway,locations?:Installati
     }
     for(const p of roads)line(p,'#887665',1.12)
   }
-  const dual=['05','06'].includes(rail.layout.id)
+  const dual=['05','06','07'].includes(rail.layout.id)
   const routes=rim?[...rail.layout.circuits].sort((a,b)=>+(a.id===rail.selected)-+(b.id===rail.selected)):rail.layout.circuits
   for(const r of routes) {
     const color=locations?'#a8ac9e':r.color
@@ -148,7 +151,7 @@ export function plan(canvas:HTMLCanvasElement,rail:Railway,locations?:Installati
         // The platform strips flank the running lines. Never paint over
         // both tracks with a single station bar on a small phone map.
         g.fillStyle=color
-        g.fillRect(-q.length/2,r.id==='A'?-49:18,q.length,31)
+        g.fillRect(-q.length/2,r.id==='A'&&rail.layout.id!=='07'?-49:18,q.length,31)
       }else{
         g.fillStyle=rim?'#f9f6ef':'#758379';g.fillRect(-q.length/2,-21,q.length,42)
       }
@@ -165,7 +168,7 @@ export function plan(canvas:HTMLCanvasElement,rail:Railway,locations?:Installati
     if(marks==='off')return
     const it=locations[index]
     if(it)cableLines(g,rail.layout,marks==='all'?locations:[],it,([x,,z])=>[x,z],.59/u)
-    const piece=it?.sku==='SL-300F'?londonCuts.get(it.key):rail.layout.id==='03'&&it?.sku==='2500'&&forestCuts.get(it.key)
+    const piece=it?.sku==='SL-300F'?(rail.layout.id==='07'?polarCuts:londonCuts).get(it.key):rail.layout.id==='03'&&it?.sku==='2500'&&forestCuts.get(it.key)
     const cut=piece?{line:piece.line.id,start:piece.start,span:piece.end-piece.start}:rim&&it?.sku==='2500'&&byCut.get(it.key)
     if(cut){
       const path=piece?piece.line:rail.route(cut.line).path

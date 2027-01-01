@@ -72,7 +72,7 @@ export class ControlDesk {
     if(this.folded){
       const quick=(name:'horn'|'brake'|'board',glyph:'horn'|'brake'|'window',label:Key)=>
         `<button data-do="${name}" aria-label="${t(label)}" title="${t(label)}">${icon(glyph,20)}</button>`
-      const dual=['05','06'].includes(r.layout.id)&&r.trains.size===2
+      const dual=['05','06','07'].includes(r.layout.id)&&r.trains.size===2
       root.innerHTML=`${dual?`<div class="tabs">${tabs}</div>`:''}<button data-do="fold" class="reopen" title="${t('controller')}" aria-label="${t('controller')}">${dual?'':current?badge(current.route):icon('collection')} <b id="velocity"></b> km/h ${icon('expand',16)}</button>
         <div class="quickDrive"><button data-do="pause" id="pause"></button>
         ${current?quick('horn','horn','holdHorn')+quick('brake','brake','brake')+quick('board','window','window'):''}</div>`

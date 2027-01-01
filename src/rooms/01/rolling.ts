@@ -342,7 +342,12 @@ type Built={
 }
 function pose(g:T.Group,p:Pose){g.position.set(...pos(p));g.rotation.set(0,-p.a,p.incline??0,'YZX')}
 export type MakeGroup=(fn:(g:Shop)=>void,parent?:T.Group)=>T.Group
+// Long, unlit rakes can share instanced moulds without using one cab
+// lighting / temporal history slot per car. They still use cars() and
+// have one inventory record, pose, pick ID and pin per vehicle.
+export type Rake={first:number,update:(state:ReturnType<typeof cars>,train:Train)=>void}
 export type RollingWorkshop={
+  rake?:(stage:Stage,root:T.Group,train:Train,items:Item[])=>Rake|undefined
   paint:(g:Shop,m:Stock,i:number,lamp:Fittings,riders:Rider[])=>boolean
   drive?:(shell:string,group:MakeGroup,body:T.Group,vehicle:Vehicle)=>Built['drive']
   instrument?:(v:Vehicle,group:MakeGroup,body:T.Group,riders:Rider[])=>Built['instrument']
@@ -355,16 +360,19 @@ class Model {
   riders:Rider[]=[]
   train:Train
   state
+  rake?:Rake
   constructor(stage:Stage,t:Train,workshop?:RollingWorkshop){
     this.train=t
     const m=t.stock,local=m.id==='313'
     this.state=cars(t)
+    this.rake=workshop?.rake?.(stage,this.root,t,this.items)
     for(const [i,l] of m.lengths.entries()){
+      if(this.rake && i>=this.rake.first)break
       const v=m.vehicles?.[i],last=i===m.lengths.length-1
       const {sku,width,qty,note,materials}=carParts(m,i)
       const item=stage.catalog.add(sku,[0,0,0],[l,34.1,width],qty,0,note,t.route.id+'-'+m.id+'-'+i)
       item.moving=true;item.materials=materials
-      this.items.push(item)
+      this.items[i]=item
       const body=new T.Group()
       this.root.add(body)
       const slot=stage.trackBody(body,l/2-2.8,(v?.pivot??m.pivot)/2,width)
@@ -441,15 +449,17 @@ class Model {
   update(stage:Stage){
     const t=this.train,forward=t.orientation===t.dir
     this.state=cars(t)
+    this.rake?.update(this.state,t)
     this.state.forEach((c,i)=>{
       const p=this.parts[i],item=this.items[i]
       item.pos=pos(c.pose);item.yaw=c.pose.a
+      if(!p)return
       p.body.rotation.set(c.roll,-c.pose.a,c.pose.incline??0,'YZX')
       p.body.position.set(...bodyPoint(c))
       p.head.visible=t.headlights&&forward
       p.tail.visible=t.headlights&&!forward
       stage.uniform.uCabin.value[p.slot]=t.interior?1:0
-      if(t.headlights && (forward?i===0:i===this.parts.length-1)){
+      if(t.headlights && (forward?i===0:i===this.state.length-1)){
         const car=t.stock.vehicles?.[i]
         const tailOnly=!!car&&!forward&&['blue','chu','kiso','future','hopper','panorama','landau','bernina','ew1','laeks','autoflat','bpmmz','prussia','pullman'].includes(car.shell)
         if(!tailOnly)stage.headlamp(bodyPoint(c,(c.length*.5-1.8)*(forward?1:-1),13.7),c.pose.a+(forward?0:PI),1,(c.pose.incline??0)*(forward?1:-1))

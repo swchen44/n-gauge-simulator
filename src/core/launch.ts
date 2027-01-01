@@ -20,6 +20,7 @@ export function destination(params:URLSearchParams,rooms:readonly Layout[],ownsS
     rooms.find(r=>r.circuits.some(c=>c.stations?.some(p=>p.id===params.get('stop'))))??
     rooms.find(r=>r.id==='04'&&params.has('tide'))??
     rooms.find(r=>r.id==='05'&&['street','college','square'].includes(params.get('walk')??''))??
+    rooms.find(r=>r.id==='07'&&(params.get('walk')==='aurorawalk'||params.has('ore')))??
     rooms.find(r=>journey&&r.journeys?.some(j=>j.id===journey))??
     rooms.find(r=>view&&r.shots.some(s=>s.id===view))??
     rooms.find(r=>part&&r.products.some(p=>p.sku===part))??
@@ -42,7 +43,7 @@ export function launch(room:Layout,params:URLSearchParams){
   const seat=params.has('car')?Number(params.get('car'))-1:trip?.car??-1
   // When boarding an exhibit already running on the layout keep its
   // route, direction and neighbours. A link must not duplicate that train.
-  const running=(room.id==='02'||room.id==='04'||room.id==='05'||room.id==='06')&&requested?room.traffic.find(q=>q.stock===requested.stock):undefined
+  let running=(room.id==='02'||room.id==='04'||room.id==='05'||room.id==='06'||room.id==='07')&&requested?room.traffic.find(q=>q.stock===requested.stock):undefined
   const page=m&&m.minRadius<=s.path.minR?requested:undefined
   let traffic=room.traffic
   if(trip?.starts){
@@ -50,6 +51,19 @@ export function launch(room:Layout,params:URLSearchParams){
       const start=trip.starts!.find(s=>s.circuit===q.circuit)
       return start?{...q,...start}:q
     })
+  }
+  if(room.id==='07'){
+    const count=Number(params.get('ore'))
+    const freight=m?.vehicles?.[0]?.shell==='of-iore'?m:room.stock.find(q=>
+      q.vehicles?.[0]?.shell==='of-iore'&&q.lengths.length-2===count)
+    if(freight){
+      traffic=traffic.map(q=>{
+        if(q.circuit!=='B')return q
+        const old=room.stock.find(s=>s.id===q.stock)!
+        return {...q,stock:freight.id,center:q.center+q.dir*(lengthOf(old)-lengthOf(freight))*.5}
+      })
+      if(m===freight)running=traffic.find(q=>q.circuit==='B')
+    }
   }
   if(m&&page&&!running){
     const i=Number.isInteger(seat)&&canBoard(m,seat)?seat:canBoard(m,page.car)?page.car:m.window.car
@@ -68,7 +82,7 @@ export function launch(room:Layout,params:URLSearchParams){
   if(trip){
     // A shared trip on the coast also has a return ticket. Keep a fresh
     // timetable for the ordinary room as there is no prior session.
-    if(room.id==='04'||room.id==='05'||room.id==='06')returns.set(rail,{id:trip.id,base:trafficOf(new Railway(room))})
+    if(room.id==='04'||room.id==='05'||room.id==='06'||room.id==='07')returns.set(rail,{id:trip.id,base:trafficOf(new Railway(room))})
     rail.selected=trip.line
     // Some journeys open on the approach, inside the distance normally
     // reserved for leaving the previous stop. Arm the platform brake now.

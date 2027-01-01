@@ -86,6 +86,21 @@ export function zone(p:Installation & {example?:Shot},l:Lang,width=5000,depth=25
     return p.key.split('-')[0]+(l===0?' 線 · ':l===3?' 线 · ':' · ')+carName(car,l)
   }
   const [x,y,z]=p.pos
+  if(depth===2480){
+    if(['shell','timber','of-terrain','SN140'].includes(p.sku))return tr(['全桌範圍','Whole layout'],l)
+    if(belowDeck(p))return tr(['桌下','Under table'],l)
+    if(p.sku==='of-deck'||z< -1020&&x>260&&x<565)return tr(['極光觀景台','Aurora terrace'],l)
+    if(p.sku==='of-fire')return tr(['營火與木站房','Firelight at the station'],l)
+    if(z< -690&&x>250&&x<1280)return tr(['卡特拉特山中站','Katterat station'],l)
+    if(z< -385&&x< -815&&x> -1530)return tr(['花崗岩隧道','Granite tunnel'],l)
+    if(['of-ship','of-port','of-jetty'].includes(p.sku)||x< -870&&z>864)return tr(['納爾維克港','Narvik harbour'],l)
+    if(p.sku==='of-gallery'||x>=-860&&x< -670&&z>530&&z<670)return tr(['防雪廊','Snow shed'],l)
+    if(x< -855&&x> -2020&&z>410)return tr(['納爾維克站','Narvik station'],l)
+    if(x< -790&&x> -2100&&z>0)return tr(['港邊街屋','Houses by the harbour'],l)
+    if(z>30&&x<1050||['water','of-boat','of-truss','of-pier'].includes(p.sku))return tr(['龍巴克峽灣','Rombak fjord'],l)
+    if(x>1100&&x<1700&&z>20&&z<520)return tr(['林緣的馴鹿','Reindeer at the treeline'],l)
+    return tr(['高地雪原','Snowy uplands'],l)
+  }
   if(depth===2200){
     if(['shell','timber','bc-base','bc-cobbles'].includes(p.sku))return tr(['全桌範圍','Whole layout'],l)
     if(belowDeck(p))return tr(['桌下','Under table'],l)

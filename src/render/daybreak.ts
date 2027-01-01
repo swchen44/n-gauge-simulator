@@ -1,6 +1,7 @@
 // Backlit cyclorama in room 03. Work in millimetres on its face. The sun
 // moves behind the mountains, never over them. Noise is the same periodic
 // texture used by the model materials, at different physical frequencies.
+import {polarSky} from './polar.ts'
 export const daybreak=/* glsl */`
 varying vec3 vPos;
 varying vec4 vLook;
@@ -8,7 +9,7 @@ uniform sampler2D tNoise;
 uniform vec4 uGlassPlane;
 uniform vec3 uMirrorPlane;
 uniform float uGlassIndex,uSection,uNight,uTime;
-uniform vec4 uDawn;
+uniform vec4 uDawn,uArctic;
 uniform float uWalkTime;
 float vapour(vec2 p) {
   mat2 turn=mat2(.812,.584,-.584,.812);
@@ -104,6 +105,7 @@ void main(){
   if(vPos.y>uSection)discard;
   if(uGlassIndex<-.5&&dot(uGlassPlane,vec4(vPos,1.))>-.67)discard;
   if(uMirrorPlane.y>.5&&vPos.y<uMirrorPlane.x-.049)discard;
+${polarSky}
   if(int(vLook.a+.5)==111){
     // A continuous painted sky around the table. Clouds stay registered
     // to the panels, the star field is at infinity and has no clock drift.

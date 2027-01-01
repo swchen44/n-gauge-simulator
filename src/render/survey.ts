@@ -52,7 +52,7 @@ export function shapeOf(stage:Stage,item:Item){
     center.set(...item.pos)
     center.y+=7.2
     size.set(...item.size)
-  }else if(item.sku==='24-818'){
+  }else if(item.sku==='24-818'||item.sku==='of-feed'){
     center.set(...item.pos)
     size.set(16,6,16)
   }else if(item.key.startsWith('X-NM-')||item.key.startsWith('P-NM-DC-')){

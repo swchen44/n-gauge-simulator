@@ -4,18 +4,19 @@ import type {Railway} from '../core/operation.ts'
 import {icon} from './marks.ts'
 import photographs from '../rooms/02/journeys.generated.json' with {type:'json'}
 
+import ofoten from '../rooms/07/journeys.generated.json' with {type:'json'}
 import mesa from '../rooms/06/journeys.generated.json' with {type:'json'}
 import london from '../rooms/05/journeys.generated.json' with {type:'json'}
 import sylt from '../rooms/04/journeys.generated.json' with {type:'json'}
 import forest from '../rooms/03/journeys.generated.json' with {type:'json'}
-const prints:Record<string,string>={...photographs,...forest,...sylt,...london,...mesa}
+const prints:Record<string,string>={...photographs,...forest,...sylt,...london,...mesa,...ofoten}
 export const journeyLabels={
   title:['山線之旅','Alpine journeys'],
   resume:['回到我的列車','Return to my trains'],
   help:['選一個場景開始駕駛。保留此分頁，隨時從這裡回到原來的列車。','Choose a scene to drive. You can return here to resume your original trains in this tab.']
 } as const
 
-const title=(r:Railway,l:Lang)=>tr(r.layout.id==='06'?['西部之旅','Western journeys']:r.layout.id==='05'?['鐘庭之旅','Bellcourt journeys']:r.layout.id==='04'?['北海之旅','North Sea journeys']:journeyLabels.title,l)
+const title=(r:Railway,l:Lang)=>tr(r.layout.id==='07'?['北境之旅','Arctic journeys']:r.layout.id==='06'?['西部之旅','Western journeys']:r.layout.id==='05'?['鐘庭之旅','Bellcourt journeys']:r.layout.id==='04'?['北海之旅','North Sea journeys']:journeyLabels.title,l)
 export function tripButton(r:Railway,l:Lang){
   if(!r.layout.journeys?.length)return ''
   const id=currentJourney(r)

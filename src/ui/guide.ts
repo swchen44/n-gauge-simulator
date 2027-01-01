@@ -5,8 +5,11 @@ import { hasSite,opening } from '../core/opening.ts'
 import type { Layout } from '../core/types.ts'
 import { room as minase } from '../rooms/01/room.ts'
 import { room as alpine } from '../rooms/02/room.ts'
+import {room as ofoten} from '../rooms/07/room.ts'
 import {room as mesa} from '../rooms/06/room.ts'
+import ofotenPlan from '../rooms/07/plan.generated.json' with {type:'json'}
 import mesaPlan from '../rooms/06/plan.generated.json' with {type:'json'}
+import ofotenPhotos from '../rooms/07/parts.generated.json' with {type:'json'}
 import mesaPhotos from '../rooms/06/parts.generated.json' with {type:'json'}
 import {room as bellcourt} from '../rooms/05/room.ts'
 import londonPlan from '../rooms/05/plan.generated.json' with {type:'json'}
@@ -28,12 +31,12 @@ import { crest,icon } from './marks.ts'
 import { languagePicker,bindLanguage } from './languages.ts'
 
 export function ownsSite(room:Layout,key:string){
-  return hasSite(room===mesa?mesaPlan.items:room===bellcourt?londonPlan.items:room===sylt?syltPlan.items:room===forest?forestPlan.items:room===alpine?alpinePlan.items:minasePlan.items,key)
+  return hasSite(room===ofoten?ofotenPlan.items:room===mesa?mesaPlan.items:room===bellcourt?londonPlan.items:room===sylt?syltPlan.items:room===forest?forestPlan.items:room===alpine?alpinePlan.items:minasePlan.items,key)
 }
 
 export function paperGuide(root:HTMLElement,params:URLSearchParams,failed=false){
-  const room=Number(params.get('room'))===6?mesa:Number(params.get('room'))===5?bellcourt:Number(params.get('room'))===4?sylt:Number(params.get('room'))===3?forest:Number(params.get('room'))===2?alpine:minase
-  const layout=room===mesa?mesaPlan:room===bellcourt?londonPlan:room===sylt?syltPlan:room===forest?forestPlan:room===alpine?alpinePlan:minasePlan
+  const room=Number(params.get('room'))===7?ofoten:Number(params.get('room'))===6?mesa:Number(params.get('room'))===5?bellcourt:Number(params.get('room'))===4?sylt:Number(params.get('room'))===3?forest:Number(params.get('room'))===2?alpine:minase
+  const layout=room===ofoten?ofotenPlan:room===mesa?mesaPlan:room===bellcourt?londonPlan:room===sylt?syltPlan:room===forest?forestPlan:room===alpine?alpinePlan:minasePlan
   // A canvas with a failed WebGL context cannot always be reused for 2D.
   const canvas=document.createElement('canvas')
   canvas.id='layout'
@@ -42,7 +45,7 @@ export function paperGuide(root:HTMLElement,params:URLSearchParams,failed=false)
   const t=(key:Key)=>tr(messages[key],l)
   const bill=new Bill(room.products,opening(layout.items))
   const rig=new PaperView(canvas,new Railway(room),layout.photo,layout.bench,
-    room===mesa?mesaPlan.service:room===bellcourt?londonPlan.service:room===sylt?syltPlan.service:room===forest?forestPlan.service:room===alpine?alpinePlan.service:undefined,room===mesa?mesaPhotos:room===bellcourt?londonPhotos:room===sylt?syltPhotos:room===forest?forestPhotos:room===alpine?alpinePhotos:undefined)
+    room===ofoten?ofotenPlan.service:room===mesa?mesaPlan.service:room===bellcourt?londonPlan.service:room===sylt?syltPlan.service:room===forest?forestPlan.service:room===alpine?alpinePlan.service:undefined,room===ofoten?ofotenPhotos:room===mesa?mesaPhotos:room===bellcourt?londonPhotos:room===sylt?syltPhotos:room===forest?forestPhotos:room===alpine?alpinePhotos:undefined)
   root.dataset.guide=''
   root.dataset.panel='parts'
   root.innerHTML=`<nav id="toolbar"></nav><div id="atlasLayer"></div>

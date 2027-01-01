@@ -38,7 +38,7 @@
 .areaField.magnified img{width:calc(100% * var(--columns));height:calc(100% * var(--rows));max-width:none}
 .areaField [data-wide]{
   border-radius:0;align-items:end;justify-content:start;color:var(--cream);padding:0 0 9px;
-  background:linear-gradient(180deg,#0b272ba6 var(--area-offset,0%),transparent var(--area-offset,0%)),linear-gradient(90deg,#0b272bbf 25%,#ebce88 25% calc(25% + 1px),transparent calc(25% + 1px) calc(75% - 1px),#ebce88 calc(75% - 1px) 75%,#0b272bbf 75%)
+  background:linear-gradient(180deg,#0b272ba6 var(--area-offset,0%),transparent var(--area-offset,0%)),linear-gradient(90deg,#0b272bbf var(--area-left,25%),#ebce88 var(--area-left,25%) calc(var(--area-left,25%) + 1px),transparent calc(25% + 1px) calc(75% - 1px),#ebce88 calc(75% - 1px) 75%,#0b272bbf 75%)
 }
 .areaField [data-wide] span{font-size:12px;width:25%;padding:3px;line-height:1.4;text-shadow:0 1px 4px #0d2d24}
 .areaField [data-wide] b{display:block;font-size:17px;color:var(--brass)}

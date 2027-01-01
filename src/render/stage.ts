@@ -39,18 +39,21 @@ export class Stage {
   sceneryLids=new T.Group()
   // Props that lift with the scenery but must not enter the static shadow map.
   sceneryMotion=new T.Group()
+  servicePlane=-258.25
   get below(){return this.uniform.uSection.value<0}
   serviceView(open:boolean,below=false){
     if(this.sceneryLids.visible===!open&&this.below===below)return
     // Slice just below the cross members. Colour, pick and shadow passes
     // use the same clipping height, including the moving throttle dials.
-    this.uniform.uSection.value=below?-258.25:10000
+    this.uniform.uSection.value=below?this.servicePlane:10000
     this.sceneryLids.visible=this.sceneryMotion.visible=!open
     this.still.clear()
     this.farValid=this.nearValid=this.savedFrame=false
   }
   roomSet=new T.Group()
   panorama?:(inside:boolean)=>void
+  // Depth-tested air particles are outside the picking and shadow scenes.
+  weather?:T.Scene
   private walls=new Map<T.Group,T.Plane>()
   wall(group:T.Group,outward:T.Plane){
     this.walls.set(group,outward)
@@ -149,7 +152,7 @@ export class Stage {
     this.fixed.add(this.sceneryLids)
     this.sun=new T.Vector3(...layout.light.sun).normalize()
     const u=this.uniform={
-      uDials:value(new T.Vector4()),uDawn:value(new T.Vector4()),uWalkTime:value(0),
+      uArctic:value(new T.Vector4()),uDials:value(new T.Vector4()),uDawn:value(new T.Vector4()),uWalkTime:value(0),
       uLampGrid:value(new T.Vector4()),tLampGrid:value<T.DataTexture|null>(null),
       tBores:value<T.DataTexture|null>(null),uBoreScale:value(new T.Vector3(0,0,510)),
       tStone:value<T.DataTexture|null>(null),tGravel:value<T.DataTexture|null>(null),
@@ -253,6 +256,7 @@ export class Stage {
     this.sceneryMotion.clear()
     this.motion.clear();this.walls.clear();this.lightPositions.length=0
     this.panorama=undefined
+    this.weather=undefined;u.uArctic.value.set(0,0,0,0)
     this.tiles=new Tiles()
     this.reflections.views.length=0
     this.resin.clear()
@@ -268,6 +272,7 @@ export class Stage {
     u.uBoreScale.value.set(0,0,510)
     this.cabin.slot=0
     this.terrainRadius=3000
+    this.servicePlane=-258.25
     this.obstacle=undefined
     this.serviceView(false)
     this.highlight([])
@@ -514,6 +519,12 @@ export class Stage {
     u.uSolo.value=this.isolate
     if(this.isolate)r.setClearColor(0xedf0e7)
     if(!this.still.render(this,viewport,inverse))this.tiles.render(r,this.scene,c)
+    if(this.weather?.visible&&!this.isolate&&this.sceneryLids.visible&&!this.below){
+      const saved=r.autoClear
+      r.autoClear=false
+      r.render(this.weather,c)
+      r.autoClear=saved
+    }
     if(this.isolate)r.setClearColor(0x6d7779)
     projection.elements[8]=dx;projection.elements[9]=dy
     this.sceneStats={calls:r.info.render.calls,triangles:r.info.render.triangles}

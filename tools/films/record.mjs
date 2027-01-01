@@ -75,7 +75,7 @@ try{
     const pause=audio.suspend(0)
     const finish=audio.startRendering()
     await pause
-    const cuts=[],whistles=[],blows=new Set(id==='06'?[1,6,12,28]:id==='05'?[2,7,14]:[2,15,25,39,52,67])
+    const cuts=[],whistles=[],blows=new Set(id==='07'?[5,16,22,38]:id==='06'?[1,6,12,28]:id==='05'?[2,7,14]:[2,15,25,39,52,67])
     const surface=document.createElement('canvas')
     surface.width=1920;surface.height=1080
     const ctx=surface.getContext('2d',{alpha:false})
@@ -103,6 +103,40 @@ try{
             Object.assign(b,{s:1930,v:46,requested:46,hold:0,door:0})
             game.london.autoFollow=false
           }
+        }
+        if(id==='07'){
+          studio.flow=false
+          if(t===0){
+            studio.minute=901
+            c.preset('all',true)
+            Object.assign(r.active,{s:640,hold:0,v:31,requested:31,door:0})
+          }
+          if(t===4){
+            ui.journey('polarblue')
+            Object.assign(r.active,{hold:.56,v:0,door:.46,requested:28})
+          }
+          if(t===10)ui.journey('snowcab')
+          if(t===15)ui.journey('fjordmeet')
+          if(t===21){
+            ui.journey('malmbanan')
+            const train=r.active
+            train.s=train.route.tunnel[1][0]+2380
+            c.preset('oreline',true)
+          }
+          if(t===26)ui.journey('midnightsun')
+          if(t===31){
+            ui.journey('aurora')
+            r.active.s=1115
+          }
+          if(t===37){
+            ui.journey('firelight')
+            r.active.s+=190
+          }
+          if(t===42){
+            game.polar.walk()
+            game.polar.outing.seek(.5)
+          }
+          if(t===46)game.polar.outing.seek(.919)
         }
         if(id==='06'){
           studio.flow=false
@@ -167,10 +201,15 @@ try{
             c.preset('night',true)
           }
         }
-        r.paused=false
+        r.paused=!!game.polar?.outing
         c.illuminate(true)
         s.pausedFrame.invalidate()
         next++
+      }
+      if(id==='07'&&t<4){
+        const n=smooth(t/4)
+        c.example({id:'film',name:['',''],eye:[1240-941*n,2912-593*n,6760-1210*n],
+          target:[0,-24,0],fov:32,aperture:.51,panorama:false},true)
       }
       if(id==='04'&&t<4)move(279+44*t)
       if(id==='04'&&t>=30&&t<36){
@@ -185,7 +224,7 @@ try{
       }
       const old=r.time
       advance(i+2)
-      if(Math.abs(r.time-old-1/fps)>1e-6)throw Error('Uneven animation step '+i+' '+(r.time-old))
+      if(Math.abs(r.time-old-(game.polar?.outing?0:1/fps))>1e-6)throw Error('Uneven animation step '+i+' '+(r.time-old))
       const stamp=Math.round(i*1000000/fps)
       ctx.drawImage(canvas,0,0)
       const x=89,since=t-label[0]

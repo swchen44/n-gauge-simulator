@@ -21,11 +21,14 @@ export const units:Record<Unit,Bilingual>={
   animal:['隻','animals'],vessel:['艘','vessels'],turbine:['座','turbines'],
   tree:['株','trees'],figure:['人','figures'],vehicle:['台','vehicles'],building:['棟','buildings'],set:['組','sets']
 }
-export const regions:Record<string,Bilingual>={EU:['歐盟','European Union'],JP:['日本','Japan'],TW:['台灣','Taiwan'],US:['美國','United States'],GB:['英國','United Kingdom'],DE:['德國','Germany'],CH:['瑞士','Switzerland'],FR:['法國','France'],local:['自備','On site']}
+export const regions:Record<string,Bilingual>={NO:['挪威','Norway'],SE:['瑞典','Sweden'],EU:['歐盟','European Union'],JP:['日本','Japan'],TW:['台灣','Taiwan'],US:['美國','United States'],GB:['英國','United Kingdom'],DE:['德國','Germany'],CH:['瑞士','Switzerland'],FR:['法國','France'],local:['自備','On site']}
 export const idOf=(p:Product)=>p.number??p.sku
 export const fmt=(n:number)=>String(+n.toFixed(5))
 export const boxes=(used:number,pack:number)=>pack?Math.ceil(Math.max(0,used/pack-1e-10)):0
 export type Quantity={used:number,packs:number,spare:number,details:{name:Bilingual,used:number,spare:number}[]}
+// A replacement train can inherit the old GPU picking slots in reverse
+// order. Navigation and exports should still follow the actual consist.
+const coachOrder=new Intl.Collator('en',{numeric:true})
 type Allocation={part:Installation,qty:number,variant?:string}
 export type Row=Quantity & {product:Product,locations:Installation[]}
 export function count(p:Product,items:Allocation[]):Row{
@@ -102,6 +105,7 @@ export class Bill {
     this.fixed=[];this.rolling=[]
     for(const p of this.products){
       const extras=mobile.get(p.sku)??[],before=this.mobile.get(p.sku)??[]
+      if(p.cat==='trains'&&extras.length>1)extras.sort((a,b)=>coachOrder.compare(a.part.key,b.part.key))
       let row=this.rows.get(p.sku)
       if(!row||before.length!==extras.length||extras.some(({part,qty,variant},i)=>
         before[i].part!==part||before[i].qty!==qty||before[i].variant!==variant)){

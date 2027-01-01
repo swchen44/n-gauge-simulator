@@ -97,7 +97,7 @@ export class Album{
       <button data-album="starred" title="${t('favourites')}" aria-label="${t('favourites')}" aria-pressed="${this.region==='favourites'}">${icon('star',17)}</button>
       </div>
       <div class="narrow">
-        <select id="collectionRegion" aria-label="${t('allRegions')}">${(['allRegions','CH','TW','JP','DE','GB','US','workshop','favourites'] as const)
+        <select id="collectionRegion" aria-label="${t('allRegions')}">${(['allRegions','CH','TW','JP','DE','GB','US','NO','SE','workshop','favourites'] as const)
           .filter(k=>k==='allRegions'||k==='favourites'||this.rail.layout.catalogue.some(e=>e.region===k)).map(k=>
           `<option value="${k}" ${this.region===k?'selected':''}>${t(k)}</option>`).join('')}</select>
         <select id="collectionType" aria-label="${t('all')}">${(['all',...categories] as const).map(k=>
@@ -329,7 +329,7 @@ export class Album{
     list.innerHTML=routes.map(({c,train,through,error,same,action})=>
       `<section class="destination ${train&&r.selected===c.id?'active':''}">
         <button data-train="${c.id}" title="${optional(train?.stock.title,l)??t('clear')}">${badge(c)}
-        <span><b>${tr(c.name,l)}</b><small>${train?train.stock.id:t('clear')} · ${c.stop.length} mm</small></span></button>
+        <span><b>${tr(c.name,l)}</b><small>${train?train.stock.id:t('clear')} · ${c.stop.length?c.stop.length+' mm':t('through')}</small></span></button>
         ${train&&!train.v?`<button data-store="${c.id}">${t('store')}</button>`:''}
         ${same?`<button class="dark" data-board="${c.id}">${t('board')}</button>`:''}
         ${!same||train?.v?`<button class="${error?'caution':'dark'}" data-place="${c.id}">${t(action)}${!train&&through?' · '+t('through'):''}</button>`:''}

@@ -18,7 +18,7 @@ files.set('Alishan.html',Buffer.from(`<!doctype html><html lang="zh-Hant"><meta 
 const guide=`阿里山森林鐵路　｜　N Gauge Simulator　03
 
 請先完整解壓縮。用電腦瀏覽器開啟 Alishan.html，從嘉義搭紅色小火車上山。
-想看六間房的照片選單，開啟 index.html。遊戲可以離線執行，實景參考與商店連結需連網。
+想看七間房的照片選單，開啟 index.html。遊戲可以離線執行，實景參考與商店連結需連網。
 點站名可選沿途各站，點 1× 可加速到 3× 和 6×。V 坐車窗邊，Q、E 看兩側，M 開聲音，J 鳴笛。
 按 5 看全山、6 俯瞰全圖、F 恢復跟車。手機請點「鏡位」。左鍵拖曳環繞，右鍵拖曳或 WASD 平移。
 滾輪或 +、− 前進與退後，Shift 加方向鍵轉動。觸控可單指轉動、雙指平移或捏合。
@@ -29,7 +29,7 @@ Alishan-03.pdf 為兩頁路線圖，按 A4 橫式原尺寸列印。兩份 CSV �
 真實旅程需在阿里山轉搭祝山線。這座桌上模型讓同一編組繼續上山，使用 9 mm 軌道。
 
 Extract the whole folder. Open Alishan.html in a desktop browser for the climb from Chiayi.
-Open index.html to choose any of the six rooms. The game works offline. Web references require internet.
+Open index.html to choose any of the seven rooms. The game works offline. Web references require internet.
 Select a station to board. Use M for audio, J for the horn, and V then Q or E for a window seat.
 Press 5 for a wide view, 6 for overhead, or F to follow again. On a phone, tap Views.
 Drag or use Shift and arrows to orbit. Right-drag or use WASD to pan. Scroll or press + or − to move in or out.

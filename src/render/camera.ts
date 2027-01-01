@@ -7,6 +7,7 @@ import type { Installation, Shot, Stock, ViewSeat,SeatFraming } from '../core/ty
 import { Passenger,fieldAtWindow,heading,pitchLimit,seatDip,saloonNear,type CabinSpace } from '../core/passenger.ts'
 import { inspectPose } from './survey.ts'
 import { belowDeck } from '../core/locations.ts'
+import {weather} from '../rooms/07/weather.ts'
 import { Studio,depthKey } from '../core/studio.ts'
 import { follow } from '../core/chase.ts'
 import {outsideRock,tablePitch,tableReach,tunnelExit} from './table-view.ts'
@@ -59,14 +60,25 @@ export class CameraRig {
   }
   get lensName(){return depthKey(this.view)}
   illuminate(instant=false,dt=0){
-    const key=this.studio.light(this.rail.layout.light,this.displayMinute)
+    let solar=this.displayMinute
+    if(this.rail.layout.id==='07'&&weather(this.rail).summer){
+      // Map the hours after sunset onto a shallow arc above the horizon.
+      // The hands on the station clock keep the actual civil time.
+      const {dawn,set}=this.studio
+      const span=1440-set+dawn,phase=mod(solar-set,1440)
+      if(phase<span){
+        const horizon=12*Math.sin(PI*phase/span)
+        solar=phase<span*.5?set+horizon:dawn-horizon
+      }
+    }
+    const key=this.studio.light(this.rail.layout.light,solar)
     this.targetNight=this.overrideLight??key.night
     const s=this.stage,step=dt*1.34
     s.night=instant?this.night:clamp(this.night,s.night-step,s.night+step)
     const lamp=this.studio.lights==='autoLamp'?s.night:key.glow
     s.illuminate(key,lamp,instant,dt)
     if(this.rail.layout.id!=='01')s.clock(this.displayMinute)
-    if(this.rail.layout.id==='03'||this.rail.layout.id==='04'||this.rail.layout.id==='05'||this.rail.layout.id==='06'){
+    if(this.rail.layout.id==='03'||this.rail.layout.id==='04'||this.rail.layout.id==='05'||this.rail.layout.id==='06'||this.rail.layout.id==='07'){
       const {dawn,set}=this.studio,m=this.displayMinute,d=m-dawn
       const day=smooth(18,96,Math.min(d,set-m))
       const gold=smooth(-67,-7,Math.min(d,set-m))*(1-day)
@@ -101,7 +113,7 @@ export class CameraRig {
   // Alishan starts following automatically. The first manual table gesture
   // takes over the last rendered pose, without another terrain or bore scan.
   private get mountainTable(){
-    return (this.rail.layout.id==='03'||this.rail.layout.id==='04'||this.rail.layout.id==='05'||this.rail.layout.id==='06')&&!this.gate&&(this.mode==='orbit'||this.mode==='follow'&&!this.tracked)
+    return (this.rail.layout.id==='03'||this.rail.layout.id==='04'||this.rail.layout.id==='05'||this.rail.layout.id==='06'||this.rail.layout.id==='07')&&!this.gate&&(this.mode==='orbit'||this.mode==='follow'&&!this.tracked)
   }
   readonly signal:AbortSignal
   constructor(stage:Stage,rail:Railway,poses:(id:string)=>Car[]|undefined,slot:(id:string,i:number)=>number,
@@ -646,7 +658,7 @@ export class CameraRig {
       const limit=v?.enabled?saloonNear(fov,c.aspect,v.offsetX/v.fullWidth,v.offsetY/v.fullHeight):saloonNear(fov,c.aspect)
       near=Math.min(near,limit)
     }
-    const far=this.rail.layout.id==='03'||this.rail.layout.id==='04'||this.rail.layout.id==='05'||this.rail.layout.id==='06'?Math.max(11000,r+7400):11000
+    const far=this.rail.layout.id==='03'||this.rail.layout.id==='04'||this.rail.layout.id==='05'||this.rail.layout.id==='06'||this.rail.layout.id==='07'?Math.max(11000,r+7400):11000
     if(c.near!==near||c.fov!==fov||c.far!==far){
       c.fov=fov;c.near=near;c.far=far;c.updateProjectionMatrix()
     }

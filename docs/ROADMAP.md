@@ -4,9 +4,9 @@
 
 ## 選擇模型室 · Room selection
 
-從[一般入口](https://swchen44.github.io/n-gauge-simulator/)或 PlayDrop 開始，每次都能先看六間模型室的照片。點照片選房，或打開「家中試擺」比較六張模型桌的大小。選好房間後才載入 3D 場景。
+從[一般入口](https://swchen44.github.io/n-gauge-simulator/)或 PlayDrop 開始，每次都能先看七間模型室的照片。點照片選房，或打開「家中試擺」比較七張模型桌的大小。選好房間後才載入 3D 場景。
 
-Choose a photo at startup, or use the floor plan to compare all six tables at home. Direct links to a room, journey, seat or part go straight to the requested scene.
+Choose a photo at startup, or use the floor plan to compare all seven tables at home. Direct links to a room, journey, seat or part go straight to the requested scene.
 
 ## 水瀨川 · Room 01
 
@@ -18,7 +18,7 @@ The simulator includes a multilingual train album, a 2D fallback, 3D cab and car
 
 [進入瑞士山線](https://swchen44.github.io/n-gauge-simulator/?room=02)或[搭冰河特快](https://swchen44.github.io/n-gauge-simulator/?room=02&journey=ascent)。四條環線跨越三層地形，從木棧橋上山，經岩廊、瀑布和鐘堡。可在「家中試擺」輸入房間尺寸，從配件圖鑑找到支架、橋材、切割圖與包裝數。[山線導覽](https://swchen44.github.io/n-gauge-simulator/falkental/)附有月台試擺、影片與圖面。也可下載[鷹谷隨行包](https://swchen44.github.io/n-gauge-simulator/falkental-02.zip)離線遊玩。
 
-[Falkental](https://swchen44.github.io/n-gauge-simulator/?room=02&lang=en) adds [17 playable journeys](https://swchen44.github.io/n-gauge-simulator/falkental/?lang=en#trips), a [floor planner for all six tables](https://swchen44.github.io/n-gauge-simulator/?room=02&guide&space&lang=en) and a cutting list for scratch-built structures. Next checks include iOS hardware, physical trials of the steepest curve and the approaches to the timber trestle, and supplier confirmation.
+[Falkental](https://swchen44.github.io/n-gauge-simulator/?room=02&lang=en) adds [17 playable journeys](https://swchen44.github.io/n-gauge-simulator/falkental/?lang=en#trips), a [floor planner for all seven tables](https://swchen44.github.io/n-gauge-simulator/?room=02&guide&space&lang=en) and a cutting list for scratch-built structures. Next checks include iOS hardware, physical trials of the steepest curve and the approaches to the timber trestle, and supplier confirmation.
 
 ## 阿里山 · Room 03
 
@@ -51,6 +51,14 @@ The simulator includes a multilingual train album, a 2D fallback, 3D cab and car
 [Red Mesa](https://swchen44.github.io/n-gauge-simulator/?room=06&lang=en) brings New Mexico to a 5.26 × 2.06 m table. Try ten journeys, including a sunset ride in the dome, a seat in the diner and a heritage excursion behind No. 2926. The [room guide](https://github.com/swchen44/n-gauge-simulator/blob/main/docs/RED-MESA.md) explains the parts estimates, model train sets and historical references.
 
 [行車實錄 · Film](https://swchen44.github.io/n-gauge-simulator/red-mesa-06.mp4) · [離線包 · ZIP](https://swchen44.github.io/n-gauge-simulator/red-mesa-06.zip) · [手冊 · PDF](https://swchen44.github.io/n-gauge-simulator/red-mesa-06.pdf) · [配件 · Parts](https://swchen44.github.io/n-gauge-simulator/red-mesa-parts.csv) · [位置 · Locations](https://swchen44.github.io/n-gauge-simulator/red-mesa-positions.csv) · [鋪軌 · Track](https://swchen44.github.io/n-gauge-simulator/red-mesa-track.csv)
+
+## 北歐・極光雪國鐵道 · Room 07
+
+在[納爾維克](https://swchen44.github.io/n-gauge-simulator/?room=07&lang=zh-TW)坐上[追光列車](https://swchen44.github.io/n-gauge-simulator/?journey=aurora&lang=zh-TW)，穿過雪廊看極光。從[卡特拉特車站](https://swchen44.github.io/n-gauge-simulator/?walk=aurorawalk&lang=zh-TW)沿燈火走到觀景台，或切換到[午夜太陽](https://swchen44.github.io/n-gauge-simulator/?journey=midnightsun&lang=zh-TW)。試作模型時，可從[配件圖鑑](https://swchen44.github.io/n-gauge-simulator/?room=07&guide&part=of-feed)逐一核對饋電線的位置。後續可用實體模型驗證 461 mm 彎道與長編組牽引，並用實機量測手機效能。
+
+[Ofoten](https://swchen44.github.io/n-gauge-simulator/?room=07&lang=en) has eight journeys, a walk from Katterat station and a choice of 12, 24, 36 or 68 ore wagons. [Watch the trains meet](https://swchen44.github.io/n-gauge-simulator/?journey=fjordmeet&lang=en) or consult the [illustrated guide](https://github.com/swchen44/n-gauge-simulator/blob/main/docs/OFOTEN.md#english) for model dimensions and track planning.
+
+[行車實錄 · Film](https://swchen44.github.io/n-gauge-simulator/ofoten-07.mp4) · [離線包 · ZIP](https://swchen44.github.io/n-gauge-simulator/ofoten-07.zip) · [手冊 · PDF](https://swchen44.github.io/n-gauge-simulator/ofoten-07.pdf) · [配件 · Parts](https://swchen44.github.io/n-gauge-simulator/ofoten-parts.csv) · [位置 · Locations](https://swchen44.github.io/n-gauge-simulator/ofoten-positions.csv) · [鋪軌 · Track](https://swchen44.github.io/n-gauge-simulator/ofoten-track.csv) · [高程 · Elevation](https://swchen44.github.io/n-gauge-simulator/ofoten-profile.csv) · [供電 · Feeders](https://swchen44.github.io/n-gauge-simulator/ofoten-feeders.csv)
 
 ## 建議下一步 · Proposed work
 

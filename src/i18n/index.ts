@@ -1,3 +1,4 @@
+import ofoten from './ofoten.json' with {type:'json'}
 import mesa from './mesa.json' with {type:'json'}
 import london from './bellcourt.json' with {type:'json'}
 import tides from './tides.json' with {type:'json'}
@@ -28,7 +29,7 @@ export function languageOf(value:string|null):Lang|undefined{
   if(index>=0)return index as Lang
 }
 type Pair=readonly string[]
-export const lexicon:Record<string,readonly string[]>={...ui,...station,...collection,...products,...alps,...forest,...tides,...london,...mesa}
+export const lexicon:Record<string,readonly string[]>={...ui,...station,...collection,...products,...alps,...forest,...tides,...london,...mesa,...ofoten}
 export function carName(i:number,l:Lang){
   return ['第 '+i+' 車','Car '+i,i+'号車','第 '+i+' 车','Coche '+i,'Carro '+i,
     'Voiture '+i,'Wagen '+i,'Carrozza '+i,'Вагон '+i][l]
