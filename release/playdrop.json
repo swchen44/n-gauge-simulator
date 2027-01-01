@@ -3,13 +3,13 @@
     {
       "name": "n-gauge-simulator",
       "displayName": "n-gauge-simulator",
-      "version": "1.4.0",
+      "version": "1.5.0",
       "file": "index.html",
       "authMode": "NONE",
-      "subtitle": "Five N-scale railways from London to Alishan",
-      "description": "Take the Tidemere Star from a glass-roofed station in 1905 London. Watch the red mail train pass on the Thames bridge, then follow either steam engine to the lakeside college. On Sylt, drive a yellow car onto a train and look out over the North Sea as the tide comes in.\n\nRide from Chiayi to sunrise at Alishan, take the Glacier Express over Falkental’s timber trestle or watch the Shinano arrive at Minasegawa. All five railways are tabletop layouts.\n\nTry a table in your floor plan. Tap a bridge or track to see its locations, quantities and shopping list. Check measurements and availability before buying. Play solo in ten languages. Use landscape on phones and tablets. The 3D rooms use WebGL 2. A 2D parts guide is also available.",
-      "controls": "Drag to orbit, right-drag or use WASD to pan, and scroll or pinch to zoom. In London, choose A or B, F to follow and V for a window seat.",
-      "releaseNotes": "Two new layouts bring the total to five. Ride the car train across the Sylt causeway or run two steam trains in opposite directions beneath Bellcourt’s glass roof and across the Thames.",
+      "subtitle": "Six N-scale railways, from Alishan to Red Mesa",
+      "description": "Board the Super Chief at 5:15 pm in Albuquerque. From the glass dome, watch a freight train cross the steel bridge and the last sunlight fade on the red cliffs. Try the dining car, look back from the observation lounge or ride high in the caboose of the eastbound freight.\n\nFive more miniature worlds await. Run steam trains over the Thames in London, drive onto the Sylt car train, climb to sunrise at Alishan, cross the trestle at Falkental or watch the Shinano arrive at Minasegawa.\n\nTry a table in your floor plan. Tap a bridge or track to see its locations, quantities and shopping list. Check measurements and availability before buying. Play solo in ten languages. Use landscape on phones and tablets. The 3D rooms use WebGL 2. A 2D parts guide is also available.",
+      "controls": "Drag to orbit, right-drag or use WASD to pan, and scroll or pinch to zoom. In Red Mesa or London, choose A or B, F to follow and V for a window seat.",
+      "releaseNotes": "Room 06 takes you to New Mexico on the Super Chief. Choose from ten journeys, try the glass dome and diner, or take charge of the opposing freight. Explore the new parts guide and two-loop track plan.",
       "sourceRepository": "https://github.com/swchen44/n-gauge-simulator",
       "emoji": "🚆",
       "color": "#143830",
@@ -45,10 +45,10 @@
         "heroLandscape": "listing/landscape.png",
         "heroPortrait": "listing/portrait.png",
         "screenshotsLandscape": [
-          "listing/thames.png",
+          "listing/red-mesa.png",
           "listing/rooms.png",
+          "listing/thames.png",
           "listing/sylt.png",
-          "listing/bellcourt.png",
           "listing/sunrise.png",
           "listing/viaduct.png",
           "listing/station.png",
@@ -61,59 +61,59 @@
       "listingLocalizations": {
         "zh-Hant": {
           "displayName": "n-gauge-simulator",
-          "subtitle": "從倫敦到阿里山，搭遍五座 N 規鐵道模型",
-          "description": "1905 年的倫敦，星潮號從鐘庭總站的玻璃棚下出發，在泰晤士鐵橋與酒紅色子午郵車交會。換搭另一列車，或在湖畔下車走進學院。來到德國北海，把黃色小車開上敘爾特的運車列車，從前座看潮水慢慢淹過泥灘。\n\n在選房畫面挑一張照片。從嘉義搭小火車到祝山看日出、坐冰河特快過鷹谷的木棧橋，或在水瀨川看信濃號進站。五間房都是桌上模型。\n\n點橋樑或軌道可查配件、位置、數量和採購清單。在「家中試擺」輸入房間尺寸，購買前請再確認實物規格和供貨。單人遊玩，支援十種語言。手機和平板請橫放。3D 場景使用 WebGL 2，也可開啟 2D 配件圖鑑。",
-          "controls": "拖曳旋轉，右鍵拖曳或 WASD 平移，滾輪或雙指縮放。在倫敦點 A 或 B 選車，按 F 跟車、V 坐到窗邊。",
-          "releaseNotes": "新增兩間房，共五間。搭敘爾特運車列車橫越北海潮灘，或在倫敦駕駛兩列反向蒸汽火車。從鐘庭總站出發，穿過玻璃棚，在泰晤士橋上會車。"
+          "subtitle": "從阿里山日出到美國西部紅岩，六座 N 規模型鐵道",
+          "description": "下午 5:15，超級酋長號從阿布奎基發車。坐上第 7 車的玻璃穹頂，看列車在鋼橋上交會，等夕陽把紅岩染成金色。到餐車吃晚餐、在展望尾車回望雙線，或換搭反向貨列，從守車瞭望台看向前方。\n\n另有五間模型室。駕駛蒸汽火車穿越倫敦泰晤士河，開車搭上敘爾特的運車列車，從嘉義上阿里山看日出，搭冰河特快過鷹谷的木棧橋，或在水瀨川等信濃號進站。\n\n點橋樑或軌道可查配件、位置、數量和採購清單。在「家中試擺」輸入房間尺寸，購買前請再確認實物規格和供貨。單人遊玩，支援十種語言。手機和平板請橫放。3D 場景使用 WebGL 2，也可開啟 2D 配件圖鑑。",
+          "controls": "拖曳旋轉，右鍵拖曳或 WASD 平移，滾輪或雙指縮放。在紅岩或倫敦點 A 或 B 選車，按 F 跟車、V 坐到窗邊。",
+          "releaseNotes": "第六房「美國西部・紅岩」登場。十段旅程帶你坐進超級酋長號的穹頂、餐車和臥鋪，也能控制反向貨列。新增雙環線配置與配件圖鑑。"
         },
         "zh-Hans": {
           "displayName": "n-gauge-simulator",
-          "subtitle": "从伦敦到阿里山，体验五座 N 比例铁路模型",
-          "description": "1905 年的伦敦，星潮号从钟庭总站的玻璃顶棚下出发，在泰晤士河铁路桥上与酒红色的子午邮车交会。换乘另一列车，或在湖畔下车走进学院。来到德国北海，把黄色小车开上叙尔特的汽车运输列车，坐在前排看潮水漫过滩涂。\n\n在选房画面挑一张照片。从嘉义坐小火车到祝山看日出，乘冰河特快过鹰谷的木栈桥，或在水濑川看信浓号进站。五间房都是桌上模型。\n\n点击桥梁或轨道，可查看配件、位置、数量和采购清单。输入房间尺寸试摆模型桌，购买前请核实实物规格和供货情况。单人游玩，支持十种语言。手机和平板请横屏使用。3D 场景使用 WebGL 2，也可打开 2D 配件图鉴。",
-          "controls": "拖动旋转，右键拖动或 WASD 平移，滚轮或双指缩放。在伦敦点 A 或 B 选车，按 F 跟车、V 坐到窗边。",
-          "releaseNotes": "新增两间房，共五间。搭叙尔特汽车运输列车穿过北海滩涂，或在伦敦驾驶两列反向行驶的蒸汽火车。穿过钟庭总站的玻璃顶棚，在泰晤士河大桥上会车。"
+          "subtitle": "从阿里山日出到美国西部红岩，六座 N 规模型铁路",
+          "description": "下午 5:15，超级酋长号从阿尔伯克基出发。坐在第 7 节车厢的玻璃穹顶下，看两列火车在钢桥上交会，等夕阳染红岩壁。去餐车吃晚餐，从车尾回望双线，或换乘反向货车，登上守车瞭望台。\n\n另有五间模型室。驾驶蒸汽火车跨过伦敦泰晤士河，开车登上叙尔特的汽车运输列车，从嘉义上阿里山看日出，搭冰川快车过鹰谷木桥，或在水濑川等信浓号进站。\n\n点击桥梁或轨道，可查看配件、位置、数量和采购清单。输入房间尺寸试摆模型桌，购买前请核实实物规格和供货情况。单人游玩，支持十种语言。手机和平板请横屏使用。3D 场景使用 WebGL 2，也可打开 2D 配件图鉴。",
+          "controls": "拖动旋转，右键拖动或 WASD 平移，滚轮或双指缩放。在红岩或伦敦点 A 或 B 选车，按 F 跟车、V 坐到窗边。",
+          "releaseNotes": "第六间模型室带你来到美国西部。十段旅程可体验超级酋长号的穹顶、餐车和卧铺，也能控制反向货列。新增双环线布局与配件图鉴。"
         },
         "ja": {
           "displayName": "n-gauge-simulator",
-          "subtitle": "ロンドンから阿里山まで、五つのNゲージ鉄道",
-          "description": "1905年のロンドン。ベルコート駅のガラス屋根の下から蒸気列車で出発し、テムズ川の鉄橋で赤い郵便列車とすれ違います。湖畔の駅で降りて学院を散策しましょう。ドイツのジルト島へ向かう列車には黄色い車で乗り込み、助手席から北海の潮の満ち引きを眺められます。\n\n写真から次の行き先を選びましょう。嘉義から祝山へ朝日を見に行く旅、鷹谷の木橋を渡る氷河特急、水瀬川駅に到着する特急しなの。五つの部屋はすべて卓上の鉄道模型です。\n\n橋や線路を選ぶと部品の位置、数量、買い物リストを確認できます。部屋の寸法で配置を試し、購入前には実物の寸法と在庫をご確認ください。1人用、10言語対応。スマートフォンとタブレットは横向きでプレイ。3D表示にはWebGL 2を使用し、2D部品図鑑も用意しています。",
-          "controls": "ドラッグで回転、右ドラッグかWASDで平行移動、ホイールやピンチでズームします。ロンドンではAとBで列車を選び、Fで追尾、Vで窓際へ。",
-          "releaseNotes": "ジルト島とロンドンが加わり、全5室に。北海の干潟を渡る自動車輸送列車や、ガラス屋根の駅から発車してテムズ川の橋ですれ違う2本の蒸気列車を楽しめます。"
+          "subtitle": "阿里山の朝日から西部の赤い大地まで、6つのNゲージ鉄道",
+          "description": "午後5時15分、スーパー・チーフがアルバカーキを出発。7両目のドームから鉄橋ですれ違う貨物列車や、夕日に染まる赤い岩山を眺めましょう。食堂車や最後尾の展望車のほか、反対方向に走る貨物列車の車掌車にも乗れます。\n\nほかの5つの部屋ではロンドンの蒸気機関車、ズィルトのカートレイン、阿里山の日の出、ファルケンタールの木造橋、水瀬川に到着する特急しなのを楽しめます。\n\n橋や線路を選ぶと部品の位置、数量、買い物リストを確認できます。部屋の寸法で配置を試し、購入前には実物の寸法と在庫をご確認ください。1人用、10言語対応。スマートフォンとタブレットは横向きでプレイ。3D表示にはWebGL 2を使用し、2D部品図鑑も用意しています。",
+          "controls": "ドラッグで回転、右ドラッグかWASDで平行移動、ホイールやピンチでズームします。アメリカ西部とロンドンではAとBで列車を選び、Fで追尾、Vで窓際へ。",
+          "releaseNotes": "第6の部屋はアメリカ西部。10通りの旅でスーパー・チーフのドーム車、食堂車、寝台車や対向貨物列車を体験できます。2本の周回線と部品図鑑も追加しました。"
         },
         "es": {
           "displayName": "n-gauge-simulator",
-          "subtitle": "Cinco maquetas ferroviarias en escala N",
-          "description": "Londres, 1905. Sal de la estación de Bellcourt bajo su techo de cristal y cruza el Támesis junto al tren postal rojo que viene de frente. Baja junto al lago para pasear por la academia. En Sylt, sube tu coche amarillo al tren y mira cómo la marea cubre las marismas del mar del Norte.\n\nElige otra foto para subir de Chiayi a Zhushan al amanecer, cruzar el puente de madera de Falkental en el Glacier Express o ver llegar el Shinano a Minasegawa. Las cinco salas contienen maquetas de sobremesa.\n\nPrueba la mesa en el plano de tu habitación. Selecciona un puente o una vía para ver piezas, ubicaciones, cantidades y la lista de compra. Comprueba las medidas y la disponibilidad antes de comprar. Un jugador, diez idiomas. Usa el móvil o la tableta en horizontal. Las salas 3D usan WebGL 2. También hay una guía de piezas en 2D.",
-          "controls": "Arrastra para girar, usa el botón derecho o WASD para desplazar la vista y la rueda o dos dedos para acercarte. En Londres, elige A o B, pulsa F para seguir el tren y V para mirar por la ventana.",
-          "releaseNotes": "Dos salas nuevas, cinco en total. Viaja en el tren portacoches de Sylt o dirige dos trenes de vapor en sentidos opuestos por Londres, desde la estación acristalada hasta el puente del Támesis."
+          "subtitle": "Seis ferrocarriles en escala N, de Alishan a Nuevo México",
+          "description": "El Super Chief sale de Albuquerque a las 17:15. Desde la cúpula de cristal observa el cruce con el tren de mercancías y la puesta de sol sobre las rocas rojas. Pasa al coche comedor, mira atrás desde el salón panorámico o sube a la garita del furgón de cola.\n\nHay otras cinco maquetas. Cruza el Támesis a vapor, sube tu coche al tren de Sylt, contempla el amanecer en Alishan, atraviesa el puente de madera de Falkental o espera al Shinano en Minasegawa.\n\nPrueba la mesa en el plano de tu habitación. Selecciona un puente o una vía para ver piezas, ubicaciones, cantidades y la lista de compra. Comprueba las medidas y la disponibilidad antes de comprar. Un jugador, diez idiomas. Usa el móvil o la tableta en horizontal. Las salas 3D usan WebGL 2. También hay una guía de piezas en 2D.",
+          "controls": "Arrastra para girar, usa el botón derecho o WASD para desplazar la vista y la rueda o dos dedos para acercarte. En Nuevo México o Londres, elige A o B, pulsa F para seguir el tren y V para mirar por la ventana.",
+          "releaseNotes": "La sexta sala te lleva a Nuevo México. Elige entre diez viajes, prueba la cúpula, el comedor y el coche cama del Super Chief o conduce el tren de mercancías. Incluye dos circuitos y una guía de piezas."
         },
         "pt-BR": {
           "displayName": "n-gauge-simulator",
-          "subtitle": "Cinco ferrovias em miniatura na escala N",
-          "description": "Londres, 1905. Saia sob o teto de vidro da estação Bellcourt e cruze com o trem postal vermelho sobre o Tâmisa. Desça à beira do lago para conhecer a academia. Em Sylt, embarque com o carro amarelo no trem e observe a maré cobrir os bancos de lama do mar do Norte.\n\nEscolha outra foto para subir de Chiayi a Zhushan ao amanhecer, cruzar a ponte de madeira de Falkental no Glacier Express ou ver o Shinano chegar a Minasegawa. As cinco salas têm maquetes de mesa.\n\nTeste a mesa na planta da sua casa. Selecione uma ponte ou um trilho para ver peças, posições, quantidades e a lista de compras. Confira as medidas e a disponibilidade antes de comprar. Um jogador, dez idiomas. Use o celular ou tablet na horizontal. As salas 3D usam WebGL 2. Há também um guia de peças em 2D.",
-          "controls": "Arraste para girar, use o botão direito ou WASD para mover a câmera e a roda ou a pinça para ajustar o zoom. Em Londres, escolha A ou B, F para seguir o trem e V para sentar à janela.",
-          "releaseNotes": "Duas novas salas completam a coleção de cinco. Embarque com o carro no trem de Sylt ou controle dois trens a vapor em sentidos opostos em Londres e veja o encontro na ponte do Tâmisa."
+          "subtitle": "Seis ferrovias em escala N, de Alishan ao Novo México",
+          "description": "O Super Chief sai de Albuquerque às 17h15. Pela cúpula de vidro, veja os trens se cruzarem na ponte de aço e o sol se pôr sobre as rochas vermelhas. Visite o carro-restaurante, olhe para trás no salão panorâmico ou suba à cabine elevada do vagão de cauda.\n\nNas outras cinco maquetes, cruze o Tâmisa a vapor, embarque com o carro no trem de Sylt, veja o nascer do sol em Alishan, atravesse a ponte de madeira de Falkental ou espere o Shinano em Minasegawa.\n\nTeste a mesa na planta da sua casa. Selecione uma ponte ou um trilho para ver peças, posições, quantidades e a lista de compras. Confira as medidas e a disponibilidade antes de comprar. Um jogador, dez idiomas. Use o celular ou tablet na horizontal. As salas 3D usam WebGL 2. Há também um guia de peças em 2D.",
+          "controls": "Arraste para girar, use o botão direito ou WASD para mover a câmera e a roda ou a pinça para ajustar o zoom. No Novo México ou em Londres, escolha A ou B, F para seguir o trem e V para sentar à janela.",
+          "releaseNotes": "A sexta sala leva você ao Novo México. São dez viagens com a cúpula, o restaurante e o dormitório do Super Chief e um trem de carga no sentido contrário. Explore dois circuitos e o guia de peças."
         },
         "fr": {
           "displayName": "n-gauge-simulator",
-          "subtitle": "Cinq réseaux miniatures à l’échelle N",
-          "description": "Londres, 1905. Quittez la verrière de Bellcourt et croisez le train postal rouge sur le pont de la Tamise. Descendez au bord du lac pour explorer l’académie. À Sylt, montez dans le train avec la voiture jaune et regardez la marée recouvrir les vasières de la mer du Nord.\n\nChoisissez une autre photo pour rejoindre Zhushan au lever du soleil depuis Chiayi, franchir le pont en bois de Falkental à bord du Glacier Express ou voir le Shinano entrer en gare de Minasegawa. Chaque salle présente un réseau miniature sur table.\n\nEssayez la table sur le plan de votre pièce. Sélectionnez un pont ou une voie pour consulter les pièces, les emplacements, les quantités et la liste d’achats. Vérifiez dimensions et disponibilité avant tout achat. Jeu solo en dix langues. Mode paysage sur téléphone et tablette. La 3D utilise WebGL 2. Un guide des pièces en 2D est aussi disponible.",
-          "controls": "Faites glisser pour tourner, utilisez le bouton droit ou WASD pour déplacer la vue et la molette ou deux doigts pour zoomer. À Londres, choisissez A ou B, puis F pour suivre le train ou V pour vous asseoir près de la fenêtre.",
-          "releaseNotes": "Deux nouvelles salles portent le total à cinq. Embarquez avec votre voiture pour Sylt ou conduisez deux trains à vapeur en sens inverse à Londres, de la verrière de Bellcourt au pont sur la Tamise."
+          "subtitle": "Six réseaux à l’échelle N, d’Alishan au Nouveau-Mexique",
+          "description": "À 17 h 15, le Super Chief quitte Albuquerque. Sous le dôme vitré, regardez les trains se croiser sur le pont métallique et le soleil se coucher sur les falaises rouges. Prenez place dans la voiture-restaurant, au salon panoramique ou dans la vigie du fourgon de queue du train de marchandises.\n\nCinq autres réseaux vous attendent. Traversez la Tamise en locomotive à vapeur, embarquez votre voiture sur le train de Sylt, admirez l’aube à Alishan, franchissez le pont en bois de Falkental ou attendez le Shinano à Minasegawa.\n\nEssayez la table sur le plan de votre pièce. Sélectionnez un pont ou une voie pour consulter les pièces, les emplacements, les quantités et la liste d’achats. Vérifiez dimensions et disponibilité avant tout achat. Jeu solo en dix langues. Mode paysage sur téléphone et tablette. La 3D utilise WebGL 2. Un guide des pièces en 2D est aussi disponible.",
+          "controls": "Faites glisser pour tourner, utilisez le bouton droit ou WASD pour déplacer la vue et la molette ou deux doigts pour zoomer. Au Nouveau-Mexique et à Londres, choisissez A ou B, puis F pour suivre le train ou V pour vous asseoir près de la fenêtre.",
+          "releaseNotes": "La sixième salle vous emmène au Nouveau-Mexique. Dix voyages à bord du Super Chief ou du train de marchandises, deux circuits et un guide des pièces. Essayez le dôme vitré et la voiture-restaurant."
         },
         "de": {
           "displayName": "n-gauge-simulator",
-          "subtitle": "Fünf Modellbahnen in Spur N",
-          "description": "London 1905. Unter dem Glasdach von Bellcourt beginnt die Reise. Auf der Themsebrücke kommt dir der rote Postzug entgegen. Steig am See aus und erkunde die Akademie. Auf dem Weg nach Sylt fährst du im gelben Auto auf den Autozug und beobachtest die Flut im Wattenmeer.\n\nWähle ein Foto für die Fahrt von Chiayi zum Sonnenaufgang in Zhushan, überquere die Holzbrücke in Falkental mit dem Glacier Express oder erlebe die Ankunft des Shinano in Minasegawa. In jedem der fünf Zimmer steht eine Modellbahnanlage.\n\nPlane die Anlage im Grundriss deines Zimmers. Wähle eine Brücke oder ein Gleis für Einbauorte, Mengen und Einkaufsliste. Prüfe Maße und Verfügbarkeit vor dem Kauf. Für eine Person in zehn Sprachen. Auf Handy und Tablet im Querformat spielen. Die 3D-Ansicht nutzt WebGL 2. Es gibt auch einen 2D-Teilekatalog.",
-          "controls": "Ziehen dreht die Ansicht, die rechte Maustaste oder WASD verschieben sie. Mausrad oder zwei Finger zum Zoomen. In London wählst du A oder B, mit F folgst du dem Zug und mit V sitzt du am Fenster.",
-          "releaseNotes": "Zwei neue Anlagen, insgesamt fünf. Fahre mit dem Autozug nach Sylt oder steuere zwei Dampfzüge in London. Sie fahren in entgegengesetzte Richtungen und begegnen sich auf der Themsebrücke."
+          "subtitle": "Sechs Spur-N-Anlagen von Alishan bis New Mexico",
+          "description": "Um 17:15 Uhr verlässt der Super Chief Albuquerque. Unter der Glaskuppel siehst du den Güterzug auf der Stahlbrücke und das Abendlicht an den roten Felsen. Besuche den Speisewagen, schau aus dem Aussichtswagen zurück oder steig in die Kanzel des Güterzugbegleitwagens.\n\nFünf weitere Anlagen laden dich ein. Fahre mit Dampf über die Themse oder mit dem Autozug nach Sylt. Erlebe den Sonnenaufgang am Alishan, die Holzbrücke in Falkental und die Ankunft des Shinano in Minasegawa.\n\nPlane die Anlage im Grundriss deines Zimmers. Wähle eine Brücke oder ein Gleis für Einbauorte, Mengen und Einkaufsliste. Prüfe Maße und Verfügbarkeit vor dem Kauf. Für eine Person in zehn Sprachen. Auf Handy und Tablet im Querformat spielen. Die 3D-Ansicht nutzt WebGL 2. Es gibt auch einen 2D-Teilekatalog.",
+          "controls": "Ziehen dreht die Ansicht, die rechte Maustaste oder WASD verschieben sie. Mausrad oder zwei Finger zum Zoomen. In New Mexico und London wählst du A oder B, mit F folgst du dem Zug und mit V sitzt du am Fenster.",
+          "releaseNotes": "Raum 06 führt nach New Mexico. Zehn Fahrten bieten Ausblicke aus dem Kuppel-, Speise- und Schlafwagen des Super Chief und dem entgegenkommenden Güterzug. Mit zwei Gleiskreisen und Teilekatalog."
         },
         "it": {
           "displayName": "n-gauge-simulator",
-          "subtitle": "Cinque plastici ferroviari in scala N",
-          "description": "Londra, 1905. Parti sotto la volta di vetro di Bellcourt e incrocia il treno postale rosso sul ponte del Tamigi. Scendi in riva al lago per esplorare l’accademia. A Sylt, sali sul treno con l’auto gialla e osserva la marea che ricopre le distese fangose del Mare del Nord.\n\nScegli un’altra foto per salire da Chiayi a Zhushan all’alba, attraversare il ponte di legno di Falkental sul Glacier Express o vedere lo Shinano arrivare a Minasegawa. In ogni sala c’è un plastico da tavolo.\n\nProva il tavolo sulla pianta della stanza. Seleziona un ponte o un binario per vedere componenti, posizioni, quantità e lista della spesa. Verifica misure e disponibilità prima di acquistare. Un giocatore, dieci lingue. Su telefono e tablet gioca in orizzontale. La vista 3D usa WebGL 2. È disponibile anche un catalogo dei pezzi in 2D.",
-          "controls": "Trascina per ruotare, usa il tasto destro o WASD per spostarti e la rotella o due dita per lo zoom. A Londra scegli A o B, premi F per seguire il treno o V per sederti al finestrino.",
-          "releaseNotes": "Due nuove sale, cinque in tutto. Sali sul treno navetta per Sylt con la tua auto o guida due treni a vapore in direzioni opposte a Londra, dalla volta di vetro di Bellcourt al ponte sul Tamigi."
+          "subtitle": "Sei ferrovie in scala N, da Alishan al Nuovo Messico",
+          "description": "Il Super Chief parte da Albuquerque alle 17:15. Dalla cupola di vetro guarda i treni incrociarsi sul ponte d’acciaio e il sole tramontare sulle rocce rosse. Prova la carrozza ristorante, il salone panoramico o la torretta del carro di coda del merci.\n\nNegli altri cinque plastici puoi attraversare il Tamigi a vapore, salire con l’auto sul treno per Sylt, vedere l’alba ad Alishan, percorrere il ponte di legno di Falkental o aspettare lo Shinano a Minasegawa.\n\nProva il tavolo sulla pianta della stanza. Seleziona un ponte o un binario per vedere componenti, posizioni, quantità e lista della spesa. Verifica misure e disponibilità prima di acquistare. Un giocatore, dieci lingue. Su telefono e tablet gioca in orizzontale. La vista 3D usa WebGL 2. È disponibile anche un catalogo dei pezzi in 2D.",
+          "controls": "Trascina per ruotare, usa il tasto destro o WASD per spostarti e la rotella o due dita per lo zoom. Nel Nuovo Messico e a Londra scegli A o B, premi F per seguire il treno o V per sederti al finestrino.",
+          "releaseNotes": "La sesta sala ti porta nel Nuovo Messico. Dieci viaggi per provare la cupola, il ristorante e la carrozza letto del Super Chief o guidare il merci in senso opposto. Con due circuiti e una guida ai pezzi."
         }
       },
       "visibility": "PRIVATE"

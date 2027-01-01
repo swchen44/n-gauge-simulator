@@ -3,7 +3,7 @@ import {join} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import assert from 'node:assert/strict'
 
-// Keep both locomotives in frame for the tall and wide storefront covers.
+// Place the two London trains on the bridge for a gameplay still.
 async function london(page,bridge){
   await page.evaluate(bridge=>{
     const {rail:r,stage,camera,fleet,london}=game
@@ -16,11 +16,23 @@ async function london(page,bridge){
     stage.pausedFrame.invalidate()
   },bridge)
 }
+// Keep the F7 and its windscreen near the centre for both cover crops.
+async function redMesa(p){
+  await p.evaluate(()=>{
+    const {rail:r,stage,camera:c,fleet}=game
+    r.active.s=3013;r.trains.get('B').s=7800
+    fleet.update(r)
+    r.layout.shots.push({id:'mesa',name:['',''],eye:[1872,19,873],target:[1685,27,698],
+      fov:38,aperture:.19,frameAspect:1.7,panorama:true})
+    c.preset('mesa',true);r.layout.shots.pop()
+    c.illuminate(true);stage.pausedFrame.invalidate()
+  })
+}
 export async function coverPhoto(path){
   const r=await openBrowser(1920,1200,process.env.URL||'dist/index.html')
   try{
-    await r.go('room=05&clean&freeze&quality=high&time=12:43')
-    await london(r.page,true)
+    await r.go('room=06&clean&freeze&quality=high&time=16:41')
+    await redMesa(r.page)
     await frames(r.page,24)
     await r.page.screenshot({path})
     assert.deepEqual(r.errors,[])
@@ -39,20 +51,22 @@ export async function listingPhotos(out,width=960){
   }
   try{
     const entrance=/^https?:/.test(file)?new URL(file):pathToFileURL(file)
-    entrance.searchParams.set('lang','en')
+    entrance.searchParams.set('lang','zh-TW')
     await p.setViewportSize({width:1600,height:900})
     await p.goto(entrance.href)
     await p.waitForSelector('#entrance')
     await p.evaluate(()=>Promise.all([...document.images].map(img=>img.decode())))
     await p.screenshot({path:'docs/photos/rooms.jpg',quality:92})
+    await p.selectOption('#roomLanguage','en')
     await p.setViewportSize({width,height:width*9/16})
     await frames(p,5)
     await p.screenshot({path:join(out,'rooms.png')})
+    await r.go('room=06&clean&freeze&quality=high&time=16:41')
+    await redMesa(p)
+    await shot('red-mesa')
     await r.go('room=05&clean&freeze&quality=high&time=12:43')
     await london(p,true)
     await shot('thames')
-    await london(p,false)
-    await shot('bellcourt')
     await r.go('room=04&clean&freeze&quality=high&time=11:00')
     await p.evaluate(()=>{
       const {rail,stage,camera,fleet,tide}=game

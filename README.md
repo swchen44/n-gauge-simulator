@@ -1,12 +1,12 @@
 # n-gauge-simulator
 
-**[選擇模型室 · Play](https://swchen44.github.io/n-gauge-simulator/)　·　[水瀨川 · 01](https://swchen44.github.io/n-gauge-simulator/?room=01)　·　[鷹谷 · 02](https://swchen44.github.io/n-gauge-simulator/?room=02)　·　[阿里山 · 03](https://swchen44.github.io/n-gauge-simulator/?room=03)　·　[敘爾特 · 04](https://swchen44.github.io/n-gauge-simulator/?room=04)　·　[倫敦 · 05](https://swchen44.github.io/n-gauge-simulator/?room=05)　·　[PlayDrop](https://www.playdrop.ai/@swchen/n-gauge-simulator)　·　[走進 383 系 · Board](https://swchen44.github.io/n-gauge-simulator/?ride=383&car=1&aisle)　·　[配件圖鑑 · Parts](https://swchen44.github.io/n-gauge-simulator/?area=F4)　·　[開發計畫 · Roadmap](https://swchen44.github.io/n-gauge-simulator/plan/)**
+**[選擇模型室 · Play](https://swchen44.github.io/n-gauge-simulator/)　·　[水瀨川 · 01](https://swchen44.github.io/n-gauge-simulator/?room=01)　·　[鷹谷 · 02](https://swchen44.github.io/n-gauge-simulator/?room=02)　·　[阿里山 · 03](https://swchen44.github.io/n-gauge-simulator/?room=03)　·　[敘爾特 · 04](https://swchen44.github.io/n-gauge-simulator/?room=04)　·　[倫敦 · 05](https://swchen44.github.io/n-gauge-simulator/?room=05)　·　[美國西部 · 06](https://swchen44.github.io/n-gauge-simulator/?room=06)　·　[PlayDrop](https://www.playdrop.ai/@swchen/n-gauge-simulator)　·　[走進 383 系 · Board](https://swchen44.github.io/n-gauge-simulator/?ride=383&car=1&aisle)　·　[配件圖鑑 · Parts](https://swchen44.github.io/n-gauge-simulator/?area=F4)　·　[開發計畫 · Roadmap](https://swchen44.github.io/n-gauge-simulator/plan/)**
 
-[![五間模型室的選房畫面 · Choose a model railway](docs/photos/rooms.jpg)](https://swchen44.github.io/n-gauge-simulator/)
+[![六間模型室的選房畫面 · Choose a model railway](docs/photos/rooms.jpg)](https://swchen44.github.io/n-gauge-simulator/)
 
-1.4.0 新增[德國北海的敘爾特運車列車](https://swchen44.github.io/n-gauge-simulator/?room=04&journey=shuttle&lang=zh-TW)和[倫敦泰晤士橋上的蒸汽列車會車](https://swchen44.github.io/n-gauge-simulator/?room=05&journey=meet&lang=zh-TW)。每次開啟一般入口都可從照片選房，按數字鍵也能入室。「家中試擺」可以先比較模型桌與走道。在遊戲中點房號換房。指定車站、列車、行程或配件的連結會直達場景。
+1.5.0 新增第六房[美國西部・紅岩](https://swchen44.github.io/n-gauge-simulator/?room=06&lang=zh-TW)。搭上 [17:15 的超級酋長號](https://swchen44.github.io/n-gauge-simulator/?room=06&journey=sundown&lang=zh-TW)，從穹頂車看落日，或到鋼橋下等[客貨列車會車](https://swchen44.github.io/n-gauge-simulator/?journey=steelmeet&lang=zh-TW)。從照片選房，或按數字鍵 1–6 入室。「家中試擺」可以先比較模型桌與走道。在遊戲中點房號換房。指定車站、列車、行程或配件的連結會直達場景。
 
-Version 1.4.0 adds [Sylt on the North Sea](https://swchen44.github.io/n-gauge-simulator/?room=04&lang=en) and [London Bellcourt](https://swchen44.github.io/n-gauge-simulator/?room=05&lang=en). Pick a photo or use the number keys to enter a room. Try the floor planner to check dimensions and aisles. In the player, tap the room number to switch layouts.
+Version 1.5.0 adds [Red Mesa](https://swchen44.github.io/n-gauge-simulator/?room=06&lang=en). Ride the westbound [Super Chief at sunset](https://swchen44.github.io/n-gauge-simulator/?room=06&journey=sundown&lang=en) or watch the trains pass on the steel bridge. Pick a photo or press 1–6 to enter a room. Try the floor planner to check dimensions and aisles. In the player, tap the room number to switch layouts.
 
 ## 01　水瀨川 · Minasegawa
 
@@ -44,7 +44,7 @@ On PlayDrop, select the **02 Falkental** photo. Open **Views → Alpine journeys
 | [用自家月台比較五組列車](https://swchen44.github.io/n-gauge-simulator/falkental/#fleet) | [Try five trains on your platform](https://swchen44.github.io/n-gauge-simulator/falkental/?lang=en#fleet) |
 | [找塔爾溪第 7 排架](https://swchen44.github.io/n-gauge-simulator/?room=02&guide&part=BT-S5-07) | [Find the timber and its pattern](https://swchen44.github.io/n-gauge-simulator/?room=02&guide&part=BT-S5-07&lang=en) |
 | [山線導覽、圖面與影片](https://swchen44.github.io/n-gauge-simulator/falkental/) | [Guide, plans and film](https://swchen44.github.io/n-gauge-simulator/falkental/?lang=en) |
-| [下載鷹谷隨行包](https://swchen44.github.io/n-gauge-simulator/falkental-02.zip) | [All five rooms and the Alpine guide](https://swchen44.github.io/n-gauge-simulator/falkental-02.zip) |
+| [下載鷹谷隨行包](https://swchen44.github.io/n-gauge-simulator/falkental-02.zip) | [All six rooms and the Alpine guide](https://swchen44.github.io/n-gauge-simulator/falkental-02.zip) |
 
 The fictional Swiss room has 17 playable starts. Its album includes the original 53 stories and six more for five Swiss formations. See the [field guide and design notes](docs/FALKENTAL.md), [track drawing](docs/falkental/track-plan.svg), [parts](docs/falkental/parts-en.csv) and [purchase estimate](docs/falkental/shopping-en.csv). The 5 by 10 ft design still needs a physical trial.
 
@@ -70,7 +70,7 @@ The model connects the main line and sunrise branch for a single, continuous cli
 | [下載阿里山隨行包](https://swchen44.github.io/n-gauge-simulator/alishan-03.zip) | [Portable player, guide and CSVs](https://swchen44.github.io/n-gauge-simulator/alishan-03.zip) |
 | [紙本路線圖](https://swchen44.github.io/n-gauge-simulator/alishan-03.pdf) | [Parts](https://swchen44.github.io/n-gauge-simulator/alishan-parts.csv) · [Track cuts](https://swchen44.github.io/n-gauge-simulator/alishan-track.csv) |
 
-本機執行 `npm run alishan:pack` 可產生 `dist/Alishan-03.zip`，含五間房的離線遊戲、兩頁 A4 路線圖、用料和裁切表。解壓縮後開啟 `Alishan.html`。手機試玩方式見[阿里山操作說明](docs/ALISHAN.md)。
+本機執行 `npm run alishan:pack` 可產生 `dist/Alishan-03.zip`，含六間房的離線遊戲、兩頁 A4 路線圖、用料和裁切表。解壓縮後開啟 `Alishan.html`。手機試玩方式見[阿里山操作說明](docs/ALISHAN.md)。
 
 Run `npm run alishan:pack` to build a portable player with the two-page route guide and CSVs. Extract the folder and open `Alishan.html`. The guide and bundled CSVs are in Traditional Chinese. Choose another language in the game to export a localized list.
 
@@ -98,9 +98,19 @@ Visit the [Sylt layout](https://swchen44.github.io/n-gauge-simulator/?room=04&la
 
 Choose [London Bellcourt](https://swchen44.github.io/n-gauge-simulator/?room=05&lang=en). Watch [two trains pass over the Thames](https://swchen44.github.io/n-gauge-simulator/?room=05&journey=meet&lang=en). Select A or B to control either train, and press F to follow it under the glass roof. Ride the [Tidemere Star](https://swchen44.github.io/n-gauge-simulator/?journey=star&lang=en) or walk from the lakeside platform to the [college orrery](https://swchen44.github.io/n-gauge-simulator/?walk=college&lang=en). The 5,000 × 2,200 mm British N scale layout uses a 9 mm gauge. The parts guide distinguishes workshop models from commercial parts. See the [development guide](docs/DEVELOPMENT.md) for the 3D scene, photographs and tests.
 
+## 06　美國西部・紅岩 · Red Mesa
+
+[![紅岩下的 F7 與超級酋長號，遊戲取景](docs/photos/red-mesa.webp)](https://swchen44.github.io/n-gauge-simulator/?room=06)
+
+從[阿布奎基](https://swchen44.github.io/n-gauge-simulator/?room=06)搭上 [17:15 西行特快](https://swchen44.github.io/n-gauge-simulator/?room=06&journey=sundown)，坐在第 7 車的透明穹頂下，看紅岩轉暗、夜色落在蓋洛普。也可從反向貨列的守車回望雙線，或換搭 1956 年船長號與 2926 號紀念列車。[搭乘與試擺指南](docs/RED-MESA.md)收錄十段旅程、照片、時刻表來源和用料估算。
+
+[行車實錄 · Film](https://swchen44.github.io/n-gauge-simulator/red-mesa-06.mp4) · [離線包 · ZIP](https://swchen44.github.io/n-gauge-simulator/red-mesa-06.zip) · [手冊 · PDF](https://swchen44.github.io/n-gauge-simulator/red-mesa-06.pdf) · [配件 · Parts](https://swchen44.github.io/n-gauge-simulator/red-mesa-parts.csv) · [位置 · Locations](https://swchen44.github.io/n-gauge-simulator/red-mesa-positions.csv) · [鋪軌 · Track](https://swchen44.github.io/n-gauge-simulator/red-mesa-track.csv)
+
+Board the [dome car](https://swchen44.github.io/n-gauge-simulator/?journey=domeride&lang=en) or ride the [caboose](https://swchen44.github.io/n-gauge-simulator/?journey=cupola&lang=en) in the opposite direction. See the [Red Mesa guide](docs/RED-MESA.md#english) for the ten journeys. Run `npm run mesa:pack` for `dist/Red-Mesa-06.zip`, including the offline player, a two-page A4 guide, a 1∶20 drawing and three CSV files.
+
 ## 本機開發 · Development
 
-原始碼、模型、音效、十種語言和選單照片都隨專案提供。用 Node.js 24.22 以上的 24.x 版執行下方指令。只需要離線版時，安裝相依套件後執行 `npm run build`，再開啟 `dist/index.html`。要取得這次發布的版本，可在安裝前執行 `git switch --detach v1.4.0`。
+原始碼、模型、音效、十種語言和選單照片都隨專案提供。用 Node.js 24.22 以上的 24.x 版執行下方指令。只需要離線版時，安裝相依套件後執行 `npm run build`，再開啟 `dist/index.html`。要取得這次發布的版本，可在安裝前執行 `git switch --detach v1.5.0`。
 
 Use Node.js 24.22 or newer in the 24.x line and npm. To start from the public release run
 
@@ -111,7 +121,7 @@ npm ci
 npm run dev
 ```
 
-Open the [room menu](http://127.0.0.1:5180/), [Room 01](http://127.0.0.1:5180/?room=01), [Room 02](http://127.0.0.1:5180/?room=02), [Room 03](http://127.0.0.1:5180/?room=03), [Room 04](http://127.0.0.1:5180/?room=04) or [Room 05](http://127.0.0.1:5180/?room=05) on the local server. In a second terminal run
+Open the [room menu](http://127.0.0.1:5180/), [Room 01](http://127.0.0.1:5180/?room=01), [Room 02](http://127.0.0.1:5180/?room=02), [Room 03](http://127.0.0.1:5180/?room=03), [Room 04](http://127.0.0.1:5180/?room=04), [Room 05](http://127.0.0.1:5180/?room=05) or [Room 06](http://127.0.0.1:5180/?room=06) on the local server. In a second terminal run
 
 ```sh
 npm run check

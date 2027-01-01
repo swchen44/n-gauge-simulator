@@ -66,7 +66,7 @@ export class CameraRig {
     const lamp=this.studio.lights==='autoLamp'?s.night:key.glow
     s.illuminate(key,lamp,instant,dt)
     if(this.rail.layout.id!=='01')s.clock(this.displayMinute)
-    if(this.rail.layout.id==='03'||this.rail.layout.id==='04'||this.rail.layout.id==='05'){
+    if(this.rail.layout.id==='03'||this.rail.layout.id==='04'||this.rail.layout.id==='05'||this.rail.layout.id==='06'){
       const {dawn,set}=this.studio,m=this.displayMinute,d=m-dawn
       const day=smooth(18,96,Math.min(d,set-m))
       const gold=smooth(-67,-7,Math.min(d,set-m))*(1-day)
@@ -101,7 +101,7 @@ export class CameraRig {
   // Alishan starts following automatically. The first manual table gesture
   // takes over the last rendered pose, without another terrain or bore scan.
   private get mountainTable(){
-    return (this.rail.layout.id==='03'||this.rail.layout.id==='04'||this.rail.layout.id==='05')&&!this.gate&&(this.mode==='orbit'||this.mode==='follow'&&!this.tracked)
+    return (this.rail.layout.id==='03'||this.rail.layout.id==='04'||this.rail.layout.id==='05'||this.rail.layout.id==='06')&&!this.gate&&(this.mode==='orbit'||this.mode==='follow'&&!this.tracked)
   }
   readonly signal:AbortSignal
   constructor(stage:Stage,rail:Railway,poses:(id:string)=>Car[]|undefined,slot:(id:string,i:number)=>number,
@@ -162,7 +162,7 @@ export class CameraRig {
     this.endSurvey(false)
     const shot=this.rail.layout.shots.find(q=>q.id===id)??this.rail.layout.shots[0]
     this.activeShot=shot;this.view=shot.id;this.mode='orbit'
-    this.stage.serviceView(!!shot.cutaway)
+    this.stage.serviceView(!!shot.cutaway,!!shot.below)
     if(applyLight || shot.night){
       this.night=shot.night?1:0
       if(instant)this.illuminate(true)
@@ -236,7 +236,7 @@ export class CameraRig {
   }
   example(shot:Shot,instant=false){
     this.release()
-    this.stage.serviceView(!!shot.cutaway)
+    this.stage.serviceView(!!shot.cutaway,!!shot.below)
     this.view=shot.id
     this.frame(shot,instant)
     this.change?.()
@@ -646,7 +646,7 @@ export class CameraRig {
       const limit=v?.enabled?saloonNear(fov,c.aspect,v.offsetX/v.fullWidth,v.offsetY/v.fullHeight):saloonNear(fov,c.aspect)
       near=Math.min(near,limit)
     }
-    const far=this.rail.layout.id==='03'||this.rail.layout.id==='04'||this.rail.layout.id==='05'?Math.max(11000,r+7400):11000
+    const far=this.rail.layout.id==='03'||this.rail.layout.id==='04'||this.rail.layout.id==='05'||this.rail.layout.id==='06'?Math.max(11000,r+7400):11000
     if(c.near!==near||c.fov!==fov||c.far!==far){
       c.fov=fov;c.near=near;c.far=far;c.updateProjectionMatrix()
     }

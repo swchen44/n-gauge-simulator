@@ -102,6 +102,16 @@ export function zone(p:Installation & {example?:Shot},l:Lang,width=5000,depth=25
     if(x< -834&&z>274)return tr(['鐘庭總站','London Bellcourt'],l)
     return tr(['麵包巷','Baker’s Yard'],l)
   }
+  if(depth===2060){
+    if(['shell','nm-base','timber'].includes(p.sku))return tr(['全桌範圍','Whole layout'],l)
+    if(y< -180)return tr(['桌下','Under table'],l)
+    if(x>248&&x<992)return tr(['乾河谷','Arroyo'],l)
+    if(x>990||z<0&&x>-245)return tr(['紅岩峽谷','Red rock canyon'],l)
+    if(z< -265)return tr(['蓋洛普','Gallup'],l)
+    if(x< -1984)return tr(['牧場','Ranch'],l)
+    if(z>340)return tr(['阿布奎基','Albuquerque'],l)
+    return tr(['66 號公路','Route 66'],l)
+  }
   if(depth===1500){
     if(['shell','ground','timber'].includes(p.sku))return tr(['全桌範圍','Whole layout'],l)
     if(y< -140)return tr(['桌下','Under table'],l)

@@ -70,7 +70,7 @@ export class Interface {
     this.parts=new PartsPanel(bill,camera,add('atlasLayer'))
     this.settings=new SettingsPanel(camera,plan,sound,configure,add('focusMark'))
     this.desk=new ControlDesk(add('controller','section'),this.rail)
-    if(['03','04','05'].includes(this.rail.layout.id)){
+    if(['03','04','05','06'].includes(this.rail.layout.id)){
       this.hillViews=add('hillViews','nav')
       this.hillViews.className='navGroup'
     }
@@ -127,6 +127,12 @@ export class Interface {
   t=(key:Key)=>{
     if(this.rail.layout.id!=='01'){
       const forest=this.rail.layout.id==='03',coast=this.rail.layout.id==='04'
+      if(this.rail.layout.id==='06'){
+        if(key==='album')return tr(messages.mesaAlbum,this.lang)
+        if(key==='guideMapText')return tr(messages.mesaMap,this.lang)
+        if(key==='guideMap')return tr(messages.mesaRoute,this.lang)
+        if(key==='guideSigns')return tr(messages.mesaSigns,this.lang)
+      }
       if(this.rail.layout.id==='05'){
         if(key==='album')return tr(messages.londonAlbum,this.lang)
         if(key==='guideMapText')return tr(messages.londonMap,this.lang)
@@ -141,7 +147,7 @@ export class Interface {
       if(key==='guideMap')key=coast?'coastRoute':'mountainMap'
       if(key==='guideCameraText'){
         const {shortcuts,shots}=this.rail.layout
-        return tr(coast||this.rail.layout.id==='05'?messages.syltCamera:forest?messages.forestCamera:messages.mountainCamera,this.lang)+' '+shortcuts.map((id,i)=>
+        return tr(coast||this.rail.layout.id==='05'||this.rail.layout.id==='06'?messages.syltCamera:forest?messages.forestCamera:messages.mountainCamera,this.lang)+' '+shortcuts.map((id,i)=>
           (i+1)+' · '+tr(shots.find(s=>s.id===id)!.name,this.lang)).join('  /  ')
       }
     }
@@ -277,7 +283,7 @@ export class Interface {
     if(k==='map')this.desk.routing(body)
     if(k==='camera'){
       const {shots,shortcuts,id}=this.rail.layout
-      const wideRoom=['03','04','05'].includes(id)
+      const wideRoom=['03','04','05','06'].includes(id)
       const wide=(s:typeof shots[number])=>wideRoom&&(s.id==='all'||s.id==='top')
       const view=(s:typeof shots[number],i:number)=>{
         const key=shortcuts.indexOf(s.id)+1
@@ -299,11 +305,11 @@ export class Interface {
     if(k==='help'){
       body.innerHTML=`<section class="guide">${(['guideCamera','guideControls','guideMap','guideStock','guideTable'] as const).map((title,i)=>
         `<h3>${t(title)}</h3><p>${t((title==='guideMap'&&this.rail.layout.outline?'helixGuide':title==='guideTable'?'guidePartsText':title+'Text') as Key)}</p>${i===0?'<p>'+t('guideRideText')+'</p><p>'+t('guideWhistleText')+'</p><p>'+t('postGuide')+'</p>':''}`).join('')}
-        ${this.rail.layout.id!=='01'?`<p>${t('alpinePins')}</p><p>${t(this.rail.layout.id==='05'?'londonSize':this.rail.layout.id==='03'?'forestSize':this.rail.layout.id==='04'?'syltSize':'alpineSize')}</p>`:`<p>${t('howPins')}</p><p>${t('areaGuide')}</p>`}<p>${t('howBuy')}</p>
+        ${this.rail.layout.id!=='01'?`<p>${t('alpinePins')}</p><p>${t(this.rail.layout.id==='06'?'mesaSize':this.rail.layout.id==='05'?'londonSize':this.rail.layout.id==='03'?'forestSize':this.rail.layout.id==='04'?'syltSize':'alpineSize')}</p>`:`<p>${t('howPins')}</p><p>${t('areaGuide')}</p>`}<p>${t('howBuy')}</p>
         <h3>${t('walkMode')}</h3><p>${t('walkGuide')}</p>
         <h3>${t('touchControls')}</h3><p>${t('touchNote')}</p>
         <h3>${t('settings')}</h3><p>${t('roomGuide')}</p>
-        <h3>${t(this.rail.layout.id==='02'?'alpineSigns':'guideSigns')}</h3>${this.rail.layout.signs.map(([name,zh,en])=>`<div><b lang="${this.rail.layout.id==='03'?'zh-Hant':this.rail.layout.id==='01'?'ja':this.rail.layout.id==='05'?'en':'de'}">${name}</b> <span>${tr([zh,en],l)}</span></div>`).join('')}</section>`
+        <h3>${t(this.rail.layout.id==='02'?'alpineSigns':'guideSigns')}</h3>${this.rail.layout.signs.map(([name,zh,en])=>`<div><b lang="${this.rail.layout.id==='03'?'zh-Hant':this.rail.layout.id==='01'?'ja':['05','06'].includes(this.rail.layout.id)?'en':'de'}">${name}</b> <span>${tr([zh,en],l)}</span></div>`).join('')}</section>`
     }
     if(original)body.scrollTop=scroll
   }

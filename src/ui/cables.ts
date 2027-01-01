@@ -1,4 +1,5 @@
 import { cableSegments } from '../rooms/01/wiring.ts'
+import { wiring as mesa } from '../rooms/06/tracks.ts'
 import { wiring as london } from '../rooms/05/wiring.ts'
 import { wiring as coast } from '../rooms/04/wiring.ts'
 import { wiring as feeders } from '../rooms/03/wiring.ts'
@@ -12,7 +13,7 @@ type Project=(p:V3)=>[number,number]|null
 // enlarged, so a wire stays legible even in the whole-table view.
 export function cableLines(g:CanvasRenderingContext2D,layout:Layout,parts:Installation[],
     active:Installation,project:Project,width=1){
-  const cables=layout.id==='05'?london:layout.id==='04'?coast:layout.id==='03'?feeders:layout.id==='02'?wiring:cableSegments(layout)
+  const cables=layout.id==='06'?mesa:layout.id==='05'?london:layout.id==='04'?coast:layout.id==='03'?feeders:layout.id==='02'?wiring:cableSegments(layout)
   if(!cables.has(active.key))return
   g.save()
   g.lineJoin=g.lineCap='round'

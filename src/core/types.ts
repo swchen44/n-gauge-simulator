@@ -22,13 +22,13 @@ export type Circuit={
   /** Physical rail lengths, sorted by start chainage, when they span several path elements. */
   railCuts?:{start:number,id:string}[]
 }
-export type Region='JP'|'TW'|'DE'|'CH'|'GB'|'workshop'
+export type Region='JP'|'TW'|'DE'|'CH'|'GB'|'US'|'workshop'
 export type StockKind='engine'|'set'|'coach'|'freight'|'service'
 export type CatalogueEntry={
   id:number, stock:string, car:number, region:Region, kind:StockKind,
   title:Bilingual, year:string, subtitle:Bilingual, story:Bilingual, sources:string[]
 }
-export type Voice='steam'|'steamlet'|'chime'|'air'|'reed'|'electric'|'bullet'|'diesel'|'bell'|'shunter'
+export type Voice='steam'|'steamlet'|'chime'|'air'|'reed'|'electric'|'bullet'|'diesel'|'warbonnet'|'bell'|'shunter'
 export type ViewSeat={car:number,x:number,y:number,z:number}
 export type LowFloor={half:number,run:number,drop:number}
 export type Vehicle={
@@ -39,7 +39,7 @@ export type Vehicle={
   drivers?:{radius:number,centers:readonly number[]}
   /** Observer's eye next to the driver in a modelled cab, in car mm. */
   desk?:V3
-  saloon?:{minX:number,maxX:number,high:number,aisle:number,shelf?:{z:number,y:number},back:number,ahead:number,well?:LowFloor}
+  saloon?:{minX:number,maxX:number,high:number,aisle:number,shelf?:{z:number,y:number},back:number,ahead:number,standing?:number,low?:number,well?:LowFloor}
 }
 export type Stock={
   id:string, title:Bilingual, detail:Bilingual, sku:string, livery:string,
@@ -51,8 +51,8 @@ export type Traffic={stock:string, circuit:string, center:number, dir:number, sp
 // Optional departures used by the local illustrated route guide. Each one
 // describes only the trains whose starting positions differ from the room.
 export type SeatFraming={lateral:number,turn:number,tilt:number,zoom:number}
-export type Journey={id:string,title:Bilingual,view:string,line:string,side?:-1|1,starts?:Omit<Traffic,'dir'>[],seat?:SeatFraming,cruise?:number,desk?:boolean,single?:boolean}
-export type Shot={id:string, name:Bilingual, eye:V3, target:V3, fov:number, focus?:number, aperture?:number, night?:boolean, cutaway?:boolean,
+export type Journey={id:string,title:Bilingual,view:string,line:string,side?:-1|1,starts?:Omit<Traffic,'dir'>[],seat?:SeatFraming,cruise?:number,desk?:boolean,single?:boolean,car?:number}
+export type Shot={id:string, name:Bilingual, eye:V3, target:V3, fov:number, focus?:number, aperture?:number, night?:boolean, cutaway?:boolean, below?:boolean,
   /** Optional sightline to a unique installation, also used by the parts guide. */
   subject?:string,frameAspect?:number,panorama?:boolean}
 export type Installation={

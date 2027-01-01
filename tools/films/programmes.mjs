@@ -19,8 +19,18 @@ export const bellcourt=[
  [13,'BAKER’S YARD   /   LONDON','麵包巷與九孔橋']
 ]
 
+export const mesa=[
+ [0,'ALBUQUERQUE    /    NEW MEXICO','阿布奎基・西行特快'],
+ [5,'ARROYO    /    SANTA FE','乾河谷鋼橋會車'],
+ [11,'RED MESA    /    SUPER CHIEF','紅岩下的超級酋長號'],
+ [16,'PLEASURE DOME    /    501','從玻璃穹頂看峽谷'],
+ [21,'DINER    /    603','夕陽下的餐車'],
+ [26,'GALLUP    /    19:42','夜行蓋洛普']
+]
+
 export function programme(id){
+  if(id==='06')return {chapters:mesa,duration:32,name:'Red-Mesa',title:'美國西部・紅岩落日'}
   if(id==='05')return {chapters:bellcourt,duration:18,name:'Bellcourt',title:'倫敦・鐘庭與星潮號'}
   if(id==='04')return {chapters:sylt,duration:72,name:'Sylt',title:'德國北海・潮汐鐵道'}
-  throw Error('Choose room 04 or 05')
+  throw Error('Choose room 04, 05 or 06')
 }

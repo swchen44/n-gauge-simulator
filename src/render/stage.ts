@@ -87,6 +87,9 @@ export class Stage {
   private lastView=new T.Matrix4()
   private motion=new Map<number,{body:T.Object3D,old:T.Matrix4,extent:number,pin:number,width:number}>()
   private savedFrame=false
+  backdropChanged(){
+    this.still.clear();this.pausedFrame.invalidate();this.savedFrame=false
+  }
   private image=[0,1].map(()=>new T.WebGLRenderTarget(4,4,{
     minFilter:T.LinearMipmapLinearFilter,magFilter:T.LinearFilter,generateMipmaps:true,depthBuffer:false
   }))

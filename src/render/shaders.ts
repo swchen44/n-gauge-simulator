@@ -320,6 +320,41 @@ void main(){
   // One surface per fragment. Flat dispatch keeps first-use compilation on
   // ANGLE substantially shorter than the deeply nested conditional chain.
   switch(m){
+  case 112: case 113: {
+    // A fixed grain scale in model millimetres. Project beds horizontally
+    // across adjacent carved faces without restarting at every facet.
+    vec2 p=vPos.xz+.12*vPos.y;
+    vec3 crag=texture2D(tNoise,p/414.).rgb-.5;
+    vec3 grit=texture2D(tNoise,coord*.123).rgb-.5;
+    if(m==112){
+      float h=vPos.y+.024*vPos.x+.017*vPos.z+crag.g*13.+cloud*2.4;
+      vec4 beds=texture2D(tNoise,vec2(dot(vPos.xz,vec2(.57,.67))*.00061,h*.0081));
+      float strata=smoothstep(.27,.58,beds.g+.054*crag.b);
+      float edge=1.-smoothstep(.014,.073+fwidth(h)*.04,abs(fract(h*.036+.087*crag.g)-.5));
+      edge*=1.-smoothstep(1.7,9.,fwidth(h));
+      float streak=texture2D(tNoise,vec2(dot(vPos.xz,vec2(.91,-.73))*.016,vPos.y*.0016)).g-.5;
+      float slope=1.-smoothstep(.47,.89,abs(N.y));
+      // Mineral stains cross the flutes. Project broken beds from two
+      // axes so a vertical cliff does not stretch the plate into stripes.
+      float blend=smoothstep(.25,.9,abs(N.x));
+      vec4 ax=texture2D(tStone,vec2(vPos.x+.24*vPos.z,h)/vec2(168.,95.))-.5;
+      vec4 az=texture2D(tStone,vec2(vPos.z-.31*vPos.x,h)/vec2(173.,94.))-.5;
+      vec4 relief=mix(ax,az,blend);
+      vec3 grain=vec3(ax.r*(1.-blend),relief.g,az.r*blend);
+      N=normalize(N+(grain-N*dot(grain,N))*.91);
+      base*=.917+.148*strata+.185*cloud+.092*noise+.27*grit.r+.32*crag.g+slope*(.24*streak-.096*edge)+relief.b*.88;
+      base+=vec3(.087,.041,-.035)*(relief.a+crag.g*.27);
+      base=mix(base,base*vec3(1.08,1.22,1.17),.46*(1.-strata));
+      N=normalize(N+vec3(.29*grit.r+.13*cloud,.15*grit.g+.12*streak,.23*grit.b+.14*crag.r));
+    }else{
+      vec4 gravel=texture2D(tGravel,vPos.xz*.038)-.5;
+      base*=.987+.23*crag.g+.19*cloud+.25*fine+.19*grit.g+.47*gravel.b;
+      base*=mix(vec3(1.),vec3(.83,.65,.53),smoothstep(.26,.53,1.-abs(N.y)));
+      base=mix(base,base*vec3(.72,.84,.71),smoothstep(.08,.39,crag.r+.15*noise)*.56);
+      N=normalize(N+.128*grit);
+    }
+    spec=.005;
+  }break;
   case 16: case 17: case 18: {
     // Follow the local axes of the branch so the curving edge never
     // becomes a bright flat card. Two sub-grain scales suggest chopped foam.

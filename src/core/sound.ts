@@ -135,7 +135,7 @@ class Voice {
     const speed=t.v/110,rolling=Math.sqrt(speed)
     const family=t.stock.voice,tuning=t.stock.pitch??1
     const steam=family==='steam'||family==='steamlet'
-    const diesel=family==='diesel'||family==='shunter'||t.stock.vehicles?.[0].shell==='stadler'
+    const diesel=family==='diesel'||family==='warbonnet'||family==='shunter'||t.stock.vehicles?.[0].shell==='stadler'
     const pitch=(diesel?55+1.08*t.v+38*clamp((t.requested-t.v)/17):70+2.13*t.v)*tuning
     const body=cam.mode==='window'&&selected
     const drive=clamp((t.requested-t.v)/17)

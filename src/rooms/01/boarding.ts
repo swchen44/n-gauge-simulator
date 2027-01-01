@@ -29,8 +29,8 @@ export function cabinSpace(m:Stock,w:ViewSeat):CabinSpace{
   }
   if(v.saloon){
     const {minX,maxX,high,aisle}=v.saloon
-    return {minX,maxX,halfWidth,standing:Math.min(high-.57,19.02),high,aisle,crew:false,well:v.saloon.well,
-      row:{back:v.saloon.back,ahead:v.saloon.ahead,low:15.27,shelf:v.saloon.shelf}}
+    return {minX,maxX,halfWidth,standing:v.saloon.standing??Math.min(high-.57,19.02),high,aisle,crew:false,well:v.saloon.well,
+      row:{back:v.saloon.back,ahead:v.saloon.ahead,low:v.saloon.low??15.27,shelf:v.saloon.shelf}}
   }
   const {lo,hi}=coachPlan(v),style=finish(v)
   const high=Math.min(21.92,style.shoulder-.02)-1.36

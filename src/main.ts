@@ -1,3 +1,4 @@
+import { WesternGuide } from './ui/mesa.ts'
 import { BellGuide } from './ui/bellcourt.ts'
 import { SeaGuide } from './ui/tides.ts'
 import { tidalState } from './rooms/04/tide.ts'
@@ -17,6 +18,7 @@ import * as minase from './rooms/01/index.ts'
 import * as alpine from './rooms/02/index.ts'
 import * as forest from './rooms/03/index.ts'
 import * as bellcourt from './rooms/05/index.ts'
+import * as mesa from './rooms/06/index.ts'
 import * as sylt from './rooms/04/index.ts'
 import { cabinSpace } from './rooms/01/boarding.ts'
 import { Studio } from './core/studio.ts'
@@ -26,7 +28,7 @@ import { platform } from './platform/playdrop.ts'
 
 const sound=new RoomSound()
 const params=new URLSearchParams(location.search)
-const rooms=[minase,alpine,forest,sylt,bellcourt]
+const rooms=[minase,alpine,forest,sylt,bellcourt,mesa]
 type RoomModule=typeof rooms[number]
 const chooseRoom=(id:string)=>rooms.find(p=>p.room.id===id)??minase
 const target=destination(params,rooms.map(p=>p.room),ownsSite)
@@ -222,6 +224,7 @@ async function enter(place:RoomModule,stage:Stage,params:URLSearchParams,advance
   tide?.tick(studio.minute)
   if(!saved)tide?.seek(params.get('tide'))
   const coast=room.id==='04'?new SeaGuide(ui,params,!!saved):undefined
+  const western=room.id==='06'?new WesternGuide(ui,params,!!saved):undefined
   const london=room.id==='05'?new BellGuide(ui,params,!!saved):undefined
   const mountain=room.id==='03'?new MountainGuide(ui,params,!!saved):undefined
   if(params.has('aisle'))ui.startInAisle()
@@ -275,6 +278,7 @@ async function enter(place:RoomModule,stage:Stage,params:URLSearchParams,advance
     const changed=sync()
     mountain?.update(now)
     london?.update(dt)
+    western?.update()
     const outing=mountain?.outing??london?.outing
     if(outing)outing.render(dt)
     else camera.update(dt)
@@ -296,7 +300,7 @@ async function enter(place:RoomModule,stage:Stage,params:URLSearchParams,advance
       if(__PLAYDROP__)platform!.ready()
     }else if(plan.sample(now))configure()
   }
-  Object.assign(window,{game:{ui,stage,rail,fleet,bill,sound,camera,ground,times,studio,plan,orientation,mountain,tide,coast,london,get ready(){return ready}}})
+  Object.assign(window,{game:{ui,stage,rail,fleet,bill,sound,camera,ground,times,studio,plan,orientation,mountain,tide,coast,london,western,get ready(){return ready}}})
   // Submit the opening still even if the host is withholding animation
   // callbacks. In a hidden tab the train stays at its initial position.
   animate(performance.now())

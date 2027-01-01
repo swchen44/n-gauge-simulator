@@ -39,10 +39,10 @@ export function launch(room:Layout,params:URLSearchParams){
   const view=shot==='desk'?'cab':shot??trip?.view??(requested?'window':room.shots[0].id)
   const initial=room.traffic[0],s=room.circuits.find(c=>c.id===initial.circuit)!
   const m=room.stock.find(q=>q.id===requested?.stock)
-  const seat=Number(params.get('car'))-1
+  const seat=params.has('car')?Number(params.get('car'))-1:trip?.car??-1
   // When boarding an exhibit already running on the layout keep its
   // route, direction and neighbours. A link must not duplicate that train.
-  const running=(room.id==='02'||room.id==='04'||room.id==='05')&&requested?room.traffic.find(q=>q.stock===requested.stock):undefined
+  const running=(room.id==='02'||room.id==='04'||room.id==='05'||room.id==='06')&&requested?room.traffic.find(q=>q.stock===requested.stock):undefined
   const page=m&&m.minRadius<=s.path.minR?requested:undefined
   let traffic=room.traffic
   if(trip?.starts){
@@ -68,7 +68,7 @@ export function launch(room:Layout,params:URLSearchParams){
   if(trip){
     // A shared trip on the coast also has a return ticket. Keep a fresh
     // timetable for the ordinary room as there is no prior session.
-    if(room.id==='04'||room.id==='05')returns.set(rail,{id:trip.id,base:trafficOf(new Railway(room))})
+    if(room.id==='04'||room.id==='05'||room.id==='06')returns.set(rail,{id:trip.id,base:trafficOf(new Railway(room))})
     rail.selected=trip.line
     // Some journeys open on the approach, inside the distance normally
     // reserved for leaving the previous stop. Arm the platform brake now.

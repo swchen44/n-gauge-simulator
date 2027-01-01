@@ -75,7 +75,7 @@ try{
     const pause=audio.suspend(0)
     const finish=audio.startRendering()
     await pause
-    const cuts=[],whistles=[],blows=new Set(id==='05'?[2,7,14]:[2,15,25,39,52,67])
+    const cuts=[],whistles=[],blows=new Set(id==='06'?[1,6,12,28]:id==='05'?[2,7,14]:[2,15,25,39,52,67])
     const surface=document.createElement('canvas')
     surface.width=1920;surface.height=1080
     const ctx=surface.getContext('2d',{alpha:false})
@@ -104,40 +104,68 @@ try{
             game.london.autoFollow=false
           }
         }
-        if(id==='04'&&t===0){
-          studio.flow=false;studio.minute=640
-          tide.setLevel(.42)
-          r.active.s=2100;r.active.v=34;r.active.requested=34
-          r.trains.get('B').s=4555
+        if(id==='06'){
+          studio.flow=false
+          if(t===0){
+            studio.minute=1007
+            r.active.hold=1.2;r.active.requested=25
+          }
+          if(t===5)ui.journey('steelmeet')
+          if(t===11){
+            ui.journey('return')
+            studio.minute=1001
+            r.trains.get('B').s=7800
+            Object.assign(r.active,{s:2902,hold:0,door:0,v:24,requested:24})
+            r.layout.shots.push({id:'mesa',name:['',''],eye:[1872,19,873],target:[1685,27,698],
+              fov:38,aperture:.19,frameAspect:1.7,panorama:true})
+            c.preset('mesa',true)
+            r.layout.shots.pop()
+          }
+          if(t===16)ui.journey('domeride')
+          if(t===21)ui.journey('turquoise')
+          if(t===26){
+            ui.journey('sundown')
+            r.tick(144)
+            game.western.update()
+            c.preset('gallup',true)
+          }
         }
-        if(t===4){
-          ui.journey('shuttle')
-          tide.setLevel(.187)
-          studio.minute=659
-        }
-        if(t===14)coast.action('forward')
-        if(t===18)coast.action('outside')
-        if(t===22)coast.action('side')
-        if(t===27)c.preset('station',true)
-        if(t===30)coast.director=false
-        if(t===36)c.preset('westerland',true)
-        if(t===41)coast.action('outside')
-        if(t===51){
-          if(coast.here?.phase!=='landed')throw new Error(coast.here?.phase)
-          ui.journey('opening');coast.opening=undefined
-          studio.minute=554
-          r.active.s=537;r.active.v=14;r.active.requested=21
-        }
-        if(t===58){
-          ui.journey('return')
-          r.active.s=1354;r.active.v=76;r.active.requested=76
-          r.trains.get('B').s=4261
-          c.preset('watt',true)
-          studio.minute=775
-        }
-        if(t===65){
-          r.active.s=1960;r.active.v=43;r.active.requested=43
-          c.preset('night',true)
+        if(id==='04'){
+          if(t===0){
+            studio.flow=false;studio.minute=640
+            tide.setLevel(.42)
+            r.active.s=2100;r.active.v=34;r.active.requested=34
+            r.trains.get('B').s=4555
+          }
+          if(t===4){
+            ui.journey('shuttle')
+            tide.setLevel(.187)
+            studio.minute=659
+          }
+          if(t===14)coast.action('forward')
+          if(t===18)coast.action('outside')
+          if(t===22)coast.action('side')
+          if(t===27)c.preset('station',true)
+          if(t===30)coast.director=false
+          if(t===36)c.preset('westerland',true)
+          if(t===41)coast.action('outside')
+          if(t===51){
+            if(coast.here?.phase!=='landed')throw new Error(coast.here?.phase)
+            ui.journey('opening');coast.opening=undefined
+            studio.minute=554
+            r.active.s=537;r.active.v=14;r.active.requested=21
+          }
+          if(t===58){
+            ui.journey('return')
+            r.active.s=1354;r.active.v=76;r.active.requested=76
+            r.trains.get('B').s=4261
+            c.preset('watt',true)
+            studio.minute=775
+          }
+          if(t===65){
+            r.active.s=1960;r.active.v=43;r.active.requested=43
+            c.preset('night',true)
+          }
         }
         r.paused=false
         c.illuminate(true)
@@ -145,12 +173,12 @@ try{
         next++
       }
       if(id==='04'&&t<4)move(279+44*t)
-      if(t>=30&&t<36){
+      if(id==='04'&&t>=30&&t<36){
         const p=smooth((t-30)/6)
         c.example({id:'list',name:['',''],eye:[978-233*p,121+65*p,584+108*p],target:[549+272*p,31,119],fov:30+6*p,aperture:.24},true)
       }
-      if(t>=58&&t<65)tide.setLevel(smooth((t-58.4)/5.74))
-      if(t>=65){studio.minute=1037+smooth((t-65.34)/5.3)*135;c.illuminate(true)}
+      if(id==='04'&&t>=58&&t<65)tide.setLevel(smooth((t-58.4)/5.74))
+      if(id==='04'&&t>=65){studio.minute=1037+smooth((t-65.34)/5.3)*135;c.illuminate(true)}
       if(blows.has(t)){
         await a.horn(r.active.stock,false,r.active)
         whistles.push({t,stock:r.active.stock.id,type:a.whistle.family})
@@ -178,7 +206,7 @@ try{
       encoder.encode(frame,{keyFrame:cut||i%(2*fps)===0})
       frame.close()
       if(cut){
-        cuts.push({t,query:clip[1],view:c.view,active:r.active.stock.id,minute:studio.minute,
+        cuts.push({t,query:clip[1],view:c.view,active:r.active.stock.id,minute:c.displayMinute,
           positions:[...r.trains.values()].map(q=>[q.stock.id,q.s,q.v])})
         await window.logCut(t,clip[1])
       }

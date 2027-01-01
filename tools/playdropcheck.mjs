@@ -82,7 +82,7 @@ try{
   }
   const parked=await sample()
   await p.evaluate(()=>{window.firstRenderer=game.stage.renderer})
-  for(const room of ['01','02','03','04','05']){
+  for(const room of ['01','02','03','04','05','06']){
     if(room==='02'){
       await p.setViewportSize({width:1440,height:900})
       await visit(room)
@@ -163,6 +163,21 @@ try{
       await p.waitForFunction(at=>game.rail.time>at,pausedAt)
       await p.tap('[data-bell=return]')
       record.bellcourt={signalTrip:true,readyOnce:true}
+    }
+    if(room==='06'){
+      await p.setViewportSize({width:844,height:390})
+      await visit(room)
+      await p.tap('#mesaDock [data-mesa=sunset]')
+      await p.waitForSelector('.mesaTicket')
+      assert.equal(await p.evaluate(()=>game.rail.active.stock.id),'CHIEF')
+      await emit('Pause')
+      const at=await p.evaluate(()=>game.camera.displayMinute)
+      await p.waitForTimeout(250)
+      assert.equal(await p.evaluate(()=>game.camera.displayMinute),at)
+      await emit('Resume')
+      await p.waitForFunction(t=>game.camera.displayMinute>t,at)
+      await p.tap('#mesaDock [data-do=return]')
+      record.mesa={sundown:true}
     }
     for(const [width,height] of [[1440,900],[1366,1024],[1280,800],[1180,820],[1024,768],[932,430],[844,390],[812,375],[768,374],[740,360],[667,375],[640,360],[568,320]]){
     await p.setViewportSize({width,height})

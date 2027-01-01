@@ -15,7 +15,25 @@ The build is a single file at `dist/index.html`. For the bilingual project cover
 
 ## 開場選房 · Photo menu
 
-Run `npm run test:entrance` after building. Use `npm run test:entrance -- .work/entry-webkit --webkit` with the Playwright WebKit binary installed. Each run checks 220 combinations of viewport, language and reserved corners. It also tests five selections, reopening the same address, the floor plan, orientation and fallback with WebGL disabled. Confirm all five photographs are visible before a room is assembled. Use `npm run test:playdrop` to verify that choosing a room does not signal readiness twice.
+Run `npm run test:entrance` after building. Use `npm run test:entrance -- .work/entry-webkit --webkit` with the Playwright WebKit binary installed. Each run checks 220 combinations of viewport, language and reserved corners. It also tests six selections, reopening the same address, the floor plan, orientation and fallback with WebGL disabled. Confirm all six photographs are visible before a room is assembled. Use `npm run test:playdrop` to verify that choosing a room does not signal readiness twice.
+
+## 美國西部・紅岩 · Room 06
+
+```sh
+node --test test/mesa.test.mjs
+npm run build
+npm run test:mesa
+npm run mesa:guide -- --proof
+node tools/mesa-pack.mjs --play
+```
+
+Run with `URL` unset to exercise the offline file. The browser test writes screenshots, the exported bill and a clearance report to `.work/room06/check`. The full setup is documented in [Development](DEVELOPMENT.md).
+
+- 一般入口按 6 進房。停站後觀察第一次自動跟車，在月台、橋上與水塔附近切換兩側。跟車時直接滾輪退後，右鍵平移，按 6 俯視再按減號退遠。切入桌下鏡位後按 1，應恢復站房與地景。
+- 17:15 出發。第 7 車穹頂向兩端走，眼高會降低。暫停時時刻與車票進度一起停，正常行車約 147 秒通過蓋洛普。試著更改速度與時間，再結束旅程。用 `?journey=sundown&time=09:23` 檢查手動時鐘。
+- 在圖鑑用船長號換下 A 線客車，確認 106-083 清零、高層車為六輛。從 B 線到守車，確認沒有第二列相同貨車。試切換燈光、鳴笛與調速方向。
+- 桌下 24-825 共有四條，切換單一、全部、隱藏標記後逐一核對接頭。配件表和離線平面圖的安裝編號要與 3D 相同。對照 1∶20 圖上的 4 個金點和鋪軌表起點。A4 實際大小輸出的校準線應為 50 mm。
+- 桌機的瀏覽器觸控模擬涵蓋 568 × 320 與 844 × 390 等尺寸。實機仍應檢查 iOS Safari 橫向安全區、背景切換、聲音、雙指操作、景深和省電畫質。
 
 ## 倫敦・鐘庭 · Room 05
 
@@ -68,11 +86,11 @@ The unit suite follows four complete return journeys, probes the track shoulders
 
 The camera test waits for automatic tracking at Chiayi. It compares the lens position, direction, aim and field of view before and after mouse wheel input. It checks right-drag, Shift-drag, the keyboard, two-finger gestures, the tunnel exit and both overhead shortcuts. Review the captures in `.work/room03/camera`. Check that the entire deck is visible, that Shift with the arrow keys leaves the throttle alone, and that F resumes tracking.
 
-On hardware, check the long climb, window rotation, dragging and zoom on the terrace, portrait pause, audio interruptions and the return trip. Simulated viewport tests alone cannot establish GPU or memory limits on a real phone. The local host stub in `test:playdrop` covers 650 toolbar cases and suspending a walk without advancing its clock.
+On hardware, check the long climb, window rotation, dragging and zoom on the terrace, portrait pause, audio interruptions and the return trip. Simulated viewport tests alone cannot establish GPU or memory limits on a real phone. The local host stub in `test:playdrop` covers 780 toolbar cases and suspending a walk without advancing its clock.
 
 ## 鷹谷 · Room 02
 
-The local preview includes all five rooms. After the checks above, run the two suites in sequence on an idle GPU.
+The local preview includes all six rooms. After the checks above, run the two suites in sequence on an idle GPU.
 
 ```sh
 npm run verify:alpine
@@ -131,7 +149,7 @@ node tools/packcheck.mjs .work/offline
 
 The packer checks every archived file and the local links in the four reader pages. The second command opens the extracted copy in a disconnected browser. Confirm `sameGame`, an empty `external` array, a working aisle and the F4 shop selection in `.work/offline/offline.json`. Local phone sharing is tested on loopback only.
 
-After Pages finishes publishing, run `npm run pages:check` against the public site. The check compares the served HTML with the local build, drives the train, changes to Alishan, checks its two overview cameras and tracking, boards through the translated album, opens the 2D guide, checks the plan at phone width and seeks within the movie. Use `.work/live/check.json` and the accompanying screenshots to diagnose a failure. A stale cached copy is a possible reason for a byte mismatch. Use the public Room 02 URL with `npm run alpine:guide -- https://swchen44.github.io/n-gauge-simulator/falkental/ .work/live-02 --play` to check its links, video chapters, parts, cab and steam train. Repeat from a signed-out browser and switch between rooms.
+After Pages finishes publishing, run `npm run pages:check` against the public site. The check compares the served HTML with the local build, drives the train, changes to Alishan, checks its two overview cameras and tracking, tests the Sylt tide and the Bellcourt roof, boards the Red Mesa sunset train and checks the four extension leads in the 2D guide. It also boards through the translated album, checks the plan at phone width, verifies all six Red Mesa download links and seeks within the movie. Use `.work/live/check.json` and the accompanying screenshots to diagnose a failure. A stale cached copy is a possible reason for a byte mismatch. Use the public Room 02 URL with `npm run alpine:guide -- https://swchen44.github.io/n-gauge-simulator/falkental/ .work/live-02 --play` to check its links, video chapters, parts, cab and steam train. Repeat from a signed-out browser and switch between rooms.
 
 ## Release baseline
 

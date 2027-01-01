@@ -1,0 +1,124 @@
+/* Two rows of photographs use the same order as the six number keys. */
+.destinations,#rooms section{grid-template-columns:repeat(3,minmax(0,1fr))}
+#entrance{align-items:safe center}
+#entrance .booking{width:min(1580px,96%,160vh);padding:0}
+#entrance .destinations{gap:clamp(8px,1.55vh,21px)}
+#entranceTitle{font-size:clamp(26px,4vh,54px);margin:1.4vh 0 2.6vh}
+#entrance .booking footer{margin-top:2.2vh}
+#entrance .roomPrint{height:clamp(93px,min(22.3vh,17.2vw),282px)}
+#entrance [data-visit]{--pad:clamp(9px,1.24vw,21px)}
+#entrance .roomCaption{gap:clamp(3px,.5vh,9px) 10px;padding-block:clamp(8px,1.21vh,20px)}
+#entrance .roomCaption strong{font-size:clamp(17px,min(2.04vw,3.05vh),35px);grid-column:1}
+#entrance .roomCountry{font-size:clamp(10px,min(1.01vw,1.61vh),16px)}
+#entrance .roomSpec{font-size:clamp(10px,min(.96vw,1.5vh),15px)}
+#entrance .depart{display:flex;grid-row:2/4;width:clamp(26px,2.82vw,47px)}
+[data-visit="06"] .roomCountry i{
+  background:linear-gradient(#284572 0 0) top left/43% 53% no-repeat,
+    repeating-linear-gradient(#b8372c 0 8%,#fef7ed 8% 15.4%)
+}
+#rooms{width:min(1100px,calc(100% - var(--left) - var(--right) - 12px))}
+#rooms section{gap:clamp(8px,1.35vh,16px);padding:clamp(9px,1.5vh,20px)}
+#rooms img{height:min(19vh,170px)}
+@media(max-height:762px){
+  #entrance .booking{width:min(98%,172vh)}
+  #entrance .booking footer{margin-top:1.5vh}
+  #entranceTitle{margin:0 0 1.4vh}
+  #entrance .roomPrint{height:min(20vh,16.6vw)}
+  #entrance .roomCaption{padding-block:6px;gap:4px 6px}
+  #entrance .destinations{gap:8px}
+  #entrance .depart{width:26px}
+  #entrance .numberPlate{font-size:19px}
+  #rooms [data-visit]{gap:2px;padding-bottom:9px}
+  #rooms .roomSize{padding-bottom:3px}
+  #rooms img{height:17vh;margin-bottom:2px}
+}
+@media(orientation:landscape) and (max-height:610px){
+  #entrance .booking{width:min(99%,214vh)}
+  #entrance .booking header{display:contents}
+  #entrance .booking footer{grid-area:1/1;justify-self:end;margin:0}
+  #entranceTitle{font-size:clamp(17px,4.9vh,26px);margin:1.1vh 0 1.5vh}
+  #entrance .roomPrint{height:min(20vh,13vw)}
+  #entrance .roomCaption{gap:2px 4px;padding-block:5px 6px}
+  #entrance .roomCountry,#entrance .roomSpec{font-size:clamp(9px,1.36vw,11px);letter-spacing:0}
+  #entrance .roomCaption strong{font-size:clamp(14px,3.88vh,21px);line-height:1.15}
+  #entrance .roomCaption strong:lang(ja){letter-spacing:0}
+  #entrance .depart{display:none}
+  #entrance .numberPlate{font-size:16px;min-width:0;padding:4px 6px}
+  #entrance [data-visit]{--pad:7px}
+  #rooms section{gap:5px;padding:5px 7px}
+  #rooms [data-visit]{padding-bottom:5px;gap:1px;display:grid;grid-template-columns:1fr auto;grid-template-rows:1fr auto auto;align-items:center}
+  #rooms img{height:clamp(48px,21vh,112px);grid-column:1/-1}
+  #rooms .roomNo{top:5px;left:6px;font-size:15px;padding:4px}
+  #rooms strong{font-size:clamp(13px,3.4vh,18px);margin:0}
+  #rooms .roomSize{font-size:10px;grid-row:3;padding:0}
+  #rooms .visitLabel{grid-column:2;grid-row:2/4;width:30px;height:32px;overflow:hidden;padding:0;font-size:0;gap:0}
+  #rooms .visitLabel svg{width:17px}
+}
+@media(orientation:landscape) and (max-height:411px){
+  #entrance .roomCaption{grid-template-columns:1fr auto;gap:4px 3px}
+  #entrance .roomCountry{grid-column:1/-1;font-size:9px}
+  #entrance .roomSpec{grid-column:2;grid-row:2;display:block;font-size:8px;white-space:normal;max-width:70px;text-align:right}
+  #entrance .roomSpec i{display:none}
+  #entranceTitle{font-size:18px;margin:1px 0 5px}
+  #entrance .roomPrint{height:min(21vh,13vw)}
+  #rooms img{height:17.5vh}
+}
+@media(orientation:landscape) and (max-width:699px){
+  #entrance [data-visit]{--pad:5px}
+  #entrance .destinations{gap:5px}
+  #entrance .roomCaption{gap:2px}
+  #entrance .roomSpec{display:none}
+  #entrance .roomCaption strong{font-size:13px;grid-column:1/-1}
+  #entrance .roomCountry{font-size:8.7px}
+}
+@media(orientation:landscape) and (max-height:309px){
+  #entrance .roomPrint{height:17vh}
+  #entrance .roomCaption{padding-block:3px 5px;gap:2px}
+  #entrance .roomCountry{font-size:8.7px;line-height:1.15}
+  #entrance .roomCountry span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  #entrance .roomCaption strong{line-height:1.1}
+}
+@media(orientation:portrait){
+  #entrance .destinations,#rooms section{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #entrance .roomPrint{height:clamp(86px,min(22vw,15.8vh),218px)}
+  #entrance .depart{display:none}
+  #entrance .roomCaption strong{grid-column:1/-1}
+}
+#mesaDock{position:absolute;top:calc(var(--top) + 69px);left:var(--left);display:grid;justify-items:start;
+  gap:5px;z-index:2;pointer-events:auto;line-height:1.22;max-width:calc(100% - var(--left) - var(--right))}
+#ui:not([data-panel=""]) #mesaDock{display:none}
+.mesaRow,.mesaTicket{display:flex;align-items:center;gap:4px;border:1px solid #f6ebcdba;
+  border-radius:9px;box-shadow:var(--shade);background:var(--paper);padding:4px}
+#mesaDock button{min-height:34px;gap:6px;font-size:13px;padding:6px 9px;color:var(--pine)}
+#mesaDock button:hover{background:#e6e1ce}
+#mesaDock button[data-mesa]{color:#fff4d5;background:#943923}
+#mesaDock button[data-mesa]:hover{background:#ae4d2a}
+#mesaDock button[data-mesa] b{font:600 14px Georgia}
+#mesaDock button:focus-visible{outline:2px solid #ce9a60;outline-offset:-2px}
+.mesaTicket{background:#183e36f0;gap:6px;padding:8px 12px;color:#ebcf94;font:600 11px Georgia,serif;letter-spacing:.045em}
+.mesaTicket[hidden]{display:none}
+.mesaTicket b{font-size:14px;color:#fff5d9}
+.mesaTicket span{position:relative;width:62px;height:2px;background:#efdeae60}
+.mesaTicket i{display:block;width:var(--progress);height:100%;background:#ffcf70}
+.mesaTicket i::after{content:'';position:absolute;left:var(--progress);transform:translate(-50%,-37%);top:0;
+  width:8px;height:8px;background:#ffcf70;border:1px solid #733b1a;border-radius:50%}
+.mesaTicket.arrived i::after{background:#61ee88}
+.mesa .roomBrand b{font-size:16px;letter-spacing:.01em}
+.mesa #controller.compact{display:flex;align-items:center}
+.mesa #controller.compact .tab{min-width:36px;min-height:36px}
+@media(max-width:930px),(max-height:550px){
+  #mesaDock{top:calc(var(--top) + 50px);gap:3px}
+  #mesaDock button{gap:4px;font-size:12px;padding:5px 8px;min-height:32px}
+  .mesaRow{padding:2px}
+  .mesaTicket{padding:6px 8px;gap:4px}
+  .mesaTicket span{width:44px}
+  #ui.mesa.seated #controller.compact:has(.tabs)+#seatBar{max-width:calc(var(--inside) - 331px)}
+}
+@media(orientation:landscape) and (max-width:795px){
+  #ui.mesa.seated #controller.compact:has(.tabs)+#seatBar{max-width:calc(var(--inside) - 246px)}
+}
+@media(max-width:665px),(max-height:357px){
+  #mesaDock button[data-mesa] span{display:none}
+  .mesaTicket{font-size:9.5px}
+  #ui.mesa.seated #controller.compact:has(.tabs)+#seatBar{max-width:calc(var(--inside) - 186px)}
+}

@@ -104,6 +104,48 @@ void main(){
   if(vPos.y>uSection)discard;
   if(uGlassIndex<-.5&&dot(uGlassPlane,vec4(vPos,1.))>-.67)discard;
   if(uMirrorPlane.y>.5&&vPos.y<uMirrorPlane.x-.049)discard;
+  if(int(vLook.a+.5)==111){
+    // A continuous painted sky around the table. Clouds stay registered
+    // to the panels, the star field is at infinity and has no clock drift.
+    float h=vPos.y*.734;
+    vec3 dir=normalize(vPos-cameraPosition);
+    float phase=clamp(uDawn.w+.51*sin(uNight*3.14159),0.,1.);
+    float dusk=smoothstep(.14,1.,uNight);
+    float fall=smoothstep(-70.,1690.,h);
+    vec3 low=mix(vec3(.973,.826,.641),vec3(1.,.379,.126),phase);
+    vec3 high=mix(vec3(.095,.339,.623),vec3(.134,.144,.339),phase);
+    vec3 sky=mix(low,high,pow(fall,.45));
+    vec2 panel=vPos.xz/2850.;
+    float veil=veilNoise(panel*.73+vec2(.0,h*.0016));
+    float streak=smoothstep(.505,.687,veil)*smoothstep(65.,438.,h)*(1.-smoothstep(860.,2450.,h));
+    sky=mix(sky,mix(vec3(1.,.956,.889),vec3(1.,.549,.334),phase),.69*streak);
+    float sun=length(dir-normalize(vec3(.88,.08+.376*uDawn.y,-.47)));
+    sky+=vec3(1.,.682,.309)*(.31*exp(-sun*5.)+.64*exp(-sun*23.)+1.-smoothstep(.026,.028,sun))*(.41+.59*phase);
+    sky=mix(sky,mix(vec3(.082,.081,.161),vec3(.008,.015,.054),smoothstep(.0,.72,fall)),dusk);
+    vec2 stars=dir.xz/(1.+max(dir.y,-.91));
+    float cloud=veilNoise(stars*1.81);
+    float milky=exp(-abs(dot(dir,normalize(vec3(.49,-.54,.83)))+.084*(cloud-.43))*8.);
+    sky+=vec3(.197,.204,.304)*milky*max(0.,cloud-.13)*dusk;
+    vec2 cell=stars*158.,c=floor(cell);
+    float spark=fract(sin(dot(c,vec2(29.41,77.77)))*2333.64);
+    vec2 jitter=vec2(spark,fract(spark*17.9));
+    float px=clamp(190.*length(fwidth(stars)),.036,.52);
+    float point=1.-smoothstep(.0,.087+px*.52,length(fract(cell)-.22-.56*jitter));
+    sky+=point*smoothstep(.79,.974,spark)*dusk*(.77+.39*milky)*vec3(1.,.939,.852);
+    // Repeatable stepped mesas behind the sculpted foreground.
+    float az=atan(vPos.x,-vPos.z);
+    for(int i=0;i<3;i++){
+      float f=float(i);
+      float a=az+.742*f;
+      float mesa=abs(sin(a*7.)+.17*sin(a*23.));
+      float ridge=16.+(1.-smoothstep(.14,.267,mesa))*102.+39.*sin(a*11.)+
+        14.*sin(a*39.)+4.*sin(a*114.)+21.*cos(a*6.)-62.*f;
+      vec3 shade=mix(vec3(.444,.313,.34),vec3(.452,.219,.122),f*.5);
+      shade=mix(shade,vec3(.057,.038,.072),dusk);
+      sky=mix(sky,shade,1.-smoothstep(ridge-2.,ridge+2.,h));
+    }
+    gl_FragColor=vec4(sky,1.);return;
+  }
   if(int(vLook.a+.5)==110){
     // A fixed painted surround for Bellcourt. Sample in world coordinates,
     // with the same corners on adjacent walls, even from a moving coach.

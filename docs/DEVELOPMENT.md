@@ -10,11 +10,11 @@ The root `index.html` is the development shell. Start the dev process and visit 
 
 ## 選房入口 · Room selection
 
-[Entry routing](../src/core/launch.ts) resolves explicit room numbers, journeys, stock, album pages and parts. Shared Room 01 entries remain valid. The [photo menu](../src/ui/rooms.ts) handles ordinary opens without creating a WebGL context. Language and quality alone keep the menu visible. A selection stays in memory so refreshing a plain URL returns to the five photos. The [host](../src/platform/playdrop.ts) receives one ready signal for the menu or the directly requested scene.
+[Entry routing](../src/core/launch.ts) resolves explicit room numbers, journeys, stock, album pages and parts. Shared Room 01 entries remain valid. The [photo menu](../src/ui/rooms.ts) handles ordinary opens without creating a WebGL context. Language and quality alone keep the menu visible. A selection stays in memory so refreshing a plain URL returns to the six photos. The [host](../src/platform/playdrop.ts) receives one ready signal for the menu or the directly requested scene.
 
-Run `node tools/room-covers.mjs` with the dev server on port 5180 to refresh the switcher and entrance images for Rooms 01 and 02. Room 03 uses `node tools/alishan-photos.mjs --cover`. Room 04 uses `node tools/sylt-photos.mjs --cover` and Room 05 uses `node tools/bellcourt-photos.mjs --cover`. Inspect both aspect ratios and commit the generated JSON with the scene change.
+Run `node tools/room-covers.mjs` with the dev server on port 5180 to refresh the switcher and entrance images for Rooms 01 and 02. Room 03 uses `node tools/alishan-photos.mjs --cover`. Room 04 uses `node tools/sylt-photos.mjs --cover` and Room 05 uses `node tools/bellcourt-photos.mjs --cover`. Room 06 uses `npm run mesa:photos` to update the plan, switcher, album, parts and journey plates. Inspect both aspect ratios and commit the generated JSON with the scene change.
 
-1.4.0 的選單共五間房。第五房已接入遊戲、配件平面圖和房間切換器。[第五房筆記](BELLCOURT.md)有操作和沿線史料。舊的 `docs/bellcourt` 是獨立審查圖冊，保留當時的尺寸草圖和設計驗證。線上版本以實際發布紀錄為準。
+1.5.0 的選單共有六間房。[第六房美國西部](RED-MESA.md)已接入遊戲、配件平面圖和房間切換器。[第五房筆記](BELLCOURT.md)有操作和沿線史料。舊的 `docs/bellcourt` 是獨立審查圖冊，保留當時的尺寸草圖和設計驗證。線上版本以實際發布紀錄為準。
 
 ## 第二間模型室 · Room 02
 
@@ -26,16 +26,16 @@ Run `node tools/room-covers.mjs` with the dev server on port 5180 to refresh the
 - [Languages](../src/i18n/alps.json) adds the eight translations for the Chinese and English text pairs in the room. The main game supports all ten languages. The illustrated guide, worksheets and cutting lists are bilingual.
 - [Room sizing](../src/core/space.ts) uses the whole rectangular blank. [Floor plan](../src/ui/floor.ts) also traces the cut edge. Preserve this distinction in the exported PNG.
 
-## 第 3 至 5 房共用的鏡頭與狀態 · Shared camera and room state
+## 第 3 至 6 房共用的鏡頭與狀態 · Shared camera and room state
 
-[CameraRig](../src/render/camera.ts) 的 `mountainTable` 同時用於阿里山、北海和倫敦。改動這段邏輯時，三間房都要從跟車視角開始測。車窗、駕駛室和配件特寫各有自己的操作方式。
+[CameraRig](../src/render/camera.ts) 的 `mountainTable` 同時用於阿里山、北海、倫敦和紅岩。改動這段邏輯時，四間房都要從跟車視角開始測。車窗、駕駛室和配件特寫各有自己的操作方式。
 
 - **手動接管。** 第一次滾輪、拖曳或鍵盤操作由 `release()` 接手當下的鏡頭。保留視線、注視點 `aim`、構圖比例與光圈。平移時讓相機和 `aim` 移動相同距離，拉遠時讓 `dolly()` 沿視線後退，保持視角 `fov`。列車繼續跑，按 `F` 可恢復跟車。
 - **從桌角看全景。** [tableReach](../src/render/table-view.ts) 依鏡頭朝向、畫幅和桌面邊界計算後退距離。`7,660 mm` 是計算起點，設成固定上限會讓偏離桌心的鏡頭拉不夠遠。調整桌面尺寸或山高時，一併檢查 `tablePitch`、平移範圍和 `project()` 的遠裁切面。
 - **操作驗收。** 從桌角斜看，用滾輪或 `−` 拉到看見四角，再試右鍵拖曳、`WASD` 和 `Shift` ＋方向鍵。環繞時車速應保持不變。按 `5` 看全景、`6` 看正俯視，再用橫式窄螢幕測雙指縮放和平移。第一步不應跳回預設鏡位。
 - **切房。** [主迴圈](../src/main.ts) 保留各房的 `Railway` 並重用同一個 [Stage](../src/render/stage.ts)。新增事件要綁當次工作階段的 `AbortSignal`，自建材質與貼圖由 `roomCleanup` 釋放。測一次 03 → 04 → 03，確認舊房間的聲音、按鍵和面板都已退出，回來後列車位置仍在。
 
-Rooms 03–05 share the same table controls. Test the first manual input during automatic tracking, then pull back from an off-centre view. Check that the lens moves, the aim stays put and the full table fits on a narrow landscape screen.
+Rooms 03–06 share the same table controls. Test the first manual input during automatic tracking, then pull back from an off-centre view. Check that the lens moves, the aim stays put and the full table fits on a narrow landscape screen.
 
 ## 第三間模型室 · Room 03
 
@@ -101,6 +101,29 @@ npm run test:entrance
 執行 `npm run bellcourt:pack -- --play` 可產生含手冊、用料、位置表和 PECO 裁切表的 `dist/Bellcourt-05.zip`，並測試解壓副本。兩頁手冊由 [bellcourt-guide.mjs](../tools/bellcourt-guide.mjs) 建立，與 04 共用 [room-print.mjs](../tools/room-print.mjs) 的列印、文字重疊檢查和位置表欄位。改共用欄位後請各跑一次 `npm run sylt:guide` 和 `npm run bellcourt:guide -- --proof`。
 
 [照片腳本](../tools/bellcourt-photos.mjs) 支援 `--cover`、`--album`、`--journeys`、`--parts` 和 `--preview`。用 `node tools/tabletop.mjs --london` 單獨更新正常、檢修和桌下正投影。`npm run phone -- --london` 可在自行選定的區域網路測手機，預設連接埠為 5186。檢查項目見[第五房驗收](TESTING.md)。
+
+## 第六間模型室 · Room 06
+
+[紅岩落日](RED-MESA.md)收錄十個入口、史料與商品對照。開發時可從 `/?room=06&freeze` 進站，或開 `/?room=06&journey=sundown` 直接重播黃昏。
+
+- **軌道與編組**　[tracks.ts](../src/rooms/06/tracks.ts) 以毫米計，軌頂為零，桌面前側為正 Z。A、B 使用相同的 481 mm 半徑，四個直角各用六段 15° 彎軌。B 的每段直線在兩端各加一片 62 mm 短軌，直線中心距 62 mm，彎道同半徑、不同圓心。兩線里程都從前側左端向右增加，B 線行駛方向為負。跨河段從 X = 248 到 992，三節 248 mm 直線的接縫要落在橋墩上。
+- **地景與鏡頭**　[land.ts](../src/rooms/06/land.ts) 和 [town.ts](../src/rooms/06/town.ts) 提供跟車時的遮擋高度。樹冠和水塔依安裝位置取樣。保持 `range(x,z)` 對兩條圓角路徑取最短距離，靠軌灌木要連同旋轉後的葉叢一起檢查。從 [bench.ts](../src/rooms/06/bench.ts) 切換書房與車內遠景時要清掉前一幀的背景。視角 5、6 要能看齊桌邊，桌下鏡位需同時開啟 `cutaway` 與 `below`。
+- **座位與照明**　[stock.ts](../src/rooms/06/stock.ts) 的車序從 0 算。501 號穹頂是索引 6，603 號餐車是 7，貨車守車是 11。[Passenger](../src/core/passenger.ts) 以負的 `well.drop` 表示局部高層，走道眼高由 29.45 降到 19.18 mm。換車時也要驗車身與玻璃窗的位置。修改駕駛室、守車或穹頂後，從兩端查看眩光和車頂遮擋。
+- **時間與進度**　[WesternGuide](../src/ui/mesa.ts) 用 `sceneMinute` 暫借日光，保留玩家在工作室設定的時間。第 17 次從 17:15 起，每秒一分鐘，147 秒對應 19:42。車票依 A 線的有號行駛距離移動。蓋洛普是通過點。變更加速、線長或站位時，重驗三種幀率下的通過時間。鋼橋會車約在 2.45 秒，跟車切換在 7.5 秒。離開旅程使用原本的行車狀態。
+- **配線和採購**　四條饋線從桌下分接線連到前後兩側的軌道接縫。每條分開預留 10% 後，扣除 900 mm 接頭線再算延長線。四條延長線需要四個不同的安裝編號與標記。[bench.ts](../src/rooms/06/bench.ts) 和配件圖共用 `wiring`。開場客車 106-083 按八輛一組計算，另列 F7A 和 F7B。自製品以 `nm-` 起頭。改車或改景後以 [products.ts](../src/rooms/06/products.ts) 與實際安裝資料重算。
+- **可重製資產**　模型、音效與場景由原始碼生成。十種語言的新增字串在 [mesa.json](../src/i18n/mesa.json)。保留五個 `*.generated.json` 和 `docs/photos` 的第六房照片。修改照片、視角或安裝順序時一起重拍。
+
+```sh
+npm run mesa:photos
+npm run check
+npm test
+npm run mesa:pack -- --play
+npm run test:mesa
+```
+
+第一個指令需要另行啟動開發伺服器，預設位址是 `http://127.0.0.1:5180/`。自訂連接埠時以環境變數 `URL` 指定含結尾斜線的完整位址，測試離線檔前取消該變數。只改文字或手冊排版可跑 `npm run mesa:guide -- --proof`，到 `.work/room06` 查看兩頁預覽。新安裝專案已有開場資料，單純遊玩不需要重拍。
+
+The standard player, offline kits and PlayDrop build all include Room 06. The player, the no-WebGL plan and the printed kit all use the same placement identifiers. Recreate the offline bundle with `npm run mesa:pack -- --play`. The check opens all four extracted shortcuts without network access and tests the optional QR helper on loopback. Publication remains a separate step.
 
 ## 第 3、4 房的資料與驗收 · Assets and verification
 
@@ -185,8 +208,8 @@ Settings, favourites and inventory are local to the browser and origin. An offli
 
 - **Source.** Start a branch from `main`. Run `npm run check`, `npm test` and `npm run build`. [Verification](TESTING.md) describes the optional browser tests.
 - **Single file.** The public entry is `dist/index.html`. Keep the Three.js and QR code notices embedded. Keep all private design references, OAuth credentials and local export files out of the build.
-- **Pages.** All five offline packs share the current `dist/index.html`. After `npm run build`, run `npm run pages:kits` to produce the three smaller kits, including their plans, coordinates and cutting lists where applicable. This uses Chrome with a Traditional Chinese font. Use `npm run pages -- --published-pack .work/site` to stage the site with published supplements for Rooms 01 and 02 and web copies of the three later films. The game itself has no dependency on a previous release.
-- **Local media.** To recreate the most recent films with Chrome, FFmpeg and FFprobe, use `npm run alishan:film`, `npm run sylt:film` and `npm run bellcourt:film`. [Capture scripts, chapter lists and captions](../tools/films/) use the player in `dist`. Record with `URL` unset. They write intermediate files under `.work` and MP4s under `dist`. The Alishan captions require FFmpeg with libass. For a full site with local supplements see [the player guide](../PLAYER.md) and [Falkental](FALKENTAL.md), then use `npm run pages -- --local-pack .work/site`. Either site command needs an empty output directory. Publish its contents at the root of `gh-pages`. Keep the source and its version tag on `main`.
+- **Pages.** The six release packs share the current `dist/index.html`. After `npm run build`, run `npm run pages:kits` to produce the four smaller kits, including their plans, coordinates and cutting lists where applicable. This uses Chrome with a Traditional Chinese font. Use `npm run pages -- --published-pack .work/site` to stage the site with published supplements for Rooms 01 and 02 and web copies of the four later films. The game itself has no dependency on a previous release.
+- **Local media.** To recreate the most recent films with Chrome, FFmpeg and FFprobe, use `npm run alishan:film`, `npm run sylt:film`, `npm run bellcourt:film` and `npm run mesa:film`. [Capture scripts, chapter lists and captions](../tools/films/) use the player in `dist`. Record with `URL` unset. They write intermediate files under `.work` and MP4s under `dist`. The Alishan captions require FFmpeg with libass. For a full site with local supplements see [the player guide](../PLAYER.md) and [Falkental](FALKENTAL.md), then use `npm run pages -- --local-pack .work/site`. Either site command needs an empty output directory. Publish its contents at the root of `gh-pages`. Keep the source and its version tag on `main`.
 - **Release extras.** [Player guide](../PLAYER.md) lists optional PDF, workbook, photography and video prerequisites. The reference library, past developer studies, test recordings and generated binary downloads are separate from the source checkout.
 
 ### PlayDrop
@@ -202,7 +225,7 @@ npm run test:playdrop
 npm run listing:playdrop -- --stills
 ```
 
-The [listing captures](../tools/listing-photos.mjs) use the five-room player in `dist/index.html`. The last command above creates a local stills preview. For the complete catalogue, run `npm run listing:playdrop` with `URL` unset and FFmpeg available. The trailer uses `docs/minasegawa.mp4`, `docs/falkental/falkental.mp4`, `dist/Alishan-03.mp4`, `dist/Sylt-04.mp4` and `dist/Bellcourt-05.mp4`, with audio. Review the two hero crops, eight stills and trailer. Align [catalogue](../release/playdrop.json) and package versions and update all nine listing languages. Russian remains available in the player. Keep the title and slug `n-gauge-simulator`.
+The [listing captures](../tools/listing-photos.mjs) use the current player in `dist/index.html`. The last command above creates a local stills preview. For the complete catalogue, run `npm run listing:playdrop` with `URL` unset and FFmpeg available. The trailer uses `docs/minasegawa.mp4`, `docs/falkental/falkental.mp4`, `dist/Alishan-03.mp4`, `dist/Sylt-04.mp4`, `dist/Bellcourt-05.mp4` and `dist/Red-Mesa-06.mp4`, with audio. Review the two hero crops, eight stills and trailer. Align [catalogue](../release/playdrop.json) and package versions and update all nine listing languages. Russian remains available in the player. Keep the title and slug `n-gauge-simulator`.
 
 Use the owner's [PlayDrop MCP connection](https://www.playdrop.ai/create/learn/mcp-publishing) only for an authorised release.
 

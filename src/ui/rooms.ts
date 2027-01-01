@@ -9,6 +9,8 @@ import {crest,icon} from './marks.ts'
 import type {Railway} from '../core/operation.ts'
 import {fitTable,spaceLabels} from './space.ts'
 import {room as forest} from '../rooms/03/room.ts'
+import {room as mesa} from '../rooms/06/room.ts'
+import mesaPhoto from '../rooms/06/cover.generated.json' with {type:'json'}
 import {room as bellcourt} from '../rooms/05/room.ts'
 import londonPhoto from '../rooms/05/cover.generated.json' with {type:'json'}
 import {room as sylt} from '../rooms/04/room.ts'
@@ -31,7 +33,8 @@ const gallery=[
   {place:alpine,image:covers['02'],photo:covers.entrance['02'],name:['鷹谷','Falkental'],scene:['瑞士・螺旋山線與鐘堡','Switzerland · Mountain spirals and castle']},
   {place:forest,image:alishan.card,photo:alishan.entry,name:['阿里山','Alishan'],scene:['台灣・森林鐵路與日出','Taiwan · Forest railway and sunrise']},
   {place:sylt,image:syltPhoto.card,photo:syltPhoto.entry,name:['敘爾特','Sylt'],scene:['德國・北海潮汐與運車列車','Germany · Tides and car trains']},
-  {place:bellcourt,image:londonPhoto.card,photo:londonPhoto.entry,name:['倫敦・鐘庭','London Bellcourt'],scene:['英國・蒸汽特快與魔法學院','Britain · Steam express and magic college']}
+  {place:bellcourt,image:londonPhoto.card,photo:londonPhoto.entry,name:['倫敦・鐘庭','London Bellcourt'],scene:['英國・蒸汽特快與魔法學院','Britain · Steam express and magic college']},
+  {place:mesa,image:mesaPhoto.card,photo:mesaPhoto.entry,name:['美國西部・紅岩','Red Mesa'],scene:['新墨西哥州・超級酋長號與 66 號公路','New Mexico · Super Chief and Route 66']}
 ] as const
 
 // The entrance is independent of the renderer. Only the chosen room gets a
@@ -102,6 +105,14 @@ export function roomEntrance(lang:Lang,choose:(id:string)=>void){
     if(/^[1-9]$/.test(e.key)&&Number(e.key)<=rooms.length){
       e.preventDefault()
       enter(Number(e.key)-1)
+      return
+    }
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+      e.preventDefault()
+      const i=Array.from(rooms).findIndex(b=>b===document.activeElement)
+      const columns=getComputedStyle(main.querySelector('.destinations')!).gridTemplateColumns.split(' ').length
+      const row=i<0?0:i+(e.key==='ArrowUp'?-columns:columns)
+      rooms[(row+rooms.length)%rooms.length].focus()
       return
     }
     if(e.key==='ArrowLeft'||e.key==='ArrowRight'){

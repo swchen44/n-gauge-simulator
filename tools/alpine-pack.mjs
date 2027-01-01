@@ -38,7 +38,7 @@ const start='<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta nam
 const intro=`鷹谷　｜　Falkental　02
 
 請先完整解壓縮。開啟 Falkental.html 進入鷹谷，開啟 falkental/index.html 看導覽、影片、圖面與估價表。
-index.html 內有五間模型室。遊戲可完全離線運作，參考來源和商品網頁需要連線。
+index.html 內有六間模型室。遊戲可完全離線運作，參考來源和商品網頁需要連線。
 在「山線之旅」裡選一段上車。按 H 隱藏或顯示介面。點配件可查其他位置、用量和材料。
 在導覽的「列車試擺」輸入月台長度。印 falkental/trains-zh-TW.pdf，選實際大小，先量兩把標尺。
 按編組和次序剪下各輛，箭頭朝左，首尾相接。紙樣只比較直線長度，請用實品確認轉彎餘量。
@@ -46,7 +46,7 @@ index.html 內有五間模型室。遊戲可完全離線運作，參考來源和
 遊戲內儲存依瀏覽器位置而異。換裝置或搬移資料夾前請先匯出庫存。
 
 Extract the whole folder. Open Falkental.html to play. Open falkental/index.html for the illustrated guide,
-on-board film, track atlas and estimates. The standalone index.html includes all five rooms. References and
+on-board film, track atlas and estimates. The standalone index.html includes all six rooms. References and
 product links require internet access. Press H to toggle the controls. Pick a journey or click a bridge
 to trace its materials. Export inventory before moving the game or switching devices.
 Compare train lengths under Trains. Print falkental/trains-en.pdf at actual size, check both rulers and

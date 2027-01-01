@@ -34,7 +34,7 @@ const guide=`倫敦・鐘庭與星潮號　｜　N Gauge Simulator　05
 Thames-Crossing.html 可重播兩列車在泰晤士鐵橋交會。
 用 Tidemere-Star.html 直接試乘。左窗看大摩天輪，右窗等紅球落下。
 Bakers-Yard.html 從麵包巷出發，穿過九孔橋。散步選單還有廣場和學院柱廊。
-開啟 index.html 可以選擇五間模型室。電腦鍵盤按 5 選倫敦。
+開啟 index.html 可以選擇六間模型室。電腦鍵盤按 5 選倫敦。
 遊戲可離線執行，只有外部史料、產品連結需要連網。
 
 5 看全景　6 俯視　F 跟車　V 看車窗　Q、E 換側　M 音效　J 鳴笛　L 頭燈　I 車內燈
@@ -52,7 +52,7 @@ Extract the whole folder, then open London.html. Choose Tidemere-Star.html for a
 Bakers-Yard.html for a walk. Thames-Crossing.html shows the two trains passing on the bridge.
 Select A or B to drive the Star or the Mail. Open Bellcourt-Parts.html for the illustrated plan without 3D graphics.
 The PDF and three CSVs use Traditional Chinese. The player and parts exports support ten languages.
-Open index.html for all five rooms. Only external reference links require an internet connection.
+Open index.html for all six rooms. Only external reference links require an internet connection.
 
 區域網路分享（選用）　／　Optional Wi-Fi sharing
 電腦裝有 Node.js 時，可從解壓後的資料夾執行以下指令。

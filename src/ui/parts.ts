@@ -35,6 +35,7 @@ import { ShoppingList } from './shopping.ts'
 import { applyInventory,inventoryFile,stocked } from '../core/inventory.ts'
 import { inventoryImport } from './inventory.ts'
 
+import mesaPhotos from '../rooms/06/parts.generated.json' with {type:'json'}
 import londonPhotos from '../rooms/05/parts.generated.json' with {type:'json'}
 import syltPhotos from '../rooms/04/parts.generated.json' with {type:'json'}
 import forestPhotos from '../rooms/03/parts.generated.json' with {type:'json'}
@@ -77,10 +78,11 @@ export class PartsPanel {
     this.bill=bill;this.rig=rig
     this.storageKey='layout.packs.'+this.rail.layout.id
     this.grid=new TableGrid(this.rail.layout.table)
-    this.pictures=this.rail.layout.id==='05'?{...photos,...londonPhotos}:this.rail.layout.id==='04'?{...photos,...syltPhotos}:this.rail.layout.id==='03'?forest:this.rail.layout.id==='02'?alpine:photos
+    this.pictures=this.rail.layout.id==='06'?{...photos,...mesaPhotos}:this.rail.layout.id==='05'?{...photos,...londonPhotos}:this.rail.layout.id==='04'?{...photos,...syltPhotos}:this.rail.layout.id==='03'?forest:this.rail.layout.id==='02'?alpine:photos
     if(this.rail.layout.id==='03')this.map.code='A4'
     if(this.rail.layout.id==='04')this.map.code='F2'
     if(this.rail.layout.id==='05')this.map.code='C4'
+    if(this.rail.layout.id==='06')this.map.code='D4'
     if(this.rail.layout.id==='02'){
       this.map.code='B4'
       this.assemblies=relatedSites(bill.records)

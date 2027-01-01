@@ -4,9 +4,9 @@
 
 ## 選擇模型室 · Room selection
 
-從[一般入口](https://swchen44.github.io/n-gauge-simulator/)或 PlayDrop 開始，每次都能先看五間模型室的照片。點照片選房，或打開「家中試擺」比較五張模型桌的大小。選好房間後才載入 3D 場景。
+從[一般入口](https://swchen44.github.io/n-gauge-simulator/)或 PlayDrop 開始，每次都能先看六間模型室的照片。點照片選房，或打開「家中試擺」比較六張模型桌的大小。選好房間後才載入 3D 場景。
 
-Choose a photo at startup, or use the floor plan to compare all five tables at home. Direct links to a room, journey, seat or part go straight to the requested scene.
+Choose a photo at startup, or use the floor plan to compare all six tables at home. Direct links to a room, journey, seat or part go straight to the requested scene.
 
 ## 水瀨川 · Room 01
 
@@ -18,7 +18,7 @@ The simulator includes a multilingual train album, a 2D fallback, 3D cab and car
 
 [進入瑞士山線](https://swchen44.github.io/n-gauge-simulator/?room=02)或[搭冰河特快](https://swchen44.github.io/n-gauge-simulator/?room=02&journey=ascent)。四條環線跨越三層地形，從木棧橋上山，經岩廊、瀑布和鐘堡。可在「家中試擺」輸入房間尺寸，從配件圖鑑找到支架、橋材、切割圖與包裝數。[山線導覽](https://swchen44.github.io/n-gauge-simulator/falkental/)附有月台試擺、影片與圖面。也可下載[鷹谷隨行包](https://swchen44.github.io/n-gauge-simulator/falkental-02.zip)離線遊玩。
 
-[Falkental](https://swchen44.github.io/n-gauge-simulator/?room=02&lang=en) adds [17 playable journeys](https://swchen44.github.io/n-gauge-simulator/falkental/?lang=en#trips), a [floor planner for all five tables](https://swchen44.github.io/n-gauge-simulator/?room=02&guide&space&lang=en) and a cutting list for scratch-built structures. Next checks include iOS hardware, physical trials of the steepest curve and the approaches to the timber trestle, and supplier confirmation.
+[Falkental](https://swchen44.github.io/n-gauge-simulator/?room=02&lang=en) adds [17 playable journeys](https://swchen44.github.io/n-gauge-simulator/falkental/?lang=en#trips), a [floor planner for all six tables](https://swchen44.github.io/n-gauge-simulator/?room=02&guide&space&lang=en) and a cutting list for scratch-built structures. Next checks include iOS hardware, physical trials of the steepest curve and the approaches to the timber trestle, and supplier confirmation.
 
 ## 阿里山 · Room 03
 
@@ -43,6 +43,14 @@ The simulator includes a multilingual train album, a 2D fallback, 3D cab and car
 [London Bellcourt](https://swchen44.github.io/n-gauge-simulator/?room=05&lang=en) brings two steam trains to a fictional London station in 1905. Watch the time ball fall at one o’clock, cross the Thames or [walk under the railway arches](https://swchen44.github.io/n-gauge-simulator/?room=05&walk=street&lang=en). [Room notes](https://github.com/swchen44/n-gauge-simulator/blob/main/docs/BELLCOURT.md)
 
 [行車實錄 · Film](https://swchen44.github.io/n-gauge-simulator/bellcourt-05.mp4) · [離線隨行包 · ZIP](https://swchen44.github.io/n-gauge-simulator/bellcourt-05.zip) · [手冊 · PDF](https://swchen44.github.io/n-gauge-simulator/bellcourt-05.pdf) · [配件 · Parts](https://swchen44.github.io/n-gauge-simulator/bellcourt-parts.csv) · [位置 · Locations](https://swchen44.github.io/n-gauge-simulator/bellcourt-positions.csv) · [裁切表 · Track cuts](https://swchen44.github.io/n-gauge-simulator/bellcourt-track.csv)
+
+## 美國西部・紅岩 · Room 06
+
+搭上[阿布奎基 17:15 出發的超級酋長號](https://swchen44.github.io/n-gauge-simulator/?room=06&journey=sundown&lang=zh-TW)，從玻璃穹頂看夕陽落在紅岩上。到[乾河谷鋼橋](https://swchen44.github.io/n-gauge-simulator/?room=06&journey=steelmeet)看兩列車會車，或換到[貨列守車](https://swchen44.github.io/n-gauge-simulator/?room=06&journey=cupola)往前看。開啟[配件圖鑑](https://swchen44.github.io/n-gauge-simulator/?room=06&guide&part=24-825)，逐一核對桌下四個延長線接頭。
+
+[Red Mesa](https://swchen44.github.io/n-gauge-simulator/?room=06&lang=en) brings New Mexico to a 5.26 × 2.06 m table. Try ten journeys, including a sunset ride in the dome, a seat in the diner and a heritage excursion behind No. 2926. The [room guide](https://github.com/swchen44/n-gauge-simulator/blob/main/docs/RED-MESA.md) explains the parts estimates, model train sets and historical references.
+
+[行車實錄 · Film](https://swchen44.github.io/n-gauge-simulator/red-mesa-06.mp4) · [離線包 · ZIP](https://swchen44.github.io/n-gauge-simulator/red-mesa-06.zip) · [手冊 · PDF](https://swchen44.github.io/n-gauge-simulator/red-mesa-06.pdf) · [配件 · Parts](https://swchen44.github.io/n-gauge-simulator/red-mesa-parts.csv) · [位置 · Locations](https://swchen44.github.io/n-gauge-simulator/red-mesa-positions.csv) · [鋪軌 · Track](https://swchen44.github.io/n-gauge-simulator/red-mesa-track.csv)
 
 ## 建議下一步 · Proposed work
 

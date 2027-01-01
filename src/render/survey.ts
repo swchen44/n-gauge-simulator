@@ -55,6 +55,11 @@ export function shapeOf(stage:Stage,item:Item){
   }else if(item.sku==='24-818'){
     center.set(...item.pos)
     size.set(16,6,16)
+  }else if(item.key.startsWith('X-NM-')||item.key.startsWith('P-NM-DC-')){
+    // The visible datum is the connector or enclosure, even if a lead
+    // continuing out of view is electrically part of that same piece.
+    center.set(...item.pos)
+    size.set(...item.size)
   }
   return {size,center,visible:!!box||!!item.moving}
 }

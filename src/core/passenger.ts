@@ -46,7 +46,8 @@ export class Passenger {
   private get eye(){return lerp(this.seat.y,this.room.standing-this.deck,this.rise)}
   get y(){
     const {seat,room}=this,shelf=room.row?.shelf
-    const high=shelf?lerp(room.high,shelf.y,smooth(shelf.z-1.4,shelf.z,Math.abs(this.z))):room.high
+    const ceiling=room.well&&room.well.drop<0?room.high+room.well.drop-this.deck:room.high
+    const high=shelf?lerp(ceiling,shelf.y,smooth(shelf.z-1.4,shelf.z,Math.abs(this.z))):ceiling
     const low=lerp(room.row?.low??seat.y-1.53,room.standing-2.25-this.deck,this.rise)
     return clamp(this.eye+this.lift,low,high)
   }

@@ -57,8 +57,8 @@ publicFiles.set(zipName,current?bytes:updatedArchive())
 publicFiles.set('.nojekyll','')
 publicFiles.set('robots.txt','User-agent: *\nAllow: /\n')
 const alpineLink='<a href="falkental/">鷹谷 · Falkental 02</a>'
-const forestLink='<a href="?room=03">阿里山 · Alishan 03</a>'
-const newRooms='<a href="?room=04">敘爾特 · Sylt 04</a><a href="?room=05">鐘庭 · Bellcourt 05</a>'
+const forestLink='<a href="./?room=03">阿里山 · Alishan 03</a>'
+const newRooms='<a href="./?room=06">紅岩 · Red Mesa 06</a><a href="./?room=04">敘爾特 · Sylt 04</a><a href="./?room=05">鐘庭 · Bellcourt 05</a>'
 const docLinks=newRooms+forestLink+alpineLink+'<a href="https://www.playdrop.ai/@swchen/n-gauge-simulator">PlayDrop ↗</a><a href="plan/">開發計畫 · Roadmap</a><a href="'+repo+'">GitHub ↗</a>'
 const filmLink='<a href="journey.html">行車實錄 · Watch</a>'
 const packLink='<a href="'+zipName+'">隨行包 · ZIP</a>'
@@ -135,7 +135,7 @@ header .wrap{gap:12px;flex-wrap:wrap;justify-content:space-between;padding-block
 <main class="paper">
 <a href="../?ride=383&amp;car=1&amp;aisle"><img class="rail" src="../photos/farewell.webp" alt="383 系駛過水瀨川站月台"></a>
 ${plan}
-<footer><a href="../?room=05&journey=meet">橋上會車 · Bellcourt 05</a><a href="../?room=04">敘爾特 · Sylt 04</a><a href="../?room=03">阿里山 · Alishan 03</a>${alpineLink.replace('href="','href="../')}<a href="../journey.html">行車實錄 · Watch</a><a href="../Guide.html">操作 · Guide</a><a href="../${zipName}">ZIP ↓</a><a href="${repo}">GitHub ↗</a></footer></main>
+<footer><a href="../?room=06&journey=sundown">紅岩落日 · Red Mesa 06</a><a href="../?room=05&journey=meet">橋上會車 · Bellcourt 05</a><a href="../?room=04">敘爾特 · Sylt 04</a><a href="../?room=03">阿里山 · Alishan 03</a>${alpineLink.replace('href="','href="../')}<a href="../journey.html">行車實錄 · Watch</a><a href="../Guide.html">操作 · Guide</a><a href="../${zipName}">ZIP ↓</a><a href="${repo}">GitHub ↗</a></footer></main>
 </body></html>
 `)
 {
@@ -180,7 +180,9 @@ else{
 for(const [name,files] of [
   ['Sylt-04',{'Sylt-04.pdf':'sylt-04.pdf','N-04-zh-TW.csv':'sylt-parts.csv','N-04-positions-zh-TW.csv':'sylt-positions.csv'}],
   ['Bellcourt-05',{'London-05.pdf':'bellcourt-05.pdf','N-05-zh-TW.csv':'bellcourt-parts.csv',
-    'N-05-positions-zh-TW.csv':'bellcourt-positions.csv','N-05-PECO-SL-300F-zh-TW.csv':'bellcourt-track.csv'}]
+    'N-05-positions-zh-TW.csv':'bellcourt-positions.csv','N-05-PECO-SL-300F-zh-TW.csv':'bellcourt-track.csv'}],
+  ['Red-Mesa-06',{'Red-Mesa-06.pdf':'red-mesa-06.pdf','N-06-zh-TW.csv':'red-mesa-parts.csv',
+    'N-06-positions-zh-TW.csv':'red-mesa-positions.csv','N-06-track-zh-TW.csv':'red-mesa-track.csv'}]
 ]){
   const archive=await readFile('dist/'+name+'.zip'),tree=unzipSync(archive)
   assert.ok(game.equals(tree[name+'/index.html'])&&phone.equals(tree[name+'/Phone.mjs']),'Refresh the travel kits with npm run pages:kits')

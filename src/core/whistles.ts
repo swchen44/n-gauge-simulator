@@ -15,6 +15,7 @@ export const reeds:Record<Voice,Recipe>={
   reed:    {pipes:[453,466],            spectrum:[.89,.68,.42,.13,.13,.07], attack:.019,air:.055,sag:.014,flutter:4,fall:.021,time:.54},
   electric:{pipes:[329,413],            spectrum:[1,.17,.37,.12,.08,.08],   attack:.023,air:.034,sag:.022,flutter:2,fall:.039,time:.66},
   bullet:  {pipes:[515,650,777],        spectrum:[1,.18,.07,.04],           attack:.056,air:.091,sag:.041,flutter:3,fall:.049,time:.86,delay:.039},
+  warbonnet:{pipes:[311,392,466],spectrum:[.73,.99,.5,.32,.42,.29,.11,.18,.1],attack:.083,air:.23,sag:.043,flutter:4.6,fall:.082,time:1.16},
   diesel:  {pipes:[247,310,368,436],    spectrum:[.8,.82,.43,.24,.28,.21,.14,.16,.11],attack:.048,air:.17,sag:.063,flutter:5,fall:.065,time:.94},
   bell:    {pipes:[587,881],            spectrum:[1,.18,.09,.04,.027],     attack:.028,air:.017,sag:.009,flutter:2,fall:.031,time:.57,delay:.118},
   shunter: {pipes:[384],                spectrum:[.92,.51,.19,.23,.16,.13,.09],attack:.034,air:.121,sag:.052,flutter:8,fall:.089,time:.47}

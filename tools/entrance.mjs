@@ -42,7 +42,7 @@ const waitMenu=async p=>{
   await p.evaluate(()=>Promise.all([...document.images].map(i=>i.decode())))
   const initial=await p.evaluate(()=>[!!window.game,!!window.guide,window.contexts,
     [...document.querySelectorAll('#entrance [data-visit] img')].map(n=>n.naturalWidth)])
-  assert.deepEqual(initial,[false,false,0,[1246,1246,1246,1246,1246]])
+  assert.deepEqual(initial,[false,false,0,[1246,1246,1246,1246,1246,1246]])
 }
 const portrait=async(p,width,height)=>p.setViewportSize({width,height})
 try{
@@ -92,6 +92,7 @@ try{
   await p.selectOption('#space select','03')
   await p.selectOption('#space select','04')
   await p.selectOption('#space select','05')
+  await p.selectOption('#space select','06')
   await p.tap('#space [data-dismiss]')
   await waitMenu(p)
   await portrait(p,390,844)
@@ -137,6 +138,13 @@ try{
   assert.deepEqual(await state(),['05','STAR',60,'fr',0])
   await shot('entered-05')
   report.opened.push(await state())
+  await p.reload()
+  await waitMenu(p)
+  await p.keyboard.press('6')
+  await p.waitForFunction(()=>window.game?.ready&&game.rail.time>.1)
+  assert.deepEqual(await state(),['06','CHIEF',60,'fr',0])
+  await shot('entered-06')
+  report.opened.push(await state())
   await p.close()
   const fallback=await prepare(true)
   await portrait(fallback,390,844)
@@ -168,10 +176,15 @@ try{
   await fallback.tap('[data-visit="05"]')
   await fallback.waitForFunction(()=>window.guide?.bill)
   assert.deepEqual(await fallback.evaluate(()=>[guide.bill.rows.get('bc-goods').locations.length,guide.failed,!!window.game]),[13,true,false])
+  await fallback.reload()
+  await waitMenu(fallback)
+  await fallback.tap('[data-visit="06"]')
+  await fallback.waitForFunction(()=>window.guide?.bill)
+  assert.deepEqual(await fallback.evaluate(()=>[guide.bill.rows.get('20-160').locations.length,guide.failed,!!window.game]),[48,true,false])
   report.fallback=true
   assert.deepEqual(report.errors,[])
   assert.equal(report.issues.length,0,JSON.stringify(report.issues.slice(0,4)))
-  console.log(report.engine,report.layouts,'menu layouts, five selections, refresh, language, rotation, floor plan and 2D fallback passed')
+  console.log(report.engine,report.layouts,'menu layouts, six selections, refresh, language, rotation, floor plan and 2D fallback passed')
 }finally{
   await b.close()
   await save(join(dir,'report.json'),report)

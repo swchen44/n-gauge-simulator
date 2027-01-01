@@ -17,7 +17,7 @@ try{
   p.on('response',r=>{if(r.status()>=400)result.errors.push([r.status(),r.url()])})
   p.on('pageerror',e=>result.errors.push(e.message))
   p.on('requestfailed',r=>{if(!r.failure()?.errorText.includes('ABORTED'))result.blocked.push(r.url())})
-  // The five-room HTML exceeds the default inspector cache. Keep the
+  // The six-room HTML exceeds the default inspector cache. Keep the
   // actual navigation response so slow connections need only one download.
   const built=await readFile(local)
   const network=await p.context().newCDPSession(p)
@@ -46,11 +46,11 @@ try{
   result.readback=retained?'Chrome':result.readback||'Playwright'
   assert.ok(served.equals(built),'Deployed HTML differs from built player')
   await p.waitForSelector('#entrance')
-  assert.deepEqual(await p.locator('#entrance [data-visit]').evaluateAll(rooms=>rooms.map(r=>r.dataset.visit)),['01','02','03','04','05'])
+  assert.deepEqual(await p.locator('#entrance [data-visit]').evaluateAll(rooms=>rooms.map(r=>r.dataset.visit)),['01','02','03','04','05','06'])
   assert.ok(await p.evaluate(()=>!window.game&&!window.guide))
   await shot('rooms')
   await p.locator('#entrance [data-visit="01"]').click()
-  result.steps.push('Choose Minasegawa from four photos')
+  result.steps.push('Choose Minasegawa from six photos')
   await p.waitForFunction(()=>window.game?.ready&&game.rail.time>1.3)
   result.player=await p.evaluate(()=>[game.rail.active.stock.id,game.studio.speed,game.stage.renderer.getContext().getError(),game.rail.time])
   assert.deepEqual(result.player.slice(0,3),['383',60,0])
@@ -86,6 +86,18 @@ try{
   await p.click('[data-bell=lift]')
   await p.waitForFunction(()=>game.ground.state.roofOpen)
   result.steps.push('Enter Bellcourt, return from the Tidemere Star and lift the roof')
+  await p.goto(new URL('?room=06&journey=sundown&lang=zh-TW',root).href)
+  await p.waitForFunction(()=>window.game?.ready&&game.rail.time>.2)
+  await p.waitForSelector('.mesaTicket')
+  assert.deepEqual(await p.evaluate(()=>[game.rail.layout.id,game.rail.active.stock.id,game.rail.active.chosenCar,game.camera.mode]),['06','CHIEF',6,'window'])
+  await shot('red-mesa')
+  await p.click('#mesaDock [data-do=return]')
+  await p.waitForFunction(()=>game.camera.view==='depot')
+  assert.equal(await p.evaluate(()=>game.stage.renderer.getContext().getError()),0)
+  await p.goto(new URL('?guide&room=06&part=24-825&lang=en',root).href)
+  await p.waitForFunction(()=>window.guide?.parts?.item)
+  assert.deepEqual(await p.evaluate(()=>[guide.parts.sku,guide.parts.current.used]),['24-825',4])
+  result.steps.push('Board the Super Chief dome, return to the depot and find all four extensions in the guide')
   await p.goto(new URL('Album.html?lang=ja#trains/52',root).href)
   await p.waitForSelector('#aisle')
   assert.equal(await p.locator('#roster button').count(),53)
@@ -113,10 +125,21 @@ try{
       [...document.querySelectorAll('.plan-links a,main h1 span,main h2 span')].every(el=>
         el.scrollWidth<=el.clientWidth+1&&el.getBoundingClientRect().right<=innerWidth)), 'Plan layout at '+width)
   }
+  for(const file of ['red-mesa-06.mp4','red-mesa-06.pdf','red-mesa-06.zip','red-mesa-parts.csv','red-mesa-positions.csv','red-mesa-track.csv']){
+    const link=p.locator('a[href="../'+file+'"]').first()
+    const url=await link.evaluate(a=>a.href)
+    assert.equal(url,new URL(file,root).href)
+    const download=await p.request.head(url)
+    assert.ok(download.ok(),file+' '+download.status())
+  }
   await shot('plan')
   result.steps.push('Phone roadmap')
   await p.goto(new URL('journey.html?lang=fr',root).href)
   await p.waitForFunction(()=>document.querySelector('video').readyState>=1)
+  for(const room of ['03','04','05','06']){
+    const link=p.locator('footer a[href$="?room='+room+'"]')
+    assert.equal(await link.evaluate(a=>a.href),new URL('?room='+room,root).href)
+  }
   assert.equal(await p.locator('#chapters button').count(),9)
   await p.locator('#chapters button').nth(6).click()
   await p.waitForFunction(()=>document.querySelector('video').currentTime>53)

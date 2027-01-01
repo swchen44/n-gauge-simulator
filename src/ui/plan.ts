@@ -11,6 +11,7 @@ import {roads} from '../rooms/05/tracks.ts'
 import { byCut as forestCuts } from '../rooms/03/schedule.ts'
 import { yards } from '../rooms/03/alignment.ts'
 import { bridges,tails } from '../rooms/03/tracks.ts'
+import {drawMesa} from '../rooms/06/chart.ts'
 import {drawTidalChart} from '../rooms/04/chart.ts'
 import { byCut } from '../rooms/02/schedule.ts'
 
@@ -77,6 +78,7 @@ export function plan(canvas:HTMLCanvasElement,rail:Railway,locations?:Installati
     if(rail.layout.id==='04'&&!locations)drawTidalChart(g,rail)
     else{g.fillStyle='#e4e2cd';g.fillRect(-w*.5,-d*.5,w,d)}
   }
+  if(rail.layout.id==='06'&&!locations)drawMesa(g,u)
   if(rail.layout.id==='05'){
     if(!locations){
       // Use the same water boundaries and buildings as the board.
@@ -98,7 +100,7 @@ export function plan(canvas:HTMLCanvasElement,rail:Railway,locations?:Installati
     }
     for(const p of roads)line(p,'#887665',1.12)
   }
-  const dual=rail.layout.id==='05'
+  const dual=['05','06'].includes(rail.layout.id)
   const routes=rim?[...rail.layout.circuits].sort((a,b)=>+(a.id===rail.selected)-+(b.id===rail.selected)):rail.layout.circuits
   for(const r of routes) {
     const color=locations?'#a8ac9e':r.color
