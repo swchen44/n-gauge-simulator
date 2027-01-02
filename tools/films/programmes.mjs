@@ -40,10 +40,26 @@ export const ofoten=[
  [42,'BY THE FIRE    /    GÁTTERAK','在營火邊等候'],
  [46,'N GAUGE SIMULATOR    /    07','雪夜的觀景台']
 ]
+export const maeklong=[
+ [0,'MAE KLONG    /    11:30','美功・火車穿過市場'],
+ [7,'ROM HUP    /    27 PAIRS','車頭前方收棚，車尾過後開市'],
+ [12,'CAR 02    /    WINDOW SEAT','第二車窗邊的水果攤'],
+ [16,'ON FOOT    /    ROM HUP','下車逛逛收傘市場'],
+ [20,'NKF    /    1227','換到 1227 號的駕駛座'],
+ [25,'ORCHARD CANAL    /    LONG-TAIL BOATS','椰林水巷與長尾船'],
+ [30,'GOLDEN CHEDI    /    TEMPLE COURT','金色佛塔旁的廟埕'],
+ [34,'PLA    /    SALT PANS','水藍號駛過鹽田'],
+ [39,'BAN LAEM    /    MAHA CHAI','兩列火車，隔一條河'],
+ [45,'THA CHIN    /    FERRY','搭渡船到對岸換車'],
+ [50,'MAHA CHAI    /    FISH MARKET','馬哈猜・清晨魚市'],
+ [55,'MAE KLONG    /    EVENING','夜色裡的美功車站'],
+ [60,'N GAUGE SIMULATOR    /    08','柚木房間裡的泰國鐵道']
+]
 export function programme(id){
+  if(id==='08')return {chapters:maeklong,duration:65,name:'Mae-Klong',title:'泰國・美功鐵道市場'}
   if(id==='07')return {chapters:ofoten,duration:52,name:'Ofoten',title:'北歐・極光雪國鐵道'}
   if(id==='06')return {chapters:mesa,duration:32,name:'Red-Mesa',title:'美國西部・紅岩落日'}
   if(id==='05')return {chapters:bellcourt,duration:18,name:'Bellcourt',title:'倫敦・鐘庭與星潮號'}
   if(id==='04')return {chapters:sylt,duration:72,name:'Sylt',title:'德國北海・潮汐鐵道'}
-  throw Error('Choose room 04, 05, 06 or 07')
+  throw Error('Choose room 04, 05, 06, 07 or 08')
 }

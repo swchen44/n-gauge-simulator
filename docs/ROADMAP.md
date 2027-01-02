@@ -4,9 +4,9 @@
 
 ## 選擇模型室 · Room selection
 
-從[一般入口](https://swchen44.github.io/n-gauge-simulator/)或 PlayDrop 開始，每次都能先看七間模型室的照片。點照片選房，或打開「家中試擺」比較七張模型桌的大小。選好房間後才載入 3D 場景。
+從[一般入口](https://swchen44.github.io/n-gauge-simulator/)或 PlayDrop 開始，每次都能先看八間模型室的照片。點照片選房，或打開「家中試擺」比較八張模型桌的大小。選好房間後才載入 3D 場景。
 
-Choose a photo at startup, or use the floor plan to compare all seven tables at home. Direct links to a room, journey, seat or part go straight to the requested scene.
+Choose a photo at startup, or use the floor plan to compare all eight tables at home. Direct links to a room, journey, seat or part go straight to the requested scene.
 
 ## 水瀨川 · Room 01
 
@@ -18,7 +18,7 @@ The simulator includes a multilingual train album, a 2D fallback, 3D cab and car
 
 [進入瑞士山線](https://swchen44.github.io/n-gauge-simulator/?room=02)或[搭冰河特快](https://swchen44.github.io/n-gauge-simulator/?room=02&journey=ascent)。四條環線跨越三層地形，從木棧橋上山，經岩廊、瀑布和鐘堡。可在「家中試擺」輸入房間尺寸，從配件圖鑑找到支架、橋材、切割圖與包裝數。[山線導覽](https://swchen44.github.io/n-gauge-simulator/falkental/)附有月台試擺、影片與圖面。也可下載[鷹谷隨行包](https://swchen44.github.io/n-gauge-simulator/falkental-02.zip)離線遊玩。
 
-[Falkental](https://swchen44.github.io/n-gauge-simulator/?room=02&lang=en) adds [17 playable journeys](https://swchen44.github.io/n-gauge-simulator/falkental/?lang=en#trips), a [floor planner for all seven tables](https://swchen44.github.io/n-gauge-simulator/?room=02&guide&space&lang=en) and a cutting list for scratch-built structures. Next checks include iOS hardware, physical trials of the steepest curve and the approaches to the timber trestle, and supplier confirmation.
+[Falkental](https://swchen44.github.io/n-gauge-simulator/?room=02&lang=en) adds [17 playable journeys](https://swchen44.github.io/n-gauge-simulator/falkental/?lang=en#trips), a [floor planner for all eight tables](https://swchen44.github.io/n-gauge-simulator/?room=02&guide&space&lang=en) and a cutting list for scratch-built structures. Next checks include iOS hardware, physical trials of the steepest curve and the approaches to the timber trestle, and supplier confirmation.
 
 ## 阿里山 · Room 03
 
@@ -59,6 +59,14 @@ The simulator includes a multilingual train album, a 2D fallback, 3D cab and car
 [Ofoten](https://swchen44.github.io/n-gauge-simulator/?room=07&lang=en) has eight journeys, a walk from Katterat station and a choice of 12, 24, 36 or 68 ore wagons. [Watch the trains meet](https://swchen44.github.io/n-gauge-simulator/?journey=fjordmeet&lang=en) or consult the [illustrated guide](https://github.com/swchen44/n-gauge-simulator/blob/main/docs/OFOTEN.md#english) for model dimensions and track planning.
 
 [行車實錄 · Film](https://swchen44.github.io/n-gauge-simulator/ofoten-07.mp4) · [離線包 · ZIP](https://swchen44.github.io/n-gauge-simulator/ofoten-07.zip) · [手冊 · PDF](https://swchen44.github.io/n-gauge-simulator/ofoten-07.pdf) · [配件 · Parts](https://swchen44.github.io/n-gauge-simulator/ofoten-parts.csv) · [位置 · Locations](https://swchen44.github.io/n-gauge-simulator/ofoten-positions.csv) · [鋪軌 · Track](https://swchen44.github.io/n-gauge-simulator/ofoten-track.csv) · [高程 · Elevation](https://swchen44.github.io/n-gauge-simulator/ofoten-profile.csv) · [供電 · Feeders](https://swchen44.github.io/n-gauge-simulator/ofoten-feeders.csv)
+
+## 泰國美功鐵道市場 · Room 08
+
+搭上[美功 1227 號](https://swchen44.github.io/n-gauge-simulator/?journey=umbrella&lang=zh-TW)，看 27 對棚架依次收起。到[尾車回望](https://swchen44.github.io/n-gauge-simulator/?journey=lastmarket&lang=zh-TW)，看一籃籃水果回到路旁。也可以[步行逛市場](https://swchen44.github.io/n-gauge-simulator/?walk=stallwalk&lang=zh-TW)，再從班廉[搭渡船](https://swchen44.github.io/n-gauge-simulator/?walk=ferry&lang=zh-TW)去馬哈猜轉乘。試作時可從[攤位圖鑑](https://swchen44.github.io/n-gauge-simulator/?guide&part=mk-stall&lang=zh-TW)核對 54 個攤位的配置，先做一對棚架，實測推車和車廂的間隙。
+
+[Mae Klong](https://swchen44.github.io/n-gauge-simulator/?room=08&lang=en) has nine journeys, a walk through the market and a ferry between two independent lines. The [model guide](https://github.com/swchen44/n-gauge-simulator/blob/main/docs/MAE-KLONG.md#english) explains the 9 mm track plan, the rolling stock and the workshop parts.
+
+[行車實錄 · Film](https://swchen44.github.io/n-gauge-simulator/mae-klong-08.mp4) · [離線包 · ZIP](https://swchen44.github.io/n-gauge-simulator/mae-klong-08.zip) · [手冊 · PDF](https://swchen44.github.io/n-gauge-simulator/mae-klong-08.pdf) · [配件 · Parts](https://swchen44.github.io/n-gauge-simulator/mae-klong-parts.csv) · [位置 · Locations](https://swchen44.github.io/n-gauge-simulator/mae-klong-positions.csv) · [鋪軌 · Track](https://swchen44.github.io/n-gauge-simulator/mae-klong-track.csv) · [高程 · Elevation](https://swchen44.github.io/n-gauge-simulator/mae-klong-profile.csv) · [供電 · Feeders](https://swchen44.github.io/n-gauge-simulator/mae-klong-feeders.csv)
 
 ## 建議下一步 · Proposed work
 

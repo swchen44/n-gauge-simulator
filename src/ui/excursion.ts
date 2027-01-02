@@ -4,12 +4,18 @@ import {clamp} from '../core/geometry.ts'
 import {timeText} from '../core/studio.ts'
 import {tr,type Lang} from '../i18n/index.ts'
 import type {CameraRig} from '../render/camera.ts'
+import {DeltaWalk,type DeltaTrip} from '../rooms/08/walk.ts'
 import {ArcticWalk} from '../rooms/07/walk.ts'
 import {LondonWalk,londonView,type LondonPath} from '../rooms/05/walk.ts'
 import {Walkway,type Walk} from '../rooms/03/walk.ts'
 import {icon,type Icon} from './marks.ts'
 
 const captions={
+  stallwalk:['穿過收傘市場','Through the market'],
+  ferry:['塔欽河渡船','Tha Chin ferry'],
+  transfer:['轉乘對岸列車','Board across the river'],
+  crossAgain:['再次搭船','Cross again'],
+  voyage:['渡船進度','Ferry progress'],
   aurorawalk:['卡特拉特・極光步道','Katterat · Aurora walk'],
   street:['麵包巷橋下','Under Baker’s Yard viaduct'],
   square:['鐘庭大階梯','Bellcourt grand staircase'],
@@ -40,7 +46,7 @@ const distance=(points:Map<number,Point>)=>{
 }
 
 export class Excursion {
-  path:Walkway|LondonWalk|ArcticWalk
+  path:Walkway|LondonWalk|ArcticWalk|DeltaWalk
   root=document.createElement('dialog')
   progress=0
   time=-33
@@ -61,22 +67,24 @@ export class Excursion {
   private strafe=0
   get moving(){return this.playing||this.step!==0}
   private label=(key:Label)=>tr(captions[key],this.lang)
-  constructor(kind:Walk|LondonPath|'aurorawalk',c:CameraRig,l:Lang,sound:RoomSound,done:(travel:boolean)=>void){
+  constructor(kind:Walk|LondonPath|'aurorawalk'|DeltaTrip,c:CameraRig,l:Lang,sound:RoomSound,done:(travel:boolean)=>void){
     this.c=c;this.lang=l;this.done=done
-    const north=kind==='aurorawalk',london=!north&&kind!=='grove'&&kind!=='sunrise'
-    this.path=north?new ArcticWalk():london?new LondonWalk(kind):new Walkway(kind)
+    const delta=kind==='stallwalk'||kind==='ferry',boat=kind==='ferry'
+    const north=kind==='aurorawalk',london=!delta&&!north&&kind!=='grove'&&kind!=='sunrise'
     const {root}=this,sky=kind==='sunrise'
-    const t=(key:Label)=>this.label(north&&key==='skip'?'deck':key)
+    const t=(key:Label)=>this.label(north&&key==='skip'?'deck':
+      boat&&key==='board'?'transfer':boat&&key==='walk'?'crossAgain':boat&&key==='progress'?'voyage':key)
     this.restore=c.bookmark()
     this.paused=c.rail.paused
     c.cancelMotion()
+    this.path=delta?new DeltaWalk(kind,c.rail):north?new ArcticWalk():london?new LondonWalk(kind):new Walkway(kind)
     if(!london)c.rail.paused=true
-    c.preset(north?'aurorahill':london?londonView[kind]:sky?'sunrise':'giants',true)
+    c.preset(delta?boat?'thachin':'romhub':north?'aurorahill':london?londonView[kind]:sky?'sunrise':'giants',true)
     root.id='footpath'
     root.setAttribute('aria-label',t(kind))
     const btn=(key:Label,image:Icon,show=true)=>`<button data-foot="${key}" type="button" aria-label="${t(key)}" title="${t(key)}">${icon(image)}${show?'<span>'+t(key)+'</span>':''}</button>`
     root.innerHTML=`<div class="walk-glass"></div><header>
-      <strong>${icon(sky?'dawn':'walk',24)}<span>${t(kind)} <small>${north?'373 m':london?'1905':sky?'2,451 m':'2,138 m'}</small></span></strong>
+      <strong>${icon(boat?'ferry':sky?'dawn':'walk',24)}<span>${t(kind)} <small>${this.path instanceof DeltaWalk?boat?this.path.destination==='B'?'A → B':'B → A':'แม่กลอง':north?'373 m':london?'1905':sky?'2,451 m':'2,138 m'}</small></span></strong>
       ${sky?'<span class="walk-time">'+t('preview')+' <time></time></span>':''}<button type="button" data-foot="sound"></button>${btn('hide','hide',false)}
       ${btn('return','leave')}</header>
       <footer>
@@ -84,11 +92,12 @@ export class Excursion {
         <div class="walk-buttons">${btn('pause','pause',false)}
         <input type="range" min="0" max="1000" value="0" aria-label="${t('progress')}">
         ${btn('centre','locate',false)}
-        ${sky||north?btn('skip','dawn'):''}${btn('watch','reset')+btn('walk','walk')}
-        ${btn(london||north?'board':sky?'descend':'climb',london||north?'window':'cab')}</div>
+        ${sky||north?btn('skip','dawn'):''}${btn('watch','reset')+btn('walk',boat?'ferry':'walk')}
+        ${btn(london||north||delta?'board':sky?'descend':'climb',london||north||delta?'window':'cab')}</div>
       </footer>`
     root.querySelector<HTMLElement>('[data-foot=watch]')!.hidden=true
     root.querySelector<HTMLElement>('[data-foot=walk]')!.hidden=true
+    if(this.path instanceof DeltaWalk&&!this.path.canBoard)root.querySelector<HTMLElement>('[data-foot=board]')!.hidden=true
     document.body.appendChild(root)
     this.slider=root.querySelector('input')!
     this.slider.addEventListener('input',()=>{
@@ -176,12 +185,16 @@ export class Excursion {
     c.signal.addEventListener('abort',this.remove,{once:true})
     root.showModal();root.focus({preventScroll:true});this.render(0)
   }
-  private remove=()=>this.root.remove()
+  private remove=()=>{
+    if(this.path instanceof DeltaWalk){this.path.finish();this.c.rail.paused=this.paused}
+    this.root.remove()
+  }
   private end(travel:boolean){
     const c=this.c
     if(!this.root.open)return
     c.signal.removeEventListener('abort',this.remove)
     c.stage.uniform.uWalkTime.value=0
+    if(this.path instanceof DeltaWalk)this.path.finish(travel)
     this.root.close();this.remove()
     c.rail.paused=this.paused
     this.restore()

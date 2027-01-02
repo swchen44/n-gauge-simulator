@@ -1,3 +1,4 @@
+import maeklong from './maeklong.json' with {type:'json'}
 import ofoten from './ofoten.json' with {type:'json'}
 import mesa from './mesa.json' with {type:'json'}
 import london from './bellcourt.json' with {type:'json'}
@@ -29,7 +30,7 @@ export function languageOf(value:string|null):Lang|undefined{
   if(index>=0)return index as Lang
 }
 type Pair=readonly string[]
-export const lexicon:Record<string,readonly string[]>={...ui,...station,...collection,...products,...alps,...forest,...tides,...london,...mesa,...ofoten}
+export const lexicon:Record<string,readonly string[]>={...ui,...station,...collection,...products,...alps,...forest,...tides,...london,...mesa,...ofoten,...maeklong}
 export function carName(i:number,l:Lang){
   return ['第 '+i+' 車','Car '+i,i+'号車','第 '+i+' 车','Coche '+i,'Carro '+i,
     'Voiture '+i,'Wagen '+i,'Carrozza '+i,'Вагон '+i][l]
@@ -45,7 +46,12 @@ function carNote(en:string,l:Lang){
 // Keep the cut ID, stock number and signal ID identical to the drawing.
 // Names can occur in both live location labels and the offline snapshot.
 function railNote(en:string,l:Lang){
-  const cut=en.match(/^([A-Z]\d?-\d+) · #(\d+) · ([\d.]+ mm)$/)
+  const pair=en.match(/^Pair (\d+)( · .+)$/)
+  if(pair){
+    const n=pair[1]
+    return [n+'組目','第 '+n+' 对','Par '+n,'Par '+n,'Paire '+n,'Paar '+n,'Coppia '+n,'Пара '+n][l-2]+pair[2]
+  }
+  const cut=en.match(/^((?:MK-)?[A-Z]\d?-\d+) · #(\d+) · ([\d.]+ mm)$/)
   if(cut)return [cut[1],word('Stock length no.',l)+' '+cut[2],cut[3]].join(' · ')
   const label=en.match(/^(.+) · ([A-Z]-?\d+)$/)
   if(label)return word(label[1],l)+' · '+label[2]

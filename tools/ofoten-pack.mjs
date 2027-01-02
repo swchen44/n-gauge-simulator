@@ -37,7 +37,7 @@ for(const [id,zh,en,arg] of shortcuts){
 files.set('Phone.mjs',await portablePhone())
 const notes=`極光雪國鐵道　　N Gauge Simulator　　07
 
-請解壓縮整個資料夾，開啟 Ofoten.html，或用 index.html 進入七房選單。
+請解壓縮整個資料夾，開啟 Ofoten.html，或用 index.html 進入八房選單。
 第一次搭車建議開 Aurora.html。坐在第二車看極光，抵站後按「已到站・前往營火」。
 要直接散步，開 Boardwalk.html。點「坐進車廂」繼續乘車。
 手機或平板請橫放，拖曳環看，雙指移動或縮放。舊裝置可在設定選擇節能畫質。
@@ -58,7 +58,7 @@ N-07-feeders-zh-TW.csv　　兩圈各 4 路，表中列出成對的饋電線長�
 位置表同時列出桌面中心座標與距左、後緣的距離。自製件與施工用量為估算。
 軌道與橋墩請試排，牽引、車體淨空與配電需用實物核對。
 
-Extract the complete folder and open Ofoten.html. Open index.html for all seven rooms.
+Extract the complete folder and open Ofoten.html. Open index.html for all eight rooms.
 Aurora.html starts on board. At Katterat choose the walk to the fire, then take a window seat.
 Ofoten-Parts.html opens the illustrated plan without WebGL. All shortcuts work offline.
 The guide and included CSVs use Traditional Chinese. Choose a language in the player for localised exports.

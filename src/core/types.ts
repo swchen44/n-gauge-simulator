@@ -15,6 +15,8 @@ export type Circuit={
   otherStops?:Stop[]
   signals?:{s:number,dir:number,side:number,id:string}[]
   tunnelFollow?:boolean
+  /** Speed in km/h, measured from first axle approach through tail clearance. */
+  slowSections?:{from:number,to:number,speed:number}[]
   /** A glazed station needs camera clearance without darkening the cars. */
   shed?:[number,number]
   /** Local camera range and rotation around the leading vehicle. */
@@ -22,7 +24,7 @@ export type Circuit={
   /** Physical rail lengths, sorted by start chainage, when they span several path elements. */
   railCuts?:{start:number,id:string}[]
 }
-export type Region='JP'|'TW'|'DE'|'CH'|'GB'|'US'|'NO'|'SE'|'workshop'
+export type Region='JP'|'TW'|'DE'|'CH'|'GB'|'US'|'NO'|'SE'|'TH'|'workshop'
 export type StockKind='engine'|'set'|'coach'|'freight'|'service'
 export type CatalogueEntry={
   id:number, stock:string, car:number, region:Region, kind:StockKind,
@@ -57,7 +59,7 @@ export type Shot={id:string, name:Bilingual, eye:V3, target:V3, fov:number, focu
   subject?:string,frameAspect?:number,panorama?:boolean}
 export type Installation={
   key:string, sku:string, pos:V3, yaw:number, size:V3, qty:number, note?:Bilingual,
-  moving?:boolean, underCover?:boolean, variant?:string, materials?:{sku:string,qty:number}[], exhibit?:number
+  moving?:boolean, animated?:boolean, underCover?:boolean, variant?:string, materials?:{sku:string,qty:number}[], exhibit?:number
 }
 export type Category='rails'|'turnouts'|'bridge'|'power'|'station'|'town'|'life'|'plants'|'land'|'trains'
 export type Unit='piece'|'car'|'m'|'m²'|'m³'|'g'|'ml'|'tree'|'figure'|'animal'|'vessel'|'turbine'|'vehicle'|'building'|'set'

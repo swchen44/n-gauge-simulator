@@ -106,7 +106,8 @@ void main(){
   if(uGlassIndex<-.5&&dot(uGlassPlane,vec4(vPos,1.))>-.67)discard;
   if(uMirrorPlane.y>.5&&vPos.y<uMirrorPlane.x-.049)discard;
 ${polarSky}
-  if(int(vLook.a+.5)==111){
+  bool delta=int(vLook.a+.5)==122;
+  if(int(vLook.a+.5)==111||delta){
     // A continuous painted sky around the table. Clouds stay registered
     // to the panels, the star field is at infinity and has no clock drift.
     float h=vPos.y*.734;
@@ -116,9 +117,20 @@ ${polarSky}
     float fall=smoothstep(-70.,1690.,h);
     vec3 low=mix(vec3(.973,.826,.641),vec3(1.,.379,.126),phase);
     vec3 high=mix(vec3(.095,.339,.623),vec3(.134,.144,.339),phase);
+    if(delta){
+      low=mix(vec3(.859,.92,.917),vec3(1.,.492,.234),phase);
+      high=mix(vec3(.125,.424,.704),vec3(.133,.237,.374),phase);
+    }
     vec3 sky=mix(low,high,pow(fall,.45));
     vec2 panel=vPos.xz/2850.;
     float veil=veilNoise(panel*.73+vec2(.0,h*.0016));
+    if(delta){
+      // Project each quadrant onto its own upright plane. Crossfade in the
+      // corners to avoid stretching the clouds along either viewing axis.
+      float blend=smoothstep(.28,.77,abs(vPos.z)/4250.);
+      vec2 uv=vec2(.00019,h*.00042);
+      veil=mix(veilNoise(vec2(vPos.z*uv.x,uv.y)),veilNoise(vec2(vPos.x*uv.x,uv.y+.49)),blend);
+    }
     float streak=smoothstep(.505,.687,veil)*smoothstep(65.,438.,h)*(1.-smoothstep(860.,2450.,h));
     sky=mix(sky,mix(vec3(1.,.956,.889),vec3(1.,.549,.334),phase),.69*streak);
     float sun=length(dir-normalize(vec3(.88,.08+.376*uDawn.y,-.47)));
@@ -143,6 +155,11 @@ ${polarSky}
       float ridge=16.+(1.-smoothstep(.14,.267,mesa))*102.+39.*sin(a*11.)+
         14.*sin(a*39.)+4.*sin(a*114.)+21.*cos(a*6.)-62.*f;
       vec3 shade=mix(vec3(.444,.313,.34),vec3(.452,.219,.122),f*.5);
+      if(delta){
+        // A fixed riverbank painted on the cyclorama. No texture follows the lens.
+        ridge=33.+27.*sin(a*15.)+15.*sin(37.*a)+7.*sin(108.*a)+5.*sin(322.*a)-39.*f;
+        shade=mix(vec3(.49,.653,.648),vec3(.168,.308,.224),f*.5);
+      }
       shade=mix(shade,vec3(.057,.038,.072),dusk);
       sky=mix(sky,shade,1.-smoothstep(ridge-2.,ridge+2.,h));
     }

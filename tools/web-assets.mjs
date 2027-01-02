@@ -29,7 +29,7 @@ export function splitPhotos(html,keep,limit=photoLimit){
 
 export async function webPlayer(html){
   const initial=['ui/room-covers','rooms/02/landscape',
-    ...['03','04','05','06','07'].map(id=>'rooms/'+id+'/cover')]
+    ...['03','04','05','06','07','08'].map(id=>'rooms/'+id+'/cover')]
   const sources=await Promise.all(initial.map(name=>
     readFile(new URL('../src/'+name+'.generated.json',import.meta.url),'utf8')))
   return splitPhotos(html.toString(),new Set(sources.flatMap(s=>s.match(picture)??[])))

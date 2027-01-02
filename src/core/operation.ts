@@ -118,6 +118,18 @@ export function shift(p:Pose,d:V3):Pose {
 export type Detector={route:Circuit,s:number}
 export type Crossing={x:number,z:number,tracks:Detector[],alarm:boolean,gate:number,activeFor:number}
 export type Aspect='green'|'yellow'|'red'
+// The restricted length is extended by half the consist at both ends.
+// Clamping the initial state also covers a direct journey into the market.
+function lineLimit(t:Train,factor:number,brakingRate:number){
+  const c=t.route,L=c.path.length,half=lengthOf(t.stock)/2
+  let limit=Infinity
+  for(const q of c.slowSections!){
+    const inside=mod(t.s-q.from+half,L)<=mod(q.to-q.from,L)+2*half
+    const ahead=inside?0:mod(((t.dir>0?q.from:q.to)-t.s)*t.dir-half,L)
+    limit=Math.min(limit,Math.sqrt(q.speed*q.speed+2*brakingRate*Math.max(0,ahead-3)/factor))
+  }
+  return limit
+}
 export class Railway {
   layout: Layout
   trains=new Map<string,Train>()
@@ -144,6 +156,7 @@ export class Railway {
       tr.s=q.center;tr.auto=true;tr.v=Math.min(q.speed,tr.stock.limit??120)
       tr.requested=Math.min(tr.route.speed,tr.stock.limit??120);tr.hold=q.hold
       alignTrain(tr)
+      if(tr.route.slowSections)tr.v=Math.min(tr.v,lineLimit(tr,toSpeed(1,tr.stock.scale??layout.scale),26))
       tr.departed=true;tr.door=tr.hold>1?1:0
       this.trains.set(q.circuit,tr)
       this.updateCrossings(0,tr)
@@ -320,7 +333,10 @@ export class Railway {
       }
     }
     const limit=Math.sqrt(Math.max(0,2*brake*left))/factor
-    const target=Math.min(t.requested,limit)
+    let target=Math.min(t.requested,limit)
+    // Apply the temporary restriction to the complete train in either direction.
+    // A distant limit must not change the requested cruising speed.
+    if(c.slowSections&&!t.onSpur)target=Math.min(target,lineLimit(t,factor,decel))
     t.braking=t.v>target+.01
     t.v=clamp(target,Math.max(0,t.v-decel*dt),t.v+dt*(t.auto?10:14))
     const dist=Math.min(Math.max(0,left),dt*t.v*factor)

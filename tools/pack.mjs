@@ -1,8 +1,8 @@
 // Portable player, multilingual reader, workshop drawings and bills.
 import {travelAlbum} from './travel.mjs'
-import {zipSync,unzipSync,strToU8} from 'three/addons/libs/fflate.module.js'
+import {unzipSync,strToU8} from 'three/addons/libs/fflate.module.js'
+import {travelZip} from './travel-zip.mjs'
 import {readFile,writeFile} from 'node:fs/promises'
-import {extname} from 'node:path'
 import assert from 'node:assert/strict'
 import {portablePhone} from './portable-phone.mjs'
 const from='docs/'
@@ -88,8 +88,7 @@ for(const file of ['Guide.html','Album.html','catalogue.html','engineering.html'
   }
 }
 const list=Object.entries(contents).sort(([a],[b])=>a.localeCompare(b))
-const packed=zipSync(Object.fromEntries(list.map(([file,bytes])=>['Minasegawa-01/'+file,[bytes,{
-  level:['.pdf','.webp','.png'].includes(extname(file))?0:7,mtime:new Date('2026-12-20T12:00:00')}]])))
+const packed=travelZip(list,'Minasegawa-01/',new Date('2026-12-20T12:00:00'))
 const check=unzipSync(packed)
 for(const [name,bytes] of list)assert.ok(Buffer.from(check['Minasegawa-01/'+name]).equals(bytes),name)
 await writeFile(from+output,packed)

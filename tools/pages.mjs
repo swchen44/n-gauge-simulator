@@ -7,7 +7,8 @@ import assert from 'node:assert/strict'
 import {portablePhone} from './portable-phone.mjs'
 import {webPlayer} from './web-assets.mjs'
 import {marked} from 'marked'
-import {unzipSync,zipSync} from 'three/addons/libs/fflate.module.js'
+import {unzipSync} from 'three/addons/libs/fflate.module.js'
+import {travelZip} from './travel-zip.mjs'
 import {kit,packName,readGuide} from './alpine-pack.mjs'
 
 const prefix='Minasegawa-01/'
@@ -52,16 +53,13 @@ tree[key]=game
 tree[prefix+'Phone.mjs']=phone
 // Match the offline pack's per-file levels and timestamps when the
 // player changes. Two builds from the same archive must give the same ZIP.
-const updatedArchive=()=>zipSync(Object.fromEntries(Object.entries(tree).map(([file,b])=>[file,[b,{
-  level:['.pdf','.webp','.png'].includes(extname(file))?0:7,
-  mtime:new Date('2026-12-20T12:00:00')
-}]])))
+const updatedArchive=()=>travelZip(Object.entries(tree),'',new Date('2026-12-20T12:00:00'))
 publicFiles.set(zipName,current?bytes:updatedArchive())
 publicFiles.set('.nojekyll','')
 publicFiles.set('robots.txt','User-agent: *\nAllow: /\n')
 const alpineLink='<a href="falkental/">鷹谷 · Falkental 02</a>'
 const forestLink='<a href="./?room=03">阿里山 · Alishan 03</a>'
-const newRooms='<a href="./?room=07">極光 · Ofoten 07</a><a href="./?room=06">紅岩 · Red Mesa 06</a><a href="./?room=04">敘爾特 · Sylt 04</a><a href="./?room=05">鐘庭 · Bellcourt 05</a>'
+const newRooms='<a href="./?room=08">美功 · Mae Klong 08</a><a href="./?room=07">極光 · Ofoten 07</a><a href="./?room=06">紅岩 · Red Mesa 06</a><a href="./?room=04">敘爾特 · Sylt 04</a><a href="./?room=05">鐘庭 · Bellcourt 05</a>'
 const docLinks=newRooms+forestLink+alpineLink+'<a href="https://www.playdrop.ai/@swchen/n-gauge-simulator">PlayDrop ↗</a><a href="plan/">開發計畫 · Roadmap</a><a href="'+repo+'">GitHub ↗</a>'
 const filmLink='<a href="journey.html">行車實錄 · Watch</a>'
 const packLink='<a href="'+zipName+'">隨行包 · ZIP</a>'
@@ -91,6 +89,7 @@ const programme=(await read('journey.html')).replace('<body>','<body data-travel
   .replace('</footer>',docLinks+'</footer>')
 publicFiles.set('journey.html',programme)
 publicFiles.set('photos/ofoten.webp',await readFile('docs/photos/ofoten.webp'))
+publicFiles.set('photos/maeklong.webp',await readFile('docs/photos/maeklong.webp'))
 const md=await read('ROADMAP.md')
 // Keep the two halves of each bilingual heading and link together on phones.
 const plan=marked.parse(md)
@@ -137,9 +136,9 @@ header .wrap{gap:12px;flex-wrap:wrap;justify-content:space-between;padding-block
 <body><header><div class="wrap"><a class="brand" href="../">模型鐵道 <span>N-GAUGE SIMULATOR</span></a>
 <a class="cta" href="../">開始運轉 · Play ↗</a></div></header>
 <main class="paper">
-<a href="../?journey=aurora"><img class="rail" src="../photos/ofoten.webp" alt="極光下的納爾維克車站與北極列車"></a>
+<a href="../?journey=umbrella"><img class="rail" src="../photos/maeklong.webp" alt="美功 1227 號駛過市場兩側的攤位"></a>
 ${plan}
-<footer><a href="../?journey=aurora">雪夜追光 · Ofoten 07</a><a href="../?room=06&amp;journey=sundown">紅岩落日 · Red Mesa 06</a><a href="../?room=05&journey=meet">橋上會車 · Bellcourt 05</a><a href="../?room=04">敘爾特 · Sylt 04</a><a href="../?room=03">阿里山 · Alishan 03</a>${alpineLink.replace('href="','href="../')}<a href="../journey.html">行車實錄 · Watch</a><a href="../Guide.html">操作 · Guide</a><a href="../${zipName}">ZIP ↓</a><a href="${repo}">GitHub ↗</a></footer></main>
+<footer><a href="../?journey=umbrella">收傘市場 · Mae Klong 08</a><a href="../?journey=aurora">雪夜追光 · Ofoten 07</a><a href="../?room=06&amp;journey=sundown">紅岩落日 · Red Mesa 06</a><a href="../?room=05&journey=meet">橋上會車 · Bellcourt 05</a><a href="../?room=04">敘爾特 · Sylt 04</a><a href="../?room=03">阿里山 · Alishan 03</a>${alpineLink.replace('href="','href="../')}<a href="../journey.html">行車實錄 · Watch</a><a href="../Guide.html">操作 · Guide</a><a href="../${zipName}">ZIP ↓</a><a href="${repo}">GitHub ↗</a></footer></main>
 </body></html>
 `)
 {
@@ -189,7 +188,10 @@ for(const [name,files] of [
     'N-06-positions-zh-TW.csv':'red-mesa-positions.csv','N-06-track-zh-TW.csv':'red-mesa-track.csv'}],
   ['Ofoten-07',{'Ofoten-07.pdf':'ofoten-07.pdf','N-07-zh-TW.csv':'ofoten-parts.csv',
     'N-07-positions-zh-TW.csv':'ofoten-positions.csv','N-07-track-zh-TW.csv':'ofoten-track.csv',
-    'N-07-profile-zh-TW.csv':'ofoten-profile.csv','N-07-feeders-zh-TW.csv':'ofoten-feeders.csv'}]
+    'N-07-profile-zh-TW.csv':'ofoten-profile.csv','N-07-feeders-zh-TW.csv':'ofoten-feeders.csv'}],
+  ['Mae-Klong-08',{'Mae-Klong-08.pdf':'mae-klong-08.pdf','N-08-zh-TW.csv':'mae-klong-parts.csv',
+    'N-08-positions-zh-TW.csv':'mae-klong-positions.csv','N-08-track-zh-TW.csv':'mae-klong-track.csv',
+    'N-08-profile-zh-TW.csv':'mae-klong-profile.csv','N-08-feeders-zh-TW.csv':'mae-klong-feeders.csv'}]
 ]){
   const archive=await readFile('dist/'+name+'.zip'),tree=unzipSync(archive)
   assert.ok(game.equals(tree[name+'/index.html'])&&phone.equals(tree[name+'/Phone.mjs']),'Refresh the travel kits with npm run pages:kits')
@@ -200,7 +202,8 @@ for(const [name,files] of [
   }
   const key=name.toLowerCase()
   publicFiles.set(key+'.zip',archive)
-  publicFiles.set(key+'.mp4',reuse?await published(key+'.mp4'):await readFile('dist/'+name+'.mp4'))
+  const movie=key+'.mp4'
+  publicFiles.set(movie,reuse?await published(movie):await readFile('dist/'+name+'.mp4'))
 }
 for(const [name,content] of publicFiles){
   assert.ok(content.length<100*1024*1024,'File too large for GitHub Pages: '+name)

@@ -18,7 +18,7 @@ try{
   p.on('response',r=>{if(r.status()>=400)result.errors.push([r.status(),r.url()])})
   p.on('pageerror',e=>result.errors.push(e.message))
   p.on('requestfailed',r=>{if(!r.failure()?.errorText.includes('ABORTED'))result.blocked.push(r.url())})
-  // The seven-room HTML exceeds the default inspector cache. Keep the
+  // The eight-room HTML exceeds the default inspector cache. Keep the
   // actual navigation response so slow connections need only one download.
   const built=Buffer.from((await webPlayer(await readFile(local))).entry)
   const network=await p.context().newCDPSession(p)
@@ -47,11 +47,11 @@ try{
   result.readback=retained?'Chrome':result.readback||'Playwright'
   assert.ok(served.equals(built),'Deployed HTML differs from built player')
   await p.waitForSelector('#entrance')
-  assert.deepEqual(await p.locator('#entrance [data-visit]').evaluateAll(rooms=>rooms.map(r=>r.dataset.visit)),['01','02','03','04','05','06','07'])
+  assert.deepEqual(await p.locator('#entrance [data-visit]').evaluateAll(rooms=>rooms.map(r=>r.dataset.visit)),['01','02','03','04','05','06','07','08'])
   assert.ok(await p.evaluate(()=>!window.game&&!window.guide))
   await shot('rooms')
   await p.locator('#entrance [data-visit="01"]').click()
-  result.steps.push('Choose Minasegawa from seven photos')
+  result.steps.push('Choose Minasegawa from eight photos')
   await p.waitForFunction(()=>window.game?.ready&&game.rail.time>1.3)
   result.player=await p.evaluate(()=>[game.rail.active.stock.id,game.studio.speed,game.stage.renderer.getContext().getError(),game.rail.time])
   assert.deepEqual(result.player.slice(0,3),['383',60,0])
@@ -122,6 +122,22 @@ try{
   assert.match(map[0],/^rail-photos\/[0-9a-f]{32}\.webp$/)
   assert.ok(map[1]>1000)
   result.steps.push('Board the Arctic Train, walk from Katterat and locate all eight feeders')
+  await p.goto(new URL('?journey=umbrella&lang=zh-TW',root).href)
+  await p.waitForFunction(()=>window.game?.ready&&game.rail.time>1.6)
+  assert.deepEqual(await p.evaluate(()=>[game.rail.layout.id,game.rail.active.stock.id,game.camera.view]),['08','NKF','romhub'])
+  await p.waitForFunction(()=>parseInt(document.querySelector('#marketDock output')?.textContent)>0)
+  await shot('maeklong')
+  await p.click('[data-market=boat]')
+  await p.locator('#footpath input').fill('997')
+  await p.click('[data-foot=board]')
+  await p.waitForFunction(()=>game.rail.selected==='B'&&game.camera.mode==='window')
+  assert.equal(await p.evaluate(()=>game.stage.renderer.getContext().getError()),0)
+  await p.goto(new URL('?guide&part=mk-stall&lang=en',root).href)
+  await p.waitForFunction(()=>window.guide?.parts?.item)
+  assert.deepEqual(await p.evaluate(()=>[guide.parts.sku,guide.parts.current.used]),['mk-stall',54])
+  await p.evaluate(()=>guide.rig.photo.decode())
+  await shot('maeklong-plan')
+  result.steps.push('Watch the awnings fold, board the train across the river and open the market parts map')
   await p.goto(new URL('Album.html?lang=ja#trains/52',root).href)
   await p.waitForSelector('#aisle')
   assert.equal(await p.locator('#roster button').count(),53)
@@ -150,7 +166,9 @@ try{
         el.scrollWidth<=el.clientWidth+1&&el.getBoundingClientRect().right<=innerWidth)), 'Plan layout at '+width)
   }
   for(const file of ['red-mesa-06.mp4','red-mesa-06.pdf','red-mesa-06.zip','red-mesa-parts.csv','red-mesa-positions.csv','red-mesa-track.csv',
-    'ofoten-07.mp4','ofoten-07.pdf','ofoten-07.zip','ofoten-parts.csv','ofoten-positions.csv','ofoten-track.csv','ofoten-profile.csv','ofoten-feeders.csv']){
+    'ofoten-07.mp4','ofoten-07.pdf','ofoten-07.zip','ofoten-parts.csv','ofoten-positions.csv','ofoten-track.csv','ofoten-profile.csv','ofoten-feeders.csv',
+    'mae-klong-08.mp4','mae-klong-08.pdf','mae-klong-08.zip','mae-klong-parts.csv','mae-klong-positions.csv',
+    'mae-klong-track.csv','mae-klong-profile.csv','mae-klong-feeders.csv']){
     const link=p.locator('a[href="../'+file+'"]').first()
     const url=await link.evaluate(a=>a.href)
     assert.equal(url,new URL(file,root).href)
@@ -161,7 +179,7 @@ try{
   result.steps.push('Phone roadmap')
   await p.goto(new URL('journey.html?lang=fr',root).href)
   await p.waitForFunction(()=>document.querySelector('video').readyState>=1)
-  for(const room of ['03','04','05','06','07']){
+  for(const room of ['03','04','05','06','07','08']){
     const link=p.locator('footer a[href$="?room='+room+'"]')
     assert.equal(await link.evaluate(a=>a.href),new URL('?room='+room,root).href)
   }

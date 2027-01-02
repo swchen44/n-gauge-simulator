@@ -15,7 +15,27 @@ The build is a single file at `dist/index.html`. For the bilingual project cover
 
 ## 開場選房 · Photo menu
 
-Run `npm run test:entrance` after building. Use `npm run test:entrance -- .work/entry-webkit --webkit` with the Playwright WebKit binary installed. Each run checks 220 combinations of viewport, language and reserved corners. It also tests seven selections, reopening the same address, the floor plan, orientation and fallback with WebGL disabled. Confirm all seven photographs are visible before a room is assembled. Use `npm run test:playdrop` to verify that choosing a room does not signal readiness twice.
+Run `npm run test:entrance` after building. Use `npm run test:entrance -- .work/entry-webkit --webkit` with the Playwright WebKit binary installed. Each run checks 220 combinations of viewport, language and reserved corners. It also tests eight selections, reopening the same address, the floor plan, orientation and fallback with WebGL disabled. Confirm all eight photographs are visible before a room is assembled. Use `npm run test:playdrop` to verify that choosing a room does not signal readiness twice.
+
+## 泰國・美功鐵道市場 · Room 08
+
+Use Node 24 and Chrome. Unset `URL` for the packaged tests.
+
+```sh
+npm run check
+npm test
+npm run maeklong:pack
+npm run test:maeklong
+npm run maeklong:guide -- --proof
+node tools/maeklong-pack.mjs --play
+```
+
+- Compare all initial registry positions, material quantities and downloaded cut, profile, feeder and inventory tables against the offline snapshot. Check all 54 folding stalls, 54 carts and six feeder pairs. MK-A-01 and MK-A-09 share one blank. Both canal bridges must be joint free.
+- With all awnings held back, sample the 3D geometry against both tracks every 2 mm. Verify each of the three consists in both directions, including a reversal under a folded stall. The 16 km/h zone stays active until the tail clears it. A manually held awning must never reopen into a parked train.
+- Test all nine journeys and the room clock override. During the market tracking shot, check both sides of the coupler for 40 frames. The yellow paint should cover the floor and frame without flicker. Try wheel, pan and keyboard pullback during the opening shot. On the phone viewport test a pinch, a translation and two full turns in the saloon. Verify the ferry stays centred in the parts view as it travels.
+- Scrub a market walk and return to both original trains. Transfer A → B and B → A. With the destination train removed, confirm that returning is still possible while boarding is unavailable. Change rooms and check the original train positions, sound and camera controls.
+- Inspect the two A4 pages in `.work/room08`. Check the 50 mm ruler after printing at actual size. The ZIP test extracts the kit and opens 13 shortcuts with external requests disabled, then tests the local QR helper on loopback.
+- On real hardware check mobile rotation, the long translated labels and thermal behaviour. The headless browser tests cover gestures and layout but cannot certify device performance or physical track clearances.
 
 ## 北歐・極光雪國鐵道 · Room 07
 
@@ -106,11 +126,11 @@ The unit suite follows four complete return journeys, probes the track shoulders
 
 The camera test waits for automatic tracking at Chiayi. It compares the lens position, direction, aim and field of view before and after mouse wheel input. It checks right-drag, Shift-drag, the keyboard, two-finger gestures, the tunnel exit and both overhead shortcuts. Review the captures in `.work/room03/camera`. Check that the entire deck is visible, that Shift with the arrow keys leaves the throttle alone, and that F resumes tracking.
 
-On hardware, check the long climb, window rotation, dragging and zoom on the terrace, portrait pause, audio interruptions and the return trip. Simulated viewport tests alone cannot establish GPU or memory limits on a real phone. The local host stub in `test:playdrop` covers 910 toolbar cases and suspending a walk without advancing its clock.
+On hardware, check the long climb, window rotation, dragging and zoom on the terrace, portrait pause, audio interruptions and the return trip. Simulated viewport tests alone cannot establish GPU or memory limits on a real phone. The local host stub in `test:playdrop` covers 1,040 toolbar cases and suspending a walk without advancing its clock.
 
 ## 鷹谷 · Room 02
 
-The local preview includes all seven rooms. After the checks above, run the two suites in sequence on an idle GPU.
+The local preview includes all eight rooms. After the checks above, run the two suites in sequence on an idle GPU.
 
 ```sh
 npm run verify:alpine
@@ -156,7 +176,7 @@ For every UI change, check Traditional Chinese, English and one long-label local
 
 For the Alpine comparison, `npm run alpine:fleet` prepares the five formations and the two sets of A4 cutouts. `npm run alpine:guide -- --play` checks both languages, lengths above and below each critical stop, story and ride destinations, and video seeking. After `npm run alpine:pack`, `npm run alpine:guide -- --pack` repeats those checks from a newly extracted copy and verifies the phone helper on loopback.
 
-`npm run build:playdrop` writes the hosted HTML and the `rail-photos` directory. The menu must show seven decoded pictures before any gallery images are requested. The 2D guide must load and decode a full-size map from the same package. Run `npm run test:playdrop` with Chrome to check the first frame, the simulated host's pause and audio policy, the 2D fallback, ten languages and reserved screen space. This local test substitutes a host. Verify the exact private version inside PlayDrop before release.
+`npm run build:playdrop` writes the hosted HTML and the `rail-photos` directory. The menu must show eight decoded pictures before any gallery images are requested. The 2D guide must load and decode a full-size map from the same package. Run `npm run test:playdrop` with Chrome to check the first frame, the simulated host's pause and audio policy, the 2D fallback, ten languages and reserved screen space. This local test substitutes a host. Verify the exact private version inside PlayDrop before release.
 
 上架後，請在沒有登入的瀏覽器開啟 [PlayDrop](https://www.playdrop.ai/@swchen/n-gauge-simulator)，分別測試桌機及橫放手機。按下 Play 後，檢查本次發行包含的選房照片。點 01 看 383 系、02 看冰河特快、03 搭阿里山小火車。包含 04 的版本另測「開車上火車」及切換潮汐。包含 05 的版本另測報時、散步與可掀拱棚。06 檢查紅岩穹頂車，07 試搭追光列車、打開圖鑑與平面圖，確認大圖能載入。確認可拉遠看全山、切換正俯視和恢復跟車。各房時鐘預設皆為 60 倍。切換車窗、打開 360°、試用平台的暫停、繼續和靜音。確認平台按鈕沒有遮住車次、設定或語言選單。
 

@@ -3,7 +3,7 @@ import {clamp,rng} from './geometry.ts'
 // Distance is measured along the actual boardwalk. Seeking in the preview
 // or reversing the walk must not queue a backlog of impacts.
 export type ListenerOnFoot={
-  path:{kind:'grove'|'sunrise'|'street'|'college'|'square'|'aurorawalk',length:number}
+  path:{kind:'grove'|'sunrise'|'street'|'college'|'square'|'aurorawalk'|'stallwalk'|'ferry',length:number}
   progress:number
   moving:boolean
 }
@@ -15,6 +15,7 @@ export class TrailSound {
   private stream:GainNode
   private noise:AudioBuffer
   private rand=rng(3145)
+  private motor?:{shaft:OscillatorNode,level:GainNode}
   private previous?:number
   private nextCall=0
   constructor(ctx:AudioContext,dest:AudioNode,air:AudioBuffer,noise:AudioBuffer){
@@ -84,14 +85,29 @@ export class TrailSound {
   update(listener:ListenerOnFoot){
     const {path,progress,moving}=listener,forest=path.kind==='grove',now=this.ctx.currentTime
     const arctic=path.kind==='aurorawalk'
-    const city=path.kind==='street'||path.kind==='square'
+    const boat=path.kind==='ferry',city=path.kind==='street'||path.kind==='square'||path.kind==='stallwalk'||boat
     const wind=clamp(.48+.31*Math.sin(now*1.21)+.21*Math.sin(now*.57))
     this.mix.gain.setTargetAtTime(moving?.087+.046*wind:0,now,moving?.152:.028)
-    this.breeze.frequency.setTargetAtTime((forest?308:193)+wind*214,now,.27)
+    this.breeze.frequency.setTargetAtTime((forest?308:boat?114:193)+wind*(boat?49:214),now,.27)
     const creek=Math.exp(-((progress-.376)**2)/.029)
-    this.stream.gain.setTargetAtTime(forest?.19+creek*.52:.046,now,.23)
+    this.stream.gain.setTargetAtTime(forest?.19+creek*.52:boat?.15+.14*Math.sin(Math.PI*progress):.046,now,.23)
+    if(boat){
+      if(!this.motor){
+        const shaft=this.ctx.createOscillator(),level=this.ctx.createGain()
+        // A quiet putter from the submerged propeller, with harmonics
+        // audible on small speakers and no recorded samples.
+        shaft.setPeriodicWave(this.ctx.createPeriodicWave(new Float32Array(7),new Float32Array([0,.62,.48,.39,.27,.08,.14])))
+        level.gain.value=0
+        shaft.connect(level).connect(this.mix)
+        shaft.start()
+        this.motor={shaft,level}
+      }
+      const q=clamp((Math.min(progress,1-progress)-.097)*2.95)
+      this.motor.shaft.frequency.setTargetAtTime(34+q*21+.68*Math.sin(now*7.2),now,.108)
+      this.motor.level.gain.setTargetAtTime(.12+.21*q,now,.14)
+    }
     const foot=Math.floor(path.length*progress/7.75)
-    if(moving&&progress<1&&this.previous!==undefined&&Math.abs(foot-this.previous)===1)
+    if(!boat&&moving&&progress<1&&this.previous!==undefined&&Math.abs(foot-this.previous)===1)
       this.step(foot,forest||progress>.73,arctic&&progress<.73)
     this.previous=foot
     if(!arctic&&!city&&moving&&now>this.nextCall)this.call()
@@ -99,6 +115,7 @@ export class TrailSound {
   leave(){
     const now=this.ctx.currentTime
     this.mix.gain.setTargetAtTime(0,now,.023)
+    this.motor?.shaft.stop(now+.172)
     this.source.stop(now+.172)
     this.source.onended=()=>this.mix.disconnect()
   }

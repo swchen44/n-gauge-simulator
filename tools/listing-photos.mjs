@@ -16,8 +16,19 @@ async function london(page,bridge){
     stage.pausedFrame.invalidate()
   },bridge)
 }
-// The same in-game composition as the Ofoten album cover, with room above
-// the train for the title and enough platform left for a portrait crop.
+// Raise the aim for the title art so both crops leave the cab and stalls clear.
+async function maeklong(r,cover=false){
+  await r.go('room=08&view=romhub&clean&freeze&quality=high&time=11:30')
+  await r.page.evaluate(cover=>{
+    const {rail,stage,studio,camera,fleet}=game
+    studio.flow=false;studio.minute=690
+    rail.active.s=605
+    fleet.update(rail)
+    camera.example({id:'market-cover',name:['',''],eye:[-909.3,10.46,548],
+      target:[-978.3,cover?19.11:12.18,548],fov:41,aperture:.136,frameAspect:1.7,panorama:true},true)
+    camera.illuminate(true);stage.pausedFrame.invalidate()
+  },cover)
+}
 async function ofoten(r){
   await r.go('room=07&clean&freeze&quality=high&time=18:50')
   await r.page.evaluate(()=>{
@@ -47,7 +58,7 @@ async function redMesa(p){
 export async function coverPhoto(path){
   const r=await openBrowser(1920,1200,process.env.URL||'dist/index.html')
   try{
-    await ofoten(r)
+    await maeklong(r,true)
     await frames(r.page,24)
     await r.page.screenshot({path})
     assert.deepEqual(r.errors,[])
@@ -72,8 +83,10 @@ export async function listingPhotos(out,width=960){
     await p.waitForSelector('#entrance')
     await p.evaluate(()=>Promise.all([...document.images].map(img=>img.decode())))
     await p.screenshot({path:'docs/photos/rooms.jpg',quality:92})
-    assert.equal(await p.locator('#entrance [data-visit]').count(),7)
+    assert.equal(await p.locator('#entrance [data-visit]').count(),8)
     await p.setViewportSize({width,height:width*9/16})
+    await maeklong(r)
+    await shot('maeklong')
     await ofoten(r)
     await shot('ofoten')
     await r.go('room=06&clean&freeze&quality=high&time=16:41')
@@ -92,8 +105,6 @@ export async function listingPhotos(out,width=960){
       camera.illuminate(true);stage.pausedFrame.invalidate()
     })
     await shot('sylt')
-    await r.go('freeze&clean&quality=high&time=12:00')
-    await shot('station')
     await r.go('freeze&lang=en&view=valley&quality=high&part=20-430')
     await p.waitForFunction(()=>game.ui.parts.sku==='20-430')
     await shot('parts-en')

@@ -86,6 +86,22 @@ export function zone(p:Installation & {example?:Shot},l:Lang,width=5000,depth=25
     return p.key.split('-')[0]+(l===0?' 線 · ':l===3?' 线 · ':' · ')+carName(car,l)
   }
   const [x,y,z]=p.pos
+  if(depth===1880){
+    if(['shell','timber','mk-land'].includes(p.sku))return tr(['全桌範圍','Whole layout'],l)
+    if(belowDeck(p))return tr(['桌下','Under table'],l)
+    if(p.sku==='mk-cross')return tr(['市場平交道','Market crossing'],l)
+    if(p.sku==='mk-stall'||p.sku==='mk-crate'||x>=-1130&&x< -449&&Math.abs(z-548)<117)return tr(['收傘市場','Folding umbrella market'],l)
+    if(x< -300&&z< -238)return tr(['鹽田與風車','Salt pans'],l)
+    if(x< -1300&&z<281)return tr(['金塔與廟埕','The temple courtyard'],l)
+    if(x< -1140)return tr(['美功車站','Mae Klong station'],l)
+    if(p.sku==='mk-trawler'||x>632&&x<956&&Math.abs(z)>275)return tr(['漁船歸港','Fishing harbour'],l)
+    if(p.sku==='mk-launch'||p.sku==='mk-pier'||x>630&&x<914)return tr(['塔欽河渡口','Tha Chin ferry'],l)
+    if(x<307)return tr(['椰林水巷','Canal through the palms'],l)
+    if(x<631)return tr(['班廉・西岸碼頭','Ban Laem pier'],l)
+    if(x<1166)return tr(['馬哈猜魚市','Maha Chai fish market'],l)
+    if(z<354)return tr(['曼谷街區','Bangkok block'],l)
+    return tr(['翁威揚街角','Wongwian Yai corner'],l)
+  }
   if(depth===2480){
     if(['shell','timber','of-terrain','SN140'].includes(p.sku))return tr(['全桌範圍','Whole layout'],l)
     if(belowDeck(p))return tr(['桌下','Under table'],l)

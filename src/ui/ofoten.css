@@ -1,9 +1,7 @@
-/* Four photographs above three, with a half-column inset on the second row. */
+/* Four room photographs per row on a landscape screen. */
 @media(orientation:landscape){
   #entrance .booking{width:min(1810px,97%,193vh)}
-  #entrance .destinations,#rooms section{grid-template-columns:repeat(8,minmax(0,1fr))}
-  #entrance [data-visit],#rooms [data-visit]{grid-column:span 2}
-  #entrance [data-visit="05"],#rooms [data-visit="05"]{grid-column:2/span 2}
+  #entrance .destinations,#rooms section{grid-template-columns:repeat(4,minmax(0,1fr))}
   #entrance .roomPrint{height:clamp(86px,min(22.6vh,12.67vw),287px)}
   #entrance .roomCaption strong{font-size:clamp(15px,min(1.83vw,2.88vh),31px)}
   #entrance .roomCountry{font-size:clamp(9px,min(.98vw,1.5vh),16px)}

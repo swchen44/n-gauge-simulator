@@ -1,0 +1,50 @@
+[data-visit="08"] .roomCountry i{
+  background:linear-gradient(#aa2730 16.67%,#fff 16.67% 33.33%,#23355c 33.33% 66.67%,#fff 66.67% 83.33%,#aa2730 83.33%)
+}
+.maeklong .roomBrand b{font-size:16px;letter-spacing:.01em}
+.maeklong #controller.compact{display:flex;align-items:center}
+.maeklong #controller.compact .tab{min-width:36px;min-height:36px}
+#marketDock{position:absolute;top:calc(var(--top) + 67px);left:var(--left);display:grid;justify-items:start;gap:6px;
+  pointer-events:auto;max-width:calc(100% - var(--left) - var(--right));z-index:3;line-height:1.25}
+#ui:not([data-panel=""]) #marketDock,#ui.maeklong.off-train>*{display:none}
+.marketRow,.marketStatus{display:flex;align-items:center;gap:3px;padding:4px;color:var(--pine);background:var(--paper);border-radius:10px;
+  border:1px solid #fff6df9a;box-shadow:var(--shade)}
+#marketDock button{font-size:13px;color:inherit;padding:6px 9px;gap:6px;min-height:33px;line-height:1.24;white-space:normal}
+#marketDock button:hover{background:#dee6ce}
+#marketDock button:focus-visible{outline:2px solid #ce923f;outline-offset:-2px}
+#marketDock [data-market=ride]{background:#963527;color:#fff5dc}
+#marketDock [data-market=ride]:hover{background:#742c21}
+#marketDock [data-market=ride] svg{color:#f7be75}
+#marketDock [data-market=boat] small{font-size:10px;opacity:.75;font-weight:700}
+.marketStatus{background:#133e36f2;color:#fff6d8;padding:1px 4px}
+#marketDock .marketStatus button{font-size:12px;font-weight:600;gap:8px;min-height:29px}
+#marketDock .marketStatus button:hover,#marketDock button[aria-pressed=true]{background:#fff3d51c}
+.marketStatus output{font-variant-numeric:tabular-nums;font-size:12px}
+.marketStatus i{display:flex;align-items:center;gap:1px}
+.marketStatus b{width:3px;height:10px;background:#8ecbb2;border-radius:1px}
+.marketStatus b.moving{background:#fff6d8}
+.marketStatus b.closed{background:#ef9b4d;height:6px}
+.streetLimit{border-radius:6px;background:#fae6c6;color:#753120;padding:3px 6px;margin-right:2px;font-size:11px;font-weight:700}
+@media(max-width:930px),(max-height:550px){
+  #marketDock{top:calc(var(--top) + 49px);gap:4px}
+  .marketRow{padding:2px;gap:1px}
+  #marketDock button{padding-inline:6px;min-height:32px;font-size:12px;gap:4px}
+  #marketDock .marketStatus button{min-height:27px;font-size:11px;padding:3px 5px}
+  #marketDock [data-market=boat] small{display:none}
+  #ui.maeklong.seated #controller.compact:has(.tabs)+#seatBar{max-width:calc(var(--inside) - 331px)}
+}
+@media(max-width:785px){
+  #marketDock button{font-size:11px}
+  #marketDock .marketStatus button{gap:5px}
+  #marketDock [data-market=lock] span{display:none}
+  .marketStatus b{width:2px}
+  .marketStatus output{font-size:11px}
+  #ui.maeklong.seated #controller.compact:has(.tabs)+#seatBar{max-width:calc(var(--inside) - 246px)}
+}
+@media(max-width:680px){
+  #marketDock .marketRow svg{display:none}
+  .marketStatus i{gap:0}
+  .marketStatus b:nth-child(3n){margin-right:1px}
+  #marketDock .marketRow button{padding-inline:5px}
+  #ui.maeklong.seated #controller.compact:has(.tabs)+#seatBar{max-width:calc(var(--inside) - 186px)}
+}

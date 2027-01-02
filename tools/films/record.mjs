@@ -75,7 +75,7 @@ try{
     const pause=audio.suspend(0)
     const finish=audio.startRendering()
     await pause
-    const cuts=[],whistles=[],blows=new Set(id==='07'?[5,16,22,38]:id==='06'?[1,6,12,28]:id==='05'?[2,7,14]:[2,15,25,39,52,67])
+    const cuts=[],whistles=[],blows=new Set(id==='08'?[1,21,35,51]:id==='07'?[5,16,22,38]:id==='06'?[1,6,12,28]:id==='05'?[2,7,14]:[2,15,25,39,52,67])
     const surface=document.createElement('canvas')
     surface.width=1920;surface.height=1080
     const ctx=surface.getContext('2d',{alpha:false})
@@ -102,6 +102,38 @@ try{
             Object.assign(a,{s:1030,v:50,requested:50,hold:0,door:0})
             Object.assign(b,{s:1930,v:46,requested:46,hold:0,door:0})
             game.london.autoFollow=false
+          }
+        }
+        if(id==='08'){
+          studio.flow=false
+          if(game.delta.outing)game.delta.outing.end(false)
+          if(t===0)ui.journey('umbrella')
+          if(t===7)c.preset('folds',true)
+          if(t===12){ui.journey('fruitride');r.active.s=843}
+          if(t===16){
+            game.delta.walk('stallwalk')
+            game.delta.outing.seek(.146)
+          }
+          if(t===20){ui.journey('firstlight');r.active.s=696}
+          if(t===25)ui.journey('coconut')
+          if(t===30)c.preset('watyai',true)
+          if(t===34){ui.journey('saltwind');r.active.s+=155}
+          if(t===39){
+            ui.journey('boatmail')
+            r.time=9
+            r.active.s+=137
+            r.trains.get('B').s-=112
+          }
+          if(t===45){
+            game.delta.walk('ferry')
+            game.delta.outing.seek(.397)
+          }
+          if(t===50){ui.journey('fishdock');r.active.s-=54}
+          if(t===55)ui.journey('lanternboat')
+          if(t===60){
+            ui.journey('return')
+            studio.minute=881
+            c.preset('all',true)
           }
         }
         if(id==='07'){
@@ -201,10 +233,20 @@ try{
             c.preset('night',true)
           }
         }
-        r.paused=!!game.polar?.outing
+        r.paused=!!(game.polar?.outing||game.delta?.outing)
         c.illuminate(true)
         s.pausedFrame.invalidate()
         next++
+      }
+      if(id==='08'&&t>=30&&t<34){
+        const u=smooth((t-30)/4)
+        c.example({id:'film',name:['',''],eye:[-1356-86*u,115+16*u,339],
+          target:[-1575,66,2],fov:41,aperture:.29,panorama:true},true)
+      }
+      if(id==='08'&&t>=60){
+        const u=smooth((t-60)/5)
+        c.example({id:'film',name:['',''],eye:[1026-882*u,2120+801*u,3810+1580*u],
+          target:[0,-22,0],fov:32,aperture:.74,panorama:false},true)
       }
       if(id==='07'&&t<4){
         const n=smooth(t/4)
@@ -224,7 +266,7 @@ try{
       }
       const old=r.time
       advance(i+2)
-      if(Math.abs(r.time-old-(game.polar?.outing?0:1/fps))>1e-6)throw Error('Uneven animation step '+i+' '+(r.time-old))
+      if(Math.abs(r.time-old-(game.polar?.outing||game.delta?.outing?0:1/fps))>1e-6)throw Error('Uneven animation step '+i+' '+(r.time-old))
       const stamp=Math.round(i*1000000/fps)
       ctx.drawImage(canvas,0,0)
       const x=89,since=t-label[0]

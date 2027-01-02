@@ -52,7 +52,17 @@ export function shapeOf(stage:Stage,item:Item){
     center.set(...item.pos)
     center.y+=7.2
     size.set(...item.size)
-  }else if(item.sku==='24-818'||item.sku==='of-feed'){
+  }else if(item.animated||item.sku==='mk-stall'){
+    // The ferry and the market move after the other footprints are cached.
+    // Frame their current datums and reserve the full sweep of the canvas.
+    center.set(...item.pos)
+    size.set(...item.size)
+    center.y+=size.y*.5
+    if(item.sku==='mk-stall'){
+      size.z=40
+      center.z+=Math.cos(item.yaw)*4.7
+    }
+  }else if(item.sku==='24-818'||item.sku==='of-feed'||item.sku==='mk-feed'){
     center.set(...item.pos)
     size.set(16,6,16)
   }else if(item.key.startsWith('X-NM-')||item.key.startsWith('P-NM-DC-')){

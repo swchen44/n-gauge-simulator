@@ -431,6 +431,14 @@ ${polarSurfaces}
     refl=(m==37?.104:.07)+fres*.36;
     base*=1.+.018*fine+.021*noise;
   }break;
+  case 123: {
+    vec2 thread=vLocal.xz*vec2(131.,719.);
+    vec2 weave=sin(thread)*(1.-smoothstep(vec2(.43),vec2(3.),fwidth(thread)));
+    float fold=sin(14.*vLocal.x+noise*.21+cos(9.*vLocal.z)*.78);
+    base*=.947+.08*fold+.052*(weave.x+weave.y)+.04*fine;
+    base*=1.-.15*smoothstep(.45,.5,abs(vLocal.x));
+    spec=.032;
+  }break;
   case 38: case 39: {
     spec=.012;
     base*=.73+.034*noise;

@@ -40,7 +40,7 @@ try{
   await p.goto(src)
   await p.waitForSelector('#entrance')
   const covers=p.locator('#entrance [data-visit] img')
-  assert.equal(await covers.count(),7)
+  assert.equal(await covers.count(),8)
   await covers.evaluateAll(photos=>Promise.all(photos.map(photo=>photo.decode())))
   assert.deepEqual(requests,[],'The opening menu should not request gallery or map files')
   assert.deepEqual(await p.evaluate(()=>[fakeHost.readyCount,!!window.game,document.documentElement.lang]),[1,false,'ja'])
@@ -88,7 +88,7 @@ try{
   }
   const parked=await sample()
   await p.evaluate(()=>{window.firstRenderer=game.stage.renderer})
-  for(const room of ['01','02','03','04','05','06','07']){
+  for(const room of ['01','02','03','04','05','06','07','08']){
     if(room==='02'){
       await p.setViewportSize({width:1440,height:900})
       await visit(room)
@@ -206,6 +206,24 @@ try{
       assert.equal(await p.evaluate(()=>game.bill.rows.get('of-f050').used),68)
       record.ofoten={rake:68,walk:true}
     }
+    if(room==='08'){
+      await p.setViewportSize({width:844,height:390})
+      await visit(room)
+      assert.deepEqual(await p.evaluate(()=>[game.stage.renderer===firstRenderer,game.bill.rows.get('mk-stall').used]),[true,54])
+      await p.tap('[data-market=boat]')
+      await p.waitForFunction(()=>game.delta.outing?.progress>.02)
+      await emit('Pause')
+      const at=await p.evaluate(()=>game.delta.outing.progress)
+      await p.waitForTimeout(300)
+      assert.equal(await p.evaluate(()=>game.delta.outing.progress),at)
+      await emit('Resume')
+      await p.waitForFunction(t=>game.delta.outing.progress>t,at)
+      await p.tap('[data-foot=board]')
+      await p.waitForFunction(()=>game.rail.selected==='B'&&game.camera.mode==='window')
+      await p.keyboard.press('1')
+      await p.keyboard.press('p')
+      record.maeklong={stalls:54,transfer:'A → B'}
+    }
     for(const [width,height] of [[1440,900],[1366,1024],[1280,800],[1180,820],[1024,768],[932,430],[844,390],[812,375],[768,374],[740,360],[667,375],[640,360],[568,320]]){
     await p.setViewportSize({width,height})
     for(const lang of ['zh-TW','en','zh-CN','es','fr','pt','it','de','ru','ja']){
@@ -258,6 +276,12 @@ try{
   assert.match(map[0],/^rail-photos\/[0-9a-f]{32}\.webp$/)
   assert.ok(map[1]>1000)
   assert.ok(requests.length>0)
+  await p.goto(src+'?guide&part=mk-stall&lang=zh-TW')
+  await p.waitForFunction(()=>window.guide?.parts?.item&&fakeHost.readyCount===1)
+  assert.deepEqual(await p.evaluate(async()=>{
+    await guide.rig.photo.decode()
+    return [guide.parts.current.used,guide.rig.photo.naturalWidth>1500,!!window.game]
+  }),[54,true,false])
   assert.deepEqual(record.errors,[])
   console.log('Host lifecycle, volume, language, 2D guide and',record.sizes.length,'landscape layouts passed')
 }finally{

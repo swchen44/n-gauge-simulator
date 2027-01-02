@@ -78,7 +78,7 @@ export class CameraRig {
     const lamp=this.studio.lights==='autoLamp'?s.night:key.glow
     s.illuminate(key,lamp,instant,dt)
     if(this.rail.layout.id!=='01')s.clock(this.displayMinute)
-    if(this.rail.layout.id==='03'||this.rail.layout.id==='04'||this.rail.layout.id==='05'||this.rail.layout.id==='06'||this.rail.layout.id==='07'){
+    if(this.rail.layout.id==='03'||this.rail.layout.id==='04'||this.rail.layout.id==='05'||this.rail.layout.id==='06'||this.rail.layout.id==='07'||this.rail.layout.id==='08'){
       const {dawn,set}=this.studio,m=this.displayMinute,d=m-dawn
       const day=smooth(18,96,Math.min(d,set-m))
       const gold=smooth(-67,-7,Math.min(d,set-m))*(1-day)
@@ -113,7 +113,7 @@ export class CameraRig {
   // Alishan starts following automatically. The first manual table gesture
   // takes over the last rendered pose, without another terrain or bore scan.
   private get mountainTable(){
-    return (this.rail.layout.id==='03'||this.rail.layout.id==='04'||this.rail.layout.id==='05'||this.rail.layout.id==='06'||this.rail.layout.id==='07')&&!this.gate&&(this.mode==='orbit'||this.mode==='follow'&&!this.tracked)
+    return (this.rail.layout.id==='03'||this.rail.layout.id==='04'||this.rail.layout.id==='05'||this.rail.layout.id==='06'||this.rail.layout.id==='07'||this.rail.layout.id==='08')&&!this.gate&&(this.mode==='orbit'||this.mode==='follow'&&!this.tracked)
   }
   readonly signal:AbortSignal
   constructor(stage:Stage,rail:Railway,poses:(id:string)=>Car[]|undefined,slot:(id:string,i:number)=>number,
@@ -259,6 +259,10 @@ export class CameraRig {
     s.serviceView(!!item.underCover,belowDeck(item))
     const pose=inspectPose(s,item,gate?gate.w/gate.h:s.camera.aspect,angle,tilt)
     this.view='inspect'
+    if(item.animated){
+      const [x,y,z]=pose.target
+      this.atMap={x,y,z,w:item.size[0],d:item.size[2],item}
+    }
     this.frame({name:['',''],id:this.view,eye:pose.eye,target:pose.target,fov:32,
       focus:pose.distance,aperture:clamp(pose.distance*.00156,.024,.79)},instant)
     this.change?.()
@@ -658,7 +662,7 @@ export class CameraRig {
       const limit=v?.enabled?saloonNear(fov,c.aspect,v.offsetX/v.fullWidth,v.offsetY/v.fullHeight):saloonNear(fov,c.aspect)
       near=Math.min(near,limit)
     }
-    const far=this.rail.layout.id==='03'||this.rail.layout.id==='04'||this.rail.layout.id==='05'||this.rail.layout.id==='06'||this.rail.layout.id==='07'?Math.max(11000,r+7400):11000
+    const far=this.rail.layout.id==='03'||this.rail.layout.id==='04'||this.rail.layout.id==='05'||this.rail.layout.id==='06'||this.rail.layout.id==='07'||this.rail.layout.id==='08'?Math.max(11000,r+7400):11000
     if(c.near!==near||c.fov!==fov||c.far!==far){
       c.fov=fov;c.near=near;c.far=far;c.updateProjectionMatrix()
     }
@@ -669,8 +673,9 @@ export class CameraRig {
     const s=this.stage
     if(this.mode==='window')this.walking(dt)
     if(this.mode!=='orbit')this.track()
-    if(this.atMap?.item?.moving){
+    if(this.atMap?.item?.moving||this.atMap?.item?.animated){
       const area=this.atMap,item=area.item!,target=V(item.pos)
+      if(item.animated)target.y+=item.size[1]/2
       const train=this.rail.trains.get(item.key.split('-')[0])
       if(train?.route.tunnelFollow){
         const car=Number(item.key.split('-').at(-1))

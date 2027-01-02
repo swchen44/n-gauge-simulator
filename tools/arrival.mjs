@@ -11,6 +11,7 @@ import {room as third} from '../src/rooms/03/room.ts'
 import {room as second} from '../src/rooms/02/room.ts'
 import {room as fourth} from '../src/rooms/04/room.ts'
 import {room as fifth} from '../src/rooms/05/room.ts'
+import {room as eighth} from '../src/rooms/08/room.ts'
 import {room as seventh} from '../src/rooms/07/room.ts'
 import {room as sixth} from '../src/rooms/06/room.ts'
 
@@ -97,4 +98,4 @@ async function verify(room,hidden){
     await save(join(out,'report.json'),report)
   }finally{await run.browser.close()}
 }
-for(const room of [first,second,third,fourth,fifth,sixth,seventh])for(const hidden of [false,true])await verify(room,hidden)
+for(const room of [first,second,third,fourth,fifth,sixth,seventh,eighth])for(const hidden of [false,true])await verify(room,hidden)

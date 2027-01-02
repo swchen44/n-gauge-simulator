@@ -46,7 +46,7 @@ N-06-track-zh-TW.csv 依鋪設順序列出各段起點。兩線從前側左端�
 平面位置從左後角起算。世界座標原點在桌面中心，Y 為相對軌頂的高度，單位 mm。
 nm- 開頭是自製代碼。請在購買前核對產品規格、供貨、車鉤、淨空和轉彎半徑。
 
-Extract all files together, then open Red-Mesa.html. Open index.html for the seven-room menu.
+Extract all files together, then open Red-Mesa.html. Open index.html for the eight-room menu.
 Sundown.html starts the sunset run. Steel-Bridge.html starts the two-train crossing.
 Mesa-Parts.html opens the illustrated plan without WebGL. External references require a network.
 The game supports ten languages. The printed guide and supplied estimates use Traditional Chinese.

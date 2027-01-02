@@ -1,5 +1,5 @@
 // Capture the railway's own title cards and live game views. No external
-// art is downloaded. The optional MP4 is cut from the seven recorded journeys.
+// art is downloaded. The optional MP4 is cut from the eight recorded journeys.
 import {chromium} from 'playwright-core'
 import {mkdir,readFile,writeFile,stat} from 'node:fs/promises'
 import {resolve,join} from 'node:path'
@@ -50,7 +50,7 @@ try{
     .rail::before{position:absolute;right:0;content:'';border-radius:50%;width:15px;height:15px;background:#ff8c4d;top:-6px}
     h1{font:600 7.5vw/.93 Georgia,serif;margin:12px 0;letter-spacing:-.05em;text-shadow:0 3px 20px #17241a77}
     @media(orientation:portrait){
-      img{object-position:67% 50%}
+      img{object-position:50% 50%}
       .title{left:8%;top:11%}
       .brand{font-size:2.9vw;letter-spacing:.13em;gap:14px}
       svg{width:7vw;height:7vw}.rail{width:11vw}
@@ -61,7 +61,7 @@ try{
     <img alt="" src="playdrop-cover.png">
     <aside></aside>
     <div class="title">
-      <div class="brand">${crest} N SCALE <span class="rail"></span> SEVEN RAILWAYS</div>
+      <div class="brand">${crest} N SCALE <span class="rail"></span> EIGHT RAILWAYS</div>
       <h1>n-gauge-<wbr>simulator</h1>
     </div>
   `
@@ -76,16 +76,16 @@ const app=catalogue.apps[0]
 const trailer=join(out,'journey.mp4')
 if(!process.argv.includes('--stills')){
   // Individual audio fades avoid abrupt cuts in the synthesized train sounds.
-  // Film index, first second, duration. Include all seven layouts.
-  const cuts=[[6,4.2,5.3],[6,15.1,5.5],[5,5.1,4.5],[4,6.1,5.4],[3,30.5,4.3],[0,1,4],
-    [1,11.3,4.2],[2,105.6,5.6],[5,21.1,4.4],[6,21.3,4.4],[6,31.2,5.5],[6,46.1,5.6]]
+  // Film index, first second, duration. Start at Mae Klong, then visit all eight tables.
+  const cuts=[[7,.65,5.8],[7,7.25,4.5],[6,4.2,5.3],[5,5.1,4.5],[4,6.1,5.4],[3,30.5,4.3],
+    [0,1,4],[1,11.3,4.2],[2,105.6,5.6],[6,31.2,5.5],[7,45.15,4.55],[7,55.15,4.6]]
   const filters=cuts.flatMap(([film,start,duration],i)=>[
     `[${film}:v]trim=start=${start}:duration=${duration},setpts=PTS-STARTPTS,fps=30,scale=1280:720:flags=lanczos,setsar=1[v${i}]`,
     `[${film}:a]atrim=start=${start}:duration=${duration},asetpts=PTS-STARTPTS,afade=t=in:d=0.09,afade=t=out:st=${duration-.16}:d=0.15[a${i}]`
   ])
   filters.push(cuts.map((_,i)=>`[v${i}][a${i}]`).join('')+'concat=n='+cuts.length+':v=1:a=1[v][a]')
   execFileSync('ffmpeg',['-nostdin','-loglevel','error','-y','-i','docs/minasegawa.mp4','-i','docs/falkental/falkental.mp4','-i','dist/Alishan-03.mp4',
-    '-i','dist/Sylt-04.mp4','-i','dist/Bellcourt-05.mp4','-i','dist/Red-Mesa-06.mp4','-i','dist/Ofoten-07.mp4',
+    '-i','dist/Sylt-04.mp4','-i','dist/Bellcourt-05.mp4','-i','dist/Red-Mesa-06.mp4','-i','dist/Ofoten-07.mp4','-i','dist/Mae-Klong-08.mp4',
     '-filter_complex',filters.join(';'),
     '-map','[v]','-map','[a]','-c:v','libx264','-crf','20','-threads','5','-pix_fmt','yuv420p','-movflags','+faststart','-c:a','aac','-b:a','128k','-map_metadata','-1','-map_chapters','-1',trailer])
 }else delete app.listing.videosLandscape

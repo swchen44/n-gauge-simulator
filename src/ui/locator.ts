@@ -281,26 +281,27 @@ export class Locator {
       this.prev='';this.groups=[]
       return
     }
-    if(this.mode!=='inspect'&&(item.sku==='24-825'||item.sku==='24-841'||item.sku==='harness'||item.sku==='bc-lead'||item.sku==='bc-feed'))this.showCables(current,item)
+    if(this.mode!=='inspect'&&(item.sku==='24-825'||item.sku==='24-841'||item.sku==='harness'||item.sku==='bc-lead'||item.sku==='bc-feed'||item.sku==='mk-feed'||item.sku==='of-feed'))this.showCables(current,item)
     else this.lines.hidden=true
     const v=this.sample,points:Pin[]=[],rect=this.rect
     const gap=this.coarse?42:32
     const collect=(i:number)=>{
       const it=current.locations[i] as Item & Example
       if(!it)return
-      if(!it.moving&&!it.example&&!this.grid.has(it.id)){
+      if(!it.moving&&!it.animated&&!it.example&&!this.grid.has(it.id)){
         const pos=new Vector3(...it.pos)
         // A run of cables keeps its surveyed midpoint. A merged roadway
         // can have its origin at the centre of the entire layout.
         if(!('paper' in this.rig)&&(it.sku==='road'||it.sku==='timber'||it.sku==='shell'))pos.copy(shapeOf(this.rig.stage,it).center)
         this.grid.set(it.id,pos)
       }
-      if(it.moving||it.example)v.set(...it.pos)
+      if(it.moving||it.animated||it.example)v.set(...it.pos)
       else v.copy(this.grid.get(it.id)!)
       // A user can pan away from a framed model. The marker must remain
       // attached to its surveyed centre, even after the orbit target moves.
       if(this.mode==='inspect'&&i===index){
-        if(!it.moving)v.copy(this.centre)
+        if(it.animated)v.y+=it.size[1]/2
+        else if(!it.moving)v.copy(this.centre)
         else if(this.rig.view==='follow')v.copy(this.rig.stage.aim)
       }
       v.project(c)

@@ -5,7 +5,7 @@ import {openBrowser} from './browser.mjs'
 import {mkdir,writeFile} from 'node:fs/promises'
 import assert from 'node:assert/strict'
 const r=await openBrowser(1440,900),p=r.page
-const id=process.argv.includes('--ofoten')?'07':process.argv.includes('--mesa')?'06':process.argv.includes('--london')?'05':process.argv.includes('--sylt')?'04':process.argv.includes('--alishan')?'03':process.argv.includes('--alpine')?'02':'01'
+const id=process.argv.includes('--maeklong')?'08':process.argv.includes('--ofoten')?'07':process.argv.includes('--mesa')?'06':process.argv.includes('--london')?'05':process.argv.includes('--sylt')?'04':process.argv.includes('--alishan')?'03':process.argv.includes('--alpine')?'02':'01'
 const serviceView=id!=='01',dir=serviceView?'.work/room'+id:'.work'
 await mkdir(dir,{recursive:true})
 try{

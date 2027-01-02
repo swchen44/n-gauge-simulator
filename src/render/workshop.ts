@@ -17,7 +17,7 @@ export const M={
   paintedResin:97,velvet:98,trestle:99,casework:100,horizon:101,cypress:102,panorama:103,
   brick:106,thatch:107,pantile:108,wetSand:109,london:110,
   desertSky:111,sandstone:112,adobeSand:113,
-  polarSky:114,drift:115,slate:116,snowRoof:117,bough:118,fjord:119,ember:120,ermine:121
+  polarSky:114,drift:115,slate:116,snowRoof:117,bough:118,fjord:119,ember:120,ermine:121,deltaSky:122,awning:123
 } as const
 export type Surface=number
 export type Rotation=V3|number|T.Quaternion

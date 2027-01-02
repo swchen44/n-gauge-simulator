@@ -95,6 +95,11 @@ function build(kind:string,g:T.BufferGeometry):Detail|null {
   }else if(kind==='bead'||kind==='boulder'){
     level(kind==='boulder'?4:.83,octahedron(pos.count))
     if(kind==='bead')level(6.8,[])
+  }else if(kind==='mk-plum'){
+    level(.89,grid(8,[0,2,4,6,7],[0,2,4]))
+    level(6.8,[])
+  }else if(kind==='mk-frond'||kind==='mk-banana'){
+    level(.96,g.userData.outline)
   }else if(kind==='flexSeat'){
     level(.29,g.userData.levels[0])
     level(.79,g.userData.levels[1])

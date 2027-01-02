@@ -3,6 +3,7 @@ import {areaCSV,areaRows,layers,type AreaRow,type Layer} from '../core/area.ts'
 import {categories,idOf,type Lang,type Row} from '../core/bill.ts'
 import {charge,readable,type Cupboard} from '../core/purchase.ts'
 import plan from '../rooms/01/plan.generated.json' with {type:'json'}
+import thai from '../rooms/08/plan.generated.json' with {type:'json'}
 import ofoten from '../rooms/07/plan.generated.json' with {type:'json'}
 import mesa from '../rooms/06/plan.generated.json' with {type:'json'}
 import london from '../rooms/05/plan.generated.json' with {type:'json'}
@@ -25,7 +26,7 @@ export class AreaMap{
     if(document.getElementById('areaSheet'))return
     const {step,cols,rows:height}=sheet
     const columns='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.slice(0,cols)
-    const room=sheet.d===2480?ofoten:sheet.d===2060?mesa:sheet.d===2200?london:sheet.d===1500?sylt:sheet.w===4000?forest:step===381?alpine:plan
+    const room=sheet.d===1880?thai:sheet.d===2480?ofoten:sheet.d===2060?mesa:sheet.d===2200?london:sheet.d===1500?sylt:sheet.w===4000?forest:step===381?alpine:plan
     if(code&&code.length===2&&columns.includes(code[0].toUpperCase())&&+code[1]>0&&+code[1]<=height)this.code=code.toUpperCase()
     if(layer)this.layer=layers.find(k=>k===layer)??'deck'
     const t=(key:Key)=>tr(messages[key],l)

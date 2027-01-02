@@ -21,7 +21,7 @@ export const units:Record<Unit,Bilingual>={
   animal:['隻','animals'],vessel:['艘','vessels'],turbine:['座','turbines'],
   tree:['株','trees'],figure:['人','figures'],vehicle:['台','vehicles'],building:['棟','buildings'],set:['組','sets']
 }
-export const regions:Record<string,Bilingual>={NO:['挪威','Norway'],SE:['瑞典','Sweden'],EU:['歐盟','European Union'],JP:['日本','Japan'],TW:['台灣','Taiwan'],US:['美國','United States'],GB:['英國','United Kingdom'],DE:['德國','Germany'],CH:['瑞士','Switzerland'],FR:['法國','France'],local:['自備','On site']}
+export const regions:Record<string,Bilingual>={TH:['泰國','Thailand'],NO:['挪威','Norway'],SE:['瑞典','Sweden'],EU:['歐盟','European Union'],JP:['日本','Japan'],TW:['台灣','Taiwan'],US:['美國','United States'],GB:['英國','United Kingdom'],DE:['德國','Germany'],CH:['瑞士','Switzerland'],FR:['法國','France'],local:['自備','On site']}
 export const idOf=(p:Product)=>p.number??p.sku
 export const fmt=(n:number)=>String(+n.toFixed(5))
 export const boxes=(used:number,pack:number)=>pack?Math.ceil(Math.max(0,used/pack-1e-10)):0

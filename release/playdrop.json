@@ -3,13 +3,13 @@
     {
       "name": "n-gauge-simulator",
       "displayName": "n-gauge-simulator",
-      "version": "1.6.1",
+      "version": "1.7.0",
       "file": "index.html",
       "authMode": "NONE",
-      "subtitle": "Seven N-scale railways under the northern lights",
-      "description": "Take a window seat in the second coach at Narvik. The last light disappears inside the snow shed. Beyond it, the northern lights ripple over the fjord. Step off at Katterat and follow the lamps to the campfire, or take the controls of a twin-section IORE with up to 68 ore wagons.\n\nWatch the sunset from the Super Chief in Red Mesa, cross the Thames in London, ride the Sylt car train, climb to sunrise at Alishan, cross the trestle at Falkental or watch the Shinano arrive at Minasegawa.\n\nTry a table in your floor plan. Tap a bridge or track to see its locations, quantities and shopping list. Check measurements and availability before buying. Play solo in ten languages. Use landscape on phones and tablets. The 3D rooms use WebGL 2. A 2D parts guide is also available.",
-      "controls": "Drag to orbit, right-drag or use WASD to pan, and scroll or pinch to zoom. In Ofoten, Red Mesa or London, choose A or B, F to follow and V for a window seat.",
-      "releaseNotes": "Room 07 brings eight Arctic railway journeys, a station walk and ore trains of up to 68 wagons. The seven-room menu now opens faster on slower connections by loading large photos and maps only when needed.",
+      "subtitle": "Eight N-scale railways, from Mae Klong to Ofoten",
+      "description": "At 11:30, the first awning folds as train 1227 edges into Mae Klong market. Take a window seat in the last car to watch the vendors wheel their fruit back out. Walk between the stalls, then catch the ferry from Ban Laem and board the train across the river at Maha Chai.\n\nSeven more tables await. Walk from Katterat under the northern lights, ride the Super Chief through Red Mesa, cross the Thames in London or load a car for Sylt. Climb to sunrise at Alishan, cross the trestle at Falkental and watch the Shinano arrive at Minasegawa.\n\nTry a table in your floor plan. Tap a bridge or track to see its locations, quantities and shopping list. Check measurements and availability before buying. Play solo in ten languages. Use landscape on phones and tablets. The 3D rooms use WebGL 2. A 2D parts guide is also available.",
+      "controls": "Choose a photo or press 1–8. Drag to orbit, right-drag or use WASD to pan, and scroll or pinch to zoom. Press F to follow and V for a window seat. In Mae Klong, choose Ferry to change trains.",
+      "releaseNotes": "Room 08 adds nine journeys through Mae Klong, 54 folding stalls, a market walk and a ferry between two railways. The cab paint now stays steady above the coupler.",
       "sourceRepository": "https://github.com/swchen44/n-gauge-simulator",
       "emoji": "🚆",
       "color": "#143830",
@@ -45,13 +45,13 @@
         "heroLandscape": "listing/landscape.png",
         "heroPortrait": "listing/portrait.png",
         "screenshotsLandscape": [
+          "listing/maeklong.png",
           "listing/ofoten.png",
           "listing/red-mesa.png",
           "listing/thames.png",
           "listing/sylt.png",
           "listing/sunrise.png",
           "listing/viaduct.png",
-          "listing/station.png",
           "listing/parts-en.png"
         ],
         "videosLandscape": [
@@ -61,59 +61,59 @@
       "listingLocalizations": {
         "zh-Hant": {
           "displayName": "n-gauge-simulator",
-          "subtitle": "七座 N 規模型鐵道，從阿里山日出到北歐極光",
-          "description": "在納爾維克登上北極列車，坐進第二車的窗邊。穿過漆黑的雪廊，峽灣上空亮起一道極光。在卡特拉特下車，沿著路燈走到營火旁，或換到另一條線，駕駛 IORE 雙節機車，牽引最多 68 節礦車。\n\n還可以從超級酋長號的玻璃穹頂看紅岩夕陽，搭蒸汽火車過倫敦泰晤士河，開車搭上敘爾特的運車列車，從嘉義上阿里山看日出，搭冰河特快過鷹谷的木棧橋，或在水瀨川等信濃號進站。\n\n點橋樑或軌道可查配件、位置、數量和採購清單。在「家中試擺」輸入房間尺寸，購買前請再確認實物規格和供貨。單人遊玩，支援十種語言。手機和平板請橫放。3D 場景使用 WebGL 2，也可開啟 2D 配件圖鑑。",
-          "controls": "拖曳旋轉，右鍵拖曳或 WASD 平移，滾輪或雙指縮放。在北歐、紅岩或倫敦點 A 或 B 選車，按 F 跟車、V 坐到窗邊。",
-          "releaseNotes": "第七房「北歐・極光雪國鐵道」有八段旅程、山站散步和最多 68 節的礦車編組。現在先開啟七房選單，點開圖鑑和地圖時才載入大圖，縮短慢速連線的等候時間。"
+          "subtitle": "八座 N 規模型鐵道，從美功市場到北歐極光",
+          "description": "十一點半，美功 1227 號緩緩駛進市場，兩側的布棚依序收起。坐在最後一節車廂往後看，攤販又把水果推回軌道旁。下車逛逛市場，再從班廉搭渡船過河，到馬哈猜轉乘另一列火車。\n\n另七間房可以在卡特拉特的極光下散步、坐超級酋長號看紅岩日落、搭蒸汽火車過泰晤士河、開車搭上敘爾特的運車列車。也可以到阿里山看日出、搭冰河特快過鷹谷木棧橋，或在水瀨川等信濃號進站。\n\n點橋樑或軌道可查配件、位置、數量和採購清單。在「家中試擺」輸入房間尺寸，購買前請再確認實物規格和供貨。單人遊玩，支援十種語言。手機和平板請橫放。3D 場景使用 WebGL 2，也可開啟 2D 配件圖鑑。",
+          "controls": "點照片或按 1–8 選房。拖曳旋轉，右鍵拖曳或 WASD 平移，滾輪或雙指縮放。按 F 跟車、V 坐到窗邊。美功可選「搭渡船」過河轉乘。",
+          "releaseNotes": "第八房「泰國・美功鐵道市場」新增九段旅程、54 個活動攤位、市場散步和兩岸渡船轉乘。已修正車鉤兩側的車漆閃爍。"
         },
         "zh-Hans": {
           "displayName": "n-gauge-simulator",
-          "subtitle": "七座 N 规模型铁路，从阿里山日出到北欧极光",
-          "description": "在纳尔维克登上北极列车，坐在第二节车厢的窗边。穿过漆黑的防雪廊，峡湾上空亮起一道极光。在卡特拉特下车，沿着路灯走到篝火旁，或换到另一条线，驾驶 IORE 双节机车牵引最多 68 节矿车。\n\n还可以从超级酋长号的玻璃穹顶看红岩落日，乘蒸汽火车跨过伦敦泰晤士河，开车搭上叙尔特的汽车列车，从嘉义上阿里山看日出，乘冰川快车穿过鹰谷木栈桥，或在水濑川等信浓号进站。\n\n点击桥梁或轨道，可查看配件、位置、数量和采购清单。输入房间尺寸试摆模型桌，购买前请核实实物规格和供货情况。单人游玩，支持十种语言。手机和平板请横屏使用。3D 场景使用 WebGL 2，也可打开 2D 配件图鉴。",
-          "controls": "拖动旋转，右键拖动或 WASD 平移，滚轮或双指缩放。在北欧、红岩或伦敦点 A 或 B 选车，按 F 跟车、V 坐到窗边。",
-          "releaseNotes": "第七个房间「北欧・极光雪国铁路」提供八段旅程、山站漫步和最多 68 节的矿车编组。现在先打开七个房间的菜单，在查看图鉴和地图时再加载大图，缩短慢速网络下的等待时间。"
+          "subtitle": "八座 N 比例模型铁路，从美功市场到北欧极光",
+          "description": "十一点半，1227 号列车缓缓驶进美功市场，两侧的遮阳棚依次收起。坐在最后一节车厢往回看，摊主又把水果推回铁轨旁。下车逛逛市场，再从班廉坐渡船过河，到马哈猜换乘另一列火车。\n\n在另外七间房里，你可以在卡特拉特的极光下散步，坐超级酋长号看红岩日落，乘蒸汽火车跨过泰晤士河，开车登上叙尔特的汽车运输列车。还可以上阿里山看日出，坐冰河特快穿过鹰谷木栈桥，或在水濑川等信浓号进站。\n\n点击桥梁或轨道，可查看配件、位置、数量和采购清单。输入房间尺寸试摆模型桌，购买前请核实实物规格和供货情况。单人游玩，支持十种语言。手机和平板请横屏使用。3D 场景使用 WebGL 2，也可打开 2D 配件图鉴。",
+          "controls": "点击照片或按 1–8 选房。拖动旋转，右键拖动或用 WASD 平移，滚轮或双指缩放。按 F 跟车、V 坐到窗边。在美功可坐渡船过河换乘。",
+          "releaseNotes": "第八间房「泰国・美功铁道市场」新增九段旅程、54 个可收棚的摊位、市场漫步和渡船换乘。修复了车钩两侧的车漆闪烁问题。"
         },
         "ja": {
           "displayName": "n-gauge-simulator",
-          "subtitle": "阿里山の朝日から北欧のオーロラまで、7つのNゲージ鉄道",
-          "description": "ナルヴィクから北極列車の2号車に乗り、窓際へ。暗いスノーシェルターを抜けると、フィヨルドの上でオーロラが揺れます。カッテラート駅で降りてたき火まで歩いたり、2車体のIORE形機関車で最大68両の鉱石貨車を牽引したりできます。\n\nほかにも、スーパー・チーフのドームカーで眺める夕暮れの赤い岩山、ロンドンのテムズ川、ズィルト島のカートレイン、阿里山のご来光、ファルケンタールの木橋、水瀬川駅に到着する「しなの」が待っています。\n\n橋や線路を選ぶと部品の位置、数量、買い物リストを確認できます。部屋の寸法で配置を試し、購入前には実物の寸法と在庫をご確認ください。1人用、10言語対応。スマートフォンとタブレットは横向きでプレイ。3D表示にはWebGL 2を使用し、2D部品図鑑も用意しています。",
-          "controls": "ドラッグで回転、右ドラッグかWASDで平行移動、ホイールやピンチでズームします。北欧、アメリカ西部、ロンドンではAとBで列車を選び、Fで追尾、Vで窓際へ。",
-          "releaseNotes": "第7室では北欧を走る8つの旅、駅からの散歩、最大68両の鉱石列車を楽しめます。図鑑の写真や地図は必要なときに読み込むため、低速回線でも7つの部屋の選択画面が早く開きます。"
+          "subtitle": "メークローン市場から北欧のオーロラまで、8つのNゲージ鉄道",
+          "description": "午前11時半。1227号がメークローン市場に近づくと、線路の両側で日よけが次々とたたまれます。最後尾の窓から振り返ると、果物の台車が元の場所に戻ってきます。市場を歩いたら、バーンレームから渡し船で川を渡り、マハーチャイで列車を乗り継ぎましょう。\n\nほかの7つの部屋では、カッテラートのオーロラ、レッドメサの夕日、テムズ川を渡る蒸気列車、ズィルト島のカートレイン、阿里山のご来光、ファルケンタールの木橋、水瀬川に到着する「しなの」が待っています。\n\n橋や線路を選ぶと部品の位置、数量、買い物リストを確認できます。部屋の寸法で配置を試し、購入前には実物の寸法と在庫をご確認ください。1人用、10言語対応。スマートフォンとタブレットは横向きでプレイ。3D表示にはWebGL 2を使用し、2D部品図鑑も用意しています。",
+          "controls": "写真か1～8のキーで部屋を選択。ドラッグで回転、右ドラッグかWASDで移動、ホイールかピンチでズーム。Fで追尾、Vで窓際へ。メークローンでは渡し船で対岸の列車に乗り換えられます。",
+          "releaseNotes": "第8室はタイのメークローン鉄道市場。9つの旅、日よけをたたむ54の露店、市場の散策、渡し船での乗り継ぎを追加し、連結器の両側のちらつきを修正しました。"
         },
         "es": {
           "displayName": "n-gauge-simulator",
-          "subtitle": "Siete maquetas en escala N bajo la aurora boreal",
-          "description": "Sube al segundo coche en Narvik. Al salir de la galería de nieve verás la aurora sobre el fiordo. Baja en Katterat y sigue las farolas hasta la hoguera o conduce la locomotora doble IORE con hasta 68 vagones de mineral.\n\nContempla la puesta de sol desde el Super Chief en Red Mesa, cruza el Támesis en Londres, lleva tu coche a Sylt en tren, sube al amanecer a Alishan, cruza el puente de madera de Falkental o espera al Shinano en Minasegawa.\n\nPrueba la mesa en el plano de tu habitación. Selecciona un puente o una vía para ver piezas, ubicaciones, cantidades y la lista de compra. Comprueba las medidas y la disponibilidad antes de comprar. Un jugador, diez idiomas. Usa el móvil o la tableta en horizontal. Las salas 3D usan WebGL 2. También hay una guía de piezas en 2D.",
-          "controls": "Arrastra para girar, usa el botón derecho o WASD para desplazar la vista y la rueda o dos dedos para acercarte. En Ofoten, Nuevo México o Londres, elige A o B, pulsa F para seguir el tren y V para mirar por la ventana.",
-          "releaseNotes": "La sala 07 incluye ocho viajes, un paseo desde la estación y trenes de hasta 68 vagones. El menú de las siete salas se abre antes en conexiones lentas al cargar las fotos y los planos cuando se necesitan."
+          "subtitle": "Ocho maquetas en escala N, de Mae Klong a Ofoten",
+          "description": "A las 11:30, el tren 1227 entra en el mercado de Mae Klong y los toldos se pliegan uno tras otro. Mira por la ventanilla del último coche para ver cómo vuelven los carros de fruta. Pasea entre los puestos y cruza el río en el transbordador de Ban Laem para cambiar de tren en Maha Chai.\n\nEn las otras siete salas te esperan la aurora boreal de Katterat, el Super Chief en Red Mesa, el Támesis, el tren de coches de Sylt, el amanecer en Alishan, el puente de madera de Falkental y la llegada del Shinano a Minasegawa.\n\nPrueba la mesa en el plano de tu habitación. Selecciona un puente o una vía para ver piezas, ubicaciones, cantidades y la lista de compra. Comprueba las medidas y la disponibilidad antes de comprar. Un jugador, diez idiomas. Usa el móvil o la tableta en horizontal. Las salas 3D usan WebGL 2. También hay una guía de piezas en 2D.",
+          "controls": "Elige una foto o pulsa 1–8. Arrastra para girar, desplázate con el botón derecho o WASD y usa la rueda o pellizca para acercarte. F sigue al tren y V te lleva a la ventanilla.",
+          "releaseNotes": "La sala 08 incluye nueve viajes, 54 puestos con toldos plegables, un paseo por el mercado de Mae Klong y un transbordador entre las dos líneas. Se corrigió el parpadeo junto al enganche."
         },
         "pt-BR": {
           "displayName": "n-gauge-simulator",
-          "subtitle": "Sete ferrovias em escala N sob a aurora boreal",
-          "description": "Embarque no segundo carro em Narvik. Ao sair da galeria de neve, veja a aurora sobre o fiorde. Desça em Katterat e siga as luzes até a fogueira ou conduza a locomotiva dupla IORE com até 68 vagões de minério.\n\nVeja o pôr do sol do Super Chief em Red Mesa, atravesse o Tâmisa em Londres, leve seu carro de trem a Sylt, suba a Alishan ao amanhecer, cruze a ponte de madeira de Falkental ou espere o Shinano em Minasegawa.\n\nTeste a mesa na planta da sua casa. Selecione uma ponte ou um trilho para ver peças, posições, quantidades e a lista de compras. Confira as medidas e a disponibilidade antes de comprar. Um jogador, dez idiomas. Use o celular ou tablet na horizontal. As salas 3D usam WebGL 2. Há também um guia de peças em 2D.",
-          "controls": "Arraste para girar, use o botão direito ou WASD para mover a câmera e a roda ou a pinça para ajustar o zoom. Em Ofoten, no Novo México ou em Londres, escolha A ou B, F para seguir o trem e V para sentar à janela.",
-          "releaseNotes": "A sala 07 traz oito viagens, uma caminhada e trens com até 68 vagões. O menu das sete salas abre mais rápido em conexões lentas, pois as fotos e os mapas maiores são carregados sob demanda."
+          "subtitle": "Oito ferrovias em escala N, de Mae Klong a Ofoten",
+          "description": "Às 11h30, o trem 1227 entra no mercado de Mae Klong e os toldos se recolhem um a um. Olhe pela janela do último carro e veja os feirantes empurrarem os carrinhos de frutas de volta. Caminhe pela feira e pegue a balsa em Ban Laem para trocar de trem em Maha Chai.\n\nAs outras sete salas trazem a aurora boreal em Katterat, o Super Chief em Red Mesa, o Tâmisa, o trem de carros de Sylt, o nascer do sol em Alishan, a ponte de madeira de Falkental e a chegada do Shinano a Minasegawa.\n\nTeste a mesa na planta da sua casa. Selecione uma ponte ou um trilho para ver peças, posições, quantidades e a lista de compras. Confira as medidas e a disponibilidade antes de comprar. Um jogador, dez idiomas. Use o celular ou tablet na horizontal. As salas 3D usam WebGL 2. Há também um guia de peças em 2D.",
+          "controls": "Escolha uma foto ou aperte 1–8. Arraste para girar, use o botão direito ou WASD para mover e a roda ou o gesto de pinça para ampliar. F acompanha o trem e V leva você à janela.",
+          "releaseNotes": "A sala 08 traz nove viagens, 54 barracas com toldos retráteis, um passeio pelo mercado de Mae Klong e a travessia de balsa entre duas linhas. A pintura ao lado do engate não pisca mais."
         },
         "fr": {
           "displayName": "n-gauge-simulator",
-          "subtitle": "Sept réseaux à l’échelle N sous les aurores boréales",
-          "description": "À Narvik, prenez place près de la fenêtre de la deuxième voiture. À la sortie de la galerie paravalanche, une aurore éclaire le fjord. À Katterat, suivez les lampadaires jusqu’au feu de camp ou conduisez la locomotive double IORE avec ses 68 wagons de minerai.\n\nAdmirez le couchant à bord du Super Chief à Red Mesa, traversez la Tamise à Londres, prenez le train avec votre voiture pour Sylt, montez à Alishan à l’aube, franchissez le pont de bois de Falkental ou attendez le Shinano à Minasegawa.\n\nEssayez la table sur le plan de votre pièce. Sélectionnez un pont ou une voie pour consulter les pièces, les emplacements, les quantités et la liste d’achats. Vérifiez dimensions et disponibilité avant tout achat. Jeu solo en dix langues. Mode paysage sur téléphone et tablette. La 3D utilise WebGL 2. Un guide des pièces en 2D est aussi disponible.",
-          "controls": "Faites glisser pour tourner, utilisez le bouton droit ou WASD pour déplacer la vue et la molette ou deux doigts pour zoomer. À Ofoten, au Nouveau-Mexique et à Londres, choisissez A ou B, puis F pour suivre le train ou V pour vous asseoir près de la fenêtre.",
-          "releaseNotes": "La salle 07 propose huit voyages, une promenade et des trains de 68 wagons. Sur les connexions lentes, le menu des sept salles s’ouvre plus vite grâce au chargement à la demande des photos et des plans."
+          "subtitle": "Huit réseaux à l’échelle N, de Mae Klong à Ofoten",
+          "description": "À 11 h 30, les auvents se replient un à un à l’approche du train 1227. À la fenêtre de la dernière voiture, regardez les marchands de Mae Klong remettre leurs étals en place. Flânez au marché, puis prenez le bac à Ban Laem pour changer de train à Maha Chai.\n\nDans les sept autres salles, découvrez les aurores de Katterat, le Super Chief à Red Mesa, la Tamise, le train-autos de Sylt, l’aube à Alishan, le pont en bois de Falkental et l’arrivée du Shinano à Minasegawa.\n\nEssayez la table sur le plan de votre pièce. Sélectionnez un pont ou une voie pour consulter les pièces, les emplacements, les quantités et la liste d’achats. Vérifiez dimensions et disponibilité avant tout achat. Jeu solo en dix langues. Mode paysage sur téléphone et tablette. La 3D utilise WebGL 2. Un guide des pièces en 2D est aussi disponible.",
+          "controls": "Choisissez une photo ou appuyez sur 1 à 8. Faites glisser pour pivoter, utilisez le bouton droit ou WASD pour vous déplacer. Zoomez avec la molette ou deux doigts. F suit le train et V vous place à la fenêtre.",
+          "releaseNotes": "La salle 08 propose neuf voyages, 54 étals à auvent repliable, une promenade au marché de Mae Klong et une traversée en bac entre deux lignes. Le scintillement près de l’attelage a été corrigé."
         },
         "de": {
           "displayName": "n-gauge-simulator",
-          "subtitle": "Sieben Spur-N-Anlagen unter dem Nordlicht",
-          "description": "Nimm in Narvik im zweiten Wagen am Fenster Platz. Hinter der Schneegalerie leuchtet das Nordlicht über dem Fjord. Steige in Katterat aus und folge den Laternen zum Lagerfeuer oder fahre die IORE-Doppellok mit bis zu 68 Erzwagen.\n\nErlebe den Sonnenuntergang im Super Chief in Red Mesa, überquere die Themse in London, fahre im Autozug nach Sylt, begrüße den Tag in Alishan, überquere die Holzbrücke im Falkental oder erwarte den Shinano in Minasegawa.\n\nPlane die Anlage im Grundriss deines Zimmers. Wähle eine Brücke oder ein Gleis für Einbauorte, Mengen und Einkaufsliste. Prüfe Maße und Verfügbarkeit vor dem Kauf. Für eine Person in zehn Sprachen. Auf Handy und Tablet im Querformat spielen. Die 3D-Ansicht nutzt WebGL 2. Es gibt auch einen 2D-Teilekatalog.",
-          "controls": "Ziehen dreht die Ansicht, die rechte Maustaste oder WASD verschieben sie. Mausrad oder zwei Finger zum Zoomen. In Ofoten, New Mexico und London wählst du A oder B, mit F folgst du dem Zug und mit V sitzt du am Fenster.",
-          "releaseNotes": "Raum 07 bietet acht Fahrten, einen Spaziergang und Erzzüge mit bis zu 68 Wagen. Das Menü der sieben Räume öffnet sich bei langsamer Verbindung schneller, da große Fotos und Pläne erst bei Bedarf laden."
+          "subtitle": "Acht Spur-N-Anlagen von Mae Klong bis Ofoten",
+          "description": "Um 11:30 Uhr fährt Zug 1227 in den Markt von Mae Klong. Eine Markise nach der anderen klappt ein. Vom letzten Wagen aus siehst du, wie die Händler ihre Obstkarren wieder ans Gleis schieben. Bummle über den Markt und nimm in Ban Laem die Fähre zum Anschlusszug in Maha Chai.\n\nIn den anderen sieben Räumen warten das Nordlicht von Katterat, der Super Chief in Red Mesa, die Themse, der Autozug nach Sylt, der Sonnenaufgang in Alishan, die Holzbrücke in Falkental und die Einfahrt des Shinano in Minasegawa.\n\nPlane die Anlage im Grundriss deines Zimmers. Wähle eine Brücke oder ein Gleis für Einbauorte, Mengen und Einkaufsliste. Prüfe Maße und Verfügbarkeit vor dem Kauf. Für eine Person in zehn Sprachen. Auf Handy und Tablet im Querformat spielen. Die 3D-Ansicht nutzt WebGL 2. Es gibt auch einen 2D-Teilekatalog.",
+          "controls": "Wähle ein Foto oder drücke 1–8. Ziehen dreht die Ansicht, die rechte Maustaste oder WASD verschiebt sie. Zoome mit Mausrad oder zwei Fingern. F folgt dem Zug, V bringt dich ans Fenster.",
+          "releaseNotes": "Raum 08 bietet neun Fahrten, 54 Marktstände mit klappbaren Markisen, einen Rundgang durch Mae Klong und die Fähre zum Anschlusszug. Das Flackern neben der Kupplung wurde behoben."
         },
         "it": {
           "displayName": "n-gauge-simulator",
-          "subtitle": "Sette plastici in scala N sotto l’aurora boreale",
-          "description": "A Narvik scegli un posto al finestrino nella seconda carrozza. Oltre la galleria paravalanghe, l’aurora illumina il fiordo. Scendi a Katterat e segui i lampioni fino al falò oppure guida la doppia locomotiva IORE con un massimo di 68 carri di minerale.\n\nAmmira il tramonto dal Super Chief a Red Mesa, attraversa il Tamigi a Londra, porta l’auto in treno a Sylt, sali ad Alishan all’alba, percorri il ponte di legno di Falkental o aspetta lo Shinano a Minasegawa.\n\nProva il tavolo sulla pianta della stanza. Seleziona un ponte o un binario per vedere componenti, posizioni, quantità e lista della spesa. Verifica misure e disponibilità prima di acquistare. Un giocatore, dieci lingue. Su telefono e tablet gioca in orizzontale. La vista 3D usa WebGL 2. È disponibile anche un catalogo dei pezzi in 2D.",
-          "controls": "Trascina per ruotare, usa il tasto destro o WASD per spostarti e la rotella o due dita per lo zoom. A Ofoten, nel Nuovo Messico e a Londra scegli A o B, premi F per seguire il treno o V per sederti al finestrino.",
-          "releaseNotes": "La sala 07 offre otto viaggi, una passeggiata e treni fino a 68 carri. Il menu delle sette sale si apre prima sulle connessioni lente perché le foto e le mappe più grandi si caricano solo quando servono."
+          "subtitle": "Otto plastici in scala N, da Mae Klong a Ofoten",
+          "description": "Alle 11:30 il treno 1227 entra nel mercato di Mae Klong. Le tende si chiudono una dopo l’altra. Dal finestrino dell’ultima carrozza puoi vedere i venditori riportare i carrelli della frutta accanto ai binari. Passeggia tra i banchi e prendi il traghetto a Ban Laem per cambiare treno a Maha Chai.\n\nLe altre sette sale ospitano l’aurora di Katterat, il Super Chief a Red Mesa, il Tamigi, il treno per le auto di Sylt, l’alba ad Alishan, il ponte di legno di Falkental e l’arrivo dello Shinano a Minasegawa.\n\nProva il tavolo sulla pianta della stanza. Seleziona un ponte o un binario per vedere componenti, posizioni, quantità e lista della spesa. Verifica misure e disponibilità prima di acquistare. Un giocatore, dieci lingue. Su telefono e tablet gioca in orizzontale. La vista 3D usa WebGL 2. È disponibile anche un catalogo dei pezzi in 2D.",
+          "controls": "Scegli una foto o premi 1–8. Trascina per ruotare, usa il tasto destro o WASD per spostarti e la rotella o due dita per lo zoom. F segue il treno e V ti porta al finestrino.",
+          "releaseNotes": "La sala 08 offre nove viaggi, 54 banchi con tende retrattili, una passeggiata nel mercato di Mae Klong e il traghetto tra due linee. Corretto lo sfarfallio accanto al gancio."
         }
       },
       "visibility": "PRIVATE"
